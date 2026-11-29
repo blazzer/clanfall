@@ -44,12 +44,12 @@ History decides on-path; trust decides off-path. A historical turncoat must turn
 ## Mobile
 `game/mobile.css` (loaded after `styles.css`) only applies at 700px wide and below. The music toggle is fixed on desktop and scrolls away on phones. Untested on a real phone: name entry, ending, story screens.
 
-## Planned: faction attacks (separate PR)
+## Planned: faction attacks (separate PR, branch `faction-attacks`)
 Leader safety must not depend on "hide". Rule agreed with the owner:
-- If a faction's relation is strained, it can attack the leader when the leader is at the meeting-type exposure moment of the episode, unless a protector holds (e.g. Antony alive and in good standing vs the crowd; Brutus alive and not turned vs the senate; a turned Brutus still counts as the one who could protect).
-- If the protector is in good standing but the faction is not, the faction can still attack with lower probability; a second roll decides: both leader and companion fall, only the companion falls, or the attack fails.
-- Must be validated by simulation first (hide must not be the dominant strategy; balance thresholds stay as they are).
-- UI: one-time warning screen when a faction becomes able to attack; an "under attack" screen of about 5-6 seconds: portraits move toward each other (a companion can come from the other side), sound and cross-out when someone falls, the retreat is shown, fallen stay behind.
+- A faction whose attitude toward you is strained can attack you even if you stay away from the dramatic moment, unless a friend can protect you. Example (Caesar): Antony must be alive and in good standing to protect from the crowd; Brutus must be alive and must not have turned to protect from the senate. If Brutus turns, he does not protect, and that is one of the ways the leader dies.
+- Strained faction and no protector: the attack comes and the leader falls. Strained faction but the protector is in good standing: the faction can still attack with lower probability; a second roll decides: both leader and companion fall, only the companion falls, or the attack fails.
+- It is opt-in per episode (`attacks` in the episode JSON) and calibrated by simulation; see `docs/attack-simulation.md` for the numbers and the gates the validator enforces.
+- UI: a one-time warning screen when a faction becomes able to attack (only the warning). If an attack comes, a separate "You are under attack" screen of about 5-6 seconds: portraits move toward each other (a companion can come from the other side), a sound and a cross-out when someone falls, a repelled attacker visibly retreats leaving the fallen behind, then the result.
 
 ## Operating notes
 - Do not loosen balance thresholds; fix the episode or report why it cannot pass.
