@@ -602,3 +602,29 @@ ul.glossary li { margin: .2rem 0; }
 .roster-clan .clan-attitude .roster-mood { min-width: 72px; font-size: 12px; opacity: 1; }
 .roster-clan .rel-bar { width: 110px; height: 8px; margin: 0; }
 .roster-clan .rel-bar span { height: 12px; top: -2px; }
+
+/* ---- start-screen lore and end-screen verdict ---- */
+.lore { max-width: 640px; margin: 0 auto 1rem; text-align: left; }
+.lore-lead { font-size: 20px; font-weight: 700; }
+.lore .mission { border-left: 4px solid var(--stone); padding-left: .75rem; }
+.verdict-band { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 1.5rem; margin: .5rem auto 1rem; width: min(760px, 100%); border: 4px solid; overflow: hidden; }
+.verdict-band.lose { background: #2a1b1d; border-color: #8a3b34; color: #ef7b6b; }
+.verdict-band.win { background: #14302b; border-color: #4fae8f; color: #8fe0bf; }
+.verdict-band.master { background: #33270f; border-color: #f2a541; color: #ffd86b; }
+.verdict-title { margin: 0; font-size: clamp(24px, 5vw, 38px); }
+.verdict-badge { font-size: 56px; line-height: 1; }
+.verdict-band .stars { font-size: 26px; letter-spacing: .15em; }
+.verdict-band .stars .dim { opacity: .25; }
+.verdict-why { max-width: 640px; margin: 0 auto 1rem; font-size: 18px; }
+.ending-name { margin-bottom: .25rem; }
+.score-card { width: min(520px, 100%); margin: 1rem auto; display: grid; gap: .5rem; }
+.score-row { display: grid; grid-template-columns: 90px 1fr 44px; align-items: center; gap: .5rem; text-align: left; }
+.score-track { height: 14px; background: #0b1022; border: 2px solid var(--stone); }
+.score-fill { height: 100%; }
+.score-fill.lose { background: #c4502b; } .score-fill.win { background: #4fae8f; } .score-fill.master { background: #f2a541; } .score-fill.history { background: #7f8aa8; }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -12px; left: calc(var(--i) * 4.2%); width: 8px; height: 8px; background: hsl(calc(var(--i) * 47deg) 80% 62%); animation: confetti-fall 2.6s linear calc(var(--i) * 0.09s) 2 both; }
+.ending-master .verdict-badge { animation: badge-pop .8s ease-out 1; }
+@keyframes confetti-fall { to { transform: translateY(160px) rotate(300deg); opacity: 0; } }
+@keyframes badge-pop { 0% { transform: scale(.2) rotate(-30deg); } 70% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .confetti i, .ending-master .verdict-badge { animation: none; } }

@@ -28,6 +28,7 @@ import {
   setCurrentPlayer,
   writeSave,
 } from "./storage";
+import { verdictFor } from "./verdict";
 import { renderRosterStrip, companionStatus, renderFates } from "./roster";
 import { explainCard, storySoFar } from "./explain";
 import { installMusicToggle, setMusic, type Mood } from "./music";
@@ -587,8 +588,10 @@ function render(): void {
       btn.onclick = () => {
         const ep = episodes.find((e) => e.id === btn.dataset.ep)!;
         const saved = loadSave(ep.id);
-        if (saved) {
-          setScreen({ name: "start", episode: ep });
+        if (saved?.over) {
+          // A finished episode opens on its result; the splash is only for starting a mission.
+          endingRecorded = true;
+          setScreen({ name: "ending", episode: ep, state: saved });
         } else {
           setScreen({ name: "start", episode: ep });
         }
@@ -634,7 +637,11 @@ function render(): void {
           ? `<div class="keyart"><img src="${keyArtUrl(artOf(ep))}" alt=""><canvas id="keyart-title" height="48"></canvas></div><h1 class="sr-only">${ep.title}</h1>`
           : `<h1>${ep.title}</h1>`
       }
-      <p>You lead a cat clan.</p>
+      <div class="lore">
+        <p class="lore-lead">You lead a cat clan.</p>
+        <p class="vscope">${ep.intro?.premise ?? ""}</p>
+        ${ep.intro?.goal ? `<p class="mission vscope"><strong>Your mission:</strong> ${ep.intro.goal}</p>` : ""}
+      </div>
       <div class="actions">
         ${
           saved?.over
@@ -929,10 +936,21 @@ function render(): void {
     recordEnding(ep, state);
     const r = result(ep, state);
     const history = ep.computed?.historyScore ?? 0;
-    const collapsed = Boolean(r.ending.collapseMeter || r.ending.collapse);
-    const beat = !collapsed && r.score > history;
-    app.innerHTML = `${narrow()}<div class="screen desktop-only">
+    const v = verdictFor(ep, state);
+    const scale = Math.max(100, v.score, history, 1);
+    const bar = (label: string, n: number, cls: string) =>
+      `<div class="score-row"><span>${label}</span><div class="score-track"><div class="score-fill ${cls}" style="width:${Math.max(2, Math.min(100, (Math.max(n, 0) / scale) * 100)).toFixed(0)}%"></div></div><strong>${n.toFixed(0)}</strong></div>`;
+    app.innerHTML = `${narrow()}<div class="screen desktop-only ending ending-${v.tier}">
       ${switchPlayerBar()}
+      <div class="verdict-band ${v.tier}">
+        <div class="verdict-badge" aria-hidden="true">${v.badge}</div>
+        <div>
+          <h1 class="verdict-title">${v.headline}</h1>
+          ${v.stars ? `<div class="stars" aria-label="${v.stars} of 3 stars">${"★".repeat(v.stars)}<span class="dim">${"★".repeat(3 - v.stars)}</span></div>` : ""}
+        </div>
+        ${v.tier === "lose" ? "" : `<div class="confetti" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>`}
+      </div>
+      <p class="verdict-why">${v.why}</p>
       ${(() => {
         // An ending without its own picture borrows one from a sibling of the same kind (e.g. another leader-falls ending).
         const u =
@@ -945,16 +963,12 @@ function render(): void {
             : null);
         return u ? `<img class="ending-art" src="${u}" alt="">` : "";
       })()}
-      <h1>${r.ending.title}</h1>
-      <p class="turn-meta">Turn ${state.turn} of ${ep.turns}${collapsed ? " — the clan collapsed" : ""}</p>
+      <h2 class="ending-name">${r.ending.title}</h2>
       <p>${r.ending.text}</p>
-      <p>Score <strong>${r.score}</strong>${
-        collapsed
-          ? " (collapse — not compared to history)"
-          : ep.tutorial
-            ? ""
-            : ` · History baseline <strong>${history.toFixed(0)}</strong>${beat ? " — You beat history." : " — History held the edge."}`
-      }</p>
+      <div class="score-card">
+        ${bar("Your score", v.score, v.tier)}
+        ${v.tier === "lose" || ep.tutorial ? "" : bar("History", history, "history")}
+      </div>
       ${renderFates(ep, state, Boolean(r.ending.leaderFalls))}
       <div class="actions">
         <button data-reveal="1">${ep.tutorial ? "What was going on" : "See what really happened"}</button>
