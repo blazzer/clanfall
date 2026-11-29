@@ -120,7 +120,8 @@
               "stripped_watch"
             ],
             "trust": {
-              "briar": -10
+              "briar": -10,
+              "storm": -5
             }
           },
           "after": "The watch-cats lose their jobs. Some cats whisper: does our leader secretly want the crown?",
@@ -143,7 +144,8 @@
               "merciful_watch"
             ],
             "trust": {
-              "briar": 5
+              "briar": 5,
+              "storm": 5
             }
           },
           "after": "You say, 'I am no crowned ruler.' The crowd calms down.",
@@ -167,7 +169,10 @@
             ],
             "setFlags": [
               "scared_crowd"
-            ]
+            ],
+            "trust": {
+              "storm": -15
+            }
           },
           "after": "Cats push and run. Briar-Friend tries to calm them, is knocked down, and does not get up.",
           "plain": "Send your warriors to scare the crowd away."
@@ -223,7 +228,8 @@
               "took_crown"
             ],
             "trust": {
-              "briar": -25
+              "briar": -25,
+              "storm": -10
             }
           },
           "after": "A few cats cheer. Most stare at you, cold and afraid.",
@@ -246,7 +252,8 @@
               "broke_crown"
             ],
             "trust": {
-              "briar": 10
+              "briar": 10,
+              "storm": 5
             }
           },
           "after": "Bits of grass blow onto the water. The crowd roars.",
@@ -273,7 +280,10 @@
             },
             "setFlags": [
               "friends_close"
-            ]
+            ],
+            "trust": {
+              "storm": 10
+            }
           },
           "after": "Your friends stay close on every path.",
           "plain": "Keep your friends walking around you as guards."
@@ -291,7 +301,10 @@
             },
             "setFlags": [
               "walks_open"
-            ]
+            ],
+            "trust": {
+              "storm": -10
+            }
           },
           "after": "You walk alone. 'I fear no claw,' you say.",
           "plain": "Walk without guards, to show you trust everyone.",
@@ -347,7 +360,8 @@
               "kept_reforms"
             ],
             "trust": {
-              "briar": -10
+              "briar": -10,
+              "storm": 5
             }
           },
           "after": "River dens eat better. High Circle bristles.",
@@ -370,7 +384,8 @@
               "shared_power"
             ],
             "trust": {
-              "briar": 15
+              "briar": 15,
+              "storm": 5
             }
           },
           "after": "Some elders smile. Kits ask who leads now.",
@@ -393,7 +408,8 @@
               "forced_code"
             ],
             "trust": {
-              "briar": -20
+              "briar": -20,
+              "storm": -15
             }
           },
           "after": "Patrols push the Code. Tempers rise.",
@@ -891,6 +907,20 @@
       "text": "You walked into the meeting alone. Some High Circle cats had planned to attack you there, and you fell. Your clan must go on without you."
     },
     {
+      "id": "attacked-senate",
+      "title": "The Long Walk Home",
+      "bonus": -20,
+      "leaderFalls": true,
+      "text": "The High Circle cats waited for you on the path. You fell. Your clan must go on without you."
+    },
+    {
+      "id": "attacked-crowd",
+      "title": "The Angry River",
+      "bonus": -20,
+      "leaderFalls": true,
+      "text": "The River Crowd turned on you, and no friend stood by you. You fell by the river. Your clan must go on without you."
+    },
+    {
       "id": "collapse-food",
       "title": "Empty Stores",
       "collapseMeter": "food",
@@ -1008,27 +1038,29 @@
     "notes": "Generated via M5 pipeline (agent-as-LLM). Filter: no wound counts; no later suicides."
   },
   "computed": {
-    "historyScore": 121.45,
+    "historyScore": 119.7,
     "stats": {
-      "randomSurvivalRate": 0.28,
+      "randomSurvivalRate": 0.285,
       "historySurvivalRate": 1,
-      "historyScore": 121.45,
+      "historyScore": 119.7,
       "bestScore": 194.7,
-      "bestBeatsHistoryBy": 0.6031288596130093,
+      "bestBeatsHistoryBy": 0.6265664160401001,
       "bestDiffersFromHistory": true,
       "medianLength": 10,
       "endingReachCounts": {
-        "betrayed": 201,
-        "warned": 33,
-        "leader-falls": 11,
-        "collapse-food": 61,
+        "betrayed": 178,
+        "warned": 30,
+        "leader-falls": 20,
+        "attacked-senate": 22,
+        "attacked-crowd": 1,
+        "collapse-food": 60,
         "collapse-unity": 30,
         "collapse-strength": 0,
         "collapse-honor": 57,
         "quiet-dawn": 9,
-        "crowned-ruin": 3,
+        "crowned-ruin": 1,
         "shared-rule": 1,
-        "uneasy": 12
+        "uneasy": 9
       },
       "companionDeathReachable": {
         "briar": true,
@@ -1045,6 +1077,17 @@
       "companionTurnReachable": {
         "briar": true,
         "storm": false
+      },
+      "historicalTurnRates": {
+        "briar": 0.815,
+        "storm": 0
+      },
+      "attackStats": {
+        "historyLeaderFall": 0.92,
+        "historyLeaderFallWithout": 0.91,
+        "keeperLeaderFall": 0,
+        "randomLeaderFall": 0.12,
+        "randomWarned": 0.645
       }
     },
     "validatorVersion": "0.1.0"
@@ -1099,5 +1142,65 @@
         "meaning": "Guard cats who keep order in the camp."
       }
     ]
-  }
+  },
+  "attacks": [
+    {
+      "id": "crowd-attack",
+      "faction": "crowd",
+      "protector": "storm",
+      "strainedAt": -15,
+      "grace": 2,
+      "fromTurn": 9,
+      "unless": {
+        "flag": "went_ides"
+      },
+      "minTrust": 50,
+      "pUnprotected": 0.4,
+      "pProtected": 0.15,
+      "hostileAt": -40,
+      "pHostileUnprotected": 0.9,
+      "pHostileProtected": 0.4,
+      "split": {
+        "both": 0.3,
+        "companion": 0.4
+      },
+      "leaderEnding": "attacked-crowd",
+      "text": {
+        "warning": "River Crowd cats are growling about you. They are not happy.",
+        "leader": "River Crowd cats rushed you by the river. You fell. Your clan must go on without you.",
+        "both": "River Crowd cats rushed you. Storm-Paw stood by you, but you both fell.",
+        "companion": "River Crowd cats rushed you. Storm-Paw held them back and fell. You got away.",
+        "repelled": "River Crowd cats rushed you. Storm-Paw stood in front of you and they backed off."
+      }
+    },
+    {
+      "id": "senate-attack",
+      "faction": "senate",
+      "protector": "briar",
+      "strainedAt": -15,
+      "grace": 2,
+      "fromTurn": 9,
+      "unless": {
+        "flag": "went_ides"
+      },
+      "minTrust": 50,
+      "pUnprotected": 0.4,
+      "pProtected": 0.15,
+      "hostileAt": -40,
+      "pHostileUnprotected": 0.9,
+      "pHostileProtected": 0.4,
+      "split": {
+        "both": 0.3,
+        "companion": 0.4
+      },
+      "leaderEnding": "attacked-senate",
+      "text": {
+        "warning": "High Circle cats are cold to you. They whisper behind your back.",
+        "leader": "High Circle cats jumped you on the path home. You fell. Your clan must go on without you.",
+        "both": "High Circle cats jumped you. Briar-Friend stood by you, but you both fell.",
+        "companion": "High Circle cats jumped you. Briar-Friend took the blow meant for you and fell. You got away.",
+        "repelled": "High Circle cats jumped you. Briar-Friend shouted them down and they slunk away."
+      }
+    }
+  ]
 }

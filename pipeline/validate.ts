@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { EpisodeSchema, type Episode, type Effects } from "../schema/episode";
+import { EpisodeSchema, type Episode, type Effects, type SimStats } from "../schema/episode";
 import { fleschKincaidGrade, wordCount } from "./fk";
 import { isDominated, simulateEpisode } from "./simulate";
 import { writeReviewSheet } from "./review-sheet";
@@ -115,6 +115,9 @@ function inWorldTexts(ep: Episode): { path: string; text: string }[] {
   }
   for (const g of ep.intro?.glossary ?? []) {
     out.push({ path: `glossary.${g.term}`, text: `${g.term}. ${g.meaning}` });
+  }
+  for (const a of ep.attacks ?? []) {
+    for (const [k, t] of Object.entries(a.text)) if (t) out.push({ path: `attack.${a.id}.${k}`, text: t });
   }
   return out;
 }
@@ -234,6 +237,47 @@ export function clarityIssues(ep: Episode, fkMax: number): Issue[] {
         path: e.id,
       });
     }
+  }
+  return issues;
+}
+
+
+/** Structure of `attacks`: every id must point at something real, and the leader-falls ending must say so. */
+export function attackIssues(ep: Episode): Issue[] {
+  const issues: Issue[] = [];
+  const err = (code: string, message: string, path?: string) => issues.push({ level: "error", code, message, ...(path ? { path } : {}) });
+  const seen = new Set<string>();
+  for (const a of ep.attacks ?? []) {
+    if (seen.has(a.id)) err("attack.duplicate", `Two attack rules share the id ${a.id}`, a.id);
+    seen.add(a.id);
+    if (a.faction === "player" || !ep.factions.some((f) => f.id === a.faction)) err("attack.faction", `${a.id}: faction ${a.faction} is not another clan`, a.id);
+    if (a.protector && !ep.companions?.some((c) => c.id === a.protector)) err("attack.protector", `${a.id}: protector ${a.protector} is not a companion`, a.id);
+    const end = ep.endings.find((e) => e.id === a.leaderEnding);
+    if (!end || !end.leaderFalls || end.collapse || end.collapseMeter) err("attack.ending", `${a.id}: leaderEnding must be a leaderFalls ending`, a.id);
+    if (a.split.both > 0 && !a.text.both) err("attack.text", `${a.id}: split.both > 0 needs text.both`, a.id);
+    if (a.split.companion > 0 && !a.protector) err("attack.protector", `${a.id}: split.companion needs a protector`, a.id);
+    if (a.split.companion > 0 && !a.text.companion) err("attack.text", `${a.id}: split.companion > 0 needs text.companion`, a.id);
+    if (!/\b(fell|fall|gone)\b/i.test(a.text.leader)) err("attack.leaderUnclear", `${a.id}: text.leader must say plainly that you fell`, a.id);
+    if (/\b(will|going to) (attack|kill|fall)\b/i.test(a.text.warning)) err("attack.warningSpoils", `${a.id}: the warning must not say what will happen`, a.id);
+  }
+  return issues;
+}
+
+/** Simulation gates for episodes with attack rules. */
+export function attackBalanceIssues(ep: Episode, a: NonNullable<SimStats["attackStats"]>): Issue[] {
+  const issues: Issue[] = [];
+  const pc = (x: number) => `${(x * 100).toFixed(0)}%`;
+  if (Math.abs(a.historyLeaderFall - a.historyLeaderFallWithout) > 0.2) {
+    issues.push({ level: "error", code: "attack.rewritesHistory", message: `the historical path ends with the leader falling ${pc(a.historyLeaderFall)} of the time with attacks vs ${pc(a.historyLeaderFallWithout)} without (max shift 20 points)` });
+  }
+  if (a.keeperLeaderFall > 0.1) {
+    issues.push({ level: "error", code: "attack.unavoidable", message: `a player who keeps every clan happy still falls ${pc(a.keeperLeaderFall)} of the time (max 10%)` });
+  }
+  if (a.randomLeaderFall > 0.6) {
+    issues.push({ level: "error", code: "attack.tooLethal", message: `random play ends with the leader falling ${pc(a.randomLeaderFall)} of the time (max 60%)` });
+  }
+  if (a.randomWarned === 0) {
+    issues.push({ level: "warning", code: "attack.neverArmed", message: "no random run ever sees a warning; the attack rules may be dead code" });
   }
   return issues;
 }
@@ -593,6 +637,7 @@ export function validateEpisode(
   }
 
   issues.push(...clarityIssues(ep, balance.fkGradeMax.inWorld));
+  issues.push(...attackIssues(ep));
   // Kid-clarity judge (pipeline/prompts/kid-judge.md): an independent read by a reviewer that did not write it.
   const judgment = join(ROOT, "pipeline/judgments", `${ep.id}.json`);
   if (!existsSync(judgment)) {
@@ -905,6 +950,8 @@ export function validateEpisode(
         }
       }
     }
+
+    if (stats.attackStats) issues.push(...attackBalanceIssues(ep, stats.attackStats));
 
     // Attach for writer
     (ep as Episode & { __stats?: typeof stats }).__stats = stats;

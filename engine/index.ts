@@ -1,4 +1,4 @@
-import type { Card, Episode, Ending, PoolCard } from "../schema/episode";
+import type { AttackRule, Card, Episode, Ending, PoolCard } from "../schema/episode";
 import { conditionContext, evalCondition } from "./conditions";
 import {
   anyMeterAtZero,
@@ -16,7 +16,17 @@ export {
   EASY_NEGATIVE_METER_SCALE,
   EASY_START_METER_BONUS,
 } from "./easy";
-export type { Difficulty, FallEvent, GameResult, GameState, LogEntry, Species } from "./types";
+export type {
+  AttackEvent,
+  Difficulty,
+  FallEvent,
+  GameEvent,
+  GameResult,
+  GameState,
+  LogEntry,
+  Species,
+  WarningEvent,
+} from "./types";
 export { conditionContext, evalCondition } from "./conditions";
 export type { ConditionContext } from "./conditions";
 export { mulberry32 } from "./prng";
@@ -110,6 +120,105 @@ function resolveCompanionBetrayals(ep: Episode, state: GameState): GameState {
   return next;
 }
 
+
+/** The protector stands between the leader and this faction only while alive, loyal and trusted. */
+export function protectorHolds(state: GameState, rule: AttackRule): boolean {
+  const id = rule.protector;
+  if (!id) return false;
+  return (
+    !state.deadCompanions.includes(id) &&
+    !state.turnedCompanions.includes(id) &&
+    (state.trust[id] ?? 60) >= rule.minTrust
+  );
+}
+
+/** A roll that depends only on the seed, the turn and the rule, so attack odds never change which cards come up. */
+function attackRoll(state: GameState, rule: AttackRule, which: 1 | 2): number {
+  let h = 2166136261;
+  for (const ch of `${rule.id}:${which}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const seed = (state.seed ^ Math.imul(state.turn + 1, 0x9e3779b1) ^ h) >>> 0;
+  return mulberry32(seed).value;
+}
+
+function attackChance(rule: AttackRule, relation: number, held: boolean): number {
+  const hostile = rule.hostileAt !== undefined && relation <= rule.hostileAt;
+  if (hostile) return (held ? rule.pHostileProtected : rule.pHostileUnprotected) ?? 0;
+  return held ? rule.pProtected : rule.pUnprotected;
+}
+
+/**
+ * Faction attacks (opt-in per episode). Runs once per resolved choice, after betrayals.
+ * 1. A faction at or below `strainedAt` is armed: a warning is shown once and nothing else happens.
+ * 2. Once `grace` turns have passed (and `fromTurn` has come, and `unless` does not hold), each turn it rolls to attack. Odds are lower if the protector holds, higher if hostile.
+ * 3. Unprotected: the leader falls. Protected: a second roll gives both fall / only the protector falls / the attack fails.
+ * A faction that warms back above `strainedAt` is disarmed, and warns again if it ever turns cold again.
+ */
+function resolveAttacks(ep: Episode, state: GameState): GameState {
+  if (!ep.attacks || ep.attacks.length === 0) return state;
+  let next = state;
+  const armed = { ...(state.armed ?? {}) };
+  for (const rule of ep.attacks) {
+    const relation = next.relations[rule.faction] ?? 0;
+    if (relation > rule.strainedAt) {
+      delete armed[rule.id];
+      continue;
+    }
+    if (armed[rule.id] === undefined) {
+      armed[rule.id] = next.turn;
+      next = {
+        ...next,
+        events: [...next.events, { kind: "warning", ruleId: rule.id, factionId: rule.faction, turn: next.turn, line: rule.text.warning }],
+        log: [...next.log, { turn: next.turn, kind: "warning", text: rule.text.warning }],
+      };
+      continue;
+    }
+    if (next.turn - armed[rule.id]! < rule.grace) continue;
+    if (rule.fromTurn !== undefined && next.turn < rule.fromTurn) continue;
+    if (rule.unless && evalCondition(rule.unless, conditionContext(next))) continue;
+
+    const held = protectorHolds(next, rule);
+    if (attackRoll(next, rule, 1) >= attackChance(rule, relation, held)) continue;
+
+    let outcome: "leader" | "both" | "companion" | "repelled" = "leader";
+    if (held) {
+      const second = attackRoll(next, rule, 2);
+      if (second < rule.split.both) outcome = "both";
+      else if (second < rule.split.both + rule.split.companion) outcome = "companion";
+      else outcome = "repelled";
+    }
+    const line =
+      outcome === "both" ? (rule.text.both ?? rule.text.leader) : outcome === "companion" ? (rule.text.companion ?? rule.text.repelled) : outcome === "leader" ? rule.text.leader : rule.text.repelled;
+    const protectorFalls = held && (outcome === "both" || outcome === "companion");
+    if (protectorFalls) {
+      // The attack screen shows this death, so drop the separate "fallen" notice the kill would add.
+      const before = next.events.length;
+      next = applyImmediateEffects(next, { kill: [rule.protector!] }, ep);
+      next = { ...next, events: next.events.slice(0, before) };
+    }
+    next = {
+      ...next,
+      events: [
+        ...next.events,
+        { kind: "attack", ruleId: rule.id, factionId: rule.faction, turn: next.turn, protectorId: rule.protector, protectorHeld: held, outcome, line },
+      ],
+      log: [...next.log, { turn: next.turn, kind: "attack", text: line }],
+    };
+    delete armed[rule.id];
+    if (outcome === "leader" || outcome === "both") {
+      const ending = ep.endings.find((e) => e.id === rule.leaderEnding) ?? ep.endings[ep.endings.length - 1]!;
+      return {
+        ...next,
+        armed,
+        over: true,
+        endingId: ending.id,
+        currentCardId: null,
+        log: [...next.log, { turn: next.turn, kind: "end", text: ending.title }],
+      };
+    }
+  }
+  return { ...next, armed };
+}
+
 function pickPoolCard(ep: Episode, state: GameState): { card: Card | null; rng: number } {
   const eligible = ep.pool.filter((p) => {
     const once = p.once !== false;
@@ -196,9 +305,11 @@ function resolveEnding(ep: Episode, state: GameState, preferCollapse: boolean): 
     const anyCollapse = ep.endings.find(isCollapseEnding);
     if (anyCollapse) return anyCollapse;
   }
+  // Endings that only an attack can produce are never picked by ordinary resolution.
+  const attackOnly = new Set((ep.attacks ?? []).map((a) => a.leaderEnding));
   for (let i = 0; i < ep.endings.length; i++) {
     const ending = ep.endings[i]!;
-    if (isCollapseEnding(ending)) continue;
+    if (isCollapseEnding(ending) || attackOnly.has(ending.id)) continue;
     const isLast = i === ep.endings.length - 1;
     if (isLast) return ending;
     if (endingMatches(ep, state, ending)) return ending;
@@ -407,6 +518,11 @@ export function choose(ep: Episode, s: GameState, choiceIndex: number): GameStat
 
   if (anyMeterAtZero(next.meters)) {
     return attachRewindSnapshot(finish(ep, next, "collapse"), preChoiceSnapshot);
+  }
+
+  next = resolveAttacks(ep, next);
+  if (next.over) {
+    return attachRewindSnapshot({ ...next, trend: diffTrend(s, next) }, preChoiceSnapshot);
   }
 
   const nextTurn = s.turn + 1;

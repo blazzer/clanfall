@@ -9,7 +9,7 @@ import {
 } from "../engine";
 import type { Episode, SimStats } from "../schema/episode";
 
-export type Policy = "random" | "history" | "fixed";
+export type Policy = "random" | "history" | "fixed" | "keeper";
 
 export interface SimRun {
   seed: number;
@@ -20,11 +20,27 @@ export interface SimRun {
   deadCompanions: string[];
   turnedCompanions: string[];
   beatChoices: Record<string, string>;
+  leaderFell: boolean;
+  warned: boolean;
 }
 
 function historicalIndex(card: { choices: { historical?: boolean }[] }): number {
   const i = card.choices.findIndex((c) => c.historical);
   return i >= 0 ? i : 0;
+}
+
+/** The choice that does the most for how other clans feel about you (ties: the first). */
+function keeperIndex(card: { choices: { effects: { relations?: Record<string, number> } }[] }): number {
+  let best = 0;
+  let bv = -Infinity;
+  card.choices.forEach((c, i) => {
+    const v = Object.values(c.effects.relations ?? {}).reduce((a, x) => a + x, 0);
+    if (v > bv) {
+      bv = v;
+      best = i;
+    }
+  });
+  return best;
 }
 
 function pickRandom(state: GameState, n: number): { idx: number; next: GameState } {
@@ -42,6 +58,7 @@ export function runPolicy(
   const beatChoices: Record<string, string> = {};
   let turnsPlayed = 0;
   const isBeat = (id: string) => ep.beats.some((b) => b.id === id);
+  let warned = false;
 
   while (!isOver(s)) {
     const card = currentCard(ep, s);
@@ -50,6 +67,8 @@ export function runPolicy(
     let idx = 0;
     if (policy === "history") {
       idx = historicalIndex(card);
+    } else if (policy === "keeper") {
+      idx = keeperIndex(card);
     } else if (policy === "fixed" && fixedBeatChoices && isBeat(card.id)) {
       idx = fixedBeatChoices[card.id] ?? historicalIndex(card);
     } else {
@@ -61,6 +80,7 @@ export function runPolicy(
       beatChoices[card.id] = card.choices[idx]!.id;
     }
     s = choose(ep, s, idx);
+    if (s.events.some((e) => e.kind === "warning")) warned = true;
   }
 
   const r = result(ep, s);
@@ -73,6 +93,8 @@ export function runPolicy(
     deadCompanions: [...s.deadCompanions],
     turnedCompanions: [...s.turnedCompanions],
     beatChoices,
+    leaderFell: Boolean(r.ending.leaderFalls),
+    warned,
   };
 }
 
@@ -238,6 +260,20 @@ export function simulateEpisode(
     historicalTurnRates[c.id] = historyRuns.filter((r) => r.turnedCompanions.includes(c.id)).length / seeds.length;
   }
 
+  let attackStats: SimStats["attackStats"];
+  if (ep.attacks?.length) {
+    const attackOnly = new Set(ep.attacks.map((a) => a.leaderEnding));
+    const without = { ...ep, attacks: undefined, endings: ep.endings.filter((e) => !attackOnly.has(e.id)) };
+    const rate = (e: Episode, p: Policy) => seeds.map((sd) => runPolicy(e, sd, p)).filter((r) => r.leaderFell).length / seeds.length;
+    attackStats = {
+      historyLeaderFall: historyRuns.filter((r) => r.leaderFell).length / seeds.length,
+      historyLeaderFallWithout: rate(without, "history"),
+      keeperLeaderFall: rate(ep, "keeper"),
+      randomLeaderFall: randomRuns.filter((r) => r.leaderFell).length / seeds.length,
+      randomWarned: randomRuns.filter((r) => r.warned).length / seeds.length,
+    };
+  }
+
   const stats: SimStats = {
     randomSurvivalRate,
     historySurvivalRate,
@@ -253,6 +289,7 @@ export function simulateEpisode(
     companionSurvivalReachable,
     companionTurnReachable,
     historicalTurnRates,
+    ...(attackStats ? { attackStats } : {}),
   };
 
   return { stats, historyScore };
