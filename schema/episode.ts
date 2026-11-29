@@ -129,6 +129,11 @@ export type Card = z.infer<typeof CardSchema>;
 
 export const BeatSchema = CardSchema.extend({
   turn: z.number().int().positive(),
+  /**
+   * Optional: this version of the beat plays only when these hold. Several beats may share a turn;
+   * the first eligible one in file order plays, so the last one for a turn must be unconditional.
+   */
+  conditions: z.array(ConditionSchema).optional(),
 });
 export type Beat = z.infer<typeof BeatSchema>;
 

@@ -145,9 +145,14 @@ function selectNextCard(
   let turn = fromTurn;
 
   while (turn <= ep.turns) {
-    const beat = ep.beats.find((b) => b.turn === turn);
-    if (beat) {
-      if (!isCompanionSpeakerBlocked(ep, state, beat)) {
+    const forTurn = ep.beats.filter((b) => b.turn === turn);
+    if (forTurn.length > 0) {
+      const beat = forTurn.find(
+        (b) =>
+          !isCompanionSpeakerBlocked(ep, state, b) &&
+          (b.conditions ?? []).every((c) => evalCondition(c, conditionContext(state))),
+      );
+      if (beat) {
         return { cardId: beat.id, turn, rng, usedPoolIds };
       }
       turn += 1;

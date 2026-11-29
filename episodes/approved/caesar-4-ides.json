@@ -51,7 +51,31 @@
         }
       },
       "blurb": "Your oldest friend. Wise and proud. He trusts the Old Code more than any leader.",
-      "background": "Your closest friend since kit-days. Warm and honest; says out loud what others only whisper."
+      "background": "Your closest friend since kit-days. Warm and honest; says out loud what others only whisper.",
+      "canTurn": true,
+      "trust": 70,
+      "historicallyTurned": true,
+      "turnsWhen": {
+        "all": [
+          {
+            "flag": "went_with_briar"
+          },
+          {
+            "trust": "briar",
+            "op": "<=",
+            "value": 60
+          }
+        ]
+      },
+      "turnLine": "I loved you, but I love Stone-Den more. Today I stand with the High Circle.",
+      "onTurn": {
+        "meters": {
+          "unity": -10
+        },
+        "relations": {
+          "senate": 10
+        }
+      }
     },
     {
       "id": "storm",
@@ -93,7 +117,10 @@
             },
             "setFlags": [
               "stripped_watch"
-            ]
+            ],
+            "trust": {
+              "briar": -10
+            }
           },
           "after": "The watch-cats lose their jobs. Some cats whisper: does our leader secretly want the crown?",
           "plain": "Take away the guards' jobs for pulling the crown down."
@@ -113,7 +140,10 @@
             },
             "setFlags": [
               "merciful_watch"
-            ]
+            ],
+            "trust": {
+              "briar": 5
+            }
           },
           "after": "You say, 'I am no crowned ruler.' The crowd calms down.",
           "plain": "Say it was nothing, and let the guards keep their jobs."
@@ -166,7 +196,10 @@
             },
             "setFlags": [
               "refused_crown"
-            ]
+            ],
+            "trust": {
+              "briar": 5
+            }
           },
           "after": "'Only the moon rules us,' you say. Some cheer. Some are not sure you meant it.",
           "plain": "Say no, and say that only the moon rules over cats."
@@ -187,7 +220,10 @@
             },
             "setFlags": [
               "took_crown"
-            ]
+            ],
+            "trust": {
+              "briar": -25
+            }
           },
           "after": "A few cats cheer. Most stare at you, cold and afraid.",
           "plain": "Wear the grass crown and rule alone."
@@ -207,7 +243,10 @@
             },
             "setFlags": [
               "broke_crown"
-            ]
+            ],
+            "trust": {
+              "briar": 10
+            }
           },
           "after": "Bits of grass blow onto the water. The crowd roars.",
           "plain": "Rip up the crown in front of everyone."
@@ -305,7 +344,10 @@
             },
             "setFlags": [
               "kept_reforms"
-            ]
+            ],
+            "trust": {
+              "briar": -10
+            }
           },
           "after": "River dens eat better. High Circle bristles.",
           "plain": "Keep your new rules."
@@ -325,7 +367,10 @@
             },
             "setFlags": [
               "shared_power"
-            ]
+            ],
+            "trust": {
+              "briar": 15
+            }
           },
           "after": "Some elders smile. Kits ask who leads now.",
           "plain": "Let the old families help make the rules again."
@@ -345,7 +390,10 @@
             },
             "setFlags": [
               "forced_code"
-            ]
+            ],
+            "trust": {
+              "briar": -20
+            }
           },
           "after": "Patrols push the Code. Tempers rise.",
           "plain": "Make every den follow your new rules, even if they get angry."
@@ -354,8 +402,85 @@
       "plain": "You made new rules that help hungry cats. The old families want their old rules back, because those gave them more power."
     },
     {
+      "id": "b5-ides-briar",
+      "turn": 10,
+      "speaker": "deputy",
+      "speakerCompanion": "briar",
+      "conditions": [
+        {
+          "alive": "briar"
+        }
+      ],
+      "text": "Today the High Circle meets by the Moon Stone. Last night you had bad dreams, and the healers beg you to stay home. Briar-Friend puts a paw on your shoulder: 'Come. I will walk in with you.'",
+      "plain": "There is an important meeting. Your dreams say stay home. Your oldest friend, Briar-Friend, says he will go in with you. Do you trust him?",
+      "choices": [
+        {
+          "id": "go-with-briar",
+          "label": "Go in with Briar-Friend",
+          "historical": true,
+          "plain": "Walk into the meeting with Briar-Friend at your side.",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": -15,
+              "unity": -5
+            },
+            "relations": {
+              "senate": -40
+            },
+            "setFlags": [
+              "went_ides",
+              "went_with_briar"
+            ]
+          },
+          "after": "You walk in together. Storm-Paw and the others wait outside."
+        },
+        {
+          "id": "go-alone",
+          "label": "Go in alone",
+          "plain": "Leave Briar-Friend outside and walk in by yourself.",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "strength": -15,
+              "unity": -10
+            },
+            "relations": {
+              "senate": -40
+            },
+            "trust": {
+              "briar": -10
+            },
+            "setFlags": [
+              "went_ides"
+            ]
+          },
+          "after": "You walk in alone. Briar-Friend looks hurt."
+        },
+        {
+          "id": "stay-home",
+          "label": "Stay home today",
+          "plain": "Stay safe in your den and skip the meeting.",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "honor": -5,
+              "food": -5
+            },
+            "relations": {
+              "senate": 5
+            },
+            "setFlags": [
+              "stayed_home"
+            ]
+          },
+          "after": "You send word: the meeting must wait."
+        }
+      ]
+    },
+    {
       "id": "b5-ides",
-      "turn": 9,
+      "turn": 10,
       "speaker": "envoy",
       "speakerFaction": "senate",
       "text": "Today the High Circle holds a big meeting by the Moon Stone. Last night you had bad dreams, and the healers beg you to stay in your den. A messenger from the High Circle says, 'Come, or they will say you are afraid.'",
@@ -490,6 +615,9 @@
             "meters": {
               "unity": -10,
               "honor": -5
+            },
+            "trust": {
+              "briar": -5
             }
           },
           "plain": "Do nothing about it."
@@ -510,7 +638,10 @@
             ],
             "setFlags": [
               "restored_watch"
-            ]
+            ],
+            "trust": {
+              "briar": 5
+            }
           },
           "plain": "Let the guards come back to work."
         }
@@ -534,6 +665,9 @@
             },
             "relations": {
               "senate": 5
+            },
+            "trust": {
+              "briar": 10
             }
           },
           "plain": "Say yes, you trust them."
@@ -547,6 +681,9 @@
             },
             "relations": {
               "senate": -10
+            },
+            "trust": {
+              "briar": -10
             }
           },
           "plain": "Say you are keeping an eye on them."
@@ -715,6 +852,32 @@
   ],
   "endings": [
     {
+      "id": "betrayed",
+      "title": "Betrayed at the Moon Stone",
+      "bonus": -25,
+      "leaderFalls": true,
+      "conditions": [
+        {
+          "turned": "briar"
+        }
+      ],
+      "text": "Briar-Friend walked in beside you, then stood with the plotters. You fell at the Moon Stone. Your clan must go on without you."
+    },
+    {
+      "id": "warned",
+      "title": "Warned at the Door",
+      "bonus": 30,
+      "conditions": [
+        {
+          "flag": "went_with_briar"
+        },
+        {
+          "notTurned": "briar"
+        }
+      ],
+      "text": "At the door, Briar-Friend stopped you and whispered, 'Some of them have their claws out. Go home.' You walked away alive, and the plot fell apart."
+    },
+    {
       "id": "leader-falls",
       "title": "The Meeting Room",
       "bonus": -20,
@@ -819,7 +982,8 @@
       "b2-lupercal": "At Lupercalia Antony offered a diadem; Caesar refused and set it aside for the gods.",
       "b3-guards": "Caesar had no official bodyguards but asked friends to protect him in public.",
       "b4-reforms": "Brutus argued people opposed Caesar as king, not as reformer; reforms stayed in the debate.",
-      "b5-ides": "Caesar almost stayed home; Decimus persuaded him to go to the Senate, where he was killed."
+      "b5-ides": "Caesar almost stayed home; Decimus persuaded him to go to the Senate, where he was killed.",
+      "b5-ides-briar": "Caesar's friend Brutus was one of the plotters. A leader who kept his friends' trust might have been warned instead."
     },
     "sources": [
       {
@@ -843,25 +1007,27 @@
     "notes": "Generated via M5 pipeline (agent-as-LLM). Filter: no wound counts; no later suicides."
   },
   "computed": {
-    "historyScore": 125.6,
+    "historyScore": 121.45,
     "stats": {
-      "randomSurvivalRate": 0.32,
+      "randomSurvivalRate": 0.28,
       "historySurvivalRate": 1,
-      "historyScore": 125.6,
-      "bestScore": 194.325,
-      "bestBeatsHistoryBy": 0.5471735668789809,
+      "historyScore": 121.45,
+      "bestScore": 194.7,
+      "bestBeatsHistoryBy": 0.6031288596130093,
       "bestDiffersFromHistory": true,
       "medianLength": 10,
       "endingReachCounts": {
-        "leader-falls": 231,
-        "collapse-food": 56,
-        "collapse-unity": 27,
+        "betrayed": 201,
+        "warned": 33,
+        "leader-falls": 11,
+        "collapse-food": 61,
+        "collapse-unity": 30,
         "collapse-strength": 0,
         "collapse-honor": 57,
-        "quiet-dawn": 7,
-        "crowned-ruin": 5,
-        "shared-rule": 8,
-        "uneasy": 24
+        "quiet-dawn": 9,
+        "crowned-ruin": 3,
+        "shared-rule": 1,
+        "uneasy": 12
       },
       "companionDeathReachable": {
         "briar": true,
@@ -876,7 +1042,7 @@
         "storm": true
       },
       "companionTurnReachable": {
-        "briar": false,
+        "briar": true,
         "storm": false
       }
     },

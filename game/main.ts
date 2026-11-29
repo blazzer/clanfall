@@ -934,7 +934,15 @@ function render(): void {
     app.innerHTML = `${narrow()}<div class="screen desktop-only">
       ${switchPlayerBar()}
       ${(() => {
-        const u = endingUrl(artOf(ep), r.ending.id, r.ending.collapseMeter);
+        // An ending without its own picture borrows one from a sibling of the same kind (e.g. another leader-falls ending).
+        const u =
+          endingUrl(artOf(ep), r.ending.id, r.ending.collapseMeter) ??
+          (r.ending.leaderFalls
+            ? (ep.endings
+                .filter((x) => x.leaderFalls && x.id !== r.ending.id)
+                .map((x) => endingUrl(artOf(ep), x.id))
+                .find(Boolean) ?? null)
+            : null);
         return u ? `<img class="ending-art" src="${u}" alt="">` : "";
       })()}
       <h1>${r.ending.title}</h1>

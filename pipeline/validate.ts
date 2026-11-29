@@ -239,11 +239,22 @@ export function validateEpisode(
   const beatTurns = new Set<number>();
   for (const b of ep.beats) {
     checkUnique(b.id, `beats.${b.id}`);
-    if (beatTurns.has(b.turn)) {
+    // Several versions of a beat may share a turn; all but the last must have conditions.
+    const sameTurn = ep.beats.filter((x) => x.turn === b.turn);
+    const isLast = sameTurn[sameTurn.length - 1] === b;
+    if (sameTurn.length > 1 && !isLast && !(b.conditions ?? []).length) {
       issues.push({
         level: "error",
         code: "beat.turn",
-        message: `Duplicate beat turn ${b.turn}`,
+        message: `Turn ${b.turn} has several beats; all but the last need conditions`,
+        path: b.id,
+      });
+    }
+    if (sameTurn.length > 1 && isLast && (b.conditions ?? []).length) {
+      issues.push({
+        level: "error",
+        code: "beat.turn",
+        message: `The last beat for turn ${b.turn} must be unconditional (the fallback)`,
         path: b.id,
       });
     }

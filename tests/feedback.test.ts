@@ -90,3 +90,46 @@ describe("player feedback fixes", () => {
     expect(themeFor("caesar-4-ides").seed).not.toBe(themeFor("long-frost").seed);
   });
 });
+
+describe("Caesar: Briar at the meeting", () => {
+  const ep = load("caesar-4-ides");
+  const play = (pick: (cardId: string, labels: string[]) => number) => {
+    let s = newGame(ep, 5);
+    while (!s.over) {
+      const c = currentCard(ep, s)!;
+      s = choose(ep, s, pick(c.id, c.choices.map((x) => x.label)));
+    }
+    return s;
+  };
+  const hist = (id: string) => {
+    const c = [...ep.beats, ...ep.pool].find((x) => x.id === id)!;
+    return Math.max(0, c.choices.findIndex((x) => x.historical));
+  };
+  it("the historical path: Briar walks in with you and turns", () => {
+    const s = play((id) => hist(id));
+    expect(s.turnedCompanions).toContain("briar");
+    expect(s.endingId).toBe("betrayed");
+  });
+  it("a trusted Briar warns you instead", () => {
+    const s = play((id, labels) => {
+      const want = ["Laugh it off and let them go", "Tear the crown apart", "Share the rule with the High Circle", "Say you trust them", "Go in with Briar-Friend"];
+      const i = labels.findIndex((l) => want.includes(l));
+      return i >= 0 ? i : hist(id);
+    });
+    expect(s.turnedCompanions).not.toContain("briar");
+    expect(s.endingId).toBe("warned");
+  });
+  it("with Briar dead, the meeting still happens (fallback beat)", () => {
+    let s = newGame(ep, 5);
+    let prev = s;
+    let idx = 0;
+    while (!s.over && currentCard(ep, s)!.id !== "b5-ides-briar") {
+      prev = s;
+      idx = hist(currentCard(ep, s)!.id);
+      s = choose(ep, s, idx);
+    }
+    expect(currentCard(ep, s)!.id).toBe("b5-ides-briar");
+    const withoutBriar = choose(ep, { ...prev, deadCompanions: ["briar"] }, idx);
+    expect(currentCard(ep, withoutBriar)!.id).toBe("b5-ides");
+  });
+});
