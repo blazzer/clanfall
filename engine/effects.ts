@@ -141,7 +141,7 @@ export function applyImmediateEffects(
       fallenMemorials = death.fallenMemorials;
       events.push(
         ...death.events.filter(
-          (e) => !events.some((x) => x.companionId === e.companionId && x.kind === e.kind),
+          (e) => !events.some((x) => "companionId" in x && "companionId" in e && x.companionId === e.companionId && x.kind === e.kind),
         ),
       );
       // log already includes death entry; merge any nested (shouldn't nest further)

@@ -611,3 +611,31 @@ ul.glossary li { margin: .2rem 0; }
 /* Vocabulary: underlined like a link; click or hover opens the explanation card. */
 .vocab { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #8fc3ff; cursor: pointer; }
 .vocab:hover, .vocab:focus-visible { background: rgba(143,195,255,.18); outline: none; }
+/* ---- attack and warning screens ---- */
+.attack-screen { align-items: center; text-align: center; }
+.attack-title { color: #ef7b6b; letter-spacing: .04em; }
+.arena { --dx: 160px; position: relative; display: flex; justify-content: space-between; align-items: flex-end; width: min(760px, 100%); min-height: 230px; margin: .5rem auto 1rem; padding: 1rem; background: linear-gradient(#141c33, #0b1022); border: 3px solid var(--stone); overflow: hidden; }
+.arena.alert { border-color: #ef7b6b; }
+.arena .side { display: flex; gap: .75rem; align-items: flex-end; }
+.fighter { position: relative; width: 104px; transition: transform 1.5s ease-in, opacity .9s ease, filter .4s; }
+.fighter .roster-portrait.large { margin: 0 auto; }
+.fighter .fname { font-size: 12px; margin-top: .25rem; }
+.fighter .cross { position: absolute; top: 18px; left: 0; right: 0; font-size: 72px; line-height: 1; color: #ef7b6b; opacity: 0; transform: scale(2); transition: opacity .15s, transform .25s; text-shadow: 0 0 6px #000; pointer-events: none; }
+.attacker-face { filter: hue-rotate(var(--tint, 0deg)) saturate(1.1); background-color: #c4502b; }
+.fighter.attacker.mob .roster-portrait { width: 76px; height: 76px; }
+.arena.charging .fighter.defender { transform: translateX(var(--dx)); }
+.arena.charging .fighter.attacker { transform: translateX(calc(var(--dx) * -1)); }
+.arena.clash .fighter:not(.fell) .roster-portrait { animation: clash-shake .12s 6; }
+.arena .burst { position: absolute; left: 50%; top: 40%; font-size: 90px; color: #f2a541; transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; }
+.arena.clash .burst { animation: burst .7s ease-out forwards; }
+.fighter.fell .roster-portrait { filter: grayscale(1) brightness(.6); transform: rotate(80deg) translateY(10px); transition: transform .35s, filter .35s; }
+.fighter.fell .cross { opacity: 1; transform: scale(1); }
+.arena.retreating .fighter.attacker.retreats:not(.fell) { transform: translateX(calc(var(--dx) * 1.5)); opacity: .12; transition: transform 1.3s ease-out, opacity 1.3s ease-in; }
+.attack-line { max-width: 640px; font-size: 18px; }
+@keyframes clash-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-5px, 3px); } 75% { transform: translate(5px, -3px); } }
+@keyframes burst { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 60% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+.warning-screen { align-items: center; text-align: center; }
+.warning-screen h1 { color: #f2a541; }
+.warning-screen .roster-portrait.large { animation: warn-pulse 1.2s ease-in-out 3; border-color: #f2a541; }
+@keyframes warn-pulse { 50% { box-shadow: 0 0 0 6px rgba(242,165,65,.35); } }
+@media (prefers-reduced-motion: reduce) { .fighter, .arena .burst { transition: none; animation: none; } }
