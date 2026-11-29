@@ -42,6 +42,17 @@ who they were and what they held, never how they died.
   fall screen appears right after the player picks. No card may kill the same cat on every choice.
 - Every companion must be savable on some path. Give at least one companion a way to turn against the
   player (`canTurn`, `turnsWhen`) when the history supports a betrayal or a split.
+- Turncoats. A companion who turned in history (`historicallyTurned`) must have `canTurn`; on the
+  historical path their trust must fall below the line so they turn (the validator wants 80% of history
+  runs). Off that path, trust decides: a player who earns their trust can keep them.
+- Explore betrayal even where history had none: at most ONE companion who stayed loyal may get `canTurn`,
+  only if the brief's `couldHaveTurned.plausible` is true with a cite. Their threshold should be harder to
+  reach, the historical path must keep them loyal, and `reveal` must say they stayed loyal in reality.
+- Every `canTurn` companion has a `motive` (what they care about, in-world). Their trust moves on choices
+  about that topic, up and down, on at least 3 choices. `turnsWhen` = a moment (a flag from a beat, e.g.
+  "went_with_briar") AND a trust level. They speak on at least one earlier card, voicing their doubt.
+- Where a companion may already be dead or turned by a later beat, write a second version of that beat
+  with `conditions` (several beats may share a turn; the last one is the unconditional fallback).
 - A final beat must not have a companion as speaker if that companion can already be dead by then
   (the engine skips the beat).
 - If an ending has `leaderFalls`, its text says plainly "you fell".

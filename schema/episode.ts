@@ -172,6 +172,8 @@ export const CompanionSchema = z.object({
   onTurn: EffectsWithoutDelayedSchema.omit({ kill: true }).optional(),
   turnLine: z.string().min(1).optional(),
   historicallyTurned: z.boolean().optional(),
+  /** What this companion cares about and why they could turn (in-world). Required when canTurn. */
+  motive: z.string().min(1).max(200).optional(),
   onDeath: EffectsWithoutDelayedSchema.omit({ kill: true }),
 });
 export type Companion = z.infer<typeof CompanionSchema>;
@@ -189,6 +191,7 @@ export const SimStatsSchema = z.object({
   historicalCompanionDeathRates: z.record(z.string(), z.number()).optional(),
   companionSurvivalReachable: z.record(z.string(), z.boolean()).optional(),
   companionTurnReachable: z.record(z.string(), z.boolean()).optional(),
+  historicalTurnRates: z.record(z.string(), z.number()).optional(),
 });
 export type SimStats = z.infer<typeof SimStatsSchema>;
 

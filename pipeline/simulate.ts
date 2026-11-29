@@ -233,6 +233,10 @@ export function simulateEpisode(
     );
     companionTurnReachable[c.id] = all.some((r) => r.turnedCompanions.includes(c.id));
   }
+  const historicalTurnRates: Record<string, number> = {};
+  for (const c of ep.companions ?? []) {
+    historicalTurnRates[c.id] = historyRuns.filter((r) => r.turnedCompanions.includes(c.id)).length / seeds.length;
+  }
 
   const stats: SimStats = {
     randomSurvivalRate,
@@ -248,6 +252,7 @@ export function simulateEpisode(
     historicalCompanionDeathRates,
     companionSurvivalReachable,
     companionTurnReachable,
+    historicalTurnRates,
   };
 
   return { stats, historyScore };

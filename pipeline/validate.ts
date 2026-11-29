@@ -181,6 +181,49 @@ export function clarityIssues(ep: Episode, fkMax: number): Issue[] {
       });
     }
   }
+  // Turncoat rules (Nov 2026): history decides who turns on the history path; trust decides off it.
+  const comps = ep.companions ?? [];
+  const trustMoves = (id: string) =>
+    cards.flatMap((c) => c.choices.map((ch) => ch.effects.trust?.[id] ?? 0)).filter((d) => d !== 0);
+  const condHas = (c: unknown, key: string): boolean => {
+    if (!c || typeof c !== "object") return false;
+    const o = c as Record<string, unknown>;
+    if (key in o) return true;
+    return ["all", "any"].some((k) => Array.isArray(o[k]) && (o[k] as unknown[]).some((x) => condHas(x, key)));
+  };
+  let invented = 0;
+  for (const c of comps) {
+    if (c.historicallyTurned && !c.canTurn) {
+      issues.push({ level: "error", code: "turn.historicalMissing", message: `${c.id} turned in history but cannot turn here`, path: c.id });
+    }
+    if (!c.canTurn) continue;
+    if (!c.historicallyTurned) invented += 1;
+    if (!c.motive) {
+      issues.push({ level: "error", code: "turn.motive", message: `${c.id} can turn but has no motive`, path: c.id });
+    }
+    if (!c.turnsWhen || !condHas(c.turnsWhen, "trust")) {
+      issues.push({ level: "error", code: "turn.trust", message: `${c.id}: turnsWhen must include a trust condition`, path: c.id });
+    }
+    if (c.turnsWhen && !condHas(c.turnsWhen, "flag")) {
+      issues.push({ level: "warning", code: "turn.moment", message: `${c.id}: turnsWhen has no flag, so the turn can happen on any card`, path: c.id });
+    }
+    const moves = trustMoves(c.id);
+    if (moves.length < 3 || !moves.some((d) => d > 0) || !moves.some((d) => d < 0)) {
+      issues.push({
+        level: "error",
+        code: "turn.readable",
+        message: `${c.id}: trust must move on at least 3 choices, both up and down (has ${moves.length})`,
+        path: c.id,
+      });
+    }
+    if (!cards.some((k) => k.speakerCompanion === c.id && !("conditions" in k && condHas(k.conditions, "turned")))) {
+      issues.push({ level: "warning", code: "turn.foreshadow", message: `${c.id} can turn but never speaks before it`, path: c.id });
+    }
+  }
+  if (invented > 1) {
+    issues.push({ level: "error", code: "turn.invented", message: `${invented} companions who stayed loyal in history can turn; the limit is 1` });
+  }
+
   // Leader-falls endings must say so plainly.
   for (const e of ep.endings) {
     if (e.leaderFalls && !/\byou (fell|fall|are gone|did not survive)\b/i.test(e.text)) {
@@ -815,6 +858,27 @@ export function validateEpisode(
             code: "companion.unsavable",
             message: `${c.id} never survives a full run; players must be able to save every companion`,
           });
+        }
+      }
+      for (const c of ep.companions) {
+        const rate = stats.historicalTurnRates?.[c.id];
+        if (rate === undefined) continue;
+        if (c.historicallyTurned && c.canTurn && rate < 0.8) {
+          issues.push({
+            level: "error",
+            code: "turn.historyPath",
+            message: `${c.id} turned in history but turns on only ${(rate * 100).toFixed(0)}% of history-path runs (need 80%)`,
+          });
+        }
+        if (!c.historicallyTurned && rate > 0.2) {
+          issues.push({
+            level: "error",
+            code: "turn.historyLoyal",
+            message: `${c.id} stayed loyal in history but turns on ${(rate * 100).toFixed(0)}% of history-path runs`,
+          });
+        }
+        if (c.canTurn && stats.companionTurnReachable && !stats.companionTurnReachable[c.id]) {
+          issues.push({ level: "error", code: "turn.unreachable", message: `${c.id} can turn on paper but never does in simulation` });
         }
       }
       if (stats.companionTurnReachable && !Object.values(stats.companionTurnReachable).some(Boolean)) {

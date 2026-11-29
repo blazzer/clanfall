@@ -13,7 +13,10 @@ Produce:
   "when": "...", "where": "...",
   "actors": [{ "id": "a1", "name": "...", "role": "...", "goal": "...", "cite": {...},
                "fate": { "inWindow": true, "outcome": "survived | killed in battle | executed | died of illness | other", "cause": "...", "cite": {...} } }],
-  "companions": [{ "actorId": "a2", "relationToLeader": "brother | deputy | friend | ...", "diedInWindow": true }],
+  "companions": [{ "actorId": "a2", "relationToLeader": "brother | deputy | friend | ...", "diedInWindow": true,
+                   "turnedInWindow": false,
+                   "personality": "what they valued and how they behaved, one sentence", "cite": {...},
+                   "couldHaveTurned": { "plausible": true, "because": "a documented grievance, rivalry or divided loyalty", "cite": {...} } }],
   "timeline": [{ "date": "...", "event": "...", "cite": {...} }],
   "decisions": [
     {

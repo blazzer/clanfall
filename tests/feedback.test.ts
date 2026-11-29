@@ -133,3 +133,20 @@ describe("Caesar: Briar at the meeting", () => {
     expect(currentCard(ep, withoutBriar)!.id).toBe("b5-ides");
   });
 });
+
+describe("turncoat rules", () => {
+  it("flags missing motive, unreadable trust, and more than one invented turncoat", () => {
+    const ep = structuredClone(load("caesar-4-ides"));
+    const storm = ep.companions!.find((c) => c.id === "storm")!;
+    Object.assign(storm, { canTurn: true, turnsWhen: { flag: "x" } });
+    const briar = ep.companions!.find((c) => c.id === "briar")!;
+    briar.historicallyTurned = false;
+    const codes = clarityIssues(ep, 5.5).map((i) => i.code);
+    expect(codes).toEqual(expect.arrayContaining(["turn.motive", "turn.trust", "turn.readable", "turn.invented"]));
+  });
+  it("a historical turncoat must be able to turn", () => {
+    const ep = structuredClone(load("caesar-4-ides"));
+    ep.companions!.find((c) => c.id === "briar")!.canTurn = false;
+    expect(clarityIssues(ep, 5.5).map((i) => i.code)).toContain("turn.historicalMissing");
+  });
+});
