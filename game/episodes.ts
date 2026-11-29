@@ -18,3 +18,16 @@ export function tagline(ep: Episode): string {
 export function sortForList(eps: Episode[]): Episode[] {
   return [...eps].sort((a, b) => Number(Boolean(b.tutorial)) - Number(Boolean(a.tutorial)));
 }
+
+/** The list has a fixed size: one pinned row plus this many cards in the scrolling grid. */
+export const EPISODE_SLOTS = 25;
+
+/**
+ * Picker layout. Pinned = the episode the player played last, else the tutorial, else the first episode.
+ * The rest of the playable episodes follow in list order (so the tutorial is first once it is no longer pinned).
+ */
+export function layoutPicker(eps: Episode[], lastPlayedId: string | null): { pinned: Episode | null; rest: Episode[] } {
+  const sorted = sortForList(eps);
+  const pinned = sorted.find((e) => e.id === lastPlayedId) ?? sorted.find((e) => e.tutorial) ?? sorted[0] ?? null;
+  return { pinned, rest: sorted.filter((e) => e !== pinned) };
+}

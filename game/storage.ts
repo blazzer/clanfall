@@ -225,3 +225,20 @@ export function savePrefs(prefs: PlayerPrefs): void {
     /* ignore */
   }
 }
+
+/** The episode this player last started or continued; the picker pins it. */
+export function loadLastPlayed(): string | null {
+  try {
+    return localStorage.getItem(playerKey("last"));
+  } catch {
+    return null;
+  }
+}
+
+export function saveLastPlayed(episodeId: string): void {
+  try {
+    if (localStorage.getItem(playerKey("last")) !== episodeId) localStorage.setItem(playerKey("last"), episodeId);
+  } catch {
+    /* ignore */
+  }
+}

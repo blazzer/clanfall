@@ -19,7 +19,7 @@
   /* Episode list */
   .ep-row { flex-direction: column; align-items: stretch; }
   .ep-tile { width: 100%; }
-  .soon-grid { grid-template-columns: minmax(0, 1fr); max-height: none; overflow: visible; }
+  .ep-grid { grid-template-columns: minmax(0, 1fr); max-height: none; overflow: visible; }
   .filters > div { display: flex; flex-wrap: wrap; align-items: center; }
   .filters .f-h { width: 100%; margin-bottom: .2rem; }
 

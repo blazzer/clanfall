@@ -23,7 +23,7 @@ export function installProfilePopups(
     pop.className = `${big ? "pinned" : "hover"} status-${p.status}`;
     pop.innerHTML = `${big ? `<button class="pop-close" aria-label="Close">×</button>` : ""}
       <div class="pop-head">
-        ${r.image ? `<img class="pop-img" src="${r.image}" alt="">` : `<div class="pop-img blank"></div>`}
+        ${p.kind === "term" ? "" : r.image ? `<img class="pop-img" src="${r.image}" alt="">` : `<div class="pop-img blank"></div>`}
         <div><strong>${p.name}</strong><div class="pop-sub">${p.subtitle}${p.status !== "alive" ? ` · ${p.status}` : ""}</div></div>
       </div>
       ${p.lines.map((l) => `<p>${l}</p>`).join("")}
@@ -63,6 +63,19 @@ export function installProfilePopups(
     timer = null;
     pop.hidden = true;
   });
+  // A word inside a choice button must open its card, not pick the choice: handle it first and stop the click.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const v = (e.target as HTMLElement).closest<HTMLElement>(".vocab");
+      if (!v || !v.closest("button") || !fill(v.dataset.profile!, true)) return;
+      e.stopPropagation();
+      e.preventDefault();
+      pinned = true;
+      place(v);
+    },
+    true,
+  );
   document.addEventListener("click", (e) => {
     if ((e.target as HTMLElement).closest(".pop-close")) return hide();
     const el = target(e);

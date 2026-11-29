@@ -505,7 +505,7 @@ img#den-bg { object-fit: cover; image-rendering: pixelated; }
 .roster-slot, .cast-card, .rival-card, [data-profile] { cursor: pointer; }
 .roster-slot.you .roster-portrait { border-color: var(--fire); }
 .roster-portrait.has-art { background-color: #0b1022; }
-#profile-pop { position: fixed; z-index: 50; width: 280px; background: #0b1022; border: 3px solid var(--fire); padding: 0.75rem; font-size: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.4); }
+#profile-pop { position: fixed; z-index: 70; width: 280px; background: #0b1022; border: 3px solid var(--fire); padding: 0.75rem; font-size: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.4); }
 #profile-pop[hidden] { display: none; }
 #profile-pop.pinned { width: 360px; font-size: 16px; }
 #profile-pop p { margin: 0.4rem 0 0; }
@@ -541,7 +541,12 @@ img#den-bg { object-fit: cover; image-rendering: pixelated; }
 #app { position: relative; z-index: 1; }
 
 .soon-h { margin: 1.5rem 0 .5rem; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-.soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .75rem; }
+.ep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; align-items: stretch; }
+.ep-grid .ep-row { flex-direction: column; }
+.ep-grid .ep-tile { min-height: 150px; }
+.ep-grid .ep-tile strong { font-size: 18px; }
+.ep-grid .rules-btn { align-self: stretch; }
+.ep-pinned .ep-tile { min-height: 140px; }
 .ep-tile.soon { min-height: 96px; cursor: default; opacity: .6; border-style: dashed; background: #0b1022; }
 .ep-tile.soon:hover { border-color: var(--stone); }
 .ep-tile.soon strong { font-size: 18px; }
@@ -553,7 +558,7 @@ img#den-bg { object-fit: cover; image-rendering: pixelated; }
 .chip.on { background: #e8e3c8; color: #0b1022; border-color: #e8e3c8; }
 .facet-tags { margin-top: .4rem; display: flex; gap: .4rem; flex-wrap: wrap; font-size: 11px; opacity: .8; }
 .facet-tags span { border: 1px solid #5b6488; border-radius: 999px; padding: 0 .5rem; }
-.soon-grid { max-height: 60vh; overflow-y: auto; padding-right: .25rem; }
+.ep-grid { max-height: 62vh; overflow-y: auto; padding-right: .25rem; }
 
 /* trends, relation bar */
 .trend { margin-left: .25rem; font-size: 10px; }
@@ -602,3 +607,7 @@ ul.glossary li { margin: .2rem 0; }
 .roster-clan .clan-attitude .roster-mood { min-width: 72px; font-size: 12px; opacity: 1; }
 .roster-clan .rel-bar { width: 110px; height: 8px; margin: 0; }
 .roster-clan .rel-bar span { height: 12px; top: -2px; }
+
+/* Vocabulary: underlined like a link; click or hover opens the explanation card. */
+.vocab { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #8fc3ff; cursor: pointer; }
+.vocab:hover, .vocab:focus-visible { background: rgba(143,195,255,.18); outline: none; }
