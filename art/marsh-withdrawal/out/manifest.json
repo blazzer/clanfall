@@ -1,0 +1,124 @@
+{
+  "episodeId": "marsh-withdrawal",
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-28T19:12:38",
+  "complete": true,
+  "assets": {
+    "endings": {
+      "landslide": "ending-landslide.png",
+      "quiet-pullback": "ending-quiet-pullback.png",
+      "open-deal": "ending-open-deal.png",
+      "cold-hold": "ending-cold-hold.png"
+    },
+    "portraits": {
+      "mire-tongue": {
+        "alive": "portrait-mire-tongue.png",
+        "fallen": "portrait-mire-tongue.fallen.png",
+        "turned": "portrait-mire-tongue.turned.png"
+      },
+      "deep-fin": {
+        "alive": "portrait-deep-fin.png",
+        "fallen": "portrait-deep-fin.fallen.png",
+        "turned": "portrait-deep-fin.turned.png"
+      }
+    },
+    "keyArt": "key-art.png",
+    "den": "den.png",
+    "leaders": {
+      "rival": "leader-rival.png",
+      "island": "leader-island.png"
+    }
+  },
+  "inputs": {
+    "key-art.png": "e6b698cb8bf45b20",
+    "den.png": "2cb9a53feb675ccc",
+    "ending-landslide.png": "62391de6220b0d1e",
+    "ending-quiet-pullback.png": "02c3907e6ae3e91a",
+    "ending-open-deal.png": "9f08b0f6afc58700",
+    "ending-cold-hold.png": "e0d67908326d5e56",
+    "portrait-mire-tongue.png": "c8216a2afecad431",
+    "portrait-deep-fin.png": "7ac8d040429efb64",
+    "leader-rival.png": "55e5ff8f966c8ae5",
+    "leader-island.png": "3a87f456e6d6afb0"
+  },
+  "prompts": {
+    "key-art": "c264539787690039",
+    "den": "997c1944ea00f43b",
+    "ending-landslide": "b5e57ceaf985b738",
+    "ending-quiet-pullback": "6dceb7ae552fdb85",
+    "ending-open-deal": "57214ae8cf4f2af4",
+    "ending-cold-hold": "211160371d3e7ceb",
+    "portrait-mire-tongue": "cb907b24d4fff21e",
+    "portrait-deep-fin": "7438a08b6589c382",
+    "leader-rival": "8c87545666070ccf",
+    "leader-island": "87da260fbcbea8a0"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 12.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 202, busyness 0.08"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 19.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.63x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-landslide",
+      "level": "ok",
+      "msg": "style drift 23.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-quiet-pullback",
+      "level": "ok",
+      "msg": "style drift 14.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-open-deal",
+      "level": "ok",
+      "msg": "style drift 17.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-cold-hold",
+      "level": "ok",
+      "msg": "style drift 12.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-mire-tongue:mire-tongue",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-deep-fin:deep-fin",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-rival:rival",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-island:island",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-29"
+  }
+}

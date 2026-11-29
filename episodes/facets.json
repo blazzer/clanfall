@@ -1,0 +1,102 @@
+{
+ "long-frost": {
+  "kind": "court",
+  "strain": "food"
+ },
+ "island-standoff": {
+  "kind": "standoff",
+  "strain": "honor"
+ },
+ "marsh-withdrawal": {
+  "kind": "retreat",
+  "strain": "honor"
+ },
+ "caesar-4-ides": {
+  "kind": "court",
+  "strain": "unity"
+ },
+ "cut-off-den": {
+  "kind": "siege",
+  "strain": "food"
+ },
+ "summer-cascade": {
+  "kind": "standoff",
+  "strain": "unity"
+ },
+ "written-code": {
+  "kind": "court",
+  "strain": "honor"
+ },
+ "great-flotilla": {
+  "kind": "invasion",
+  "strain": "strength"
+ },
+ "two-shores": {
+  "kind": "invasion",
+  "strain": "strength"
+ },
+ "thirteen-rafts": {
+  "kind": "invasion",
+  "strain": "strength"
+ },
+ "burn-the-den": {
+  "kind": "retreat",
+  "strain": "food"
+ },
+ "high-crossing": {
+  "kind": "campaign",
+  "strain": "food"
+ },
+ "costly-win": {
+  "kind": "campaign",
+  "strain": "unity"
+ },
+ "frozen-river": {
+  "kind": "campaign",
+  "strain": "unity"
+ },
+ "after-the-storm": {
+  "kind": "court",
+  "strain": "unity"
+ },
+ "border-clans": {
+  "kind": "invasion",
+  "strain": "unity"
+ },
+ "narrow-pass": {
+  "kind": "invasion",
+  "strain": "honor"
+ },
+ "outlaw-chief": {
+  "kind": "campaign",
+  "strain": "strength"
+ },
+ "last-barricade": {
+  "kind": "siege",
+  "strain": "strength"
+ },
+ "council-splits": {
+  "kind": "court",
+  "strain": "honor"
+ },
+ "broken-line": {
+  "kind": "retreat",
+  "strain": "unity"
+ },
+ "silver-tongue": {
+  "kind": "court",
+  "strain": "unity"
+ },
+ "walls-within-walls": {
+  "kind": "siege",
+  "strain": "food"
+ },
+ "forbidden-stream": {
+  "kind": "campaign",
+  "strain": "honor"
+ },
+ "trapped-palace": {
+  "kind": "siege",
+  "strain": "strength"
+ }
+}

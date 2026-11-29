@@ -1,0 +1,117 @@
+import { z } from "zod";
+import type { Species } from "../engine";
+
+/** Manifest written by tools/art/artkit.py `process`. Unknown keys are ignored. */
+const Str = z.record(z.string(), z.string());
+export const ManifestSchema = z.object({
+  episodeId: z.string(),
+  review: z.object({ status: z.string() }).partial().optional(),
+  assets: z
+    .object({
+      endings: Str.optional(),
+      collapse: Str.optional(),
+      roles: Str.optional(),
+      leaders: Str.optional(),
+      leaderLooks: Str.optional(),
+      keyArt: z.string().optional(),
+      den: z.string().optional(),
+      portraits: z
+        .record(
+          z.string(),
+          z.object({
+            alive: z.string().optional(),
+            fallen: z.string().optional(),
+            turned: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .partial(),
+});
+export type Manifest = z.infer<typeof ManifestSchema>;
+export type Status = "alive" | "fallen" | "turned";
+
+export type Art = { episode: Manifest | null; shared: Manifest | null; base: string };
+
+/** Approved manifests always load. Drafts load only in dev so Stan can see art before approving. */
+export function usableManifest(raw: unknown, allowDraft: boolean): Manifest | null {
+  const parsed = ManifestSchema.safeParse(raw);
+  if (!parsed.success) return null;
+  const status = parsed.data.review?.status;
+  if (status === "approved" || (allowDraft && status !== "rejected")) return parsed.data;
+  return null;
+}
+
+export const EMPTY_ART: Art = { episode: null, shared: null, base: "" };
+
+function url(art: Art, m: Manifest | null, id: string, file?: string): string | null {
+  return m && file ? `${art.base}art/${id}/${file}` : null;
+}
+const ep = (a: Art, file?: string) => url(a, a.episode, a.episode?.episodeId ?? "", file);
+const sh = (a: Art, file?: string) => url(a, a.shared, "shared", file);
+
+export function keyArtUrl(a: Art): string | null {
+  return ep(a, a.episode?.assets.keyArt);
+}
+export function denUrl(a: Art): string | null {
+  return ep(a, a.episode?.assets.den);
+}
+/** Ending scene by id; collapse endings use the shared scene for the meter. */
+export function endingUrl(a: Art, endingId: string, collapseMeter?: string): string | null {
+  const own = ep(a, a.episode?.assets.endings?.[endingId]);
+  if (own) return own;
+  return collapseMeter ? sh(a, a.shared?.assets.collapse?.[collapseMeter]) : null;
+}
+/** Companion portrait. A missing variant falls back to `alive` (CSS tints fallen/turned). */
+export function companionUrl(a: Art, id: string, status: Status = "alive"): string | null {
+  const p = a.episode?.assets.portraits?.[id];
+  return ep(a, p?.[status] ?? p?.alive);
+}
+export function leaderUrl(a: Art, factionId: string): string | null {
+  return ep(a, a.episode?.assets.leaders?.[factionId]);
+}
+/** Every shared collapse scene, for use as a quiet page background. */
+export function collapseUrls(a: Art): string[] {
+  const c = a.shared?.assets.collapse;
+  return c ? Object.values(c).map((f) => sh(a, f)!).filter(Boolean) : [];
+}
+export function roleUrl(a: Art, role: string, _species: Species = "cat"): string | null {
+  return sh(a, a.shared?.assets.roles?.[role]);
+}
+/** The player's own leader look: a stable pick from the six shared looks. */
+export function playerLookUrl(a: Art, seed: string): string | null {
+  const looks = a.shared?.assets.leaderLooks;
+  if (!looks) return null;
+  const keys = Object.keys(looks).sort();
+  if (keys.length === 0) return null;
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return sh(a, looks[keys[(h >>> 0) % keys.length]!]);
+}
+
+async function fetchManifest(base: string, id: string, allowDraft: boolean): Promise<Manifest | null> {
+  try {
+    const r = await fetch(`${base}art/${id}/manifest.json`, { cache: "no-cache" } as object);
+    if (!r.ok) return null;
+    return usableManifest(await r.json(), allowDraft);
+  } catch {
+    return null; // never fail on missing art
+  }
+}
+
+const cache = new Map<string, Promise<Art>>();
+export function loadArt(episodeId: string): Promise<Art> {
+  let p = cache.get(episodeId);
+  if (!p) {
+    const env = (import.meta as unknown as { env?: { BASE_URL?: string; DEV?: boolean } }).env;
+    const base = env?.BASE_URL ?? "./";
+    const dev =
+      Boolean(env?.DEV) ||
+      new URLSearchParams((globalThis as { location?: { search: string } }).location?.search ?? "").has("draft-art");
+    p = Promise.all([fetchManifest(base, episodeId, dev), fetchManifest(base, "shared", dev)]).then(
+      ([episode, shared]) => ({ episode, shared, base }),
+    );
+    cache.set(episodeId, p);
+  }
+  return p;
+}

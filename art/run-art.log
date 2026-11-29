@@ -1,0 +1,98 @@
+==== run started 2026-11-28 19:04:17.50 ==== 
+---- generate island-standoff ---- 
+'island-standoff': 0 image(s) to generate
+---- process island-standoff ---- 
+D:\!work\2026\clanfall\tools\art\artkit.py:113: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(img.crop(box).getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:522: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(cell.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:533: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:162: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+processed 10 images for 'island-standoff': 10 ok, 2 warn, 0 fail; 0 missing
+review sheet: D:\!work\2026\clanfall\art\island-standoff\out\review.html
+---- generate long-frost ---- 
+'long-frost': 0 image(s) to generate
+---- process long-frost ---- 
+D:\!work\2026\clanfall\tools\art\artkit.py:113: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(img.crop(box).getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:522: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(cell.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:533: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:162: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+processed 12 images for 'long-frost': 13 ok, 1 warn, 0 fail; 0 missing
+review sheet: D:\!work\2026\clanfall\art\long-frost\out\review.html
+---- generate caesar-4-ides ---- 
+'caesar-4-ides': 11 image(s) to generate
+  key-art: ok after 1 try(s)
+  den: ok after 1 try(s)
+  ending-leader-falls: ok after 1 try(s)
+  ending-quiet-dawn: ok after 1 try(s)
+  ending-crowned-ruin: ok after 1 try(s)
+  ending-shared-rule: ok after 1 try(s)
+  ending-uneasy: ok after 1 try(s)
+  portrait-briar: ok after 1 try(s)
+  portrait-storm: ok after 1 try(s)
+  leader-senate: ok after 1 try(s)
+  leader-crowd: ok after 1 try(s)
+done: 11 ok, 0 wrong aspect, 0 error
+---- process caesar-4-ides ---- 
+D:\!work\2026\clanfall\tools\art\artkit.py:113: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(img.crop(box).getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:522: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(cell.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:533: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:162: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+processed 11 images for 'caesar-4-ides': 12 ok, 1 warn, 0 fail; 0 missing
+review sheet: D:\!work\2026\clanfall\art\caesar-4-ides\out\review.html
+---- generate marsh-withdrawal ---- 
+'marsh-withdrawal': 10 image(s) to generate
+  key-art: ok after 1 try(s)
+  den: ok after 1 try(s)
+  ending-landslide: ok after 1 try(s)
+  ending-quiet-pullback: ok after 1 try(s)
+  ending-open-deal: ok after 1 try(s)
+  ending-cold-hold: ok after 1 try(s)
+  portrait-mire-tongue: ok after 1 try(s)
+  portrait-deep-fin: ok after 1 try(s)
+  leader-rival: ok after 1 try(s)
+  leader-island: ok after 1 try(s)
+done: 10 ok, 0 wrong aspect, 0 error
+---- process marsh-withdrawal ---- 
+D:\!work\2026\clanfall\tools\art\artkit.py:113: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(img.crop(box).getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:522: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(cell.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:533: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:162: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+processed 10 images for 'marsh-withdrawal': 11 ok, 1 warn, 0 fail; 0 missing
+review sheet: D:\!work\2026\clanfall\art\marsh-withdrawal\out\review.html
+---- generate shared ---- 
+'shared': 0 image(s) to generate
+---- process shared ---- 
+D:\!work\2026\clanfall\tools\art\artkit.py:522: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(cell.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:113: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:533: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+D:\!work\2026\clanfall\tools\art\artkit.py:162: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a.getdata()), list(b.getdata())
+processed 21 images for 'shared': 20 ok, 1 warn, 0 fail; 0 missing
+review sheet: D:\!work\2026\clanfall\art\shared\out\review.html
+==== run finished 2026-11-28 19:12:43.49 ==== 

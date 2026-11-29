@@ -1,0 +1,12 @@
+{
+  "_doc": "Thresholds for tools/art/artkit.py. UNTUNED against real model output: calibrate after the first real batch. Concept-art renders in art/refs pass all of them.",
+  "quantError": { "warn": 28, "fail": 60 },
+  "titleZone": { "maxLuma": 110, "maxComplexity": 0.20 },
+  "bottomCalm": { "maxRatio": 1.0 },
+  "sceneDistinct": { "minPixelDiff": 0.20 },
+  "portraitFill": { "min": 0.30, "max": 0.90 },
+  "portraitCentroidX": { "min": 0.30, "max": 0.70 },
+  "portraitMinColours": 4,
+  "portraitDistinct": { "minPixelDiff": 0.25, "minColourDist": 40 },
+  "keyTolerance": 70
+}

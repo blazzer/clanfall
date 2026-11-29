@@ -1,0 +1,317 @@
+{
+  "id": "shared",
+  "generated": "2026-11-29T01:21:28",
+  "assets": [
+    {
+      "id": "role-scout",
+      "kind": "portrait",
+      "title": "Role portrait: scout (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "scout",
+      "label": "Scout",
+      "variants": false,
+      "group": "role",
+      "promptFile": "01-role-scout.md",
+      "promptHash": "8f284f7fe4af21bf",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, lean grey tabby, ears up and alert, a leaf stuck in the fur. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-deputy",
+      "kind": "portrait",
+      "title": "Role portrait: deputy (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "deputy",
+      "label": "Deputy",
+      "variants": false,
+      "group": "role",
+      "promptFile": "02-role-deputy.md",
+      "promptHash": "e07a33aac4cd8941",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, strong ginger cat with a steady gaze and a blue clay stripe on the shoulder. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-elder",
+      "kind": "portrait",
+      "title": "Role portrait: elder (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "elder",
+      "label": "Elder",
+      "variants": false,
+      "group": "role",
+      "promptFile": "03-role-elder.md",
+      "promptHash": "cf5491817ab241f8",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, old cat with a white muzzle, half-closed wise eyes and thin fur. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-healer",
+      "kind": "portrait",
+      "title": "Role portrait: healer (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "healer",
+      "label": "Healer",
+      "variants": false,
+      "group": "role",
+      "promptFile": "04-role-healer.md",
+      "promptHash": "ff365f611ed22eca",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, brown patched cat carrying a small bundle of green herbs in its mouth. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-warrior",
+      "kind": "portrait",
+      "title": "Role portrait: warrior (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "warrior",
+      "label": "Warrior",
+      "variants": false,
+      "group": "role",
+      "promptFile": "05-role-warrior.md",
+      "promptHash": "940b3ff9393b697c",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, black cat with a notched ear and a pale scar across the nose, fur bristling. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-kit",
+      "kind": "portrait",
+      "title": "Role portrait: kit (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "kit",
+      "label": "Kit",
+      "variants": false,
+      "group": "role",
+      "promptFile": "06-role-kit.md",
+      "promptHash": "ff093a225965d6b4",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, small fluffy kitten with oversized pale-blue eyes, slightly scared. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "role-envoy",
+      "kind": "portrait",
+      "title": "Role portrait: envoy (cat)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "envoy",
+      "label": "Envoy",
+      "variants": false,
+      "group": "role",
+      "promptFile": "07-role-envoy.md",
+      "promptHash": "2fe66e6c2f5a6fde",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, sleek dark cat with a purple clay mark on the forehead, calm and unreadable. Expression: neutral.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-1",
+      "kind": "portrait",
+      "title": "Player leader look 1",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "1",
+      "label": "Leader look 1",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "08-leaderlook-1.md",
+      "promptHash": "e07f70fefe9265ce",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, tall silver-grey cat with a calm, steady stare and a thin blue clay stripe on the brow. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-2",
+      "kind": "portrait",
+      "title": "Player leader look 2",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "2",
+      "label": "Leader look 2",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "09-leaderlook-2.md",
+      "promptHash": "20caac2be165517c",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, broad ginger cat with a torn ear, warm amber eyes and a bold grin. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-3",
+      "kind": "portrait",
+      "title": "Player leader look 3",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "3",
+      "label": "Leader look 3",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "10-leaderlook-3.md",
+      "promptHash": "06dc891cdddbe6bc",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, slim black cat with bright green eyes and one white front paw raised. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-4",
+      "kind": "portrait",
+      "title": "Player leader look 4",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "4",
+      "label": "Leader look 4",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "11-leaderlook-4.md",
+      "promptHash": "d9642867edc38c6e",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, fluffy cream cat with a round face, gentle eyes and a small leaf tucked behind one ear. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-5",
+      "kind": "portrait",
+      "title": "Player leader look 5",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "5",
+      "label": "Leader look 5",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "12-leaderlook-5.md",
+      "promptHash": "ad04aaed09e2c0a4",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, brown tabby with a thick ruff of fur, a scar over one eye and a patient look. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leaderlook-6",
+      "kind": "portrait",
+      "title": "Player leader look 6",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "6",
+      "label": "Leader look 6",
+      "variants": false,
+      "group": "leaderlook",
+      "promptFile": "13-leaderlook-6.md",
+      "promptHash": "1b92c47427310680",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, small quick tortoiseshell cat with sharp eyes and a feather woven into the fur. Expression: proud, steady.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "collapse-food",
+      "kind": "scene",
+      "title": "Collapse: food",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "An empty prey pile under a grey sky at the edge of a hillside camp; a few cats sit with their backs to it, looking away. Muted, quiet. No cat is shown thin or hurt.",
+      "rules": "Any camp, no named landmarks. Keep the lower third calm.",
+      "check": null,
+      "promptFile": "14-collapse-food.md",
+      "promptHash": "81b264dcfd6108bd",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nScene: An empty prey pile under a grey sky at the edge of a hillside camp; a few cats sit with their backs to it, looking away. Muted, quiet. No cat is shown thin or hurt.\n\nComposition rule: Any camp, no named landmarks. Keep the lower third calm.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "collapse-unity",
+      "kind": "scene",
+      "title": "Collapse: unity",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A cold campfire in the middle of a hillside camp; two groups of cats walk away from it in opposite directions at dusk. Muted, quiet.",
+      "rules": "Any camp, no named landmarks. Keep the lower third calm.",
+      "check": null,
+      "promptFile": "15-collapse-unity.md",
+      "promptHash": "a6fb7eb7b2759b50",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nScene: A cold campfire in the middle of a hillside camp; two groups of cats walk away from it in opposite directions at dusk. Muted, quiet.\n\nComposition rule: Any camp, no named landmarks. Keep the lower third calm.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "collapse-strength",
+      "kind": "scene",
+      "title": "Collapse: strength",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "The camp's ring of border stones lies knocked over at dawn; a few cats stand at a distance and look at it. Muted, quiet. No fighting shown. No bones, no skulls, no remains of any animal.",
+      "rules": "Any camp, no named landmarks. Keep the lower third calm.",
+      "check": null,
+      "promptFile": "16-collapse-strength.md",
+      "promptHash": "95e5aef597b0f03d",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nScene: The camp's ring of border stones lies knocked over at dawn; a few cats stand at a distance and look at it. Muted, quiet. No fighting shown. No bones, no skulls, no remains of any animal.\n\nComposition rule: Any camp, no named landmarks. Keep the lower third calm.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "collapse-honor",
+      "kind": "scene",
+      "title": "Collapse: honor",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A round pale moon stone on its ledge in the middle of a camp, dull and dark; cats stand in a wide circle around it, none looking at it. Muted, quiet. No bones, no skulls, no remains of any animal.",
+      "rules": "Any camp, no named landmarks. Keep the lower third calm.",
+      "check": null,
+      "promptFile": "17-collapse-honor.md",
+      "promptHash": "f3556ab26592ac41",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nScene: A round pale moon stone on its ledge in the middle of a camp, dull and dark; cats stand in a wide circle around it, none looking at it. Muted, quiet. No bones, no skulls, no remains of any animal.\n\nComposition rule: Any camp, no named landmarks. Keep the lower third calm.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "icons",
+      "kind": "sheet",
+      "title": "Meter icons",
+      "refs": [
+        "palette-swatch.png"
+      ],
+      "names": [
+        "food",
+        "unity",
+        "strength",
+        "honor"
+      ],
+      "cell": 16,
+      "variants": false,
+      "labels": [
+        "food",
+        "unity",
+        "strength",
+        "honor"
+      ],
+      "promptFile": "18-icons.md",
+      "promptHash": "8c96f581124c3413",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, 4 simple game icons on a flat, pure magenta (#FF00FF) background.\n\nSpace the figures evenly in one row or a 2 by 2 grid with wide empty magenta gaps so none touch. Every figure is complete and fully inside the image. Do not draw a frame, a floor or shadows.\n\nOrder, left to right then top to bottom:\n\n  1. (food) a silver fish\n\n  2. (unity) one single large cat paw print (one pad and four toes), a single shape\n\n  3. (strength) a short stone wall segment with a claw mark across it\n\n  4. (honor) a pale round moon stone with a small glow\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    }
+  ]
+}

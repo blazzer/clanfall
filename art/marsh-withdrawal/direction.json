@@ -1,0 +1,42 @@
+{
+  "episodeId": "marsh-withdrawal",
+  "geography": "Two camps face each other across a river. Each camp lies at the foot of a ridge, and a stack of huge round boulders sits on the top edge of each ridge, directly above the opposite camp. Far-Marsh's camp (purple) is on the right bank; Hilltop's camp (blue) is on the left bank. A few small log rafts with blue-dabbed cats drift along the river between the camps. Nothing is on an island.",
+  "timeOfDay": "grey dawn, thin mist on the river",
+  "clanColours": {
+    "player": "purple",
+    "rival": "blue",
+    "island": "amber"
+  },
+  "keyArt": "A misty river valley at dawn, seen straight on, closed in the distance by low dark hills. On the right a lower ridge: at its foot a violet campfire glows from a cave mouth among tall reeds, two grey cats with purple dabs sit on the bank; on its top a big pyramid of round boulders is stacked right above the left camp's side, with one cat watching. On the left a taller ridge, mirrored: at its foot a warm orange campfire glows from a cave mouth and two tabby cats with blue dabs sit on the bank; on its top a boulder pyramid sits above the right camp. On the river between them three small log rafts, each with a blue-dabbed cat. A pale sun low on the horizon. Leave the upper-left sky empty for a title.",
+  "den": "Inside a marsh den built from big square blocks of packed mud and woven reeds, seen straight on like a stage. A small fire in the centre-left lights the walls a soft orange. On the back wall hangs a woven reed banner with a simple purple paw dab. A round pale moon stone rests on a low ledge on the right. The den mouth at the back shows a sliver of misty dawn, a river and a far ridge with a pile of boulders on top. The lower third of the image is calm, empty floor.",
+  "endings": {
+    "landslide": "Late morning after a disaster. A ridge top is broken and a heap of huge boulders lies scattered down its slope near a camp, the camp now empty. At the edge of the rubble a small group of cats stands quietly under a pale sky. Muted grey-blue palette. No injuries and no fighting shown.",
+    "quiet-pullback": "Early morning. On the right bank the Far-Marsh cats with purple dabs walk along the riverside path toward the reeds carrying bundles of grass, and the boulders on their ridge are being rolled down slowly. Across the water a few Hilltop cats watch from their bank. Soft gold sunrise, relief.",
+    "open-deal": "Bright morning. Both ridge tops are bare. Two groups of cats, one with blue dabs and one with purple, sit on opposite banks and a log raft with one cat from each side crosses the river between them. The cleared boulders are lined up at the edge of each bank. Hopeful.",
+    "cold-hold": "Overcast dusk. Both boulder stacks still sit on their ridges. Rafts with cats float on the grey river and two lone cats, one on each bank, stare at each other. Very still, cold palette."
+  },
+  "companions": {
+    "mire-tongue": {
+      "species": "cat",
+      "look": "stocky dark-brown cat with a broad scarred nose, pale reed-green eyes and a purple clay stripe on the shoulder",
+      "expression": "proud, stubborn"
+    },
+    "deep-fin": {
+      "species": "cat",
+      "look": "sleek silver-grey cat with a long thin face, calm blue eyes and damp-looking fur",
+      "expression": "quiet, practical"
+    }
+  },
+  "leaders": {
+    "rival": {
+      "species": "cat",
+      "look": "sturdy hill-tabby cat with strong shoulders, a firm gaze and a blue clay dab on the brow",
+      "expression": "careful, firm"
+    },
+    "island": {
+      "species": "cat",
+      "look": "small brown cat with long whiskers and anxious, quick eyes, an amber clay dab on the shoulder",
+      "expression": "torn between two bigger neighbours"
+    }
+  }
+}

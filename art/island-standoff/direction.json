@@ -1,0 +1,42 @@
+{
+  "episodeId": "island-standoff",
+  "geography": "Two camps face each other across a river. Each camp lies at the foot of a ridge, and a stack of huge round boulders sits on the top edge of each ridge, directly above the opposite camp. Nothing is on an island and nothing crosses water.",
+  "timeOfDay": "night, full moon",
+  "clanColours": {
+    "player": "blue",
+    "rival": "purple",
+    "island": "amber"
+  },
+  "keyArt": "A moonlit river valley closed in the distance by low dark hills, seen straight on. A full moon sits high in the middle, with a broken stepped stripe of reflection on the river. On the left a tall block-built ridge: at its foot a warm orange campfire glows from a cave mouth and two cats rest on the grassy bank; on the ridge top a pyramid of huge boulders is stacked right above that camp, with one grey cat watching beside it. On the right a slightly lower ridge, mirrored: at its foot a violet campfire glows from a cave mouth and two pale cats rest on the bank; on its top a smaller boulder pyramid sits above that camp with one ginger cat watching. Leave the upper-left sky empty for a title.",
+  "den": "Inside a cave den built from big square stone blocks, seen straight on like a stage. A small campfire in the centre-left lights the walls warm orange. On the back wall hangs a woven grass banner with a simple blue paw emblem. A round pale moon stone rests on a low rock ledge on the right. The cave mouth at the back shows a sliver of night sky, a river, and a far ridge with a small pile of boulders on top. The lower third of the image is calm, empty floor.",
+  "endings": {
+    "landslide": "Dawn after a disaster. The left ridge is broken and boulders lie scattered at its foot, burying the cave camp under rocks. On the bank beside the rubble a ring of cats sits around a small memorial cairn of stones under a pale moon. The right ridge and its camp are untouched. Solemn, muted blue-grey palette with a single warm ember. No injuries shown.",
+    "quiet-peace": "Early morning. Both ridge tops are bare; the boulders are gone. One cat on the left bank looks across the calm river. Soft gold sunrise.",
+    "open-peace": "Night, full moon. Both ridge tops are bare. Two groups of cats, one with blue clay marks and one with purple, sit on opposite banks; the cleared boulders are lined up at the edge of each bank. Hopeful.",
+    "cold-standoff": "Overcast dusk. Both boulder stacks still sit on their ridges. Two lone cats, one on each bank, stare at each other across grey water. Very still, cold palette."
+  },
+  "companions": {
+    "reed-paw": {
+      "species": "cat",
+      "look": "sturdy ginger tabby with a steady gaze and a blue clay stripe on the shoulder",
+      "expression": "calm, careful"
+    },
+    "cliff-eye": {
+      "species": "cat",
+      "look": "lean grey cat with wide alert eyes and a leaf caught in the fur",
+      "expression": "watchful, a little tired"
+    }
+  },
+  "leaders": {
+    "rival": {
+      "species": "cat",
+      "look": "slender marsh-grey cat with a purple clay mark on the brow, a calm stare and damp-looking fur",
+      "expression": "cold, patient"
+    },
+    "island": {
+      "species": "cat",
+      "look": "small brown cat with long whiskers and anxious, quick eyes, an amber clay mark on the shoulder",
+      "expression": "torn between two bigger neighbours"
+    }
+  }
+}

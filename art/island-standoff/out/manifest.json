@@ -1,0 +1,124 @@
+{
+  "episodeId": "island-standoff",
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-28T19:04:21",
+  "complete": true,
+  "assets": {
+    "endings": {
+      "landslide": "ending-landslide.png",
+      "quiet-peace": "ending-quiet-peace.png",
+      "open-peace": "ending-open-peace.png",
+      "cold-standoff": "ending-cold-standoff.png"
+    },
+    "portraits": {
+      "reed-paw": {
+        "alive": "portrait-reed-paw.png",
+        "fallen": "portrait-reed-paw.fallen.png",
+        "turned": "portrait-reed-paw.turned.png"
+      },
+      "cliff-eye": {
+        "alive": "portrait-cliff-eye.png",
+        "fallen": "portrait-cliff-eye.fallen.png",
+        "turned": "portrait-cliff-eye.turned.png"
+      }
+    },
+    "keyArt": "key-art.png",
+    "den": "den.png",
+    "leaders": {
+      "rival": "leader-rival.png",
+      "island": "leader-island.png"
+    }
+  },
+  "inputs": {
+    "key-art.png": "2170b0f0f518e33c",
+    "den.png": "55cffaf17d82a99c",
+    "ending-landslide.png": "5a89dbac54f1d1af",
+    "ending-quiet-peace.png": "d87510a958471883",
+    "ending-open-peace.png": "10037d10cdec3fe9",
+    "ending-cold-standoff.png": "6ddafedf79bf0754",
+    "portrait-reed-paw.png": "ee2a76a30fcd6bce",
+    "portrait-cliff-eye.png": "a35ca87574af04b2",
+    "leader-rival.png": "4773c1e03da7230a",
+    "leader-island.png": "6e18426aecd2ffaf"
+  },
+  "prompts": {
+    "key-art": "b4aa9b65d09cb0a7",
+    "den": "383f80f4a052653c",
+    "ending-landslide": "46e6906efcf1e703",
+    "ending-quiet-peace": "7246ba9530b17162",
+    "ending-open-peace": "3fabcb4ce37aaa2b",
+    "ending-cold-standoff": "c0a4db3f46edfddf",
+    "portrait-reed-paw": "faca56ce1329db06",
+    "portrait-cliff-eye": "2134135e3cf9aa12",
+    "leader-rival": "e6fc16e6a4940926",
+    "leader-island": "47741e3b5f1365e3"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 9.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "title zone (upper-left): brightness 19, busyness 0.02"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 11.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.93x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-landslide",
+      "level": "ok",
+      "msg": "style drift 14.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-quiet-peace",
+      "level": "ok",
+      "msg": "style drift 18.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-open-peace",
+      "level": "ok",
+      "msg": "style drift 9.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-cold-standoff",
+      "level": "ok",
+      "msg": "style drift 10.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-reed-paw:reed-paw",
+      "level": "warn",
+      "msg": "model drew a full-body pose; cropped to head and shoulders, check the result"
+    },
+    {
+      "asset": "portrait-cliff-eye:cliff-eye",
+      "level": "warn",
+      "msg": "model drew a full-body pose; cropped to head and shoulders, check the result"
+    },
+    {
+      "asset": "leader-rival:rival",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-island:island",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-29"
+  }
+}

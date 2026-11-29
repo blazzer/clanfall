@@ -1,0 +1,208 @@
+{
+  "id": "long-frost",
+  "generated": "2026-11-29T01:21:26",
+  "assets": [
+    {
+      "id": "key-art",
+      "kind": "scene",
+      "title": "Key art (title screen)",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A frosty stream valley at dusk, seen straight on. On the left bank, under three big bare-branched oak trees, Oak camp: a ring of low den shapes, a small campfire glow, and at the edge near the water a small bark-roofed prey store with only a few pieces of prey in it. Two cats sit by the camp with blue clay stripes. On the right bank, among tall pale reeds, Marsh camp with a violet-tinted fire glow and two grey cats with purple marks watching the water. Frost white on the grass, a thin moon over the middle, the stream pale and still with a stepping-stone crossing. Leave the upper-left sky dark and empty for a title.",
+      "rules": "Leave the upper-left sky calm and empty: the title is drawn there.",
+      "check": "title",
+      "promptFile": "01-key-art.md",
+      "promptHash": "606303699b1ba3fb",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: A frosty stream valley at dusk, seen straight on. On the left bank, under three big bare-branched oak trees, Oak camp: a ring of low den shapes, a small campfire glow, and at the edge near the water a small bark-roofed prey store with only a few pieces of prey in it. Two cats sit by the camp with blue clay stripes. On the right bank, among tall pale reeds, Marsh camp with a violet-tinted fire glow and two grey cats with purple marks watching the water. Frost white on the grass, a thin moon over the middle, the stream pale and still with a stepping-stone crossing. Leave the upper-left sky dark and empty for a title.\n\nComposition rule: Leave the upper-left sky calm and empty: the title is drawn there.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "den",
+      "kind": "scene",
+      "title": "Leader's den background",
+      "refs": [
+        "den.png",
+        "palette-swatch.png"
+      ],
+      "scene": "Inside a snug leader's den made of big square blocks of packed earth and oak roots, seen straight on like a stage. A small ember fire in the centre-left lights the walls warm orange. On the back wall hangs a woven bark banner with a simple blue paw mark. A flat pale gathering stone rests on a low ledge on the right. The den mouth at the back shows a sliver of frosty night, bare oak trunks and a faint stream. The lower third of the image is calm, empty floor.",
+      "rules": "The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.",
+      "check": "bottom",
+      "promptFile": "02-den.md",
+      "promptHash": "6d9f738e658274a3",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Inside a snug leader's den made of big square blocks of packed earth and oak roots, seen straight on like a stage. A small ember fire in the centre-left lights the walls warm orange. On the back wall hangs a woven bark banner with a simple blue paw mark. A flat pale gathering stone rests on a low ledge on the right. The den mouth at the back shows a sliver of frosty night, bare oak trunks and a faint stream. The lower third of the image is calm, empty floor.\n\nComposition rule: The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-raid-feud",
+      "kind": "scene",
+      "title": "Ending: Raid and Feud",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Cold grey dawn after a raid. The stream bank is trampled and the reeds are flattened. Two small groups of cats stand on opposite banks, backs half turned, a few cats looking at the water. Thin frost, cold blue palette. No injury shown.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "raid-feud",
+      "promptFile": "03-ending-raid-feud.md",
+      "promptHash": "b894e54869de46d5",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Cold grey dawn after a raid. The stream bank is trampled and the reeds are flattened. Two small groups of cats stand on opposite banks, backs half turned, a few cats looking at the water. Thin frost, cold blue palette. No injury shown.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-deputy-banished",
+      "kind": "scene",
+      "title": "Ending: The Deputy Banished",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Early morning frost. A lone dark broad cat walks away along a path toward the far reeds on the right bank, tail low. A few Oak cats stand at the edge of their camp and watch, murmuring in a group. An empty nest-spot at the front of the camp. Muted and quiet.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "deputy-banished",
+      "promptFile": "04-ending-deputy-banished.md",
+      "promptHash": "a80befd0ed60fa2f",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Early morning frost. A lone dark broad cat walks away along a path toward the far reeds on the right bank, tail low. A few Oak cats stand at the edge of their camp and watch, murmuring in a group. An empty nest-spot at the front of the camp. Muted and quiet.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-fair-winter",
+      "kind": "scene",
+      "title": "Ending: A Fair Winter",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Soft golden morning. On a flat stone at the stepping-stone crossing a shared pile of prey is laid out. Oak cats with blue clay stripes sit on the left bank and Marsh cats with purple marks sit on the right bank, looking at the pile with relief. Warm hopeful light, frost melting.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "fair-winter",
+      "promptFile": "05-ending-fair-winter.md",
+      "promptHash": "afc4b090334a4580",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Soft golden morning. On a flat stone at the stepping-stone crossing a shared pile of prey is laid out. Oak cats with blue clay stripes sit on the left bank and Marsh cats with purple marks sit on the right bank, looking at the pile with relief. Warm hopeful light, frost melting.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-held-line",
+      "kind": "scene",
+      "title": "Ending: A Careful Frost",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Grey winter day. Oak camp under the oaks with a small but neat prey pile; the clan sits in a tight circle at the centre, and two guard cats stand watch at the stream. Steady, tired and resolute.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "held-line",
+      "promptFile": "06-ending-held-line.md",
+      "promptHash": "9390387c380be55f",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Grey winter day. Oak camp under the oaks with a small but neat prey pile; the clan sits in a tight circle at the centre, and two guard cats stand watch at the stream. Steady, tired and resolute.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-clan-divided",
+      "kind": "scene",
+      "title": "Ending: Clan Divided",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Overcast afternoon. Oak camp clustered in two groups facing each other across the empty middle, one cat standing alone between them, looking at the ground. Cold muted palette.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "clan-divided",
+      "promptFile": "07-ending-clan-divided.md",
+      "promptHash": "be5a80525266dc28",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Overcast afternoon. Oak camp clustered in two groups facing each other across the empty middle, one cat standing alone between them, looking at the ground. Cold muted palette.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-uneasy-frost",
+      "kind": "scene",
+      "title": "Ending: Uneasy Frost",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Dusk. The stream edged with ice. A thin prey store at Oak camp, one lone watcher cat on each bank staring across the water. Long shadows, very still, cold palette.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "uneasy-frost",
+      "promptFile": "08-ending-uneasy-frost.md",
+      "promptHash": "3e8f45bf1bfd327b",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.\n\nTime and light: late autumn, first frost, cold blue evening light.\n\nScene: Dusk. The stream edged with ice. A thin prey store at Oak camp, one lone watcher cat on each bank staring across the water. Long shadows, very still, cold palette.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-wren",
+      "kind": "portrait",
+      "title": "Portrait: Wren-Paw",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "wren",
+      "label": "Wren-Paw",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "09-portrait-wren.md",
+      "promptHash": "e7a247f449976a83",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, small young brown-and-white apprentice with wide, worried amber eyes and slightly oversized paws. Expression: afraid, wants to speak but cannot.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-lark",
+      "kind": "portrait",
+      "title": "Portrait: Lark-Eye",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "lark",
+      "label": "Lark-Eye",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "10-portrait-lark.md",
+      "promptHash": "aed1bf40d2976d4c",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, lean sandy-tan cat with a steady friendly gaze and a woven grass band on one front leg. Expression: warm, dependable.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-soot",
+      "kind": "portrait",
+      "title": "Portrait: Sootfang",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "soot",
+      "label": "Sootfang",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "11-portrait-soot.md",
+      "promptHash": "70d8f875e82c9d53",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, broad charcoal-black cat with a white-tipped tail and a bold blue deputy stripe on the shoulder. Expression: confident, a little too loud.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-marsh",
+      "kind": "portrait",
+      "title": "Leader: Reed-Star (Marsh Clan)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "marsh",
+      "label": "Reed-Star",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "12-leader-marsh.md",
+      "promptHash": "978f1aa7a6336e07",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, slender, long-furred reed-grey cat with a purple clay mark on the brow and calm, watchful eyes. Expression: proud but weary.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    }
+  ]
+}

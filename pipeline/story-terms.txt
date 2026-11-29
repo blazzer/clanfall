@@ -1,0 +1,17 @@
+# Words that carry a special meaning in a story world and confuse young readers.
+# If a card or choice uses one, intro.glossary must explain it. One per line.
+crown
+king
+queen
+throne
+council
+circle
+code
+oath
+omen
+omens
+watch-cats
+exile
+banish
+treaty
+truce

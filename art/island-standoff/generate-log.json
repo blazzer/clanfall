@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-28T16:54:55",
+  "runs": [
+    {
+      "asset": "den",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "383f80f4a052653c",
+      "ms": 16268,
+      "error": null
+    }
+  ]
+}

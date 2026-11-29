@@ -1,0 +1,68 @@
+{
+  "island-standoff": {
+    "trueStoryFrom": "60 years ago",
+    "premise": "You lead Hilltop. Your camp lies in the valley right below Little Ridge. Far-Marsh is stacking giant boulders on the ridge's edge, directly above your sleeping clan. Your own boulders sit on Pine Ridge, above their camp. One push from either side could end both clans.",
+    "goal": "Make sure no boulder ever falls.",
+    "yourClan": {
+      "blurb": "Hilltop: your clan. Brave, hungry, and watching the ridge."
+    },
+    "rivals": [
+      {
+        "factionId": "rival",
+        "blurb": "Far-Marsh: a strong clan across the river. They say the boulders are only for defence."
+      },
+      {
+        "factionId": "island",
+        "blurb": "Little Ridge: a small clan that let Far-Marsh use its ridge. It fears both sides."
+      }
+    ],
+    "companions": {
+      "reed-paw": "Your deputy. Loyal, careful, and slow to anger.",
+      "cliff-eye": "Your best scout and old friend. He watches the high ridges alone."
+    }
+  },
+  "marsh-withdrawal": {
+    "trueStoryFrom": "60 years ago",
+    "premise": "You lead Far-Marsh. Your friends on Little Ridge feared Hilltop, so you hauled giant boulders onto the ridge above Hilltop's camp. Now Hilltop's patrol rafts fill the river, and Hilltop's own boulders sit on Pine Ridge above YOUR camp. Pride says push on. Prey says go home.",
+    "goal": "Bring your clan out of this without a fight.",
+    "yourClan": {
+      "blurb": "Far-Marsh: your clan. Proud marsh hunters, far from home."
+    },
+    "rivals": [
+      {
+        "factionId": "rival",
+        "blurb": "Hilltop: a hill clan with patrol rafts. They want the boulders gone."
+      },
+      {
+        "factionId": "island",
+        "blurb": "Little Ridge: your small friend. It needs you, and it is afraid."
+      }
+    ],
+    "companions": {
+      "mire-tongue": "Your deputy. Sharp-tongued, loyal, and good at hard talks.",
+      "deep-fin": "Your old friend. He knows the river routes better than anyone."
+    }
+  },
+  "caesar-4-ides": {
+    "trueStoryFrom": "2,000 years ago",
+    "premise": "You lead Stone-Den. You won the long war between the clans, and now many say you should rule alone. The River Crowd cheers you. The High Circle, the old council families, grows afraid. Everywhere you go, someone offers you a crown.",
+    "goal": "Keep the clan whole, and decide who really rules.",
+    "yourClan": {
+      "blurb": "Stone-Den: your clan. Loud, loyal, and divided about your future."
+    },
+    "rivals": [
+      {
+        "factionId": "senate",
+        "blurb": "High Circle: the old families who sit nearest the Moon Stone. They want it to stay that way."
+      },
+      {
+        "factionId": "crowd",
+        "blurb": "River Crowd: the common cats. They love you, and they would crown you."
+      }
+    ],
+    "companions": {
+      "briar": "Your oldest friend. Wise and proud. He trusts the Old Code more than any leader.",
+      "storm": "Your deputy. Fierce, loyal, and the first to cheer for you."
+    }
+  }
+}

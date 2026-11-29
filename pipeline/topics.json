@@ -1,0 +1,399 @@
+[
+  {
+    "id": "island-standoff",
+    "event": "Cuban Missile Crisis",
+    "articles": [
+      "Cuban Missile Crisis"
+    ],
+    "notes": "Sample episode already written.",
+    "window": {
+      "start": "1962-10-14",
+      "end": "1962-10-28"
+    },
+    "playerSide": "United States (President John F. Kennedy)",
+    "suggestedSide": "United States (Kennedy)"
+  },
+  {
+    "id": "ridge-airlift",
+    "event": "Berlin Blockade",
+    "articles": [
+      "Berlin Blockade",
+      "Berlin airlift"
+    ],
+    "notes": "Cut-off den supplied over the ridge.",
+    "window": {
+      "start": "1948-06-24",
+      "end": "1949-05-12"
+    },
+    "playerSide": null,
+    "suggestedSide": "Western Allies / West Berlin"
+  },
+  {
+    "id": "summer-cascade",
+    "event": "July Crisis",
+    "articles": [
+      "July Crisis"
+    ],
+    "notes": "History path ends in collapse; player can beat it.",
+    "window": {
+      "start": "1914-06-28",
+      "end": "1914-08-04"
+    },
+    "playerSide": null,
+    "suggestedSide": "open: Britain, Russian Empire, France or Austria-Hungary — operator choice"
+  },
+  {
+    "id": "the-code",
+    "event": "Magna Carta",
+    "articles": [
+      "Magna Carta"
+    ],
+    "notes": "Barons force the leader to accept the Code.",
+    "window": {
+      "start": "1215-01-01",
+      "end": "1215-06-19"
+    },
+    "playerSide": null,
+    "suggestedSide": "Barons (or King John)"
+  },
+  {
+    "id": "great-flotilla",
+    "event": "Spanish Armada",
+    "articles": [
+      "Spanish Armada"
+    ],
+    "notes": "Small clan versus a great one.",
+    "window": {
+      "start": "1587-02-08",
+      "end": "1588-09-30"
+    },
+    "playerSide": null,
+    "suggestedSide": "England (Elizabeth I)"
+  },
+  {
+    "id": "long-peace",
+    "event": "Congress of Vienna",
+    "articles": [
+      "Congress of Vienna"
+    ],
+    "notes": "Making a peace that lasts.",
+    "window": {
+      "start": "1814-09-01",
+      "end": "1815-06-09"
+    },
+    "playerSide": null,
+    "suggestedSide": "open: Britain, Austria, Russian Empire or France (Talleyrand)"
+  },
+  {
+    "id": "two-shores",
+    "event": "Norman conquest — Hastings campaign 1066",
+    "articles": [
+      "Battle of Hastings",
+      "Battle of Stamford Bridge",
+      "Harold Godwinson"
+    ],
+    "notes": "Tier 1. Brothers Gyrth, Leofwine, Tostig die. Filter: arrow-in-eye story, mutilation of Harold's body.",
+    "window": {
+      "start": "1066-01-05",
+      "end": "1066-10-14"
+    },
+    "playerSide": null,
+    "suggestedSide": "Anglo-Saxon England (Harold)"
+  },
+  {
+    "id": "thirteen-rafts",
+    "event": "Yi Sun-sin and the Imjin War naval campaign 1597–98",
+    "articles": [
+      "Battle of Myeongnyang",
+      "Battle of Noryang",
+      "Yi Sun-sin",
+      "Battle of Chilcheollyang"
+    ],
+    "notes": "Tier 1. Keep at sea. Filter: torture of Yi, land atrocities.",
+    "window": {
+      "start": "1597-02-01",
+      "end": "1598-12-16"
+    },
+    "playerSide": null,
+    "suggestedSide": "Joseon Korea (Yi Sun-sin)"
+  },
+  {
+    "id": "burn-the-den",
+    "event": "Russia 1812 — Borodino and the abandonment of Moscow",
+    "articles": [
+      "Battle of Borodino",
+      "Council at Fili",
+      "Pyotr Bagration",
+      "Fire of Moscow (1812)"
+    ],
+    "notes": "Tier 1. Bagration dies. Filter: gangrene, retreat imagery.",
+    "window": {
+      "start": "1812-08-29",
+      "end": "1812-10-19"
+    },
+    "playerSide": null,
+    "suggestedSide": "Russian Empire (Kutuzov)"
+  },
+  {
+    "id": "upper-canada-1812",
+    "event": "Brock and Tecumseh — War of 1812",
+    "articles": [
+      "Siege of Detroit",
+      "Battle of Queenston Heights",
+      "Isaac Brock",
+      "Tecumseh"
+    ],
+    "notes": "Tier 1. Brock and Tecumseh die. Portray Indigenous alliance with agency. Filter: body rumours.",
+    "window": {
+      "start": "1812-06-18",
+      "end": "1813-10-05"
+    },
+    "playerSide": null,
+    "suggestedSide": "Britain/Upper Canada with Tecumseh's confederacy"
+  },
+  {
+    "id": "pyrrhus",
+    "event": "Pyrrhic War 280–275 BC",
+    "articles": [
+      "Pyrrhic War",
+      "Pyrrhus of Epirus",
+      "Battle of Asculum"
+    ],
+    "notes": "Tier 1. Window ends 275 BC. Teaches 'pyrrhic victory'.",
+    "window": {
+      "start": "280 BC",
+      "end": "275 BC"
+    },
+    "playerSide": null,
+    "suggestedSide": "Epirus (Pyrrhus)"
+  },
+  {
+    "id": "river-crossing-1776",
+    "event": "Washington's crossing, Trenton and Princeton 1776–77",
+    "articles": [
+      "Washington's crossing of the Delaware River",
+      "Battle of Trenton",
+      "Battle of Princeton",
+      "Hugh Mercer"
+    ],
+    "notes": "Tier 1. Mercer dies. Filter: bayonet wounds.",
+    "window": {
+      "start": "1776-12-01",
+      "end": "1777-01-03"
+    },
+    "playerSide": null,
+    "suggestedSide": "Continental Army (Washington)"
+  },
+  {
+    "id": "wooden-walls",
+    "event": "Thermopylae and Salamis 480 BC",
+    "articles": [
+      "Battle of Thermopylae",
+      "Battle of Salamis",
+      "Themistocles"
+    ],
+    "notes": "Tier 2. Filter: treatment of Leonidas's body.",
+    "window": {
+      "start": "480 BC (Aug)",
+      "end": "480 BC (Sep)"
+    },
+    "playerSide": null,
+    "suggestedSide": "Greek allies (Leonidas, then Themistocles)"
+  },
+  {
+    "id": "bruce-1306",
+    "event": "Robert the Bruce 1306–1314",
+    "articles": [
+      "Robert the Bruce",
+      "Battle of Bannockburn",
+      "Neil Bruce"
+    ],
+    "notes": "Tier 2. Brothers executed — say only 'captured and executed'.",
+    "window": {
+      "start": "1306-02-10",
+      "end": "1314-06-24"
+    },
+    "playerSide": null,
+    "suggestedSide": "Scotland (Bruce)"
+  },
+  {
+    "id": "roman-retreat-1849",
+    "event": "Garibaldi and the Roman Republic 1849",
+    "articles": [
+      "Roman Republic (1849)",
+      "Goffredo Mameli",
+      "Anita Garibaldi"
+    ],
+    "notes": "Tier 2. Omit Ciceruacchio's son's execution entirely.",
+    "window": {
+      "start": "1849-02-09",
+      "end": "1849-08-04"
+    },
+    "playerSide": null,
+    "suggestedSide": "Roman Republic (Garibaldi)"
+  },
+  {
+    "id": "alps-crossing",
+    "event": "Hannibal's Italian campaign 218–203 BC",
+    "articles": [
+      "Hannibal's crossing of the Alps",
+      "Battle of Cannae",
+      "Battle of the Metaurus"
+    ],
+    "notes": "Tier 1. Brothers Hasdrubal and Mago die. Hannibal's later suicide is outside the window and must never be mentioned. Filter: Hasdrubal's head.",
+    "window": {
+      "start": "218 BC",
+      "end": "203 BC"
+    },
+    "playerSide": null,
+    "suggestedSide": "Carthage (Hannibal)"
+  },
+  {
+    "id": "may-1940",
+    "event": "British War Cabinet crisis May 1940",
+    "articles": [
+      "May 1940 War Cabinet crisis",
+      "Dunkirk evacuation"
+    ],
+    "notes": "Tier 2. Weak on named deaths. Window 24 May–4 June 1940.",
+    "window": {
+      "start": "1940-05-24",
+      "end": "1940-06-04"
+    },
+    "playerSide": null,
+    "suggestedSide": "Britain (Churchill)"
+  },
+  {
+    "id": "fall-of-france-1940",
+    "event": "Fall of France 1940 (French government's decisions)",
+    "articles": [
+      "Battle of France",
+      "Paul Reynaud",
+      "Weygand Plan",
+      "Franco-British Union",
+      "Armistice of 22 June 1940"
+    ],
+    "window": {
+      "start": "1940-05-10",
+      "end": "1940-06-22"
+    },
+    "notes": "Tier 1. History path = armistice/collapse; player can beat it. Companion: Gen. Billotte (died 23 May after car crash). Never mention Hitler's or Rommel's later deaths.",
+    "playerSide": null,
+    "suggestedSide": "France (Reynaud government)"
+  },
+  {
+    "id": "chaeronea",
+    "event": "Demosthenes, Athens and Philip of Macedon",
+    "articles": [
+      "Demosthenes",
+      "Battle of Chaeronea (338 BC)",
+      "Philip II of Macedon"
+    ],
+    "window": {
+      "start": "346 BC",
+      "end": "338 BC"
+    },
+    "notes": "Tier 2. Demosthenes's suicide (322 BC) is outside the window and must never be mentioned.",
+    "playerSide": null,
+    "suggestedSide": "Athens (Demosthenes)"
+  },
+  {
+    "id": "caesar-1-alesia",
+    "event": "Gallic revolt of 52 BC: Gergovia and Alesia",
+    "articles": [
+      "Vercingetorix",
+      "Battle of Gergovia",
+      "Battle of Alesia"
+    ],
+    "window": {
+      "start": "52 BC (after Avaricum)",
+      "end": "52 BC (surrender at Alesia)"
+    },
+    "playerSide": null,
+    "suggestedSide": "Gallic coalition (Vercingetorix) recommended; Caesar at Alesia is possible (operator decision)",
+    "notes": "Arc 1 of 3. Window starts after the Avaricum massacre and ends at the surrender. Filter: the expelled civilians left between the siege lines (omit entirely); captives handed out as slaves (omit); Vercingetorix's execution in 46 BC is outside the window. Excluded from window: Usipetes/Tencteri massacre (55), Uxellodunum hand-cutting (51), Catuvolcus's suicide (53)."
+  },
+  {
+    "id": "caesar-2-rubicon",
+    "event": "Caesar's civil war, Rubicon to Pharsalus 49–48 BC",
+    "articles": [
+      "Caesar's crossing of the Rubicon",
+      "Siege of Corfinium",
+      "Battle of the Bagradas River (49 BC)",
+      "Battle of Dyrrhachium (48 BC)",
+      "Battle of Pharsalus"
+    ],
+    "window": {
+      "start": "49 BC (January)",
+      "end": "48 BC (Pharsalus, August)"
+    },
+    "playerSide": null,
+    "suggestedSide": "Caesar's faction",
+    "notes": "Arc 2 of 3. Clemency mechanic (Corfinium). Companions: Curio (killed at the Bagradas, 49), Labienus (deputy who defects to the enemy — betrayal instead of death). Window MUST end at Pharsalus: Pompey's killing follows a month later (gore), and Cato's suicide (46) is outside. Filter: Domitius's attempted suicide at Corfinium."
+  },
+  {
+    "id": "caesar-3-alexandria",
+    "event": "Alexandrian War 48–47 BC",
+    "articles": [
+      "Siege of Alexandria (47 BC)",
+      "Battle of the Nile (47 BC)",
+      "Cleopatra",
+      "Ptolemy XIII"
+    ],
+    "window": {
+      "start": "48 BC (October, Caesar lands)",
+      "end": "47 BC (Battle of the Nile)"
+    },
+    "playerSide": null,
+    "suggestedSide": "Cleopatra (exiled queen, civil war with her siblings) or Caesar (trapped with a small force)",
+    "notes": "Arc 3 of 3 (or 2 if you play the arc as Gaul → Alexandria → Ides). Filter: Pompey's head presented on arrival — the Reveal says only that Pompey had been killed before Caesar arrived. Cleopatra's suicide (30 BC) is outside the window. Ptolemy XIII drowned fleeing (not suicide). Romance: present as a political alliance; mentioning Caesarion is operator's call."
+  },
+  {
+    "id": "caesar-4-ides",
+    "event": "Caesar as dictator, 45–44 BC, to the Ides of March",
+    "articles": [
+      "Assassination of Julius Caesar",
+      "Lupercalia",
+      "Marcus Junius Brutus",
+      "Julius Caesar"
+    ],
+    "window": {
+      "start": "45 BC (after Munda)",
+      "end": "44 BC (15 March)"
+    },
+    "playerSide": "Caesar",
+    "suggestedSide": "Caesar",
+    "notes": "History path = leader killed by friends (Brutus as companion-turned-conspirator). Choices: crown or refuse, keep or dismiss the bodyguard, reform or restore the republic. Filter: number and nature of wounds; state 'killed by a group of senators'. Brutus's and Cassius's suicides (42) and Cato's (46) are outside the window — never mention, even as Brutus's motive."
+  },
+  {
+    "id": "long-frost",
+    "event": "Tutorial — The Long Frost (original situation)",
+    "articles": [],
+    "notes": "Tutorial episode. No real-event grounding. Story reveal only.",
+    "window": {
+      "start": "tutorial",
+      "end": "tutorial"
+    },
+    "playerSide": "Oak Clan (tutorial)",
+    "suggestedSide": "Oak Clan (tutorial)"
+  },
+  {
+    "id": "marsh-withdrawal",
+    "event": "Cuban Missile Crisis (Soviet / Khrushchev side)",
+    "articles": [
+      "Cuban Missile Crisis"
+    ],
+    "notes": "Discouraged-side trial. Mirror of island-standoff from Moscow: place boulders, face quarantine, two letters, withdraw.",
+    "window": {
+      "start": "1962-10-14",
+      "end": "1962-10-28"
+    },
+    "playerSide": "Soviet Union (Premier Nikita Khrushchev)",
+    "suggestedSide": "Soviet Union (Khrushchev)",
+    "sideOverride": {
+      "reason": "Trial of discouraged-side policy; mirror of island-standoff for Khrushchev's climb-down",
+      "approvedBy": "stan",
+      "date": "2026-11-28"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+review/
+coverage/
+*.local
+.DS_Store
+.env
+pipeline/grounding/
+pipeline/briefs/
+episodes/draft/
+art/_scratch/
+public/art/
+
+# local-only
+_to_delete/
+*.zip
+# raw Gemini outputs (large; processed art in art/*/out is committed)
+art/*/inbox/

@@ -1,0 +1,24 @@
+{
+  "episodeId": "long-frost",
+  "geography": "Oak camp lies in a sheltered hollow under old oak trees on the left bank of a narrow stream; Marsh camp lies among tall reeds on the right bank. The stream is shallow enough to see across and has a flat stepping-stone crossing in the middle. Oak camp's prey store is a small stone-ringed pile under a bark roof at the edge of the camp, close to the stream. Nothing else is on the water.",
+  "timeOfDay": "late autumn, first frost, cold blue evening light",
+  "clanColours": { "player": "blue", "marsh": "purple" },
+  "keyArt": "A frosty stream valley at dusk, seen straight on. On the left bank, under three big bare-branched oak trees, Oak camp: a ring of low den shapes, a small campfire glow, and at the edge near the water a small bark-roofed prey store with only a few pieces of prey in it. Two cats sit by the camp with blue clay stripes. On the right bank, among tall pale reeds, Marsh camp with a violet-tinted fire glow and two grey cats with purple marks watching the water. Frost white on the grass, a thin moon over the middle, the stream pale and still with a stepping-stone crossing. Leave the upper-left sky dark and empty for a title.",
+  "den": "Inside a snug leader's den made of big square blocks of packed earth and oak roots, seen straight on like a stage. A small ember fire in the centre-left lights the walls warm orange. On the back wall hangs a woven bark banner with a simple blue paw mark. A flat pale gathering stone rests on a low ledge on the right. The den mouth at the back shows a sliver of frosty night, bare oak trunks and a faint stream. The lower third of the image is calm, empty floor.",
+  "endings": {
+    "raid-feud": "Cold grey dawn after a raid. The stream bank is trampled and the reeds are flattened. Two small groups of cats stand on opposite banks, backs half turned, a few cats looking at the water. Thin frost, cold blue palette. No injury shown.",
+    "deputy-banished": "Early morning frost. A lone dark broad cat walks away along a path toward the far reeds on the right bank, tail low. A few Oak cats stand at the edge of their camp and watch, murmuring in a group. An empty nest-spot at the front of the camp. Muted and quiet.",
+    "fair-winter": "Soft golden morning. On a flat stone at the stepping-stone crossing a shared pile of prey is laid out. Oak cats with blue clay stripes sit on the left bank and Marsh cats with purple marks sit on the right bank, looking at the pile with relief. Warm hopeful light, frost melting.",
+    "held-line": "Grey winter day. Oak camp under the oaks with a small but neat prey pile; the clan sits in a tight circle at the centre, and two guard cats stand watch at the stream. Steady, tired and resolute.",
+    "clan-divided": "Overcast afternoon. Oak camp clustered in two groups facing each other across the empty middle, one cat standing alone between them, looking at the ground. Cold muted palette.",
+    "uneasy-frost": "Dusk. The stream edged with ice. A thin prey store at Oak camp, one lone watcher cat on each bank staring across the water. Long shadows, very still, cold palette."
+  },
+  "companions": {
+    "wren": { "species": "cat", "look": "small young brown-and-white apprentice with wide, worried amber eyes and slightly oversized paws", "expression": "afraid, wants to speak but cannot" },
+    "lark": { "species": "cat", "look": "lean sandy-tan cat with a steady friendly gaze and a woven grass band on one front leg", "expression": "warm, dependable" },
+    "soot": { "species": "cat", "look": "broad charcoal-black cat with a white-tipped tail and a bold blue deputy stripe on the shoulder", "expression": "confident, a little too loud" }
+  },
+  "leaders": {
+    "marsh": { "species": "cat", "look": "slender, long-furred reed-grey cat with a purple clay mark on the brow and calm, watchful eyes", "expression": "proud but weary" }
+  }
+}

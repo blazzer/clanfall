@@ -1,0 +1,23 @@
+[
+  {"id": "cut-off-den", "title": "The Cut-Off Den", "tagline": "Every path to a den is blocked. Keep its cats fed without starting a fight.", "topic": "ridge-airlift"},
+  {"id": "summer-cascade", "title": "The Summer Cascade", "tagline": "One small spark pulls clan after clan in. Can you stop the cascade?", "topic": "summer-cascade"},
+  {"id": "written-code", "title": "The Written Code", "tagline": "Your chiefs want a promise carved in stone. Will you keep it?", "topic": "the-code"},
+  {"id": "great-flotilla", "title": "The Great Flotilla", "tagline": "A giant clan sails its rafts toward your small shore. Hold the line.", "topic": "great-flotilla"},
+  {"id": "two-shores", "title": "Two Shores", "tagline": "Two invaders land three weeks apart, on opposite coasts. Where do you stand first?", "topic": "two-shores"},
+  {"id": "thirteen-rafts", "title": "Thirteen Rafts", "tagline": "A great fleet bears down on you. You have thirteen rafts and one narrow strait.", "topic": "thirteen-rafts"},
+  {"id": "burn-the-den", "title": "Burn the Den", "tagline": "Give up the den to save the clan? A hard winter will decide.", "topic": "burn-the-den"},
+  {"id": "high-crossing", "title": "The High Crossing", "tagline": "Lead the clan over a ridge that nobody thought could be crossed.", "topic": "alps-crossing"},
+  {"id": "costly-win", "title": "A Costly Win", "tagline": "You win every fight, and every win costs you a friend.", "topic": "pyrrhus"},
+  {"id": "frozen-river", "title": "The Frozen River", "tagline": "Your fighters leave at midnight. One cold crossing could change their minds.", "topic": "river-crossing-1776"},
+  {"id": "after-the-storm", "title": "After the Storm", "tagline": "The long war is over. The great clans gather to redraw the map. Can you keep the peace?", "topic": "long-peace"},
+  {"id": "border-clans", "title": "The Border Clans", "tagline": "A small clan guards a long border against a bigger neighbor. Your best ally is a far-off band.", "topic": "upper-canada-1812"},
+  {"id": "narrow-pass", "title": "Narrow Pass, Narrow Water", "tagline": "A few cats hold a pass while the clans gather at the water. Who do you send?", "topic": "wooden-walls"},
+  {"id": "outlaw-chief", "title": "The Outlaw Chief", "tagline": "Your crown is new, your clan is scattered, and a rival's cats hunt you. Win back the hills.", "topic": "bruce-1306"},
+  {"id": "last-barricade", "title": "The Last Barricade", "tagline": "Your clan holds a walled den against a far stronger force. Will you let the others flee?", "topic": "roman-retreat-1849"},
+  {"id": "council-splits", "title": "The Council Splits", "tagline": "Behind closed doors your chiefs argue: make terms with the enemy, or fight on alone?", "topic": "may-1940"},
+  {"id": "broken-line", "title": "The Broken Line", "tagline": "The line breaks within days. Your council must decide where to go and whom to trust.", "topic": "fall-of-france-1940"},
+  {"id": "silver-tongue", "title": "The Silver Tongue", "tagline": "A gifted speaker begs the clans to unite before a rising neighbor swallows them.", "topic": "chaeronea"},
+  {"id": "walls-within-walls", "title": "Walls Within Walls", "tagline": "Trapped in a walled den while a huge army waits outside. Help may come, or it may not.", "topic": "caesar-1-alesia"},
+  {"id": "forbidden-stream", "title": "The Forbidden Stream", "tagline": "Crossing one little stream breaks the oldest clan law. Cross it, and every rival comes.", "topic": "caesar-2-rubicon"},
+  {"id": "trapped-palace", "title": "The Sunlit Palace", "tagline": "Your little band is stuck in a foreign palace between two quarreling young rulers.", "topic": "caesar-3-alexandria"}
+]

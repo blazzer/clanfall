@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "id": "caesar-4-ides",
+  "title": "The Moon-Stone Crown",
+  "turns": 10,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Stone-Den"
+    },
+    {
+      "id": "senate",
+      "name": "High Circle",
+      "startRelation": -10,
+      "leader": {
+        "name": "Ash-Circle",
+        "look": "pale-elder",
+        "blurb": "Speaks for the High Circle families.",
+        "background": "Speaker for the old High Circle families, who sit nearest the Moon Stone. Polite, patient and afraid of any cat who rules alone."
+      }
+    },
+    {
+      "id": "crowd",
+      "name": "River Crowd",
+      "startRelation": 20,
+      "leader": {
+        "name": "River-Cheer",
+        "look": "loud-ginger",
+        "blurb": "Voice of the River Crowd that loves a strong leader.",
+        "background": "Voice of the River Crowd. Loud, warm and sure that a strong leader is what the clan needs."
+      }
+    }
+  ],
+  "startMeters": {
+    "food": 45,
+    "unity": 42,
+    "strength": 48,
+    "honor": 40
+  },
+  "companions": [
+    {
+      "id": "briar",
+      "name": "Briar-Friend",
+      "role": "friend",
+      "historicalFate": "survived",
+      "memorial": "Briar-Friend once stood close enough to share warm counsel.",
+      "onDeath": {
+        "meters": {
+          "unity": -20,
+          "honor": -10
+        }
+      },
+      "blurb": "Your oldest friend. Wise and proud. He trusts the Old Code more than any leader.",
+      "background": "Your closest friend since kit-days. Warm and honest; says out loud what others only whisper."
+    },
+    {
+      "id": "storm",
+      "name": "Storm-Paw",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Storm-Paw held the clan line when the leader could not speak.",
+      "onDeath": {
+        "meters": {
+          "strength": -15,
+          "unity": -10
+        }
+      },
+      "blurb": "Your deputy. Fierce, loyal, and the first to cheer for you.",
+      "background": "Your deputy and best fighter. Fiercely loyal to the clan's strength; trusts a plain plan over a clever one."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-crown-mark",
+      "turn": 1,
+      "speaker": "scout",
+      "text": "Someone hung a little crown on your statue by the Moon Stone. Kits shout, 'Crown our leader!' Two watch-cats pull the crown down and drag one shouting kit away. Now the watch-cats wait to hear what you think.",
+      "choices": [
+        {
+          "id": "remove-watch",
+          "label": "Punish the watch-cats",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": -15,
+              "unity": 10,
+              "strength": 10,
+              "food": -5
+            },
+            "relations": {
+              "senate": -20,
+              "crowd": -10
+            },
+            "setFlags": [
+              "stripped_watch"
+            ]
+          },
+          "after": "The watch-cats lose their jobs. Some cats whisper: does our leader secretly want the crown?",
+          "plain": "Take away the guards' jobs for pulling the crown down."
+        },
+        {
+          "id": "laugh-off",
+          "label": "Laugh it off and let them go",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -10,
+              "strength": -5
+            },
+            "relations": {
+              "senate": 10,
+              "crowd": 5
+            },
+            "setFlags": [
+              "merciful_watch"
+            ]
+          },
+          "after": "You say, 'I am no crowned ruler.' The crowd calms down.",
+          "plain": "Say it was nothing, and let the guards keep their jobs."
+        },
+        {
+          "id": "punish-crowd",
+          "label": "Chase the shouting crowd off",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -20,
+              "food": -15,
+              "unity": -10
+            },
+            "relations": {
+              "crowd": -25
+            },
+            "kill": [
+              "briar"
+            ],
+            "setFlags": [
+              "scared_crowd"
+            ]
+          },
+          "after": "Cats push and run. Briar-Friend tries to calm them, is knocked down, and does not get up.",
+          "plain": "Send your warriors to scare the crowd away."
+        }
+      ],
+      "plain": "Some cats want you to wear a crown, which would mean you rule everyone alone. Two guards took the crown down and grabbed a kit. Are you angry at the guards, do you let it go, or do you scare the shouting cats away?"
+    },
+    {
+      "id": "b2-lupercal",
+      "turn": 3,
+      "speaker": "deputy",
+      "speakerCompanion": "storm",
+      "text": "At the river feast, Storm-Paw holds up a crown woven from river grass. It is shaped just like the old Moon-Stone Crown. If you put it on, every cat will know you mean to rule alone. The crowd goes quiet.",
+      "choices": [
+        {
+          "id": "refuse-crown",
+          "label": "Push the crown away",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": -5
+            },
+            "relations": {
+              "crowd": 10,
+              "senate": -5
+            },
+            "setFlags": [
+              "refused_crown"
+            ]
+          },
+          "after": "'Only the moon rules us,' you say. Some cheer. Some are not sure you meant it.",
+          "plain": "Say no, and say that only the moon rules over cats."
+        },
+        {
+          "id": "take-crown",
+          "label": "Put the crown on",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -25,
+              "unity": -15,
+              "food": -10
+            },
+            "relations": {
+              "senate": -30,
+              "crowd": -15
+            },
+            "setFlags": [
+              "took_crown"
+            ]
+          },
+          "after": "A few cats cheer. Most stare at you, cold and afraid.",
+          "plain": "Wear the grass crown and rule alone."
+        },
+        {
+          "id": "break-crown",
+          "label": "Tear the crown apart",
+          "effects": {
+            "meters": {
+              "honor": 15,
+              "unity": 5,
+              "food": -10
+            },
+            "relations": {
+              "senate": 5,
+              "crowd": 15
+            },
+            "setFlags": [
+              "broke_crown"
+            ]
+          },
+          "after": "Bits of grass blow onto the water. The crowd roars.",
+          "plain": "Rip up the crown in front of everyone."
+        }
+      ],
+      "plain": "Your deputy is offering you a crown made of grass. Wearing it tells everyone: 'I am the only ruler now.' Some cats would cheer. Many would be scared or angry."
+    },
+    {
+      "id": "b3-guards",
+      "turn": 5,
+      "speaker": "warrior",
+      "text": "Since the war, a ring of friends walks around you everywhere to keep you safe. Now the High Circle says, 'No guards in our meeting den. Do you not trust us?'",
+      "choices": [
+        {
+          "id": "keep-friends",
+          "label": "Keep your friends close",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": 5,
+              "food": -10,
+              "honor": -5
+            },
+            "setFlags": [
+              "friends_close"
+            ]
+          },
+          "after": "Your friends stay close on every path.",
+          "plain": "Keep your friends walking around you as guards."
+        },
+        {
+          "id": "walk-alone",
+          "label": "Send the guards away",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "strength": -15
+            },
+            "relations": {
+              "senate": 10
+            },
+            "setFlags": [
+              "walks_open"
+            ]
+          },
+          "after": "You walk alone. 'I fear no claw,' you say.",
+          "plain": "Walk without guards, to show you trust everyone.",
+          "historical": true
+        },
+        {
+          "id": "arm-storm",
+          "label": "Make Storm-Paw your night guard",
+          "effects": {
+            "meters": {
+              "strength": 20,
+              "honor": -15,
+              "food": -20,
+              "unity": -10
+            },
+            "relations": {
+              "senate": -15
+            },
+            "setFlags": [
+              "armed_deputy"
+            ],
+            "kill": [
+              "storm"
+            ]
+          },
+          "after": "One night, strangers attack your den. Storm-Paw fights them off, but he falls in the fight.",
+          "plain": "Put Storm-Paw on guard outside your den every night."
+        }
+      ],
+      "plain": "Your friends act as your bodyguards. The High Circle says a good leader should not need guards. Do you keep your guards?"
+    },
+    {
+      "id": "b4-reforms",
+      "turn": 7,
+      "speaker": "elder",
+      "text": "Your new Code gives extra prey to the hungry river dens. The High Circle wants the old rules back, the ones where only they decide. Which rules will Stone-Den keep?",
+      "choices": [
+        {
+          "id": "keep-reforms",
+          "label": "Keep the new Code",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": 10,
+              "unity": 5,
+              "honor": -5
+            },
+            "relations": {
+              "crowd": 15,
+              "senate": -15
+            },
+            "setFlags": [
+              "kept_reforms"
+            ]
+          },
+          "after": "River dens eat better. High Circle bristles.",
+          "plain": "Keep your new rules."
+        },
+        {
+          "id": "share-power",
+          "label": "Share the rule with the High Circle",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -10,
+              "strength": -5
+            },
+            "relations": {
+              "senate": 25,
+              "crowd": -10
+            },
+            "setFlags": [
+              "shared_power"
+            ]
+          },
+          "after": "Some elders smile. Kits ask who leads now.",
+          "plain": "Let the old families help make the rules again."
+        },
+        {
+          "id": "hard-line",
+          "label": "Push the new Code harder",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "food": -5,
+              "unity": -20,
+              "honor": -15
+            },
+            "relations": {
+              "senate": -25
+            },
+            "setFlags": [
+              "forced_code"
+            ]
+          },
+          "after": "Patrols push the Code. Tempers rise.",
+          "plain": "Make every den follow your new rules, even if they get angry."
+        }
+      ],
+      "plain": "You made new rules that help hungry cats. The old families want their old rules back, because those gave them more power."
+    },
+    {
+      "id": "b5-ides",
+      "turn": 9,
+      "speaker": "envoy",
+      "speakerFaction": "senate",
+      "text": "Today the High Circle holds a big meeting by the Moon Stone. Last night you had bad dreams, and the healers beg you to stay in your den. A messenger from the High Circle says, 'Come, or they will say you are afraid.'",
+      "choices": [
+        {
+          "id": "go-meeting",
+          "label": "Go to the meeting",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": -15,
+              "unity": -10
+            },
+            "setFlags": [
+              "went_ides"
+            ],
+            "relations": {
+              "senate": -40
+            }
+          },
+          "after": "You walk in alone. Your friends must wait outside the door.",
+          "plain": "Go to the meeting alone, as the High Circle asked."
+        },
+        {
+          "id": "stay-home",
+          "label": "Stay home today",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "honor": -5,
+              "food": -5
+            },
+            "relations": {
+              "senate": 5
+            },
+            "setFlags": [
+              "stayed_home"
+            ]
+          },
+          "after": "You send word: the meeting must wait.",
+          "plain": "Stay safe in your den and skip the meeting."
+        },
+        {
+          "id": "send-storm",
+          "label": "Send someone in your place",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "unity": 5
+            },
+            "relations": {
+              "senate": -10
+            },
+            "setFlags": [
+              "sent_deputy"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "The cat you sent came back safe, but shaken: some High Circle cats had their claws out.",
+              "effects": {
+                "meters": {
+                  "unity": 5
+                }
+              }
+            }
+          },
+          "after": "Another cat goes for you. You wait by the fire.",
+          "plain": "Send another cat to the meeting for you."
+        }
+      ],
+      "plain": "There is an important meeting, and the High Circle wants you there. Your dreams and the healers say stay home. If you go, your friends cannot come in with you."
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-hungry",
+      "speaker": "kit",
+      "weight": 3,
+      "conditions": [
+        {
+          "meter": "food",
+          "op": "<",
+          "value": 55
+        }
+      ],
+      "text": "Hungry kits ask: does the new Code really mean more prey for us?",
+      "choices": [
+        {
+          "id": "share",
+          "label": "Share your own catch",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": -15,
+              "unity": 5
+            }
+          },
+          "plain": "Give the kits the prey you caught yourself."
+        },
+        {
+          "id": "promise",
+          "label": "Promise a bigger hunt",
+          "effects": {
+            "meters": {
+              "honor": -10,
+              "unity": -5,
+              "food": -5
+            }
+          },
+          "plain": "Promise there will be a big hunt soon."
+        }
+      ],
+      "plain": "The kits are hungry and want to know if there will be enough food."
+    },
+    {
+      "id": "p-whisper",
+      "speaker": "elder",
+      "weight": 3,
+      "conditions": [
+        {
+          "flag": "stripped_watch"
+        }
+      ],
+      "text": "Old cats whisper: 'Punishing the watch-cats for doing their job was wrong.'",
+      "choices": [
+        {
+          "id": "ignore",
+          "label": "Ignore the whispers",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": -10,
+              "honor": -5
+            }
+          },
+          "plain": "Do nothing about it."
+        },
+        {
+          "id": "restore",
+          "label": "Give the watch-cats their jobs back",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "strength": -5
+            },
+            "relations": {
+              "senate": 10
+            },
+            "clearFlags": [
+              "stripped_watch"
+            ],
+            "setFlags": [
+              "restored_watch"
+            ]
+          },
+          "plain": "Let the guards come back to work."
+        }
+      ],
+      "plain": "Some cats think you were unfair to the guards."
+    },
+    {
+      "id": "p-briar",
+      "speaker": "elder",
+      "speakerCompanion": "briar",
+      "weight": 2,
+      "text": "Briar-Friend asks quietly, 'Do you still trust the High Circle?'",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "Say you trust them",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "senate": 5
+            }
+          },
+          "plain": "Say yes, you trust them."
+        },
+        {
+          "id": "doubt",
+          "label": "Say you are watching them",
+          "effects": {
+            "meters": {
+              "strength": 5
+            },
+            "relations": {
+              "senate": -10
+            }
+          },
+          "plain": "Say you are keeping an eye on them."
+        }
+      ],
+      "plain": "Your friend wants to know if you think the old families are on your side."
+    },
+    {
+      "id": "p-omen",
+      "speaker": "healer",
+      "weight": 2,
+      "text": "A healer saw strange birds and begs you, 'Rest in your den one more day.'",
+      "choices": [
+        {
+          "id": "heed",
+          "label": "Listen to the healer",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": -5
+            },
+            "setFlags": [
+              "heeded_omen"
+            ],
+            "delayed": {
+              "inTurns": 2,
+              "text": "The bird signs faded. The clan slept easier.",
+              "effects": {
+                "meters": {
+                  "unity": 5
+                }
+              }
+            }
+          },
+          "plain": "Stay in your den one more day."
+        },
+        {
+          "id": "scoff",
+          "label": "Laugh at bird signs",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": -5
+            }
+          },
+          "plain": "Say birds cannot tell the future."
+        }
+      ],
+      "plain": "A healer thinks the birds are a warning and wants you to stay safe at home."
+    },
+    {
+      "id": "p-crowd",
+      "speaker": "envoy",
+      "speakerFaction": "crowd",
+      "weight": 2,
+      "conditions": [
+        {
+          "flag": "refused_crown"
+        }
+      ],
+      "text": "River Crowd cats thank you for pushing the crown away. Now they ask for more fishing spots.",
+      "choices": [
+        {
+          "id": "grant",
+          "label": "Give them more fishing spots",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "unity": 10
+            },
+            "relations": {
+              "crowd": 15
+            }
+          },
+          "plain": "Let them fish in more places."
+        },
+        {
+          "id": "wait",
+          "label": "Ask them to wait",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "crowd": -5
+            }
+          },
+          "plain": "Tell them to wait for now."
+        }
+      ],
+      "plain": "The river cats are happy with you. Now they want something back."
+    },
+    {
+      "id": "p-flags",
+      "speaker": "scout",
+      "weight": 1,
+      "conditions": [
+        {
+          "any": [
+            {
+              "flag": "friends_close"
+            },
+            {
+              "flag": "walks_open"
+            },
+            {
+              "flag": "armed_deputy"
+            },
+            {
+              "flag": "broke_crown"
+            },
+            {
+              "flag": "forced_code"
+            },
+            {
+              "flag": "heeded_omen"
+            },
+            {
+              "flag": "kept_reforms"
+            },
+            {
+              "flag": "merciful_watch"
+            },
+            {
+              "flag": "restored_watch"
+            },
+            {
+              "flag": "scared_crowd"
+            },
+            {
+              "flag": "sent_deputy"
+            }
+          ]
+        }
+      ],
+      "text": "Scouts say every den is watching what you do next.",
+      "choices": [
+        {
+          "id": "steady",
+          "label": "Stay calm",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": -5,
+              "honor": 5
+            }
+          },
+          "plain": "Keep things quiet and steady."
+        },
+        {
+          "id": "rally",
+          "label": "Gather the dens together",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "unity": 10
+            }
+          },
+          "plain": "Call all the dens to a big meeting."
+        }
+      ],
+      "plain": "Every cat is watching you. Do you keep things quiet, or call all the cats together?"
+    }
+  ],
+  "endings": [
+    {
+      "id": "leader-falls",
+      "title": "The Meeting Room",
+      "bonus": -20,
+      "leaderFalls": true,
+      "conditions": [
+        {
+          "flag": "went_ides"
+        }
+      ],
+      "text": "You walked into the meeting alone. Some High Circle cats had planned to attack you there, and you fell. Your clan must go on without you."
+    },
+    {
+      "id": "collapse-food",
+      "title": "Empty Stores",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The prey stores failed. Hungry mouths left Stone-Den, and the Moon Stone stood over an empty camp."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Camp Divided",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "Friends became rivals inside the camp. No call could gather them under one leader again."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "Borders Broken",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "The borders failed. Watchers fled, and rival paws walked the paths to the Moon Stone."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "Broken Word",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "Stone-Den's word was ash. Clans that once listened turned away, and the camp stood alone."
+    },
+    {
+      "id": "quiet-dawn",
+      "title": "A Quiet Dawn",
+      "bonus": 35,
+      "conditions": [
+        {
+          "flag": "stayed_home"
+        },
+        {
+          "relation": "senate",
+          "op": ">=",
+          "value": 0
+        }
+      ],
+      "text": "You stayed in your den. The cats who planned to attack you missed their chance. The clan wakes up worried, but you are alive and still its leader."
+    },
+    {
+      "id": "crowned-ruin",
+      "title": "The Broken Crown",
+      "bonus": -40,
+      "conditions": [
+        {
+          "flag": "took_crown"
+        }
+      ],
+      "text": "You wore the crown. Cats who loved you now fear you, and Stone-Den splits apart."
+    },
+    {
+      "id": "shared-rule",
+      "title": "Shared Rule",
+      "bonus": 25,
+      "conditions": [
+        {
+          "flag": "shared_power"
+        }
+      ],
+      "text": "The High Circle shares the rule again. Deciding things is slower, but Stone-Den stands together."
+    },
+    {
+      "id": "uneasy",
+      "title": "Uneasy Moon",
+      "bonus": 0,
+      "text": "Stone-Den holds together. Nobody wears a crown, and the whispers fade, for now."
+    }
+  ],
+  "reveal": {
+    "realEvent": "Assassination of Julius Caesar (Ides of March)",
+    "when": "45–44 BC (to 15 March 44 BC)",
+    "where": "Rome",
+    "factionMap": {
+      "player": "Caesar",
+      "senate": "Roman senators / conspirators",
+      "crowd": "Roman people / crowds"
+    },
+    "companionMap": {
+      "briar": "Marcus Junius Brutus",
+      "storm": "Mark Antony"
+    },
+    "whatHappened": "In early 44 BC Caesar was made dictator for life. After a crown appeared on his statue and some called him king, he removed two tribunes. At the Lupercalia festival, Mark Antony offered him a diadem; Caesar refused it. A plot grew among senators, including Brutus and Cassius. On 15 March 44 BC, after warnings to stay home, Decimus Brutus urged Caesar to a Senate meeting. There a group of senators killed him. They said they acted for the republic. They did not restore it as they hoped.",
+    "whatTheyCouldntKnow": "Caesar did not know the Senate meeting was the place chosen for the attack. His friends could not go in with him.",
+    "beatNotes": {
+      "b1-crown-mark": "Caesar had tribunes removed after the diadem and 'king' incidents.",
+      "b2-lupercal": "At Lupercalia Antony offered a diadem; Caesar refused and set it aside for the gods.",
+      "b3-guards": "Caesar had no official bodyguards but asked friends to protect him in public.",
+      "b4-reforms": "Brutus argued people opposed Caesar as king, not as reformer; reforms stayed in the debate.",
+      "b5-ides": "Caesar almost stayed home; Decimus persuaded him to go to the Senate, where he was killed."
+    },
+    "sources": [
+      {
+        "title": "Assassination of Julius Caesar — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+      },
+      {
+        "title": "Lupercalia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lupercalia"
+      },
+      {
+        "title": "Marcus Junius Brutus — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marcus_Junius_Brutus"
+      }
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "operator-trial",
+    "date": "2026-11-28",
+    "notes": "Generated via M5 pipeline (agent-as-LLM). Filter: no wound counts; no later suicides."
+  },
+  "computed": {
+    "historyScore": 125.6,
+    "stats": {
+      "randomSurvivalRate": 0.32,
+      "historySurvivalRate": 1,
+      "historyScore": 125.6,
+      "bestScore": 194.325,
+      "bestBeatsHistoryBy": 0.5471735668789809,
+      "bestDiffersFromHistory": true,
+      "medianLength": 10,
+      "endingReachCounts": {
+        "leader-falls": 231,
+        "collapse-food": 56,
+        "collapse-unity": 27,
+        "collapse-strength": 0,
+        "collapse-honor": 57,
+        "quiet-dawn": 7,
+        "crowned-ruin": 5,
+        "shared-rule": 8,
+        "uneasy": 24
+      },
+      "companionDeathReachable": {
+        "briar": true,
+        "storm": true
+      },
+      "historicalCompanionDeathRates": {
+        "briar": 0,
+        "storm": 0
+      },
+      "companionSurvivalReachable": {
+        "briar": true,
+        "storm": true
+      },
+      "companionTurnReachable": {
+        "briar": false,
+        "storm": false
+      }
+    },
+    "validatorVersion": "0.1.0"
+  },
+  "intro": {
+    "trueStoryFrom": "2,000 years ago",
+    "premise": "You lead Stone-Den, and you just won a long war. Long ago a cruel cat wore the Moon-Stone Crown and ruled alone, and the clan swore: never again. Now the River Crowd loves you so much that some want to crown you. The High Circle, the old families who share the rule, fear you will take all the power.",
+    "goal": "Keep the clan together, stay alive, and decide who really rules.",
+    "yourClan": {
+      "blurb": "Stone-Den: your clan. Loud, loyal, and divided about your future.",
+      "background": "Stone-Den: loud, loyal and divided about its leader's future."
+    },
+    "rivals": [
+      {
+        "factionId": "senate",
+        "blurb": "High Circle: the old families who sit nearest the Moon Stone. They want it to stay that way."
+      },
+      {
+        "factionId": "crowd",
+        "blurb": "River Crowd: the common cats. They love you, and they would crown you."
+      }
+    ],
+    "you": "You won the long war. Some cats want you to wear a crown and rule alone. Others are afraid you will.",
+    "tagline": "Every cat offers you a crown. Decide who really rules.",
+    "glossary": [
+      {
+        "term": "Moon-Stone Crown",
+        "meaning": "The crown of a cruel ruler from long ago, carved from the Moon Stone. While he wore it, no cat could tell him no. The clan chased him away and swore no cat would wear a crown again."
+      },
+      {
+        "term": "crown",
+        "meaning": "In Stone-Den a crown means one thing: this cat rules everyone, alone, forever. That is why a crown makes some cats cheer and others very afraid."
+      },
+      {
+        "term": "Moon Stone",
+        "meaning": "The big flat stone where Stone-Den's leaders meet. Whoever sits closest to it has the most say."
+      },
+      {
+        "term": "High Circle",
+        "meaning": "The old families who sit nearest the Moon Stone and make the rules together."
+      },
+      {
+        "term": "River Crowd",
+        "meaning": "The ordinary cats of the river dens. There are many of them, and they love you."
+      },
+      {
+        "term": "new Code",
+        "meaning": "The new rules you made after the war. They give extra prey to the hungry river dens."
+      },
+      {
+        "term": "watch-cats",
+        "meaning": "Guard cats who keep order in the camp."
+      }
+    ]
+  }
+}

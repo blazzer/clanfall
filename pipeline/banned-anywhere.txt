@@ -1,0 +1,34 @@
+# Applies to ALL episode text including reveal. Case-insensitive; multi-word entries match as phrases.
+suicide
+killed himself
+killed herself
+took his own life
+took her own life
+took their own lives
+seppuku
+hara-kiri
+poisoned himself
+fell on his sword
+beheaded
+decapitated
+severed
+impaled
+mutilated
+disembowelled
+disemboweled
+drawn and quartered
+burned alive
+burnt alive
+torture
+tortured
+crucified
+flayed
+gangrene
+amputated
+amputation
+corpse
+corpses
+entrails
+bayoneted
+massacre
+massacred

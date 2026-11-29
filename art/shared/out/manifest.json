@@ -1,0 +1,192 @@
+{
+  "episodeId": "shared",
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-28T19:12:43",
+  "complete": true,
+  "assets": {
+    "endings": {},
+    "portraits": {},
+    "roles": {
+      "scout": "role-scout.png",
+      "deputy": "role-deputy.png",
+      "elder": "role-elder.png",
+      "healer": "role-healer.png",
+      "warrior": "role-warrior.png",
+      "kit": "role-kit.png",
+      "envoy": "role-envoy.png"
+    },
+    "leaderLooks": {
+      "1": "leaderlook-1.png",
+      "2": "leaderlook-2.png",
+      "3": "leaderlook-3.png",
+      "4": "leaderlook-4.png",
+      "5": "leaderlook-5.png",
+      "6": "leaderlook-6.png"
+    },
+    "collapse": {
+      "food": "collapse-food.png",
+      "unity": "collapse-unity.png",
+      "strength": "collapse-strength.png",
+      "honor": "collapse-honor.png"
+    },
+    "icons": {
+      "food": "icons-food.png",
+      "unity": "icons-unity.png",
+      "strength": "icons-strength.png",
+      "honor": "icons-honor.png"
+    }
+  },
+  "inputs": {
+    "role-scout.png": "bbbf9fac75d5282f",
+    "role-deputy.png": "fb0d721000662385",
+    "role-elder.png": "4ed85f7981fcd14f",
+    "role-healer.png": "debb7b9d4f4e50fc",
+    "role-warrior.png": "f5b8c31b1d1b8e4f",
+    "role-kit.png": "e6fbd56d2d065c42",
+    "role-envoy.png": "6ced21d7b24d6b9d",
+    "leaderlook-1.png": "6ba41b2907dcfa88",
+    "leaderlook-2.png": "5d4a36d12a79ff76",
+    "leaderlook-3.png": "f979cbfa8c4a6557",
+    "leaderlook-4.png": "b2d4766b5fdf94a9",
+    "leaderlook-5.png": "48b6a5ed56afed50",
+    "leaderlook-6.png": "07df7914a9e11993",
+    "collapse-food.png": "d4cedf53a9414fd0",
+    "collapse-unity.png": "2f1fb77dd023c8f7",
+    "collapse-strength.png": "6bae4bab8550c24d",
+    "collapse-honor.png": "d82911d72ee35b5e",
+    "icons.png": "c357ec0be2fa3151"
+  },
+  "prompts": {
+    "role-scout": "8f284f7fe4af21bf",
+    "role-deputy": "e07a33aac4cd8941",
+    "role-elder": "cf5491817ab241f8",
+    "role-healer": "ff365f611ed22eca",
+    "role-warrior": "940b3ff9393b697c",
+    "role-kit": "ff093a225965d6b4",
+    "role-envoy": "2fe66e6c2f5a6fde",
+    "leaderlook-1": "e07f70fefe9265ce",
+    "leaderlook-2": "20caac2be165517c",
+    "leaderlook-3": "06dc891cdddbe6bc",
+    "leaderlook-4": "d9642867edc38c6e",
+    "leaderlook-5": "ad04aaed09e2c0a4",
+    "leaderlook-6": "1b92c47427310680",
+    "collapse-food": "81b264dcfd6108bd",
+    "collapse-unity": "a6fb7eb7b2759b50",
+    "collapse-strength": "95e5aef597b0f03d",
+    "collapse-honor": "f3556ab26592ac41",
+    "icons": "8c96f581124c3413"
+  },
+  "checks": [
+    {
+      "asset": "role-scout:scout",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-deputy:deputy",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-elder:elder",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-healer:healer",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-warrior:warrior",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-kit:kit",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "role-envoy:envoy",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-1:1",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-2:2",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-3:3",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-4:4",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-5:5",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leaderlook-6:6",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "collapse-food",
+      "level": "ok",
+      "msg": "style drift 18.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "collapse-unity",
+      "level": "ok",
+      "msg": "style drift 16.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "collapse-strength",
+      "level": "ok",
+      "msg": "style drift 19.3 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "collapse-honor",
+      "level": "ok",
+      "msg": "style drift 13.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "icons:food",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "icons:unity",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "icons:strength",
+      "level": "warn",
+      "msg": "fills 91% of the frame"
+    },
+    {
+      "asset": "icons:honor",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-29"
+  }
+}

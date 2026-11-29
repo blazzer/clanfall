@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><title>Clanfall art admin</title>
+<style>
+:root{--bg:#121219;--panel:#1a1e2c;--ink:#e8e3c8;--dim:#9a97a0;--ok:#7fd17f;--warn:#f2a541;--fail:#ff6b6b;--acc:#3e8fb0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#0e0e14;padding:12px;border-right:1px solid #2a2a36;position:sticky;top:0;height:100vh;overflow:auto}
+aside h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.ep{padding:8px;border:1px solid #2a2a36;margin-bottom:6px;cursor:pointer;border-radius:4px}.ep.sel{border-color:var(--acc);background:var(--panel)}
+.ep b{display:block}.ep small{color:var(--dim)}
+.badge{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px;margin-right:4px;background:#2a2a36}
+.b-approved{background:#1e4a2c;color:var(--ok)}.b-draft{background:#4a3a1e;color:var(--warn)}.b-none{background:#2a2a36;color:var(--dim)}.b-fail{background:#4a1e1e;color:var(--fail)}
+main{padding:16px 20px;min-width:0}
+h1{margin:0 0 4px;font-size:20px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{background:var(--acc);color:#071018;border:0;padding:6px 12px;border-radius:4px;font-weight:600;cursor:pointer}
+button.sec{background:#2a2a36;color:var(--ink)}button:disabled{opacity:.4;cursor:default}button.ok{background:#4a9a5a}
+input[type=text]{background:#0e0e14;border:1px solid #2a2a36;color:var(--ink);padding:5px 8px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #2a2a36;border-radius:6px;padding:10px}
+.card h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.imgs{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.imgs figure{margin:0}.imgs figcaption{font-size:11px;color:var(--dim);margin-top:2px}
+img{image-rendering:pixelated;background:#0e0e14;display:block;border:1px solid #2a2a36}
+img.raw{image-rendering:auto}
+.ck{margin:6px 0 0;padding:0;list-style:none;font-size:12px}.ck li.ok{color:var(--ok)}.ck li.warn{color:var(--warn)}.ck li.fail{color:var(--fail)}
+pre{background:#0e0e14;padding:8px;border-radius:4px;overflow:auto;max-height:240px;white-space:pre-wrap;font-size:12px}
+#log{position:sticky;bottom:0;background:#0e0e14;border-top:2px solid var(--acc);margin:16px -20px -16px;padding:8px 20px}
+#log pre{max-height:180px;margin:4px 0 0}
+textarea{width:100%;height:340px;background:#0e0e14;color:var(--ink);border:1px solid #2a2a36;font:12px ui-monospace,monospace;padding:8px}
+.note{color:var(--dim);font-size:12px}
+</style>
+<aside><h2>Episodes</h2><div id="eps"></div><p class="note">Local only. Runs <code>artkit.py</code> on this machine. Gemini key comes from <code>.env</code>.</p></aside>
+<main>
+<div id="head"></div><div id="body"></div>
+<div id="log"><b id="logtitle">Job log</b><pre id="logout">Nothing running.</pre></div>
+</main>
+<script>
+const TOKEN="__TOKEN__";let cur=null,polling=null;
+const $=s=>document.querySelector(s);
+async function get(u){return (await fetch(u)).json()}
+async function post(body){const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':TOKEN},body:JSON.stringify(body)});return r.json()}
+const bust=()=>Date.now();
+function badge(s){return `<span class="badge b-${s.status}">${s.status}</span>`+(s.fail?`<span class="badge b-fail">${s.fail} fail</span>`:'')+(s.warn?`<span class="badge b-draft">${s.warn} warn</span>`:'')}
+async function loadList(){
+  const l=await get('/api/episodes');
+  $('#eps').innerHTML=l.map(s=>`<div class="ep ${s.id===cur?'sel':''}" data-id="${s.id}"><b>${s.id}</b><small>${s.planned} planned · ${s.inbox} generated</small><br>${badge(s)}</div>`).join('');
+  document.querySelectorAll('.ep').forEach(e=>e.onclick=()=>{cur=e.dataset.id;loadEp()});
+  if(!cur&&l.length){cur=l[0].id}
+}
+function fig(src,cap,opts={}){return `<figure><img class="${opts.raw?'raw':''}" src="${src}?t=${bust()}" ${opts.w?`width="${opts.w}"`:''} ${opts.h?`height="${opts.h}"`:''}><figcaption>${cap}</figcaption></figure>`}
+async function loadEp(){
+  await loadList();
+  if(!cur)return;
+  const d=await get('/api/episode/'+cur),s=d.summary;
+  $('#head').innerHTML=`<h1>${cur} ${badge(s)}</h1>
+  <div class="note">${s.planned} planned · ${s.inbox} generated · ${s.complete?'complete':'incomplete'}${s.reviewer?` · approved by ${s.reviewer}`:''}</div>
+  <div class="bar">
+    <button class="sec" id="b-plan">Plan</button>
+    <button id="b-gen">Generate missing</button>
+    <button class="sec" id="b-proc">Process</button>
+    <input type="text" id="rev" placeholder="reviewer" value="${localStorage.getItem('rev')||'stan'}" size="10">
+    <button class="ok" id="b-appr" ${s.fail||!s.complete?'disabled':''}>Approve</button>
+    <button class="sec" id="b-dir">Edit direction</button>
+  </div>`;
+  $('#b-plan').onclick=()=>act({action:'plan',id:cur});
+  $('#b-gen').onclick=()=>act({action:'generate',id:cur});
+  $('#b-proc').onclick=()=>act({action:'process',id:cur});
+  $('#b-appr').onclick=()=>{const r=$('#rev').value.trim();localStorage.setItem('rev',r);if(confirm(`Approve ${cur} as "${r}"? Published builds will then show this art.`))act({action:'approve',id:cur,reviewer:r})};
+  $('#b-dir').onclick=()=>{$('#dirbox').hidden=!$('#dirbox').hidden};
+  let h=`<div id="dirbox" hidden><p class="note">Saving writes <code>direction.json</code> and re-plans (banned-term checks run). Then regenerate what changed.</p><textarea id="dirtxt"></textarea><div class="bar"><button id="b-savedir">Save and plan</button></div></div>`;
+  if(d.cross.length)h+=`<h3>Cross-checks</h3><ul class="ck">${d.cross.map(c=>`<li class="${c.level}">${c.level.toUpperCase()} ${c.asset}: ${c.msg}</li>`).join('')}</ul>`;
+  h+='<div class="grid">'+d.assets.map(a=>card(a)).join('')+'</div>';
+  $('#body').innerHTML=h;
+  $('#dirtxt').value=d.direction;
+  $('#b-savedir').onclick=()=>act({action:'save-direction',id:cur,text:$('#dirtxt').value});
+  document.querySelectorAll('[data-regen]').forEach(b=>b.onclick=()=>{if(confirm('Regenerate '+b.dataset.regen+'? This uses the Gemini API.'))act({action:'regenerate',id:cur,only:[b.dataset.regen]})});
+  document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{const p=document.getElementById('p-'+b.dataset.prompt);p.hidden=!p.hidden});
+}
+function card(a){
+  const portrait=a.id.startsWith('portrait')||a.id.startsWith('role')||a.id.startsWith('leader');
+  const z=portrait?6:3;
+  let figs='';
+  if(a.inbox)figs+=fig(`/file/${cur}/inbox/${a.inbox}`,'raw model output',{raw:true,h:portrait?200:180});
+  const main=a.out.filter(f=>!f.includes('.fallen')&&!f.includes('.turned'));
+  main.forEach(f=>figs+=fig(`/file/${cur}/out/${f}`,'in game '+(portrait?'(48×48) ×'+z:'(320×180) ×'+z),{w:portrait?48*z:480,h:portrait?48*z:270}));
+  a.out.filter(f=>f.includes('.fallen')||f.includes('.turned')).forEach(f=>figs+=fig(`/file/${cur}/out/${f}`,f.includes('.fallen')?'fallen':'turned',{w:96,h:96}));
+  if(portrait&&main.length)figs+=`<figure><img src="/file/${cur}/out/${main[0]}?t=${bust()}" width="48" height="48"><figcaption>actual size</figcaption></figure>`;
+  if(!a.inbox)figs+='<span class="note">not generated yet</span>';
+  const cks=a.checks.map(c=>`<li class="${c.level}">${c.level.toUpperCase()}: ${c.msg}</li>`).join('');
+  return `<div class="card"><h3><span>${a.title}${a.stale?' <span class="badge b-draft">prompt changed</span>':''}</span><span><button class="sec" data-prompt="${a.id}">prompt</button> <button data-regen="${a.id}">${a.inbox?'Regenerate':'Generate'}</button></span></h3>
+  <div class="imgs">${figs}</div><ul class="ck">${cks}</ul><pre id="p-${a.id}" hidden>${esc(a.prompt)}</pre></div>`;
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function act(body){
+  const r=await post(body);
+  if(r.error){alert(r.error);return}
+  poll(r.job);
+}
+function poll(id){
+  clearInterval(polling);
+  const tick=async()=>{
+    const j=await get('/api/job/'+id);
+    $('#logtitle').textContent='Job: '+j.label+(j.done?(j.code?' — FAILED (exit '+j.code+')':' — done'):' — running…');
+    const out=$('#logout');out.textContent=j.out||'(no output yet)';out.scrollTop=out.scrollHeight;
+    if(j.done){clearInterval(polling);loadEp()}
+  };
+  tick();polling=setInterval(tick,1200);
+}
+loadList().then(loadEp);
+</script>

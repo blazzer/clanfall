@@ -1,0 +1,9 @@
+{
+  "seeds": 200,
+  "randomSurvival": { "min": 0.20, "max": 0.60 },
+  "historySurvivalMin": 0.80,
+  "bestBeatsHistoryBy": 0.10,
+  "bestMustDifferFromHistoryOnBeats": 1,
+  "minMedianTurnsFraction": 0.70,
+  "fkGradeMax": { "inWorld": 5.5, "reveal": 8.0 }
+}

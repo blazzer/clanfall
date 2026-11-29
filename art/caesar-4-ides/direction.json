@@ -1,0 +1,43 @@
+{
+  "episodeId": "caesar-4-ides",
+  "geography": "Stone-Den is a big cave camp cut into a grassy hillside. In front of it, on flat ground, lies the Moon-Stone circle: a ring of flat grey seats around one round pale stone, where the High Circle elders sit. Down the slope, along a river bend, the River Crowd camps in a loose crowd of leaf-roofed shelters. Nothing else is in the scene.",
+  "timeOfDay": "spring dusk, warm last light turning to blue, a pale moon rising",
+  "clanColours": {
+    "player": "blue",
+    "senate": "purple",
+    "crowd": "orange"
+  },
+  "keyArt": "A broad hillside seen straight on at dusk. High on the left a cave camp built of big square stone blocks with a warm orange fire glowing in its mouth and a blue paw banner. In the middle, on a flat terrace, the Moon-Stone circle: grey seats around a round pale stone, with three pale grey elder cats sitting at it, purple clay dabs on their brows. Down the slope on the right a river bend with a crowd of ginger and tabby cats gathered under leaf shelters, a few holding a woven grass ring up in the air. A pale moon rises. Leave the upper-left sky empty and dark for a title.",
+  "den": "Inside a leader's cave den built from big square blocks of grey stone, seen straight on like a stage. A small fire in the centre-left lights the walls warm orange. On the back wall hangs a woven grass banner with a simple blue paw dab. A round pale moon stone rests on a low ledge on the right. The cave mouth at the back shows a sliver of dusk sky and the Moon-Stone circle far below. The lower third of the image is calm, empty floor.",
+  "endings": {
+    "leader-falls": "Night. The Moon-Stone circle with one empty seat at its centre and the pale stone gone dim. The High Circle elders stand in a ring looking at the ground; at the edge a few Stone-Den cats hold back in silence. Cold blue palette, one small warm ember. No injury and no fighting shown.",
+    "quiet-dawn": "Early morning. The clan wakes around a smouldering campfire in the cave camp; one cat with a blue clay dab sits by the fire, watching the sunrise over the hills. Soft gold light, relief.",
+    "crowned-ruin": "Grey afternoon. A woven grass ring lies dropped on the ground in front of the Moon-Stone. The cave camp stands half empty; two groups of cats walk away in opposite directions down the slope. Muted and quiet.",
+    "shared-rule": "Golden evening. At the Moon-Stone circle the High Circle elders with purple dabs and the River Crowd cats with orange fur sit together around the round pale stone, one blue-dabbed cat among them. The pale stone glows softly. Hopeful, slow.",
+    "uneasy": "Dusk. The Moon-Stone circle half in shadow. Cats sit in small separate groups on the terrace and look at each other without speaking, a thin moon above. Cool and watchful."
+  },
+  "companions": {
+    "briar": {
+      "species": "cat",
+      "look": "lean golden-brown tabby with warm amber-brown eyes and a loose grass band on one ear",
+      "expression": "warm, honest, a little troubled"
+    },
+    "storm": {
+      "species": "cat",
+      "look": "broad dark-grey cat with a white chest patch and a bold blue clay stripe on the shoulder",
+      "expression": "loyal, fierce, certain"
+    }
+  },
+  "leaders": {
+    "senate": {
+      "species": "cat",
+      "look": "pale silver-white elder cat with long fur, a purple clay dab on the brow and a thoughtful narrow stare",
+      "expression": "polite, patient, guarded"
+    },
+    "crowd": {
+      "species": "cat",
+      "look": "big loud ginger cat with a bushy tail, bright green eyes and an orange clay dab on the cheek",
+      "expression": "cheerful, loud, sure"
+    }
+  }
+}

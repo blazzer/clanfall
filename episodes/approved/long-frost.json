@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "id": "long-frost",
+  "title": "The Long Frost",
+  "tutorial": true,
+  "turns": 8,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Oak Clan"
+    },
+    {
+      "id": "marsh",
+      "name": "Marsh Clan",
+      "startRelation": -10,
+      "leader": {
+        "name": "Reed-Star",
+        "look": "reed-grey",
+        "blurb": "Leads Marsh Clan across the stream.",
+        "background": "Leader of Marsh Clan across the stream. Proud and watchful; the Marsh cats are hungry too, and their leader guards them fiercely."
+      }
+    }
+  ],
+  "intro": {
+    "trueStoryFrom": "a hard winter long ago",
+    "premise": "Late autumn under the old oaks. Your prey store shrinks each night. Marsh Clan scent is found near it. Deputy Sootfang wants a raid. Your friend Lark-Eye watches the border. Young Wren-Paw has seen something she will not say.",
+    "goal": "Feed the clan and keep the peace.",
+    "yourClan": {
+      "blurb": "Oak Clan: your camp under the old oaks, short on prey.",
+      "background": "Oak Clan lives under the old oaks on the near bank. Good hunters in a good year; this year the prey store keeps shrinking."
+    },
+    "rivals": [
+      {
+        "factionId": "marsh",
+        "blurb": "Marsh Clan: across the stream. Proud, hungry, and watching you."
+      }
+    ],
+    "map": "Oak camp on this bank; a stream; Marsh camp on the far bank.",
+    "you": "You lead Oak Clan. The oaks, the stream and a shrinking prey store are yours to guard, and every choice you make is felt by every cat.",
+    "tagline": "Prey keeps vanishing from the store. Who is taking it?",
+    "glossary": [
+      {
+        "term": "banish",
+        "meaning": "To send a cat away from the clan for good. It cannot come home."
+      },
+      {
+        "term": "store",
+        "meaning": "The place where Oak Clan keeps its caught prey for the winter."
+      }
+    ]
+  },
+  "startMeters": {
+    "food": 18,
+    "unity": 26,
+    "strength": 22,
+    "honor": 24
+  },
+  "companions": [
+    {
+      "id": "wren",
+      "name": "Wren-Paw",
+      "role": "sibling",
+      "historicalFate": "survived",
+      "memorial": "Wren-Paw kept quiet watch when others shouted.",
+      "blurb": "An apprentice. She avoids Sootfang and looks afraid.",
+      "trust": 40,
+      "onDeath": {
+        "meters": {
+          "unity": -15
+        }
+      },
+      "background": "Your younger sibling. Small, quick and curious; climbs everywhere and notices everything."
+    },
+    {
+      "id": "lark",
+      "name": "Lark-Eye",
+      "role": "friend",
+      "historicalFate": "died",
+      "memorial": "Lark-Eye held the stream border to the very end.",
+      "blurb": "Your friend. He leads the border patrol.",
+      "onDeath": {
+        "meters": {
+          "unity": -15,
+          "strength": -10
+        }
+      },
+      "background": "Your oldest friend since kit-days. Calm and steady, the best border-watcher in Oak Clan, and first to share prey with a hungry cat."
+    },
+    {
+      "id": "soot",
+      "name": "Sootfang",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Sootfang once stood at your side as deputy.",
+      "blurb": "Your deputy. Bold, loud, and quick to blame Marsh Clan.",
+      "canTurn": true,
+      "trust": 55,
+      "historicallyTurned": true,
+      "turnsWhen": {
+        "all": [
+          {
+            "flag": "soot_exposed"
+          },
+          {
+            "trust": "soot",
+            "op": "<=",
+            "value": 35
+          }
+        ]
+      },
+      "onTurn": {
+        "meters": {
+          "unity": -10,
+          "honor": 5
+        },
+        "relations": {
+          "marsh": -15
+        }
+      },
+      "turnLine": "You named me thief before the clan. I choose Marsh Clan now.",
+      "onDeath": {
+        "meters": {
+          "unity": -10,
+          "strength": -10
+        }
+      },
+      "background": "Your deputy, second in command. Strong, proud and loud in council; has served Oak Clan for many seasons."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-meters",
+      "turn": 1,
+      "speaker": "elder",
+      "lesson": "Four meters show how your clan is doing. Prey is the store of food.",
+      "text": "The store is low. Kits wake hungry. Elders ask what you will do first while frost settles on the oaks.",
+      "choices": [
+        {
+          "id": "ration",
+          "label": "Ration the store carefully",
+          "historical": true,
+          "why": "Saves prey now, but unity may dip.",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "unity": -5
+            },
+            "setFlags": [
+              "rationed"
+            ]
+          },
+          "after": "The store lasts a little longer.",
+          "plain": "Give every cat a little less food so the store lasts longer."
+        },
+        {
+          "id": "hunt-hard",
+          "label": "Send every hunter out",
+          "obvious": true,
+          "why": "Looks strong, but tired hunters weaken the borders.",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "strength": -10,
+              "unity": 5
+            }
+          },
+          "plain": "Send all the hunters out at once to catch more."
+        }
+      ],
+      "plain": "The food store is almost empty and the kits are hungry. How will you get more food?"
+    },
+    {
+      "id": "b2-wren",
+      "turn": 2,
+      "speaker": "kit",
+      "speakerCompanion": "wren",
+      "lesson": "Companions have trust. Ask gently and they may tell you secrets.",
+      "text": "Wren-Paw hangs back from Sootfang. She flinches when he speaks. She will not look at the store.",
+      "choices": [
+        {
+          "id": "ask-wren",
+          "label": "Ask Wren-Paw what she saw",
+          "historical": true,
+          "why": "Builds trust. She may talk later.",
+          "effects": {
+            "trust": {
+              "wren": 25
+            },
+            "setFlags": [
+              "asked_wren"
+            ],
+            "meters": {
+              "honor": 5
+            }
+          },
+          "after": "She whispers she will speak when she feels safe.",
+          "plain": "Talk to Wren-Paw kindly and ask what she saw."
+        },
+        {
+          "id": "send-hunt",
+          "label": "Send her to hunt alone",
+          "obvious": true,
+          "why": "Gets prey, but she feels pushed away.",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "unity": -5
+            },
+            "trust": {
+              "wren": -10
+            },
+            "setFlags": [
+              "wren_sent"
+            ]
+          },
+          "plain": "Send Wren-Paw off to hunt by herself."
+        }
+      ],
+      "plain": "Wren-Paw, your little sister, is scared of Sootfang. She seems to know something about the missing food."
+    },
+    {
+      "id": "b3-scent",
+      "turn": 3,
+      "speaker": "scout",
+      "lesson": "Relations with other clans matter as much as your own meters.",
+      "text": "Marsh Clan scent is thick at the store mouth. Sootfang says raid them at dawn. Reed-Star has not spoken.",
+      "choices": [
+        {
+          "id": "watch-border",
+          "label": "Double the border watch",
+          "historical": true,
+          "why": "Guards prey without starting a fight.",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "food": 5
+            },
+            "relations": {
+              "marsh": 5
+            },
+            "setFlags": [
+              "watched_store"
+            ]
+          },
+          "plain": "Put more guards on the border."
+        },
+        {
+          "id": "blame-marsh",
+          "label": "Blame Marsh Clan aloud",
+          "obvious": true,
+          "why": "Feels fair, but ruins talks later.",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": -5
+            },
+            "relations": {
+              "marsh": -20
+            },
+            "trust": {
+              "soot": 10
+            },
+            "setFlags": [
+              "blamed_marsh"
+            ]
+          },
+          "plain": "Tell everyone that Marsh Clan stole the food."
+        },
+        {
+          "id": "ask-reed",
+          "label": "Send word to Reed-Star",
+          "why": "Opens a door. Costs pride now.",
+          "effects": {
+            "meters": {
+              "honor": -5
+            },
+            "relations": {
+              "marsh": 15
+            },
+            "setFlags": [
+              "word_to_reed"
+            ]
+          },
+          "plain": "Send a message to Reed-Star to talk about it."
+        }
+      ],
+      "plain": "Your scouts smell Marsh Clan cats near your food store. Sootfang wants to attack them. Their leader, Reed-Star, has said nothing yet."
+    },
+    {
+      "id": "b4-lark-in-danger",
+      "turn": 4,
+      "speaker": "warrior",
+      "text": "Marsh warriors cross the stream right where Lark-Eye's patrol keeps watch. They are more than his cats. A runner races to you: 'Lark-Eye asks what to do!'",
+      "lesson": "A friend is in danger, and your choice decides whether he comes home. The ✕ mark means a cat could fall.",
+      "plain": "Your friend Lark-Eye is guarding the stream. A bigger group of Marsh cats is coming at him. You must tell him to stay, come back, or get help.",
+      "choices": [
+        {
+          "id": "hold",
+          "label": "Tell him to hold the stream",
+          "historical": true,
+          "obvious": true,
+          "plain": "Ask Lark-Eye to stay and guard the stream, even though he is outnumbered.",
+          "effects": {
+            "kill": [
+              "lark"
+            ],
+            "meters": {
+              "strength": 10,
+              "honor": 5
+            },
+            "relations": {
+              "marsh": -10
+            },
+            "setFlags": [
+              "held_stream"
+            ]
+          },
+          "after": "Lark-Eye holds the stream to the last. He does not come home.",
+          "why": "Keeps the border, but he is badly outnumbered."
+        },
+        {
+          "id": "call-home",
+          "label": "Call the patrol home",
+          "plain": "Tell Lark-Eye and his cats to run back to camp.",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "food": -10,
+              "honor": -5
+            },
+            "relations": {
+              "marsh": 5
+            },
+            "setFlags": [
+              "called_home"
+            ]
+          },
+          "after": "Lark-Eye comes home safe. Marsh cats hunt on your side of the stream tonight.",
+          "why": "Everyone lives, but you give up ground and prey."
+        },
+        {
+          "id": "send-help",
+          "label": "Send Sootfang to help",
+          "plain": "Send your deputy Sootfang with more warriors to help Lark-Eye.",
+          "effects": {
+            "meters": {
+              "strength": -20,
+              "food": -5,
+              "unity": 5
+            },
+            "relations": {
+              "marsh": -25
+            },
+            "trust": {
+              "soot": 10
+            },
+            "setFlags": [
+              "want_raid"
+            ]
+          },
+          "after": "Sootfang's cats drive Marsh Clan back. Lark-Eye limps home, alive.",
+          "why": "Saves your friend, but now it is a real fight with Marsh Clan."
+        }
+      ]
+    },
+    {
+      "id": "b5-raid-choice",
+      "turn": 5,
+      "speaker": "deputy",
+      "speakerCompanion": "soot",
+      "lesson": "The obvious move is not always the best. Look for hidden costs.",
+      "text": "Sootfang stamps the earth. 'Marsh Clan crossed our stream. Raid them tonight and take back our prey!' The clan waits on your word.",
+      "choices": [
+        {
+          "id": "raid",
+          "label": "Raid Marsh Clan tonight",
+          "obvious": true,
+          "why": "Feels right. Costs strength and peace; the store still shrinks.",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "food": 5,
+              "honor": -5
+            },
+            "relations": {
+              "marsh": -30
+            },
+            "trust": {
+              "soot": 10,
+              "wren": -5
+            },
+            "setFlags": [
+              "raided"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "The store is still light. Someone is still taking prey.",
+              "effects": {
+                "meters": {
+                  "food": -10
+                }
+              }
+            }
+          },
+          "after": "You win the fight, but Marsh Clan will not forget it.",
+          "plain": "Attack Marsh Clan's camp tonight."
+        },
+        {
+          "id": "hold",
+          "label": "Hold the border instead",
+          "historical": true,
+          "why": "Harder to cheer for. Keeps room to talk.",
+          "effects": {
+            "meters": {
+              "unity": -5,
+              "strength": 5,
+              "honor": 5
+            },
+            "trust": {
+              "soot": -15
+            },
+            "relations": {
+              "marsh": 5
+            },
+            "setFlags": [
+              "held_border"
+            ],
+            "delayed": {
+              "inTurns": 2,
+              "text": "Holding the border bought time. Wren-Paw looks ready to speak.",
+              "effects": {
+                "trust": {
+                  "wren": 5
+                }
+              }
+            }
+          },
+          "plain": "Do not attack. Just guard your own side."
+        },
+        {
+          "id": "ask-proof",
+          "label": "Ask who saw the theft",
+          "why": "Points at truth. Wren-Paw may speak if she trusts you.",
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "trust": {
+              "soot": -10,
+              "wren": 10
+            },
+            "setFlags": [
+              "asked_proof"
+            ]
+          },
+          "plain": "Ask if any cat really saw who took the food."
+        }
+      ],
+      "plain": "Sootfang wants to attack Marsh Clan tonight to get the food back. Everyone is waiting for your answer."
+    },
+    {
+      "id": "b6-banish-or-proof",
+      "turn": 6,
+      "speaker": "elder",
+      "lesson": "Acting without proof can cost honor and unity.",
+      "text": "Whispers say Sootfang walks the store at night. Some want him banished. Wren-Paw watches you.",
+      "choices": [
+        {
+          "id": "banish",
+          "label": "Banish Sootfang on suspicion",
+          "obvious": true,
+          "why": "Removes him fast. Without proof his friends leave too.",
+          "effects": {
+            "meters": {
+              "honor": -15,
+              "unity": -15,
+              "strength": 10,
+              "food": 5
+            },
+            "trust": {
+              "soot": -30,
+              "wren": -5
+            },
+            "relations": {
+              "marsh": -10
+            },
+            "setFlags": [
+              "banished_soot",
+              "soot_exposed"
+            ]
+          },
+          "after": "Sootfang snarls and runs for the Marsh border.",
+          "plain": "Send Sootfang away, even without proof."
+        },
+        {
+          "id": "hear-wren",
+          "label": "Hear Wren-Paw in private",
+          "historical": true,
+          "why": "Needs her trust from earlier. She can give proof.",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": 5,
+              "food": -5
+            },
+            "trust": {
+              "wren": 15,
+              "soot": -10
+            },
+            "setFlags": [
+              "wren_spoke"
+            ]
+          },
+          "after": "She saw Sootfang trade prey to Marsh Clan for support.",
+          "plain": "Talk to Wren-Paw alone, where Sootfang cannot hear."
+        },
+        {
+          "id": "watch-soot",
+          "label": "Watch Sootfang another night",
+          "why": "Slow. Safer than a public blame.",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 5,
+              "strength": 5
+            },
+            "trust": {
+              "soot": -5
+            },
+            "relations": {
+              "marsh": 5
+            },
+            "setFlags": [
+              "watched_soot"
+            ]
+          },
+          "plain": "Wait and watch Sootfang for one more night."
+        }
+      ],
+      "plain": "Some cats say Sootfang sneaks to the food store at night. They want to send him away. Wren-Paw is watching what you do."
+    },
+    {
+      "id": "b7-reed",
+      "turn": 7,
+      "speaker": "envoy",
+      "speakerFaction": "marsh",
+      "speakerLeader": "marsh",
+      "lesson": "A fair deal with another leader can break a secret plot.",
+      "text": "Reed-Star waits at the stream. 'Talk, or keep losing prey and friends.' Sootfang's eyes are hard.",
+      "choices": [
+        {
+          "id": "fair-share",
+          "label": "Offer a fair winter share",
+          "historical": true,
+          "why": "Best path if you have proof or goodwill.",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "honor": 10,
+              "unity": 5
+            },
+            "relations": {
+              "marsh": 30
+            },
+            "trust": {
+              "soot": -20
+            },
+            "setFlags": [
+              "fair_deal",
+              "soot_exposed"
+            ]
+          },
+          "after": "Reed-Star admits the night trades. The plot cracks.",
+          "plain": "Offer to share food fairly with Marsh Clan this winter."
+        },
+        {
+          "id": "demand",
+          "label": "Demand all prey returned",
+          "obvious": true,
+          "why": "Sounds strong. Marsh Clan will dig in.",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": -5
+            },
+            "relations": {
+              "marsh": -20
+            },
+            "trust": {
+              "soot": 5
+            },
+            "setFlags": [
+              "demanded"
+            ]
+          },
+          "plain": "Tell Marsh Clan to give back all the food."
+        },
+        {
+          "id": "refuse-talk",
+          "label": "Refuse to talk",
+          "why": "Ends the meeting. The feud grows.",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "relations": {
+              "marsh": -25
+            },
+            "setFlags": [
+              "refused_talk"
+            ]
+          },
+          "plain": "Say no and do not talk."
+        }
+      ],
+      "plain": "Reed-Star, the Marsh Clan leader, wants to talk. Sootfang looks angry about it."
+    },
+    {
+      "id": "b8-meeting",
+      "turn": 8,
+      "speaker": "elder",
+      "lesson": "The last choice settles what the clan becomes.",
+      "text": "Clan meeting under the oaks. Elders ask what you will say about the store, Marsh Clan, and Sootfang.",
+      "choices": [
+        {
+          "id": "expose",
+          "label": "Expose Sootfang with proof",
+          "historical": true,
+          "why": "Ends the plot if you gathered clues.",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": 5,
+              "strength": -5
+            },
+            "trust": {
+              "soot": -25
+            },
+            "relations": {
+              "marsh": 5
+            },
+            "setFlags": [
+              "soot_exposed",
+              "fair_winter"
+            ]
+          },
+          "plain": "Show the clan the proof about Sootfang."
+        },
+        {
+          "id": "feud",
+          "label": "Call for lasting feud",
+          "obvious": true,
+          "why": "Keeps the fight going into winter.",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": 5,
+              "food": -10,
+              "honor": -5
+            },
+            "relations": {
+              "marsh": -20
+            },
+            "setFlags": [
+              "feud"
+            ]
+          },
+          "plain": "Tell the clan to stay enemies with Marsh Clan."
+        },
+        {
+          "id": "divide",
+          "label": "Leave the clan to argue",
+          "why": "Avoids a hard call. Unity frays.",
+          "effects": {
+            "meters": {
+              "unity": -15,
+              "honor": -5,
+              "food": 10
+            },
+            "setFlags": [
+              "divided"
+            ]
+          },
+          "plain": "Say nothing and let the cats argue."
+        }
+      ],
+      "plain": "The whole clan meets. They want to know what you will say about the food, Marsh Clan and Sootfang."
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-frost",
+      "speaker": "healer",
+      "weight": 2,
+      "once": true,
+      "lesson": "Small choices still touch your meters.",
+      "text": "Frost bites the clearing. The healer asks for dry moss and quiet.",
+      "choices": [
+        {
+          "id": "share-moss",
+          "label": "Share dry moss",
+          "historical": true,
+          "why": "Small kindness. Helps unity.",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -5
+            }
+          },
+          "plain": "Give the healer the dry moss."
+        },
+        {
+          "id": "keep-moss",
+          "label": "Keep moss for hunters",
+          "why": "Helps borders. Kits feel ignored.",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            }
+          },
+          "plain": "Keep the moss for the hunters."
+        }
+      ],
+      "plain": "It is freezing. The healer needs dry moss to keep sick cats warm."
+    },
+    {
+      "id": "p-hunger",
+      "speaker": "kit",
+      "weight": 5,
+      "lesson": "Hunger keeps pressing if you ignore the store.",
+      "text": "Kits cry at the empty store mouth. The frost makes every delay cost prey.",
+      "choices": [
+        {
+          "id": "feed-kits",
+          "label": "Open the last stores",
+          "historical": true,
+          "why": "Feeds them now. Leaves less for later.",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "unity": 10
+            }
+          },
+          "plain": "Give out the last of the saved food."
+        },
+        {
+          "id": "harden",
+          "label": "Tell them to wait",
+          "obvious": true,
+          "why": "Saves prey. Breaks hearts.",
+          "effects": {
+            "meters": {
+              "unity": -15,
+              "honor": -10,
+              "food": -5
+            }
+          },
+          "plain": "Tell the kits to wait for food."
+        }
+      ],
+      "plain": "The kits are crying because the food store is empty."
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "Empty Stores",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The prey ran out. Kits left for other camps, and the oaks stood empty."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Camp Divided",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "The clan split under the oaks. No call could gather them again."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "Borders Broken",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "The stream border failed. Marsh Clan walked where it pleased."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "Broken Word",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "Oak Clan's word meant nothing. Friends across the stream turned away."
+    },
+    {
+      "id": "raid-feud",
+      "title": "Raid and Feud",
+      "bonus": -20,
+      "conditions": [
+        {
+          "any": [
+            {
+              "flag": "raided"
+            },
+            {
+              "flag": "feud"
+            },
+            {
+              "flag": "want_raid"
+            },
+            {
+              "flag": "blamed_marsh"
+            }
+          ]
+        }
+      ],
+      "text": "Raids and hard words fill the frost. Prey stays scarce. The stream runs cold between you."
+    },
+    {
+      "id": "deputy-banished",
+      "title": "The Deputy Banished",
+      "bonus": -10,
+      "conditions": [
+        {
+          "flag": "banished_soot"
+        }
+      ],
+      "text": "Sootfang is gone without a full hearing. His friends mutter. Marsh Clan gains a bitter ally."
+    },
+    {
+      "id": "fair-winter",
+      "title": "A Fair Winter",
+      "bonus": 40,
+      "conditions": [
+        {
+          "flag": "fair_deal"
+        },
+        {
+          "flag": "soot_exposed"
+        },
+        {
+          "flag": "wren_spoke"
+        },
+        {
+          "flag": "asked_wren"
+        },
+        {
+          "flag": "fair_winter"
+        },
+        {
+          "relation": "marsh",
+          "op": ">=",
+          "value": 10
+        }
+      ],
+      "text": "A winter share holds. Sootfang's deal is known. Oak Clan and Marsh Clan watch the stream in peace."
+    },
+    {
+      "id": "held-line",
+      "title": "A Careful Frost",
+      "bonus": 15,
+      "conditions": [
+        {
+          "any": [
+            {
+              "flag": "held_border"
+            },
+            {
+              "flag": "watched_store"
+            },
+            {
+              "flag": "word_to_reed"
+            },
+            {
+              "flag": "called_home"
+            },
+            {
+              "flag": "rationed"
+            }
+          ]
+        }
+      ],
+      "text": "You held back from the worst fights. Winter is hard, but the camp still answers one call."
+    },
+    {
+      "id": "clan-divided",
+      "title": "Clan Divided",
+      "bonus": 0,
+      "conditions": [
+        {
+          "any": [
+            {
+              "flag": "divided"
+            },
+            {
+              "flag": "refused_talk"
+            },
+            {
+              "flag": "demanded"
+            },
+            {
+              "flag": "wren_sent"
+            },
+            {
+              "flag": "watched_soot"
+            },
+            {
+              "flag": "asked_proof"
+            }
+          ]
+        }
+      ],
+      "text": "The oaks still stand, but the clan argues into the frost with no clear path."
+    },
+    {
+      "id": "uneasy-frost",
+      "title": "Uneasy Frost",
+      "bonus": 0,
+      "text": "The long frost ends with no clear winner. The store is thin and the stream is watched."
+    }
+  ],
+  "reveal": {
+    "mode": "story",
+    "realEvent": "A winter of thin stores and a secret trade",
+    "when": "a long frost",
+    "where": "two camps divided by a stream",
+    "factionMap": {
+      "player": "Oak Clan (tutorial)",
+      "marsh": "Marsh Clan (tutorial)"
+    },
+    "companionMap": {
+      "wren": "the witness who was afraid",
+      "lark": "the friend lost at the border",
+      "soot": "the deputy who traded the store"
+    },
+    "whatHappened": "Sootfang traded prey to Marsh Clan for support in a leadership challenge. Wren-Paw saw him. The obvious raids and banishments made things worse. The best path earned her trust, then offered Reed-Star a fair share so the plot broke in the open.",
+    "whatTheyCouldntKnow": "At first you could not see who emptied the store. The clues were on the early cards if you looked.",
+    "beatNotes": {
+      "b1-meters": "Learn the four meters. Rationing is steadier than emptying the hunters.",
+      "b2-wren": "Earn Wren-Paw's trust so she can speak later.",
+      "b3-scent": "Relations matter. Blame feels good; talks need goodwill.",
+      "b5-raid-choice": "The raid is obvious and costly. Holding leaves room for truth.",
+      "b6-banish-or-proof": "Banish without proof hurts the clan. Proof from Wren-Paw is better.",
+      "b7-reed": "A fair winter share with Reed-Star breaks the secret deal.",
+      "b8-meeting": "Expose the deputy when you have the pieces.",
+      "b4-lark-in-danger": "A friend can fall, but sometimes calling him back or sending help saves him."
+    },
+    "sources": [
+      {
+        "title": "Tutorial design (original situation)",
+        "url": "https://example.invalid/clanfall-tutorial"
+      }
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-28",
+    "notes": "Tutorial v2. Playtest before further episodes.",
+    "clues": [
+      {
+        "id": "clue-wren",
+        "cardId": "b2-wren",
+        "text": "Wren-Paw avoids Sootfang and may know something."
+      },
+      {
+        "id": "clue-scent",
+        "cardId": "b3-scent",
+        "text": "Marsh scent at the store; Reed-Star can be reached."
+      },
+      {
+        "id": "clue-still-taken",
+        "cardId": "b5-raid-choice",
+        "text": "Even after a raid the store can keep shrinking."
+      }
+    ]
+  },
+  "computed": {
+    "historyScore": 145,
+    "stats": {
+      "randomSurvivalRate": 0.195,
+      "historySurvivalRate": 1,
+      "historyScore": 145,
+      "bestScore": 140,
+      "bestBeatsHistoryBy": -0.034482758620689655,
+      "bestDiffersFromHistory": true,
+      "medianLength": 8,
+      "endingReachCounts": {
+        "collapse-food": 5,
+        "collapse-unity": 49,
+        "collapse-strength": 113,
+        "collapse-honor": 0,
+        "raid-feud": 33,
+        "deputy-banished": 0,
+        "fair-winter": 211,
+        "held-line": 11,
+        "clan-divided": 0,
+        "uneasy-frost": 0
+      },
+      "companionDeathReachable": {
+        "wren": false,
+        "lark": true,
+        "soot": false
+      },
+      "historicalCompanionDeathRates": {
+        "wren": 0,
+        "lark": 1,
+        "soot": 0
+      },
+      "companionSurvivalReachable": {
+        "wren": true,
+        "lark": true,
+        "soot": true
+      },
+      "companionTurnReachable": {
+        "wren": false,
+        "lark": false,
+        "soot": true
+      }
+    },
+    "validatorVersion": "0.1.0"
+  }
+}

@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "id": "island-standoff",
+  "title": "The Boulder Standoff",
+  "turns": 10,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Hilltop"
+    },
+    {
+      "id": "rival",
+      "name": "Far-Marsh",
+      "startRelation": -20,
+      "leader": {
+        "name": "Reed-Star",
+        "look": "marsh-grey",
+        "blurb": "Leads Far-Marsh from across the river.",
+        "background": "Leader of Far-Marsh across the river. Proud and firm; says the boulders are only for defence."
+      }
+    },
+    {
+      "id": "island",
+      "name": "Little Ridge",
+      "startRelation": -30,
+      "leader": {
+        "name": "Pebble-Whisker",
+        "look": "small-brown",
+        "blurb": "Speaks for Little Ridge between two bigger clans.",
+        "background": "Speaker for Little Ridge. Small, anxious and caught between two bigger clans."
+      }
+    }
+  ],
+  "startMeters": {
+    "food": 52,
+    "unity": 48,
+    "strength": 52,
+    "honor": 45
+  },
+  "beats": [
+    {
+      "id": "b1-scout",
+      "turn": 1,
+      "speaker": "scout",
+      "text": "I saw Far-Marsh hauling huge boulders up Little Ridge. The ridge towers right over our camp. If they push, the rocks will crush us.",
+      "choices": [
+        {
+          "id": "raid",
+          "label": "Raid the ridge tonight",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "unity": 10,
+              "honor": -10
+            },
+            "relations": {
+              "rival": -25,
+              "island": -20
+            },
+            "setFlags": [
+              "raided"
+            ],
+            "delayed": {
+              "inTurns": 2,
+              "text": "Many raiders came back hurt.",
+              "effects": {
+                "meters": {
+                  "unity": -15,
+                  "strength": -5
+                }
+              }
+            },
+            "kill": [
+              "reed-paw"
+            ]
+          },
+          "after": "Your warriors slip up the dark slope. Reed-Paw does not return.",
+          "plain": "Attack the hill tonight and try to stop them."
+        },
+        {
+          "id": "ring",
+          "label": "Ring the riverbank with patrols",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": -15,
+              "strength": -10,
+              "honor": 5
+            },
+            "setFlags": [
+              "patrol_ring"
+            ]
+          },
+          "after": "Patrols line the riverbank. Nothing crosses unseen.",
+          "plain": "Put guards all along the river so no more cats can cross."
+        },
+        {
+          "id": "wait",
+          "label": "Wait and watch",
+          "effects": {
+            "meters": {
+              "unity": -10
+            },
+            "setFlags": [
+              "waited"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "More boulders went up while we waited.",
+              "effects": {
+                "meters": {
+                  "strength": -10
+                }
+              }
+            }
+          },
+          "after": "The clan grumbles. The scouts keep watching.",
+          "plain": "Do nothing yet. Keep watching."
+        }
+      ],
+      "plain": "Your scout saw Far-Marsh cats pushing giant rocks up the hill above your camp. If the rocks roll down, they could crush your camp."
+    },
+    {
+      "id": "b2-envoy-offer",
+      "turn": 3,
+      "speaker": "envoy",
+      "speakerFaction": "rival",
+      "text": "Far-Marsh says the boulders only protect Little Ridge from you. Take your own boulders off Pine Ridge, which towers over their camp, and they will take theirs down.",
+      "choices": [
+        {
+          "id": "secret-yes",
+          "label": "Agree, but keep it secret",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": -10,
+              "unity": 0,
+              "food": -5
+            },
+            "relations": {
+              "rival": 20
+            },
+            "setFlags": [
+              "secret_deal"
+            ]
+          },
+          "after": "The envoy nods. No one else must know.",
+          "plain": "Say yes, but only in secret, so nobody sees you give in."
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse in front of everyone",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            },
+            "relations": {
+              "rival": -20
+            }
+          },
+          "after": "The clan cheers. The envoy leaves without a word.",
+          "plain": "Say no, loudly, so every clan hears."
+        },
+        {
+          "id": "public-yes",
+          "label": "Agree where all clans can see",
+          "effects": {
+            "meters": {
+              "honor": 15,
+              "unity": -5,
+              "food": 10
+            },
+            "relations": {
+              "rival": 25
+            },
+            "setFlags": [
+              "public_deal"
+            ]
+          },
+          "after": "Some of your warriors say you backed down.",
+          "plain": "Say yes in front of all the clans."
+        }
+      ],
+      "plain": "Far-Marsh says: 'We put rocks above you because you put rocks above us. Take yours down, and we will take ours down.'"
+    },
+    {
+      "id": "b3-raft",
+      "turn": 5,
+      "speaker": "deputy",
+      "text": "A Far-Marsh raft is crossing the river toward Little Ridge. It might carry more stones, or only fish. What do we do?",
+      "choices": [
+        {
+          "id": "check",
+          "label": "Stop it, check it, let it go",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 5
+            },
+            "relations": {
+              "rival": 5
+            }
+          },
+          "after": "Only fish. The raft goes on, and Far-Marsh sees you are careful.",
+          "plain": "Stop the raft, look inside, then let it go on."
+        },
+        {
+          "id": "sink",
+          "label": "Sink it",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -10
+            },
+            "relations": {
+              "rival": -30
+            },
+            "setFlags": [
+              "sank_raft"
+            ]
+          },
+          "after": "The raft goes down. Far-Marsh howls with rage.",
+          "plain": "Sink the raft."
+        },
+        {
+          "id": "let-pass",
+          "label": "Let it through unchecked",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "unity": -5
+            }
+          },
+          "after": "Nobody knows what was on it.",
+          "plain": "Let it pass without looking."
+        }
+      ],
+      "speakerCompanion": "reed-paw",
+      "plain": "A Far-Marsh raft is floating toward the rocky hill. Nobody knows if it carries more rocks or just fish."
+    },
+    {
+      "id": "b4-two-messages",
+      "turn": 7,
+      "speaker": "elder",
+      "text": "Two notes from Far-Marsh. One is soft. One is hard. Cliff-Eye is still out on the ridges. What do we do?",
+      "choices": [
+        {
+          "id": "answer-gentle",
+          "label": "Answer the soft note",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": 5,
+              "strength": -10
+            },
+            "relations": {
+              "rival": 15
+            },
+            "kill": [
+              "cliff-eye"
+            ]
+          },
+          "after": "You answer the soft note. Cliff-Eye does not come home.",
+          "plain": "Reply to the friendly message."
+        },
+        {
+          "id": "call-home",
+          "label": "Call Cliff-Eye home first",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "food": -10,
+              "unity": 15,
+              "honor": -5
+            },
+            "relations": {
+              "rival": -5
+            },
+            "setFlags": [
+              "saved_cliff"
+            ]
+          },
+          "after": "Cliff-Eye returns. The notes wait unanswered a while.",
+          "plain": "Bring Cliff-Eye back to safety before anything else."
+        },
+        {
+          "id": "answer-angry",
+          "label": "Answer the hard note",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": -10,
+              "food": -5
+            },
+            "relations": {
+              "rival": -15
+            }
+          },
+          "after": "The fight of words gets sharper.",
+          "plain": "Reply to the angry message."
+        }
+      ],
+      "plain": "Far-Marsh sent two messages: one friendly, one angry. Your scout Cliff-Eye is still out in danger on the hills."
+    },
+    {
+      "id": "b5-last-night",
+      "turn": 9,
+      "speaker": "deputy",
+      "text": "Tonight Far-Marsh decides: push the boulders, or take them down. They want one more thing from us.",
+      "choices": [
+        {
+          "id": "promise",
+          "label": "Promise never to raid Little Ridge",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": -10,
+              "food": -5
+            },
+            "relations": {
+              "rival": 20,
+              "island": 15
+            }
+          },
+          "after": "You give your word in front of the Moon Stone.",
+          "plain": "Promise you will never attack the little hill."
+        },
+        {
+          "id": "show-force",
+          "label": "Line every warrior on the riverbank",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "food": -15,
+              "unity": -5
+            },
+            "relations": {
+              "rival": -15
+            },
+            "kill": [
+              "reed-paw"
+            ]
+          },
+          "after": "Far-Marsh sees your whole clan, waiting.",
+          "plain": "Put all your fighters on the river edge."
+        },
+        {
+          "id": "send-elder",
+          "label": "Send our wisest elder to talk",
+          "effects": {
+            "meters": {
+              "unity": 15,
+              "honor": 10,
+              "food": 5
+            },
+            "relations": {
+              "rival": 20,
+              "island": 10
+            }
+          },
+          "after": "The elder wades the river alone.",
+          "plain": "Send your wisest old cat to talk with them."
+        }
+      ],
+      "speakerCompanion": "reed-paw",
+      "plain": "Tonight Far-Marsh decides: roll the rocks down, or take them away. They want one more promise from you."
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-hunger",
+      "speaker": "healer",
+      "weight": 3,
+      "conditions": [
+        {
+          "any": [
+            {
+              "meter": "food",
+              "op": "<",
+              "value": 50
+            },
+            {
+              "flag": "patrol_ring"
+            },
+            {
+              "flag": "waited"
+            }
+          ]
+        }
+      ],
+      "text": "The patrols are not hunting. The fresh-kill pile is shrinking and the elders are hungry.",
+      "choices": [
+        {
+          "id": "hunt",
+          "label": "Pull some patrols back to hunt",
+          "effects": {
+            "meters": {
+              "food": 15,
+              "strength": -10
+            }
+          }
+        },
+        {
+          "id": "ration",
+          "label": "Everyone eats less",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": 5,
+              "unity": -10
+            }
+          }
+        }
+      ],
+      "plain": "Your cats are busy guarding, so nobody is hunting. Food is running low."
+    },
+    {
+      "id": "p-kits",
+      "speaker": "kit",
+      "weight": 2,
+      "text": "The kits are scared of the boulders. One asks you: are we going to be crushed?",
+      "choices": [
+        {
+          "id": "truth",
+          "label": "Tell them the truth",
+          "effects": {
+            "meters": {
+              "unity": -5,
+              "honor": 10
+            }
+          }
+        },
+        {
+          "id": "comfort",
+          "label": "Tell them all is well",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "honor": -10
+            }
+          },
+          "plain": "Tell them not to worry, even if you are not sure."
+        }
+      ],
+      "plain": "The kits are scared of the rocks and ask if they will be crushed."
+    },
+    {
+      "id": "p-hotheads",
+      "speaker": "warrior",
+      "weight": 3,
+      "conditions": [
+        {
+          "notFlag": "raided"
+        }
+      ],
+      "text": "Some young warriors want to climb Little Ridge and roll the boulders down the far side. They say you are too slow.",
+      "choices": [
+        {
+          "id": "let-them",
+          "label": "Let them go",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "unity": 10
+            },
+            "relations": {
+              "rival": -25
+            },
+            "setFlags": [
+              "raided"
+            ]
+          }
+        },
+        {
+          "id": "forbid",
+          "label": "Forbid it",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": -10,
+              "honor": 5
+            }
+          }
+        }
+      ],
+      "plain": "Some young fighters want to climb the hill and push the rocks off themselves. They think you are too slow."
+    },
+    {
+      "id": "p-riverbank",
+      "speaker": "envoy",
+      "weight": 2,
+      "text": "Riverbank clan offers to send warriors to help guard our camp. They want a share of our fish in return.",
+      "choices": [
+        {
+          "id": "pay",
+          "label": "Pay them in fish",
+          "effects": {
+            "meters": {
+              "food": -15,
+              "strength": 10
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "label": "Thank them and say no",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "honor": 5
+            }
+          }
+        }
+      ],
+      "plain": "Another clan offers to help guard your camp, but they want some of your fish."
+    },
+    {
+      "id": "p-storm",
+      "speaker": "scout",
+      "weight": 1,
+      "text": "A storm is rolling down the valley. The patrols will be soaked and cold all night.",
+      "choices": [
+        {
+          "id": "shelter",
+          "label": "Bring the patrols in",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "unity": 5
+            }
+          }
+        },
+        {
+          "id": "stay-out",
+          "label": "Keep them out",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": -10,
+              "food": -5
+            }
+          }
+        }
+      ],
+      "plain": "A big storm is coming. Your guards will be wet and cold all night."
+    },
+    {
+      "id": "p-sank-fallout",
+      "speaker": "elder",
+      "weight": 5,
+      "conditions": [
+        {
+          "flag": "sank_raft"
+        }
+      ],
+      "text": "Other clans heard we sank a raft full of fish. They are whispering that Hilltop strikes first and asks later.",
+      "choices": [
+        {
+          "id": "apologize",
+          "label": "Send fish to Far-Marsh to say sorry",
+          "effects": {
+            "meters": {
+              "food": -15,
+              "honor": 10
+            },
+            "relations": {
+              "rival": 15
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Let them whisper",
+          "effects": {
+            "meters": {
+              "honor": -10,
+              "unity": 5
+            }
+          }
+        }
+      ],
+      "plain": "Other clans heard you sank a raft that only had fish. Now they think you attack first and ask later."
+    },
+    {
+      "id": "p-cliff-home",
+      "speaker": "scout",
+      "weight": 4,
+      "conditions": [
+        {
+          "flag": "saved_cliff"
+        }
+      ],
+      "once": true,
+      "text": "Cliff-Eye is back, shaking. The high ridges were watched by Far-Marsh eyes.",
+      "choices": [
+        {
+          "id": "rest",
+          "label": "Let Cliff-Eye rest",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "strength": -5
+            }
+          }
+        },
+        {
+          "id": "send-again",
+          "label": "Send Cliff-Eye back up",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -10
+            }
+          }
+        }
+      ],
+      "plain": "Cliff-Eye is back and scared. Far-Marsh cats were watching the hills."
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "Empty Stores",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The prey ran out. Kits cried at empty stores, and hunters left for other camps."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Camp Divided",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "Quarrels tore Hilltop apart. Patrols argued at the border and the camp emptied under the moon."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "Borders Broken",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "The borders failed. Far-Marsh walked the river path unchallenged, and Hilltop could not hold the ridge."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "Broken Word",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "No clan trusted Hilltop's word. Allies turned away, and the camp stood alone until it could not."
+    },
+    {
+      "id": "landslide",
+      "title": "The Ridge Falls",
+      "bonus": -100,
+      "conditions": [
+        {
+          "relation": "rival",
+          "op": "<=",
+          "value": -50
+        }
+      ],
+      "text": "Far-Marsh pushed. The boulders thundered down the ridge. Hilltop survived, but the old camp is gone, and so are many friends. The clan remembers them at every full moon."
+    },
+    {
+      "id": "quiet-peace",
+      "title": "The Boulders Come Down",
+      "bonus": 30,
+      "conditions": [
+        {
+          "flag": "secret_deal"
+        },
+        {
+          "relation": "rival",
+          "op": ">=",
+          "value": 10
+        }
+      ],
+      "text": "One morning the ridge was bare. Far-Marsh had rolled the boulders away. Months later, Pine Ridge was quietly cleared too. Only a few cats ever knew why."
+    },
+    {
+      "id": "open-peace",
+      "title": "Peace Under the Moon",
+      "bonus": 25,
+      "conditions": [
+        {
+          "flag": "public_deal"
+        },
+        {
+          "relation": "rival",
+          "op": ">=",
+          "value": 10
+        }
+      ],
+      "text": "Both clans cleared their boulders where everyone could see. Some Hilltop warriors still mutter that you gave in. But the camp is safe."
+    },
+    {
+      "id": "cold-standoff",
+      "title": "The Long Stare",
+      "bonus": 0,
+      "text": "The boulders stay on the ridge. Nobody pushes. Nobody takes them down. Hilltop and Far-Marsh watch each other across the river, season after season."
+    }
+  ],
+  "reveal": {
+    "realEvent": "Cuban Missile Crisis",
+    "when": "October 1962",
+    "where": "Cuba, the United States, and the Soviet Union",
+    "factionMap": {
+      "player": "United States (President John F. Kennedy)",
+      "rival": "Soviet Union (Premier Nikita Khrushchev)",
+      "island": "Cuba (Fidel Castro)"
+    },
+    "whatHappened": "In October 1962, U.S. planes found Soviet missiles in Cuba. Advisers wanted a strike or invasion. President Kennedy chose a naval quarantine instead. For thirteen days the world waited. Soviet leader Khrushchev sent two letters: a soft one and a hard one. Kennedy answered the soft letter in public. In secret, his brother told the Soviets that U.S. missiles in Turkey would also leave. The Soviets took their missiles out. The U.S. later took its missiles out of Turkey.",
+    "whatTheyCouldntKnow": "Kennedy did not know Soviet forces in Cuba already had short-range nuclear weapons ready. A strike or invasion might have started a nuclear war. Historians learned this only decades later.",
+    "beatNotes": {
+      "b1-scout": "Kennedy rejected an immediate air strike and invasion and chose a naval quarantine around Cuba.",
+      "b2-envoy-offer": "The deal to remove US missiles from Turkey was kept secret for many years.",
+      "b3-raft": "The US Navy let some Soviet-bloc ships through after questioning them, and boarded one cargo ship, the Marucla, before letting it continue.",
+      "b4-two-messages": "Kennedy replied to Khrushchev's first, softer letter and treated the second, harder one as if it had not arrived.",
+      "b5-last-night": "The US publicly promised not to invade Cuba, and the Soviets agreed to remove their missiles."
+    },
+    "sources": [
+      {
+        "title": "Cuban Missile Crisis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+      },
+      {
+        "title": "The Cuban Missile Crisis, October 1962 — U.S. Office of the Historian",
+        "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"
+      }
+    ],
+    "companionMap": {
+      "reed-paw": "Robert F. Kennedy",
+      "cliff-eye": "Major Rudolf Anderson"
+    }
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "operator-trial",
+    "date": "2026-11-28",
+    "notes": "Companions added (Reed-Paw / RFK; Cliff-Eye / Anderson). Balance tuned in M2."
+  },
+  "companions": [
+    {
+      "id": "reed-paw",
+      "name": "Reed-Paw",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Reed-Paw kept calm counsel when the clan wanted to fight.",
+      "onDeath": {
+        "meters": {
+          "unity": -20,
+          "honor": -5
+        }
+      },
+      "blurb": "Your deputy. Loyal, careful, and slow to anger.",
+      "background": "Your deputy. Loyal, blunt and quick to speak up in front of everyone; thinks hard about what is best for the clan."
+    },
+    {
+      "id": "cliff-eye",
+      "name": "Cliff-Eye",
+      "role": "friend",
+      "historicalFate": "died",
+      "memorial": "Cliff-Eye watched the high ridges and brought hard news home.",
+      "onDeath": {
+        "meters": {
+          "unity": -15,
+          "strength": -10
+        }
+      },
+      "blurb": "Your best scout and old friend. He watches the high ridges alone.",
+      "background": "Your oldest friend, and the one cat who tells you what you do not want to hear. Careful and well read in the ways of the clans."
+    }
+  ],
+  "computed": {
+    "historyScore": 137,
+    "stats": {
+      "randomSurvivalRate": 0.595,
+      "historySurvivalRate": 1,
+      "historyScore": 137,
+      "bestScore": 217.895,
+      "bestBeatsHistoryBy": 0.5904744525547446,
+      "bestDiffersFromHistory": true,
+      "medianLength": 10,
+      "endingReachCounts": {
+        "collapse-food": 6,
+        "collapse-unity": 35,
+        "collapse-strength": 43,
+        "collapse-honor": 0,
+        "landslide": 33,
+        "quiet-peace": 217,
+        "open-peace": 12,
+        "cold-standoff": 69
+      },
+      "companionDeathReachable": {
+        "reed-paw": true,
+        "cliff-eye": true
+      },
+      "historicalCompanionDeathRates": {
+        "reed-paw": 0,
+        "cliff-eye": 1
+      },
+      "companionSurvivalReachable": {
+        "reed-paw": true,
+        "cliff-eye": true
+      },
+      "companionTurnReachable": {
+        "reed-paw": false,
+        "cliff-eye": false
+      }
+    },
+    "validatorVersion": "0.1.0"
+  },
+  "intro": {
+    "trueStoryFrom": "60 years ago",
+    "premise": "You lead Hilltop. Your camp lies in the valley right below Little Ridge. Far-Marsh is stacking giant boulders on the ridge's edge, directly above your sleeping clan. Your own boulders sit on Pine Ridge, above their camp. One push from either side could end both clans.",
+    "goal": "Make sure no boulder ever falls.",
+    "yourClan": {
+      "blurb": "Hilltop: your clan. Brave, hungry, and watching the ridge.",
+      "background": "Hilltop sleeps in the valley below Little Ridge. Brave and hungry, and every cat can see the boulders overhead."
+    },
+    "rivals": [
+      {
+        "factionId": "rival",
+        "blurb": "Far-Marsh: a strong clan across the river. They say the boulders are only for defence."
+      },
+      {
+        "factionId": "island",
+        "blurb": "Little Ridge: a small clan that let Far-Marsh use its ridge. It fears both sides."
+      }
+    ],
+    "you": "You lead Hilltop. Your clan sleeps below the ridge, and every cat is looking to you.",
+    "tagline": "Giant boulders hang above two sleeping camps. Keep every one from falling."
+  }
+}

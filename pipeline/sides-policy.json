@@ -1,0 +1,34 @@
+{
+  "_doc": "Operator-maintained. Governs which real actor the player may lead. Rivals and third factions are not restricted. Period bounds are inclusive.",
+  "banned": [
+    {
+      "actor": "Nazi Germany",
+      "period": [
+        "1933",
+        "1945"
+      ],
+      "reason": "Regime defined by genocide and wars of conquest."
+    }
+  ],
+  "discouraged": [
+    {
+      "actor": "Empire of Japan",
+      "period": [
+        "1931",
+        "1945"
+      ],
+      "reason": "Wars of aggression and mass atrocities. Needs operator override with reason."
+    },
+    {
+      "actor": "Soviet Union",
+      "period": [
+        "1917",
+        "1991"
+      ],
+      "reason": "Mass repression. Needs operator override with reason; some leaders' crisis decisions may still make good episodes."
+    }
+  ],
+  "operators": [
+    "stan"
+  ]
+}

@@ -1,0 +1,70 @@
+# Character, clan, and place names from well-known children's animal fiction.
+# One term per line. Matched case-insensitively in episode text and art prompts.
+ThunderClan
+ShadowClan
+WindClan
+RiverClan
+StarClan
+Firestar
+Bluestar
+Tigerstar
+Graystripe
+Sandstorm
+Ravenpaw
+Yellowfang
+Spottedleaf
+Brambleclaw
+Squirrelflight
+Leafpool
+Hollyleaf
+Lionblaze
+Jayfeather
+Crowfeather
+Scourge
+Brokenstar
+Tallstar
+Crookedstar
+Mistystar
+Bramblestar
+Squirrelstar
+Warrior Cats
+Warriors series
+Erin Hunter
+Redwall
+Abbey
+Mossflower
+Salamandastron
+Matthias
+Cluny
+Martin the Warrior
+Martin the Warrior
+Jacques
+Watership Down
+Efrafa
+Woundwort
+Fiver
+Hazel
+Bigwig
+Cowslip
+Mrs Frisby
+NIMH
+Mrs. Frisby
+Jonathan Livingston
+Guardians of Ga'Hoole
+Soren
+Kludd
+Metal Beak
+Silverwing
+Shade
+Gotham
+Gothamites
+Tailchaser
+Meetingsong
+Felidæ
+Felidae
+Varjak Paw
+Jalal
+The Cats of Tanglewood Forest
+Tanglewood
+Catwings
+Mrs. Frisby and the Rats of NIMH

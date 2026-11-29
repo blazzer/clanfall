@@ -1,0 +1,604 @@
+:root {
+  --night: #141c33;
+  --sea: #1f3b5c;
+  --moon: #e8e3c8;
+  --fire: #f2a541;
+  --ember: #c4502b;
+  --moss: #4e7a3a;
+  --hilltop: #3e8fb0;
+  --far-marsh: #7a5ba6;
+  --stone: #6b6e78;
+  --card: #1a2238;
+  --text: #e8e3c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--night);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-size: 18px;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1,
+h2 {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.04em;
+  color: var(--moon);
+}
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.meter {
+  background: #0b1022;
+  border: 2px solid var(--stone);
+  padding: 0.4rem 0.5rem;
+}
+
+.meter .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.meter .bar {
+  height: 10px;
+  background: #24345e;
+  margin-top: 0.35rem;
+  position: relative;
+}
+
+.meter .fill {
+  height: 100%;
+  background: var(--hilltop);
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.meter .pip {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 18px;
+  background: var(--fire);
+  opacity: 0;
+}
+
+.meter .pip.on {
+  opacity: 1;
+}
+
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  min-height: 420px;
+}
+
+.den {
+  border: 3px solid var(--stone);
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0.5rem;
+}
+
+.den #den-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.den .speaker-canvas {
+  position: relative;
+  z-index: 1;
+  image-rendering: pixelated;
+}
+
+.turn-meta {
+  margin: 0.25rem 0 0.75rem;
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+.card-panel {
+  background: var(--card);
+  border: 3px solid var(--fire);
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.card-panel .speaker {
+  color: var(--fire);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.card-panel .text {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.choices button {
+  font: inherit;
+  font-size: 18px;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  background: #0b1022;
+  color: var(--moon);
+  border: 2px solid var(--hilltop);
+  cursor: pointer;
+}
+
+.choices button:hover,
+.choices button:focus {
+  border-color: var(--fire);
+  outline: none;
+}
+
+.banner {
+  background: var(--ember);
+  color: var(--moon);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 16px;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  background: #0b1022;
+  border: 3px solid var(--stone);
+  padding: 1rem;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  min-height: 140px;
+}
+
+.tile:hover {
+  border-color: var(--hilltop);
+}
+
+.species-row,
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.actions button,
+.species-row button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  background: var(--hilltop);
+  color: #0b1022;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.actions button.secondary {
+  background: transparent;
+  color: var(--moon);
+  border: 2px solid var(--stone);
+}
+
+.narrow {
+  display: none;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+@media (max-width: 1023px), (max-height: 639px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .narrow {
+    display: grid;
+  }
+}
+
+.after-line {
+  opacity: 0.85;
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+.reveal blockquote {
+  border-left: 4px solid var(--far-marsh);
+  margin: 1rem 0;
+  padding-left: 1rem;
+}
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.actions button.small,
+.player-bar button.small,
+.delete-row button.small {
+  font: inherit;
+  font-size: 13px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.name-slots {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.name-slot {
+  width: 52px;
+  height: 64px;
+  background: #0b1022;
+  border: 3px solid var(--stone);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.name-slot.active {
+  border-color: var(--fire);
+}
+
+.name-slot canvas {
+  image-rendering: pixelated;
+}
+
+.hold-bar {
+  height: 12px;
+  background: #24345e;
+  border: 2px solid var(--stone);
+  margin: 1rem 0;
+}
+
+.hold-fill {
+  height: 100%;
+  background: var(--ember);
+  width: 0;
+}
+
+.hint {
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.delete-row {
+  margin-top: 0.5rem;
+}
+
+.play-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.continue {
+  margin-top: 0.5rem;
+  color: var(--fire);
+  font-size: 13px;
+}
+
+.roster-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: flex-end;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid #24345e;
+}
+
+.roster-companions,
+.roster-clans,
+.cast-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.roster-slot {
+  text-align: center;
+  min-width: 72px;
+  opacity: 0.95;
+}
+
+.roster-slot.speaking .roster-portrait {
+  outline: 2px solid var(--fire);
+}
+
+.roster-portrait {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.25rem;
+  background: linear-gradient(135deg, #3e8fb0, #1f3b5c);
+  border: 2px solid var(--stone);
+  image-rendering: pixelated;
+}
+
+.roster-portrait.large {
+  width: 96px;
+  height: 96px;
+}
+
+.roster-slot[data-status="fallen"] .roster-portrait,
+.roster-portrait[data-status="fallen"] {
+  filter: grayscale(0.85) brightness(0.7);
+}
+
+.roster-slot[data-status="turned"] .roster-portrait,
+.roster-portrait[data-status="turned"] {
+  border-color: var(--ember);
+  box-shadow: inset 0 0 0 2px var(--far-marsh);
+}
+
+.roster-name {
+  font-size: 12px;
+}
+
+.roster-mood {
+  font-size: 11px;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.roster-clan {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+}
+
+.clan-emblem {
+  width: 12px;
+  height: 12px;
+  background: var(--far-marsh);
+  display: inline-block;
+}
+
+.roster-clan[data-faction="rival"] .clan-emblem,
+.roster-clan[data-faction="senate"] .clan-emblem {
+  background: var(--far-marsh);
+}
+
+.roster-clan[data-faction="island"] .clan-emblem,
+.roster-clan[data-faction="crowd"] .clan-emblem {
+  background: var(--fire);
+}
+
+.cast-card,
+.rival-card {
+  background: #0b1022;
+  border: 2px solid var(--stone);
+  padding: 0.75rem;
+  max-width: 220px;
+}
+
+.cast-card p,
+.rival-card p {
+  margin: 0.35rem 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.true-from {
+  color: var(--fire);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.speaker .role {
+  opacity: 0.65;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hints {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+}
+
+.fall-screen {
+  align-items: center;
+  text-align: center;
+}
+
+.play-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lesson {
+  background: #24345e;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 14px;
+  border-left: 3px solid var(--hilltop);
+}
+
+.why {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 0.25rem;
+}
+
+.obvious {
+  color: var(--fire);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- art + profile popups ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.keyart { position: relative; max-width: 960px; margin: 0 auto 1rem; border: 3px solid var(--stone); }
+.keyart img { display: block; width: 100%; image-rendering: pixelated; }
+.keyart canvas { position: absolute; left: 4%; top: 6%; max-width: 60%; }
+.ending-art { display: block; width: 100%; max-width: 640px; margin: 0 auto 1rem; border: 3px solid var(--stone); image-rendering: pixelated; }
+img#den-bg { object-fit: cover; image-rendering: pixelated; }
+.speaker-img { height: 144px; width: 144px; object-fit: contain; image-rendering: pixelated; margin-bottom: 0.25rem; cursor: pointer; }
+.roster-portrait { width: 48px; height: 48px; background-size: cover; }
+.roster-portrait.mini { width: 24px; height: 24px; display: inline-block; margin: 0 0.35rem 0 0; vertical-align: middle; }
+.rival-card .roster-portrait { margin: 0 0 0.25rem; }
+.roster-slot, .cast-card, .rival-card, [data-profile] { cursor: pointer; }
+.roster-slot.you .roster-portrait { border-color: var(--fire); }
+.roster-portrait.has-art { background-color: #0b1022; }
+#profile-pop { position: fixed; z-index: 50; width: 280px; background: #0b1022; border: 3px solid var(--fire); padding: 0.75rem; font-size: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.4); }
+#profile-pop[hidden] { display: none; }
+#profile-pop.pinned { width: 360px; font-size: 16px; }
+#profile-pop p { margin: 0.4rem 0 0; }
+#profile-pop .pop-head { display: flex; gap: 0.6rem; align-items: center; }
+#profile-pop .pop-img { width: 64px; height: 64px; image-rendering: pixelated; border: 2px solid var(--stone); background: #141c33; flex: none; }
+#profile-pop.pinned .pop-img { width: 96px; height: 96px; }
+#profile-pop.status-fallen .pop-img { filter: grayscale(.85) brightness(.7); }
+#profile-pop.status-turned .pop-img { border-color: var(--ember); }
+#profile-pop .pop-sub { opacity: .75; text-transform: capitalize; }
+#profile-pop .pop-hint { opacity: .55; font-size: 12px; }
+#profile-pop .pop-close { position: absolute; right: 6px; top: 2px; background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; }
+.keyart { width: 100%; }
+.den { min-height: 320px; }
+
+/* ---- episode list ---- */
+.page-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-size: cover; background-position: center; image-rendering: pixelated; opacity: .28; filter: saturate(.8); }
+.page-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--night) 95%); }
+.ep-list { display: flex; flex-direction: column; gap: 1rem; }
+.ep-row { display: flex; gap: 0.75rem; align-items: stretch; }
+.ep-tile { flex: 1; min-height: 120px; background-size: cover; background-position: center; image-rendering: auto; text-shadow: 0 1px 3px #000; position: relative; }
+.ep-tile strong { font-size: 22px; display: block; }
+.ep-tile .tagline { margin-top: .25rem; font-size: 15px; opacity: .95; }
+.ep-tile .ep-meta { margin-top: .5rem; font-size: 13px; opacity: .8; }
+.ep-row.tutorial .ep-tile { border-color: var(--fire); }
+.tut-badge { display: inline-block; background: var(--fire); color: #141c33; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; margin-bottom: .4rem; text-shadow: none; }
+.rules-btn { align-self: center; white-space: nowrap; }
+.modal-back { position: fixed; inset: 0; background: rgba(5,8,18,.8); z-index: 60; display: grid; place-items: center; }
+.modal { background: #0b1022; border: 3px solid var(--fire); padding: 1.25rem 1.5rem; max-width: 620px; max-height: 88vh; overflow: auto; }
+.modal h2 { margin-top: 0; }
+.rules { padding-left: 1.2rem; line-height: 1.45; }
+.rules li { margin-bottom: .55rem; }
+
+#app { position: relative; z-index: 1; }
+
+.soon-h { margin: 1.5rem 0 .5rem; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .75rem; }
+.ep-tile.soon { min-height: 96px; cursor: default; opacity: .6; border-style: dashed; background: #0b1022; }
+.ep-tile.soon:hover { border-color: var(--stone); }
+.ep-tile.soon strong { font-size: 18px; }
+.soon-badge { display: inline-block; border: 1px solid var(--stone); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; margin-bottom: .3rem; }
+
+.filters { margin: .75rem 0; display: grid; gap: .4rem; }
+.filters .f-h { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-right: .5rem; }
+.chip { font: inherit; font-size: 13px; padding: .2rem .6rem; margin: 0 .3rem .3rem 0; border-radius: 999px; border: 1px solid #5b6488; background: rgba(11,16,34,.6); color: inherit; cursor: pointer; }
+.chip.on { background: #e8e3c8; color: #0b1022; border-color: #e8e3c8; }
+.facet-tags { margin-top: .4rem; display: flex; gap: .4rem; flex-wrap: wrap; font-size: 11px; opacity: .8; }
+.facet-tags span { border: 1px solid #5b6488; border-radius: 999px; padding: 0 .5rem; }
+.soon-grid { max-height: 60vh; overflow-y: auto; padding-right: .25rem; }
+
+/* trends, relation bar */
+.trend { margin-left: .25rem; font-size: 10px; }
+.trend.up { color: #7fd38a; }
+.trend.down { color: #ef7b6b; }
+.rel-bar { display: inline-block; position: relative; width: 56px; height: 6px; margin-left: .4rem; border-radius: 3px; vertical-align: middle;
+  background: linear-gradient(90deg, #b44a3a, #6b6f86 50%, #5aa86a); }
+.rel-bar span { position: absolute; top: -2px; width: 3px; height: 10px; margin-left: -1px; background: #e8e3c8; }
+.roster-clan[data-mood="hostile"] .roster-mood, .roster-clan[data-mood="cold"] .roster-mood { color: #ef9b8b; }
+.roster-clan[data-mood="friendly"] .roster-mood, .roster-clan[data-mood="warm"] .roster-mood { color: #9fe0a8; }
+/* ending roll call */
+.fates h3 { margin: 1rem 0 .4rem; }
+.fate-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.fate-card { width: 150px; padding: .5rem; border: 1px solid #3c4466; border-radius: 6px; background: rgba(11,16,34,.6); text-align: center; }
+.fate-card .roster-portrait { margin: 0 auto .3rem; }
+.fate-card[data-status="fallen"] { border-color: #8a3a32; }
+.fate-card[data-status="turned"] { border-color: #a8862a; }
+.fate-status { font-size: 13px; margin-top: .2rem; }
+.fate-card[data-status="fallen"] .fate-status { color: #ef9b8b; }
+.fate-card[data-status="turned"] .fate-status { color: #e6c46a; }
+.fate-card[data-status="alive"] .fate-status { color: #9fe0a8; }
+.fate-line { font-size: 12px; opacity: .8; margin: .3rem 0 0; }
+/* explain + story */
+.explain-btn { margin: .2rem 0 .6rem; }
+.modal { max-height: 85vh; overflow-y: auto; max-width: 720px; }
+.ex-choice { margin: .5rem 0; padding: .4rem .6rem; border-left: 3px solid #5b6488; }
+.ex-plain { font-style: italic; margin: .2rem 0; }
+.ex-choice ul { margin: .2rem 0 0 1rem; padding: 0; font-size: 14px; }
+.ex-note { font-size: 13px; opacity: .75; }
+ol.story { list-style: none; padding: 0; margin: 0; }
+ol.story li { display: grid; grid-template-columns: 64px 20px 1fr; gap: .4rem; padding: .3rem 0; border-bottom: 1px solid #2a3150; font-size: 14px; }
+.st-turn { opacity: .6; font-size: 12px; }
+.st-death .st-icon { color: #ef7b6b; } .st-turned .st-icon { color: #e6c46a; } .st-delayed .st-icon { color: #8fc3ff; }
+.mm { font-size: 11px; white-space: nowrap; margin-left: .2rem; }
+.mm.up { color: #7fd38a; } .mm.down { color: #ef7b6b; }
+ul.glossary li { margin: .2rem 0; }
+#music-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 50; }
+.modal .actions { position: sticky; bottom: -1px; background: inherit; padding: .6rem 0 .2rem; }
+
+/* Rival clans: same-size portrait spanning two lines; name on top, attitude and bar below. */
+.roster-clans { margin-left: auto; gap: 1.25rem; align-items: center; }
+.roster-clan { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .6rem; row-gap: .25rem; align-items: center; min-width: 210px; }
+.roster-clan .clan-face { grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; }
+.roster-clan .clan-name { font-size: 13px; white-space: nowrap; display: flex; align-items: center; gap: .35rem; }
+.roster-clan .clan-attitude { display: flex; align-items: center; gap: .5rem; }
+.roster-clan .clan-attitude .roster-mood { min-width: 72px; font-size: 12px; opacity: 1; }
+.roster-clan .rel-bar { width: 110px; height: 8px; margin: 0; }
+.roster-clan .rel-bar span { height: 12px; top: -2px; }

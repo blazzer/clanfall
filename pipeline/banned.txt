@@ -1,0 +1,33 @@
+# One term per line, case-insensitive whole-word match against in-world text (cards, choices, endings, faction names).
+# Real names are allowed only inside "reveal". Extend per episode: the validator also bans every value in reveal.factionMap.
+nuclear
+missile
+missiles
+bomb
+bombs
+atomic
+gas
+genocide
+slave
+slavery
+torture
+blood
+gore
+corpse
+america
+american
+russia
+russian
+soviet
+cuba
+cuban
+germany
+german
+france
+french
+britain
+british
+england
+english
+spain
+spanish

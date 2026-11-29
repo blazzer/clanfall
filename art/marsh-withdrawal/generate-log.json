@@ -1,0 +1,95 @@
+{
+  "time": "2026-11-28T19:12:35",
+  "runs": [
+    {
+      "asset": "key-art",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "c264539787690039",
+      "ms": 16915,
+      "error": null
+    },
+    {
+      "asset": "den",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "997c1944ea00f43b",
+      "ms": 27822,
+      "error": null
+    },
+    {
+      "asset": "ending-landslide",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "b5e57ceaf985b738",
+      "ms": 17655,
+      "error": null
+    },
+    {
+      "asset": "ending-quiet-pullback",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "6dceb7ae552fdb85",
+      "ms": 17857,
+      "error": null
+    },
+    {
+      "asset": "ending-open-deal",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "57214ae8cf4f2af4",
+      "ms": 19265,
+      "error": null
+    },
+    {
+      "asset": "ending-cold-hold",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "211160371d3e7ceb",
+      "ms": 17912,
+      "error": null
+    },
+    {
+      "asset": "portrait-mire-tongue",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "cb907b24d4fff21e",
+      "ms": 26922,
+      "error": null
+    },
+    {
+      "asset": "portrait-deep-fin",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "7438a08b6589c382",
+      "ms": 28021,
+      "error": null
+    },
+    {
+      "asset": "leader-rival",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8c87545666070ccf",
+      "ms": 16795,
+      "error": null
+    },
+    {
+      "asset": "leader-island",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "87da260fbcbea8a0",
+      "ms": 24921,
+      "error": null
+    }
+  ]
+}

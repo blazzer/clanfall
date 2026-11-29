@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "id": "marsh-withdrawal",
+  "title": "The Marsh Withdrawal",
+  "turns": 10,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Far-Marsh"
+    },
+    {
+      "id": "rival",
+      "name": "Hilltop",
+      "startRelation": -25,
+      "leader": {
+        "name": "Oak-Star",
+        "look": "hill-tabby",
+        "blurb": "Leads Hilltop and its river patrols.",
+        "background": "Leader of Hilltop. Careful and firm; wants the boulders gone, and has no wish for a fight."
+      }
+    },
+    {
+      "id": "island",
+      "name": "Little Ridge",
+      "startRelation": 30,
+      "leader": {
+        "name": "Pebble-Whisker",
+        "look": "small-brown",
+        "blurb": "Speaks for Little Ridge and fears both sides.",
+        "background": "Speaker for Little Ridge. Small, anxious and stuck between two bigger clans."
+      }
+    }
+  ],
+  "startMeters": {
+    "food": 50,
+    "unity": 48,
+    "strength": 55,
+    "honor": 45
+  },
+  "companions": [
+    {
+      "id": "mire-tongue",
+      "name": "Mire-Tongue",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Mire-Tongue carried hard words across the river and home again.",
+      "onDeath": {
+        "meters": {
+          "unity": -15,
+          "honor": -10
+        }
+      },
+      "blurb": "Your deputy. Sharp-tongued, loyal, and good at hard talks.",
+      "background": "Your deputy, a proud marsh hunter who hates to back down. Talks of honour first and prey second."
+    },
+    {
+      "id": "deep-fin",
+      "name": "Deep-Fin",
+      "role": "friend",
+      "historicalFate": "survived",
+      "memorial": "Deep-Fin watched the dark river routes when no one else would.",
+      "onDeath": {
+        "meters": {
+          "strength": -20,
+          "unity": -10
+        }
+      },
+      "blurb": "Your old friend. He knows the river routes better than anyone.",
+      "background": "Your friend and the best swimmer in Far-Marsh. Quiet and practical, always counting the prey pile."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-place",
+      "turn": 1,
+      "speaker": "deputy",
+      "speakerCompanion": "mire-tongue",
+      "text": "Little Ridge asks for big boulders on its crest to scare Hilltop's camp below. Hauling them will cost prey and risk discovery.",
+      "choices": [
+        {
+          "id": "place-secret",
+          "label": "Haul the boulders in secret",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "food": -15,
+              "honor": -5
+            },
+            "relations": {
+              "island": 15,
+              "rival": -15
+            },
+            "setFlags": [
+              "boulders_up"
+            ],
+            "delayed": {
+              "inTurns": 2,
+              "text": "Hilltop scouts may have seen the ridge work.",
+              "effects": {
+                "meters": {
+                  "unity": -5
+                }
+              }
+            }
+          },
+          "after": "By night the ridge grows heavy with stone.",
+          "plain": "Carry the rocks up secretly."
+        },
+        {
+          "id": "refuse-place",
+          "label": "Refuse the boulder plan",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -10,
+              "strength": -10
+            },
+            "relations": {
+              "island": -20,
+              "rival": 10
+            },
+            "setFlags": [
+              "refused_boulders"
+            ]
+          },
+          "after": "Little Ridge feels alone. Hilltop stays calmer.",
+          "plain": "Say no to the rock plan."
+        },
+        {
+          "id": "open-place",
+          "label": "Place them in the open",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "honor": 5,
+              "food": -20,
+              "unity": -5
+            },
+            "relations": {
+              "rival": -30,
+              "island": 10
+            },
+            "setFlags": [
+              "open_boulders"
+            ],
+            "kill": [
+              "deep-fin"
+            ]
+          },
+          "after": "Deep-Fin is lost covering the open haul.",
+          "plain": "Put the rocks up where everyone can see."
+        }
+      ],
+      "plain": "Little Ridge, your small friend clan, wants giant rocks on its hill to scare Hilltop's camp below. Carrying them costs food, and Hilltop might see."
+    },
+    {
+      "id": "b2-ring",
+      "turn": 3,
+      "speaker": "scout",
+      "text": "Hilltop fills the river with patrol rafts. Our supply rafts must turn, push through, or wait.",
+      "choices": [
+        {
+          "id": "turn-back",
+          "label": "Turn the rafts away",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": -10,
+              "unity": -10,
+              "honor": 5
+            },
+            "relations": {
+              "rival": 10
+            },
+            "setFlags": [
+              "turned_rafts"
+            ]
+          },
+          "after": "Rafts peel away. Warriors grumble."
+        },
+        {
+          "id": "force-ring",
+          "label": "Force through the ring",
+          "effects": {
+            "meters": {
+              "strength": -20,
+              "unity": -15,
+              "food": -5
+            },
+            "relations": {
+              "rival": -35
+            },
+            "setFlags": [
+              "forced_ring"
+            ],
+            "kill": [
+              "mire-tongue"
+            ]
+          },
+          "after": "Mire-Tongue is lost in the clash. The river turns ugly.",
+          "plain": "Push your rafts through Hilltop's guards."
+        },
+        {
+          "id": "wait-fog",
+          "label": "Wait for fog",
+          "effects": {
+            "meters": {
+              "food": -15,
+              "strength": -5,
+              "unity": 5
+            },
+            "setFlags": [
+              "waited_fog"
+            ]
+          },
+          "after": "You wait. The pile of fish thins.",
+          "plain": "Wait until fog hides your rafts."
+        }
+      ],
+      "plain": "Hilltop put guard rafts all over the river. Your rafts carrying supplies must turn back, push through, or wait."
+    },
+    {
+      "id": "b3-letters",
+      "turn": 5,
+      "speaker": "elder",
+      "text": "Two messages to Hilltop: a soft offer and a hard demand. Send both, only soft, or only hard?",
+      "choices": [
+        {
+          "id": "both-letters",
+          "label": "Send both messages",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": -5,
+              "unity": 5
+            },
+            "relations": {
+              "rival": -5
+            },
+            "setFlags": [
+              "two_messages"
+            ]
+          },
+          "after": "Both notes go. Hilltop may pick which to hear."
+        },
+        {
+          "id": "soft-only",
+          "label": "Send only the soft offer",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -5,
+              "strength": -5
+            },
+            "relations": {
+              "rival": 15
+            },
+            "setFlags": [
+              "soft_only"
+            ]
+          },
+          "after": "One clear olive branch crosses the river."
+        },
+        {
+          "id": "hard-only",
+          "label": "Send only the hard demand",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "honor": -10,
+              "unity": -5
+            },
+            "relations": {
+              "rival": -20
+            },
+            "setFlags": [
+              "hard_only"
+            ]
+          },
+          "after": "The hard note lands like a thrown stone."
+        }
+      ],
+      "plain": "You can send Hilltop a kind offer. You can send an angry demand. Or you can send both."
+    },
+    {
+      "id": "b4-sky",
+      "turn": 7,
+      "speaker": "warrior",
+      "text": "A Hilltop flyer crosses our sky over Little Ridge. Warriors want to strike it down.",
+      "choices": [
+        {
+          "id": "strike-flyer",
+          "label": "Strike the flyer down",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": 5,
+              "honor": -10
+            },
+            "relations": {
+              "rival": -25
+            },
+            "setFlags": [
+              "struck_flyer"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "Hilltop howls over the fallen flyer.",
+              "effects": {
+                "meters": {
+                  "unity": -10
+                },
+                "relations": {
+                  "rival": -10
+                }
+              }
+            }
+          },
+          "after": "The flyer falls. The camps hold their breath.",
+          "plain": "Knock the spy out of the sky."
+        },
+        {
+          "id": "hold-fire",
+          "label": "Hold your claws",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -10,
+              "strength": -5
+            },
+            "relations": {
+              "rival": 5
+            },
+            "setFlags": [
+              "held_fire"
+            ]
+          },
+          "after": "Warriors hiss. The flyer drifts away.",
+          "plain": "Do not attack it."
+        },
+        {
+          "id": "warn-only",
+          "label": "Warn with a near miss",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "food": -5,
+              "honor": 5
+            },
+            "relations": {
+              "rival": -5
+            },
+            "setFlags": [
+              "near_miss"
+            ]
+          },
+          "after": "A stone flies wide. The flyer banks off.",
+          "plain": "Scare it away without hurting it."
+        }
+      ],
+      "plain": "A Hilltop bird-scout is flying over the little hill to spy. Your fighters want to knock it down."
+    },
+    {
+      "id": "b5-withdraw",
+      "turn": 9,
+      "speaker": "deputy",
+      "speakerCompanion": "mire-tongue",
+      "text": "Hilltop offers: take the boulders down, and they will not raid Little Ridge. A quiet side deal may clear Pine Ridge later.",
+      "choices": [
+        {
+          "id": "withdraw",
+          "label": "Take the boulders down",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": -10,
+              "unity": -15,
+              "food": 10
+            },
+            "relations": {
+              "rival": 25,
+              "island": -10
+            },
+            "setFlags": [
+              "withdrew"
+            ]
+          },
+          "after": "The ridge is cleared. Some Far-Marsh warriors look away."
+        },
+        {
+          "id": "keep-stones",
+          "label": "Keep the boulders up",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": 5,
+              "food": -15,
+              "honor": -5
+            },
+            "relations": {
+              "rival": -30
+            },
+            "setFlags": [
+              "kept_stones"
+            ]
+          },
+          "after": "The stones stay. The air feels thinner."
+        },
+        {
+          "id": "public-trade",
+          "label": "Trade in the open",
+          "effects": {
+            "meters": {
+              "honor": 15,
+              "unity": -5,
+              "strength": -10
+            },
+            "relations": {
+              "rival": 20,
+              "island": 5
+            },
+            "setFlags": [
+              "public_trade"
+            ]
+          },
+          "after": "Both camps see the deal. Pride stings less.",
+          "plain": "Make the deal where every clan can see it."
+        }
+      ],
+      "plain": "Hilltop says: 'Take your rocks down, and we will never attack Little Ridge.' There may also be a secret deal later about Hilltop's own rocks."
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-home-hunger",
+      "speaker": "healer",
+      "weight": 3,
+      "conditions": [
+        {
+          "meter": "food",
+          "op": "<",
+          "value": 50
+        }
+      ],
+      "text": "Home camps say the boulder haul stole too many hunters.",
+      "choices": [
+        {
+          "id": "send-food",
+          "label": "Send fish home",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "food": -10,
+              "unity": 10
+            }
+          }
+        },
+        {
+          "id": "tell-wait",
+          "label": "Tell them to wait",
+          "effects": {
+            "meters": {
+              "unity": -15,
+              "honor": -5
+            }
+          }
+        }
+      ],
+      "plain": "The cats at home are hungry. Too many hunters went to carry rocks."
+    },
+    {
+      "id": "p-island-fear",
+      "speaker": "envoy",
+      "speakerFaction": "island",
+      "weight": 2,
+      "text": "Little Ridge fears Hilltop will still raid even if stones come down.",
+      "choices": [
+        {
+          "id": "reassure",
+          "label": "Promise to stand by them",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "food": -5
+            },
+            "relations": {
+              "island": 10
+            }
+          }
+        },
+        {
+          "id": "honest",
+          "label": "Admit you may leave",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -5
+            },
+            "relations": {
+              "island": -15
+            }
+          },
+          "plain": "Tell them the truth: you might not stay to protect them."
+        }
+      ],
+      "plain": "Little Ridge is scared. They think Hilltop will still attack them, even if the rocks come down."
+    },
+    {
+      "id": "p-hotheads",
+      "speaker": "warrior",
+      "weight": 3,
+      "conditions": [
+        {
+          "flag": "turned_rafts"
+        }
+      ],
+      "text": "Hot-headed warriors call turning the rafts a shame.",
+      "choices": [
+        {
+          "id": "punish",
+          "label": "Silence the loudest",
+          "effects": {
+            "meters": {
+              "unity": -10,
+              "strength": 5,
+              "honor": -5
+            }
+          },
+          "plain": "Make the loudest cats be quiet."
+        },
+        {
+          "id": "explain",
+          "label": "Explain the long game",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": 5,
+              "food": -5
+            }
+          },
+          "plain": "Explain why waiting now helps later."
+        }
+      ],
+      "plain": "Some angry fighters say it was shameful to turn your rafts back."
+    },
+    {
+      "id": "p-mire",
+      "speaker": "elder",
+      "speakerCompanion": "mire-tongue",
+      "weight": 2,
+      "text": "Mire-Tongue asks if pride is worth a river war.",
+      "choices": [
+        {
+          "id": "pride",
+          "label": "Pride first",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -10
+            }
+          },
+          "plain": "Say pride matters most."
+        },
+        {
+          "id": "peace",
+          "label": "Peace first",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "honor": -5,
+              "unity": 10
+            }
+          },
+          "plain": "Say peace matters most."
+        }
+      ],
+      "plain": "Mire-Tongue asks: is pride worth a war on the river?"
+    },
+    {
+      "id": "p-flags",
+      "speaker": "kit",
+      "weight": 1,
+      "conditions": [
+        {
+          "any": [
+            {
+              "flag": "boulders_up"
+            },
+            {
+              "flag": "refused_boulders"
+            },
+            {
+              "flag": "open_boulders"
+            },
+            {
+              "flag": "forced_ring"
+            },
+            {
+              "flag": "waited_fog"
+            },
+            {
+              "flag": "two_messages"
+            },
+            {
+              "flag": "soft_only"
+            },
+            {
+              "flag": "hard_only"
+            },
+            {
+              "flag": "struck_flyer"
+            },
+            {
+              "flag": "held_fire"
+            },
+            {
+              "flag": "near_miss"
+            },
+            {
+              "flag": "withdrew"
+            },
+            {
+              "flag": "kept_stones"
+            },
+            {
+              "flag": "public_trade"
+            }
+          ]
+        }
+      ],
+      "text": "A kit asks if the camps will still be here next moon.",
+      "choices": [
+        {
+          "id": "hope",
+          "label": "Say you hope so",
+          "historical": true,
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": -5
+            }
+          }
+        },
+        {
+          "id": "work",
+          "label": "Say we must work",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "unity": 5
+            }
+          }
+        }
+      ],
+      "plain": "A kit asks if the camps will still be here next month."
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "Empty Stores",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The prey stores failed. Hungry patrols scattered, and Far-Marsh could not feed the kits."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Camp Divided",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "Warriors turned on each other. The camp split, and no leader could call them back to one place."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "Borders Broken",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "The borders broke. Hilltop pressed in, and Far-Marsh's watchers could not hold the ridge."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "Broken Word",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "Far-Marsh's word meant nothing across the river. Friends left, and the camp stood shamed and alone."
+    },
+    {
+      "id": "landslide",
+      "title": "The Ridge Fight",
+      "bonus": -100,
+      "conditions": [
+        {
+          "all": [
+            {
+              "flag": "kept_stones"
+            },
+            {
+              "relation": "rival",
+              "op": "<=",
+              "value": -50
+            }
+          ]
+        }
+      ],
+      "text": "The standoff breaks. Camps empty. Far-Marsh remembers the cost."
+    },
+    {
+      "id": "quiet-pullback",
+      "title": "The Quiet Pullback",
+      "bonus": 25,
+      "conditions": [
+        {
+          "flag": "withdrew"
+        },
+        {
+          "relation": "rival",
+          "op": ">=",
+          "value": 0
+        }
+      ],
+      "text": "The boulders come down. Hilltop's ring loosens. Little Ridge lives. Pride aches, but the camps breathe."
+    },
+    {
+      "id": "open-deal",
+      "title": "Open Deal",
+      "bonus": 30,
+      "conditions": [
+        {
+          "flag": "public_trade"
+        }
+      ],
+      "text": "Both camps see the trade. No secret shame. The river between you is still cold, but you can cross it."
+    },
+    {
+      "id": "cold-hold",
+      "title": "Cold Hold",
+      "bonus": 0,
+      "text": "Boulders and patrols remain. Season after season, Far-Marsh and Hilltop watch the same ridge."
+    }
+  ],
+  "reveal": {
+    "realEvent": "Cuban Missile Crisis",
+    "when": "October 1962",
+    "where": "Cuba, the United States, and the Soviet Union",
+    "factionMap": {
+      "player": "Soviet Union (Premier Nikita Khrushchev)",
+      "rival": "United States (President John F. Kennedy)",
+      "island": "Cuba (Fidel Castro)"
+    },
+    "companionMap": {
+      "mire-tongue": "Andrei Gromyko (Soviet foreign minister)",
+      "deep-fin": "Soviet naval / submarine command (composite)"
+    },
+    "whatHappened": "In 1962 the Soviet Union secretly placed nuclear missiles in Cuba. The United States found them and set a naval quarantine. Some Soviet ships turned away. Khrushchev sent a softer letter and a harder one. A U.S. U-2 plane was shot down over Cuba. Khrushchev then agreed to remove the missiles. The U.S. pledged not to invade Cuba, and later removed missiles from Turkey in secret.",
+    "whatTheyCouldntKnow": "Moscow did not know some troops in Cuba had short-range nuclear arms ready. An invasion might have set them off.",
+    "beatNotes": {
+      "b1-place": "Khrushchev approved secretly placing missiles in Cuba.",
+      "b2-ring": "Faced with the U.S. quarantine, some Soviet ships turned back.",
+      "b3-letters": "Khrushchev sent two letters — a softer offer and a harder demand.",
+      "b4-sky": "A U-2 was shot down over Cuba on 27 October, raising the risk of war.",
+      "b5-withdraw": "Khrushchev agreed to withdraw the missiles for a no-invasion pledge (and a secret Turkey deal)."
+    },
+    "sources": [
+      {
+        "title": "Cuban Missile Crisis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+      }
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "reviewer": "operator-trial",
+    "date": "2026-11-28",
+    "notes": "Discouraged-side trial (Soviet). Mirror of island-standoff; distinct Moscow beats."
+  },
+  "computed": {
+    "historyScore": 158,
+    "stats": {
+      "randomSurvivalRate": 0.47,
+      "historySurvivalRate": 1,
+      "historyScore": 158,
+      "bestScore": 193.5,
+      "bestBeatsHistoryBy": 0.22468354430379747,
+      "bestDiffersFromHistory": true,
+      "medianLength": 10,
+      "endingReachCounts": {
+        "collapse-food": 43,
+        "collapse-unity": 75,
+        "collapse-strength": 0,
+        "collapse-honor": 0,
+        "landslide": 6,
+        "quiet-pullback": 6,
+        "open-deal": 31,
+        "cold-hold": 254
+      },
+      "companionDeathReachable": {
+        "mire-tongue": true,
+        "deep-fin": true
+      },
+      "historicalCompanionDeathRates": {
+        "mire-tongue": 0,
+        "deep-fin": 0
+      },
+      "companionSurvivalReachable": {
+        "mire-tongue": true,
+        "deep-fin": true
+      },
+      "companionTurnReachable": {
+        "mire-tongue": false,
+        "deep-fin": false
+      }
+    },
+    "validatorVersion": "0.1.0"
+  },
+  "intro": {
+    "trueStoryFrom": "60 years ago",
+    "premise": "You lead Far-Marsh. Your friends on Little Ridge feared Hilltop, so you hauled giant boulders onto the ridge above Hilltop's camp. Now Hilltop's patrol rafts fill the river, and Hilltop's own boulders sit on Pine Ridge above YOUR camp. Pride says push on. Prey says go home.",
+    "goal": "Bring your clan out of this without a fight.",
+    "yourClan": {
+      "blurb": "Far-Marsh: your clan. Proud marsh hunters, far from home.",
+      "background": "Far-Marsh: proud marsh hunters, far from their reeds and tired of waiting."
+    },
+    "rivals": [
+      {
+        "factionId": "rival",
+        "blurb": "Hilltop: a hill clan with patrol rafts. They want the boulders gone."
+      },
+      {
+        "factionId": "island",
+        "blurb": "Little Ridge: your small friend. It needs you, and it is afraid."
+      }
+    ],
+    "you": "You lead Far-Marsh far from home. Your cats are proud, tired and hungry for the reeds.",
+    "tagline": "Bring your clan home from the ridge without losing face."
+  }
+}

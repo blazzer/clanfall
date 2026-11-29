@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "key": "#FF00FF",
+  "outline": "outline",
+  "colors": [
+    {
+      "name": "night",
+      "hex": "#141C33"
+    },
+    {
+      "name": "night_top",
+      "hex": "#0B1022"
+    },
+    {
+      "name": "night_low",
+      "hex": "#24345E"
+    },
+    {
+      "name": "sea",
+      "hex": "#1F3B5C"
+    },
+    {
+      "name": "sea_dark",
+      "hex": "#162B45"
+    },
+    {
+      "name": "sea_light",
+      "hex": "#2E5A80"
+    },
+    {
+      "name": "moon",
+      "hex": "#E8E3C8"
+    },
+    {
+      "name": "moon_dim",
+      "hex": "#B9B59E"
+    },
+    {
+      "name": "fire",
+      "hex": "#F2A541"
+    },
+    {
+      "name": "fire_hot",
+      "hex": "#FFE08A"
+    },
+    {
+      "name": "ember",
+      "hex": "#C4502B"
+    },
+    {
+      "name": "moss",
+      "hex": "#4E7A3A"
+    },
+    {
+      "name": "moss_dark",
+      "hex": "#35562A"
+    },
+    {
+      "name": "moss_light",
+      "hex": "#6B9A4A"
+    },
+    {
+      "name": "dirt",
+      "hex": "#5C4630"
+    },
+    {
+      "name": "stone",
+      "hex": "#6B6E78"
+    },
+    {
+      "name": "stone_dark",
+      "hex": "#3A3C45"
+    },
+    {
+      "name": "stone_light",
+      "hex": "#8A8D96"
+    },
+    {
+      "name": "stone_deep",
+      "hex": "#2A2B32"
+    },
+    {
+      "name": "ginger",
+      "hex": "#D08A3E"
+    },
+    {
+      "name": "ginger_dark",
+      "hex": "#9C5F24"
+    },
+    {
+      "name": "grey",
+      "hex": "#8C8C94"
+    },
+    {
+      "name": "grey_dark",
+      "hex": "#5E5E66"
+    },
+    {
+      "name": "black",
+      "hex": "#2A2A30"
+    },
+    {
+      "name": "black_light",
+      "hex": "#45454E"
+    },
+    {
+      "name": "brown",
+      "hex": "#7B5A3C"
+    },
+    {
+      "name": "brown_dark",
+      "hex": "#553D27"
+    },
+    {
+      "name": "cream",
+      "hex": "#EADBC0"
+    },
+    {
+      "name": "white",
+      "hex": "#F2EFE6"
+    },
+    {
+      "name": "pink",
+      "hex": "#D98C8C"
+    },
+    {
+      "name": "rival",
+      "hex": "#7A5BA6"
+    },
+    {
+      "name": "rival_light",
+      "hex": "#9E82C8"
+    },
+    {
+      "name": "player",
+      "hex": "#3E8FB0"
+    },
+    {
+      "name": "player_light",
+      "hex": "#68B4D4"
+    },
+    {
+      "name": "outline",
+      "hex": "#121219"
+    },
+    {
+      "name": "herb",
+      "hex": "#5FA04A"
+    },
+    {
+      "name": "herb_dark",
+      "hex": "#3D6E2E"
+    },
+    {
+      "name": "bg",
+      "hex": "#1A1E2C"
+    },
+    {
+      "name": "bg2",
+      "hex": "#232838"
+    },
+    {
+      "name": "dawn_top",
+      "hex": "#2B3A5C"
+    },
+    {
+      "name": "dawn_low",
+      "hex": "#C98A6B"
+    },
+    {
+      "name": "gold_top",
+      "hex": "#3C5A8A"
+    },
+    {
+      "name": "gold_low",
+      "hex": "#F0C27A"
+    },
+    {
+      "name": "grey_top",
+      "hex": "#3E4452"
+    },
+    {
+      "name": "grey_low",
+      "hex": "#7C8290"
+    },
+    {
+      "name": "grey_sea",
+      "hex": "#4A5563"
+    },
+    {
+      "name": "rival_fire",
+      "hex": "#B48FE0"
+    },
+    {
+      "name": "rival_fire_hot",
+      "hex": "#E6D4FF"
+    },
+    {
+      "name": "rival_ember",
+      "hex": "#6A4C96"
+    }
+  ]
+}

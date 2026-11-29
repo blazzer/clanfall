@@ -1,0 +1,144 @@
+{
+  "episodeId": "long-frost",
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-28T19:04:25",
+  "complete": true,
+  "assets": {
+    "endings": {
+      "raid-feud": "ending-raid-feud.png",
+      "deputy-banished": "ending-deputy-banished.png",
+      "fair-winter": "ending-fair-winter.png",
+      "held-line": "ending-held-line.png",
+      "clan-divided": "ending-clan-divided.png",
+      "uneasy-frost": "ending-uneasy-frost.png"
+    },
+    "portraits": {
+      "wren": {
+        "alive": "portrait-wren.png",
+        "fallen": "portrait-wren.fallen.png",
+        "turned": "portrait-wren.turned.png"
+      },
+      "lark": {
+        "alive": "portrait-lark.png",
+        "fallen": "portrait-lark.fallen.png",
+        "turned": "portrait-lark.turned.png"
+      },
+      "soot": {
+        "alive": "portrait-soot.png",
+        "fallen": "portrait-soot.fallen.png",
+        "turned": "portrait-soot.turned.png"
+      }
+    },
+    "keyArt": "key-art.png",
+    "den": "den.png",
+    "leaders": {
+      "marsh": "leader-marsh.png"
+    }
+  },
+  "inputs": {
+    "key-art.png": "779160cd4570f5f9",
+    "den.png": "30c2796793aadc5a",
+    "ending-raid-feud.png": "959b18f83891f1d4",
+    "ending-deputy-banished.png": "56de072307d75487",
+    "ending-fair-winter.png": "3eff0336505b6585",
+    "ending-held-line.png": "9dbf200c945472f3",
+    "ending-clan-divided.png": "8e469a90379d8022",
+    "ending-uneasy-frost.png": "ae970485adb94a7a",
+    "portrait-wren.png": "283930e7825d4047",
+    "portrait-lark.png": "2d3220bd9875ea9e",
+    "portrait-soot.png": "945f08f93ce17fd7",
+    "leader-marsh.png": "15f388db2879c33a"
+  },
+  "prompts": {
+    "key-art": "606303699b1ba3fb",
+    "den": "6d9f738e658274a3",
+    "ending-raid-feud": "aa86a56a7fc3bd42",
+    "ending-deputy-banished": "b595b8bc0e162fe1",
+    "ending-fair-winter": "c0f6fc04f67b2d3b",
+    "ending-held-line": "a0529f5b9ee8ac1d",
+    "ending-clan-divided": "b2ee1a518a3a3505",
+    "ending-uneasy-frost": "f707ed558d6f2f78",
+    "portrait-wren": "e7a247f449976a83",
+    "portrait-lark": "aed1bf40d2976d4c",
+    "portrait-soot": "70d8f875e82c9d53",
+    "leader-marsh": "978f1aa7a6336e07"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 12.2 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 33, busyness 0.30"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 15.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.55x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-raid-feud",
+      "level": "ok",
+      "msg": "style drift 17.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-deputy-banished",
+      "level": "ok",
+      "msg": "style drift 17.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-fair-winter",
+      "level": "ok",
+      "msg": "style drift 20.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-held-line",
+      "level": "ok",
+      "msg": "style drift 14.2 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-clan-divided",
+      "level": "ok",
+      "msg": "style drift 14.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-uneasy-frost",
+      "level": "ok",
+      "msg": "style drift 19.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-wren:wren",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-lark:lark",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-soot:soot",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-marsh:marsh",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-29"
+  }
+}

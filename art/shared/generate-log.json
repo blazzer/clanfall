@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-28T16:56:05",
+  "runs": [
+    {
+      "asset": "collapse-strength",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "95e5aef597b0f03d",
+      "ms": 17969,
+      "error": null
+    },
+    {
+      "asset": "collapse-honor",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "f3556ab26592ac41",
+      "ms": 14041,
+      "error": null
+    },
+    {
+      "asset": "icons",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8c96f581124c3413",
+      "ms": 26793,
+      "error": null
+    }
+  ]
+}

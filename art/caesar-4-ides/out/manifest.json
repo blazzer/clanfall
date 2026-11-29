@@ -1,0 +1,130 @@
+{
+  "episodeId": "caesar-4-ides",
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-28T19:08:58",
+  "complete": true,
+  "assets": {
+    "endings": {
+      "leader-falls": "ending-leader-falls.png",
+      "crowned-ruin": "ending-crowned-ruin.png",
+      "uneasy": "ending-uneasy.png"
+    },
+    "portraits": {
+      "briar": {
+        "alive": "portrait-briar.png",
+        "fallen": "portrait-briar.fallen.png",
+        "turned": "portrait-briar.turned.png"
+      },
+      "storm": {
+        "alive": "portrait-storm.png",
+        "fallen": "portrait-storm.fallen.png",
+        "turned": "portrait-storm.turned.png"
+      }
+    },
+    "keyArt": "key-art.png",
+    "den": "den.png",
+    "leaders": {
+      "senate": "leader-senate.png",
+      "crowd": "leader-crowd.png"
+    }
+  },
+  "inputs": {
+    "key-art.png": "7bab7ce32beaca01",
+    "den.png": "947580d42e1dfe95",
+    "ending-leader-falls.png": "d0f00849a9903ef3",
+    "ending-quiet-dawn.png": "95b9b70df7a63bbe",
+    "ending-crowned-ruin.png": "f91464ccde8e5e9b",
+    "ending-shared-rule.png": "0393e06c3d59b04e",
+    "ending-uneasy.png": "dfbdc538458b6cab",
+    "portrait-briar.png": "d4dc2e2c1d1706d6",
+    "portrait-storm.png": "d70010ad09a4fb61",
+    "leader-senate.png": "b1e98dfdc6a93c3e",
+    "leader-crowd.png": "9d68d8f3ec87a9cc"
+  },
+  "prompts": {
+    "key-art": "42870ff94147e53f",
+    "den": "349de8f76d7f30de",
+    "ending-leader-falls": "23664a56a6ee4886",
+    "ending-quiet-dawn": "03826dac62eacc5e",
+    "ending-crowned-ruin": "365d72bf0e2fc203",
+    "ending-shared-rule": "e88eebe23645238c",
+    "ending-uneasy": "7a7fe97041cf6c37",
+    "portrait-briar": "50dc9635199121c6",
+    "portrait-storm": "482f0cae3512ddfc",
+    "leader-senate": "aeee02c170440590",
+    "leader-crowd": "2aed7f0e3599c260"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 13.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 43, busyness 0.20"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 11.2 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.89x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-leader-falls",
+      "level": "ok",
+      "msg": "style drift 10.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-quiet-dawn",
+      "level": "ok",
+      "msg": "style drift 19.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-crowned-ruin",
+      "level": "ok",
+      "msg": "style drift 15.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-shared-rule",
+      "level": "ok",
+      "msg": "style drift 16.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-uneasy",
+      "level": "ok",
+      "msg": "style drift 11.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-briar:briar",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-storm:storm",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-senate:senate",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-crowd:crowd",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewer": "stan",
+    "date": "2026-11-29"
+  }
+}
