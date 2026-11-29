@@ -21,6 +21,12 @@ export function trustMood(trust: number): "steady" | "wavering" | "bitter" {
 
 export type RelationMood = "friendly" | "warm" | "wary" | "cold" | "hostile";
 
+/** Trust is shown for companions who can turn, and for anyone who protects the leader from a clan (their standing matters). */
+export function showsTrust(ep: Episode, companionId: string): boolean {
+  const c = ep.companions?.find((x) => x.id === companionId);
+  return Boolean(c?.canTurn) || (ep.attacks ?? []).some((a) => a.protector === companionId);
+}
+
 /** Five bands so a moderate change shows up. Relations run -100..100. */
 export function relationMood(value: number): RelationMood {
   if (value >= 40) return "friendly";
@@ -72,7 +78,7 @@ export function renderRosterStrip(
       const trust = state.trust[c.id] ?? c.trust ?? 60;
       const mood =
         status === "alive"
-          ? c.canTurn && showTrust
+          ? showsTrust(ep, c.id) && showTrust
             ? `${trustMood(trust)}${trendArrow(trend.trust[c.id])}`
             : `alive${trendArrow(trend.trust[c.id])}`
           : `${STATUS_ICON[status]} ${status}`;

@@ -31,6 +31,9 @@ import {
 import { renderRosterStrip, companionStatus, renderFates } from "./roster";
 import { explainCard, storySoFar } from "./explain";
 import { installMusicToggle, setMusic, type Mood } from "./music";
+import { attackScene } from "./attack";
+import { attackHtml, runAttack } from "./attack-screen";
+import { playSfx } from "./sfx";
 import {
   EMPTY_ART,
   collapseUrls,
@@ -359,7 +362,10 @@ const BATTLE_WORDS = /\b(fight|fights|raid|raids|attack|battle|clash|charge|army
 function moodFor(sc: Screen): { id: string; mood: Mood } {
   if (!("episode" in sc)) return { id: "menu", mood: "calm" };
   const ep = sc.episode;
-  if (sc.name === "fall") return { id: ep.id, mood: "sad" };
+  if (sc.name === "fall") {
+    const ev = sc.state.events[sc.eventIndex];
+    return { id: ep.id, mood: ev?.kind === "attack" ? "battle" : ev?.kind === "warning" ? "tense" : "sad" };
+  }
   if (sc.name === "ending" || sc.name === "reveal") {
     const end = ep.endings.find((e) => e.id === sc.state.endingId);
     return { id: ep.id, mood: end && (end.collapseMeter || end.collapse || end.leaderFalls) ? "sad" : "calm" };
@@ -739,6 +745,40 @@ function render(): void {
       afterChoice(ep, { ...state, events: [] });
       return;
     }
+    const goOn = () => {
+      const nextIndex = eventIndex + 1;
+      if (nextIndex < state.events.length) {
+        setScreen({ name: "fall", episode: ep, state, eventIndex: nextIndex });
+      } else if (isOver(state)) {
+        writeSave(ep.id, { ...state, events: [] });
+        setScreen({ name: "ending", episode: ep, state: { ...state, events: [] } });
+      } else {
+        writeSave(ep.id, { ...state, events: [] });
+        setScreen({ name: "play", episode: ep, state: { ...state, events: [] } });
+      }
+    };
+    if (ev.kind === "warning") {
+      const faction = ep.factions.find((f) => f.id === ev.factionId);
+      app.innerHTML = `${narrow()}<div class="screen desktop-only warning-screen">
+        <div class="roster-portrait large" data-leaderface="${ev.factionId}" data-profile="leader:${ev.factionId}" style="background:#c4502b"></div>
+        <h1>⚠ ${faction?.name ?? "A clan"} is not happy with you</h1>
+        <p class="vscope">${ev.line}</p>
+        <div class="actions"><button data-continue="1">Continue</button></div>
+      </div>`;
+      app.querySelector<HTMLButtonElement>("[data-continue]")!.onclick = goOn;
+      playSfx("alarm");
+      paintPortraits(ep);
+      return;
+    }
+    if (ev.kind === "attack") {
+      const scene = attackScene(ep, ev, { protectorTurned: Boolean(ev.protectorId && state.turnedCompanions.includes(ev.protectorId)) });
+      app.innerHTML = `${narrow()}<div class="screen desktop-only attack-screen">${attackHtml(scene)}</div>`;
+      paintPortraits(ep);
+      const root = app.querySelector<HTMLElement>(".attack-screen")!;
+      runAttack(root, scene, () => undefined);
+      root.querySelector<HTMLButtonElement>("[data-continue]")!.onclick = goOn;
+      return;
+    }
     const companion = ep.companions?.find((c) => c.id === ev.companionId);
     const title =
       ev.kind === "fallen"
@@ -752,18 +792,7 @@ function render(): void {
         <button data-continue="1">Continue</button>
       </div>
     </div>`;
-    app.querySelector<HTMLButtonElement>("[data-continue]")!.onclick = () => {
-      const nextIndex = eventIndex + 1;
-      if (nextIndex < state.events.length) {
-        setScreen({ name: "fall", episode: ep, state, eventIndex: nextIndex });
-      } else if (isOver(state)) {
-        writeSave(ep.id, { ...state, events: [] });
-        setScreen({ name: "ending", episode: ep, state: { ...state, events: [] } });
-      } else {
-        writeSave(ep.id, { ...state, events: [] });
-        setScreen({ name: "play", episode: ep, state: { ...state, events: [] } });
-      }
-    };
+    app.querySelector<HTMLButtonElement>("[data-continue]")!.onclick = goOn;
     paintPortraits(ep);
     return;
   }
@@ -1142,5 +1171,6 @@ installProfilePopups((key) => {
 installMusicToggle();
 render();
 void Promise.all(episodes.map(async (e) => arts.set(e.id, await loadArt(e.id)))).then(() => {
-  if (screen.name !== "name-entry" && screen.name !== "delete-confirm") render();
+  // Never re-render over the attack animation when late art arrives.
+  if (screen.name !== "name-entry" && screen.name !== "delete-confirm" && screen.name !== "fall") render();
 });
