@@ -972,3 +972,23 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ---- meter pulse and who-was-who quiz ---- */
+.meter { position: relative; }
+.meter-delta { position: absolute; right: 4px; top: -4px; font-size: 18px; font-weight: 700; pointer-events: none; animation: delta-float 1.5s ease-out forwards; text-shadow: 0 0 4px #000; }
+.meter-delta.up { color: #7ee0a8; }
+.meter-delta.down { color: #ef7b6b; }
+.meter.pulse-up .bar { animation: pulse-up .8s ease-out; }
+.meter.pulse-down .bar { animation: pulse-down .8s ease-out; }
+@keyframes delta-float { 0% { transform: translateY(6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes pulse-up { 0% { box-shadow: 0 0 0 0 rgba(126,224,168,.8); } 100% { box-shadow: 0 0 0 8px rgba(126,224,168,0); } }
+@keyframes pulse-down { 0% { box-shadow: 0 0 0 0 rgba(239,123,107,.8); } 100% { box-shadow: 0 0 0 8px rgba(239,123,107,0); } }
+@media (prefers-reduced-motion: reduce) { .meter-delta { animation: none; } .meter.pulse-up .bar, .meter.pulse-down .bar { animation: none; } }
+.who-quiz { border: 3px solid var(--stone); background: #0b1022; padding: 1rem; margin: 1rem 0; }
+.quiz-row { display: grid; grid-template-columns: 150px minmax(0, 360px) minmax(0, 1fr); gap: .5rem; align-items: center; margin: .4rem 0; }
+.quiz-row select { font: inherit; padding: .35rem; background: #141c33; color: inherit; border: 2px solid var(--stone); min-width: 0; }
+.quiz-row.right { background: rgba(79,174,143,.15); }
+.quiz-row.wrong { background: rgba(196,80,43,.15); }
+.quiz-mark { font-weight: 700; }
+.quiz-score { font-size: 18px; font-weight: 700; }
+@media (max-width: 700px) { .quiz-row { grid-template-columns: 1fr; } }
