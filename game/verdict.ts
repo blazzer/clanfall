@@ -40,7 +40,9 @@ export function verdictFor(ep: Episode, state: GameState): Verdict {
       : `You fell on turn ${state.turn} of ${ep.turns}, before the story was over. Your clan has to go on without you.`;
     return { tier: "lose", headline: "Uh-oh, you lose.", why, badge: "☠", score: r.score, history, beatHistory: null, stars: 0 };
   }
-  const beat = !ep.tutorial && r.score > history;
+  const beatScore = !ep.tutorial && r.score > history;
+  // Beating history on points is not enough: the ending must also be a good one (positive bonus).
+  const beat = beatScore && goodEnding(r.ending);
   if (beat) {
     return {
       tier: "master",
@@ -54,7 +56,9 @@ export function verdictFor(ep: Episode, state: GameState): Verdict {
     };
   }
   const shaky = winShakiness(state);
-  const why = shaky === "whisker"
+  const why = beatScore
+    ? `You scored ${r.score} against history's ${history.toFixed(0)}, but "${r.ending.title}" is not a good ending. Aim for a better ending to be a Master strategist.`
+    : shaky === "whisker"
     ? "A meter almost ran out on the last turn, but you held on."
     : ep.tutorial
       ? "You got the clan through the whole story."
@@ -69,6 +73,11 @@ export function verdictFor(ep: Episode, state: GameState): Verdict {
     beatHistory: ep.tutorial ? null : false,
     stars: 2,
   };
+}
+
+/** A good ending is one the game rewards: a positive bonus, and no collapse or fallen leader. */
+export function goodEnding(e: { bonus: number; collapse?: boolean; collapseMeter?: string; leaderFalls?: boolean }): boolean {
+  return e.bonus > 0 && !e.collapse && !e.collapseMeter && !e.leaderFalls;
 }
 
 export type WinShakiness = "whisker" | "cost" | "barely" | null;

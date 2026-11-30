@@ -49,6 +49,8 @@ import { aboutHtml } from "./about";
 import { recordFromRun, recordsCompareHtml, recordsExportPayload, recordsShell } from "./records";
 import { endingsAlbumHtml } from "./endings-album";
 import { cardsForEpisode, cardById, historyCardBodyHtml, historyGalleryHtml } from "./history-cards";
+import { meterChanges } from "./meter-delta";
+import { buildQuiz, gradeQuiz, type Quiz } from "./who-quiz";
 import { historyNameProfile, historyNameTerms, revealHistoryHtml } from "./reveal-layout";
 import { hintLevel, hintMarkup, meterAlarms, type HintLevel } from "./hints";
 import { collapseReviewHtml, suggestRecovery } from "./collapse-review";
@@ -249,6 +251,24 @@ function renderMeters(ep: Episode, state: GameState): string {
     .join("")}</div>`;
 }
 
+/** After a choice, a small ▲/▼ pops up on each meter that moved. Direction only, never exact numbers. */
+function showMeterDeltas(prev: Record<MeterKey, number> | null, next: Record<MeterKey, number>): void {
+  for (const ch of meterChanges(prev, next)) {
+    const el = app.querySelector<HTMLElement>(`.meter[data-meter="${ch.key}"]`);
+    if (!el) continue;
+    const tag = document.createElement("span");
+    tag.className = `meter-delta ${ch.dir}`;
+    tag.textContent = ch.dir === "up" ? "▲" : "▼";
+    tag.setAttribute("aria-label", `${meterLabel(ch.key)} went ${ch.dir}`);
+    el.appendChild(tag);
+    el.classList.add(ch.dir === "up" ? "pulse-up" : "pulse-down");
+    window.setTimeout(() => {
+      tag.remove();
+      el.classList.remove("pulse-up", "pulse-down");
+    }, 1600);
+  }
+}
+
 function animateMeters(ep: Episode, state: GameState): void {
   const sameRun = prevPlayEpisode === ep.id && prevPlayMeters;
   const changed =
@@ -266,6 +286,7 @@ function animateMeters(ep: Episode, state: GameState): void {
     });
     playSfx("tick");
   }
+  showMeterDeltas(prevPlayEpisode === ep.id ? prevPlayMeters : null, state.meters);
   prevPlayMeters = { ...state.meters };
   prevPlayEpisode = ep.id;
 }
@@ -278,6 +299,49 @@ function episodeSummaries() {
     tutorial: ep.tutorial,
     endingCount: ep.endings.length,
   }));
+}
+
+function quizHtml(quiz: Quiz): string {
+  return `<section class="who-quiz">
+    <h3>Who was who? Match each cat to the real story.</h3>
+    ${quiz.items
+      .map(
+        (it) => `<div class="quiz-row" data-key="${it.key}">
+          <span class="quiz-name">${it.name}</span>
+          <select aria-label="Who was ${it.name}?"><option value="">Pick one…</option>${quiz.options
+            .map((o) => `<option value="${o.replace(/"/g, "&quot;")}">${o}</option>`)
+            .join("")}</select>
+          <span class="quiz-mark" aria-live="polite"></span>
+        </div>`,
+      )
+      .join("")}
+    <div class="actions"><button data-quiz-check="1">Check my answers</button></div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </section>`;
+}
+
+function bindQuiz(quiz: Quiz): void {
+  const root = app.querySelector<HTMLElement>(".who-quiz")!;
+  root.querySelector<HTMLButtonElement>("[data-quiz-check]")!.onclick = () => {
+    const picks: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>(".quiz-row").forEach((row) => {
+      picks[row.dataset.key!] = row.querySelector<HTMLSelectElement>("select")!.value;
+    });
+    const res = gradeQuiz(quiz, picks);
+    root.querySelectorAll<HTMLElement>(".quiz-row").forEach((row) => {
+      const ok = res.correct.includes(row.dataset.key!);
+      const item = quiz.items.find((i) => i.key === row.dataset.key)!;
+      row.classList.toggle("right", ok);
+      row.classList.toggle("wrong", !ok);
+      row.querySelector<HTMLElement>(".quiz-mark")!.textContent = ok ? "✓" : `✗ it was ${item.answer}`;
+    });
+    root.querySelector<HTMLElement>(".quiz-score")!.textContent =
+      res.score === res.total
+        ? `${res.score} of ${res.total}. You know your history!`
+        : `${res.score} of ${res.total}. Now you know the rest.`;
+    app.querySelector<HTMLElement>(".reveal-maps")?.removeAttribute("hidden");
+    if (res.score === res.total) playSfx("tick");
+  };
 }
 
 function revealCollectionHtml(ep: Episode): string {
@@ -1338,6 +1402,7 @@ function renderScreen(): void {
     const r = result(ep, state);
     const rev = ep.reveal;
     const story = rev.mode === "story" || ep.tutorial;
+    const quiz = buildQuiz(ep, state.seed);
     app.innerHTML = `${narrow()}<div class="screen desktop-only reveal">
       ${switchPlayerBar()}
       <h1>${story ? "What was going on" : "Reveal"}</h1>
@@ -1348,6 +1413,8 @@ function renderScreen(): void {
           : `<p>Your score ${r.score} vs history ${ep.computed?.historyScore?.toFixed(0) ?? "?"}</p>`
       }
       ${revealHistoryHtml(ep)}
+      ${quiz ? quizHtml(quiz) : ""}
+      <div class="reveal-maps"${quiz ? " hidden" : ""}>
       <h3>${story ? "Who was who" : "Faction map"}</h3>
       <ul class="reveal-map">${Object.entries(rev.factionMap)
         .map(([k, v]) => `<li>${factionName(ep, k)} → ${v}</li>`)
@@ -1359,6 +1426,7 @@ function renderScreen(): void {
               .join("")}</ul>`
           : ""
       }
+      </div>
       ${
         story
           ? ""
@@ -1371,6 +1439,7 @@ function renderScreen(): void {
         <button class="secondary" data-picker="1">Back to episodes</button>
       </div>
     </div>`;
+    if (quiz) bindQuiz(quiz);
     app.querySelector<HTMLButtonElement>("[data-ending]")!.onclick = () =>
       setScreen({ name: "ending", episode: ep, state });
     app.querySelector<HTMLButtonElement>("[data-picker]")!.onclick = () => {
