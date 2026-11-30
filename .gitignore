@@ -5,9 +5,6 @@ coverage/
 *.local
 .DS_Store
 .env
-pipeline/grounding/
-pipeline/briefs/
-episodes/draft/
 art/_scratch/
 public/art/
 
@@ -16,3 +13,6 @@ _to_delete/
 *.zip
 # raw Gemini outputs (large; processed art in art/*/out is committed)
 art/*/inbox/
+
+# autopilot answer cache (rebuildable)
+pipeline/runs/*/cache/

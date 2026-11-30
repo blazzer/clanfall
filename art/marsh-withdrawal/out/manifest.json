@@ -2,7 +2,7 @@
   "episodeId": "marsh-withdrawal",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T19:12:38",
+  "generated": "2026-11-28T22:36:17",
   "complete": true,
   "assets": {
     "endings": {
@@ -45,10 +45,10 @@
   "prompts": {
     "key-art": "c264539787690039",
     "den": "997c1944ea00f43b",
-    "ending-landslide": "b5e57ceaf985b738",
-    "ending-quiet-pullback": "6dceb7ae552fdb85",
-    "ending-open-deal": "57214ae8cf4f2af4",
-    "ending-cold-hold": "211160371d3e7ceb",
+    "ending-landslide": "ee8315dedbeb14ce",
+    "ending-quiet-pullback": "24a887637feaf342",
+    "ending-open-deal": "3f5a3948037363ff",
+    "ending-cold-hold": "5df5b7d7be001c4f",
     "portrait-mire-tongue": "cb907b24d4fff21e",
     "portrait-deep-fin": "7438a08b6589c382",
     "leader-rival": "8c87545666070ccf",
@@ -118,7 +118,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan",
+    "reviewer": "stan-delegated",
     "date": "2026-11-29"
   }
 }

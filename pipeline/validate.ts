@@ -3,8 +3,14 @@ import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EpisodeSchema, type Episode, type Effects, type SimStats } from "../schema/episode";
 import { fleschKincaidGrade, wordCount } from "./fk";
-import { isDominated, simulateEpisode } from "./simulate";
+import { findEarlyCollapses, isDominated, runPolicy, simulateEpisode } from "./simulate";
 import { writeReviewSheet } from "./review-sheet";
+import { judgmentIssues } from "./judges";
+import { loadGrounding } from "./ground";
+import { revealCitationIssues } from "./guards/citations";
+import { voiceIssues } from "./guards/voice";
+import { blindStats, BLIND_BEST_MAX } from "./blind-stats";
+import { allegoryLeakIssues } from "./guards/leak";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const VALIDATOR_VERSION = "0.1.0";
@@ -24,9 +30,11 @@ type BalanceConfig = {
   bestMustDifferFromHistoryOnBeats: number;
   minMedianTurnsFraction: number;
   fkGradeMax: { inWorld: number; reveal: number };
+  /** No meter collapse before this turn unless a warning card came first. */
+  earlyCollapseBeforeTurn?: number;
 };
 
-type Topic = {
+export type Topic = {
   id: string;
   playerSide: string | null;
   sideOverride?: { reason: string; approvedBy: string; date: string };
@@ -76,7 +84,12 @@ function collectFlags(ep: Episode): { set: Set<string>; read: Set<string> } {
   for (const e of ep.endings) {
     (e.conditions ?? []).forEach(walkCond);
   }
-  for (const c of ep.companions ?? []) walkEffects(c.onDeath);
+  for (const c of ep.companions ?? []) {
+    walkEffects(c.onDeath);
+    walkEffects(c.onTurn);
+    if (c.turnsWhen) walkCond(c.turnsWhen);
+  }
+  for (const a of ep.attacks ?? []) if (a.unless) walkCond(a.unless);
 
   return { set, read };
 }
@@ -87,7 +100,7 @@ function wholeWordMatch(haystack: string, term: string): boolean {
   return re.test(haystack);
 }
 
-function inWorldTexts(ep: Episode): { path: string; text: string }[] {
+export function inWorldTexts(ep: Episode): { path: string; text: string }[] {
   const out: { path: string; text: string }[] = [];
   out.push({ path: "title", text: ep.title });
   for (const f of ep.factions) out.push({ path: `factions.${f.id}.name`, text: f.name });
@@ -298,9 +311,92 @@ function allTexts(ep: Episode): { path: string; text: string }[] {
   return out;
 }
 
+/** Reveal readability limits (play-test: dense reveals). Deterministic, so a dense reveal cannot slip through. */
+export const REVEAL_LIMITS = { maxSentences: 10, maxSentenceWords: 22, maxHardNames: 3 };
+const NOT_NAMES = new Set(
+  "I January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday BC AD".split(" "),
+);
+/** Hard names in reveal text: runs of capitalised words not at a sentence start and not part of factionMap/companionMap. */
+export function revealHardNames(ep: Episode): string[] {
+  const mapped = [...Object.values(ep.reveal.factionMap), ...Object.values(ep.reveal.companionMap ?? {}), ep.reveal.realEvent]
+    .join(" ")
+    .split(/[^A-Za-z'-]+/)
+    .filter(Boolean);
+  const known = new Set(mapped.map((w) => w.replace(/'s$/, "")));
+  const names = new Set<string>();
+  const texts = [ep.reveal.whatHappened, ep.reveal.whatTheyCouldntKnow];
+  for (const text of texts) {
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      const words = sentence.split(/\s+/).map((w) => w.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "").replace(/'s$/, ""));
+      let run: string[] = [];
+      const flush = () => {
+        if (run.length) names.add(run.join(" "));
+        run = [];
+      };
+      words.forEach((w, i) => {
+        const cap = /^[A-Z][a-zA-Z'-]*$/.test(w) && i > 0 && !NOT_NAMES.has(w) && !known.has(w);
+        if (cap) run.push(w);
+        else flush();
+      });
+      flush();
+    }
+  }
+  return [...names];
+}
+export function revealDensityIssues(ep: Episode): Issue[] {
+  const out: Issue[] = [];
+  const sentences = ep.reveal.whatHappened.split(/(?<=[.!?])\s+/).filter((x) => x.trim());
+  if (sentences.length > REVEAL_LIMITS.maxSentences)
+    out.push({ level: "warning", code: "reveal.dense", message: `whatHappened has ${sentences.length} sentences (max ${REVEAL_LIMITS.maxSentences})` });
+  for (const x of sentences) {
+    if (wordCount(x) > REVEAL_LIMITS.maxSentenceWords)
+      out.push({ level: "warning", code: "reveal.dense", message: `Reveal sentence > ${REVEAL_LIMITS.maxSentenceWords} words: "${x.slice(0, 60)}..."` });
+  }
+  const names = revealHardNames(ep);
+  if (names.length > REVEAL_LIMITS.maxHardNames)
+    out.push({ level: "warning", code: "reveal.names", message: `Reveal has ${names.length} hard names beyond the maps (max ${REVEAL_LIMITS.maxHardNames}): ${names.join(", ")}` });
+  return out;
+}
+
+/** Each collapse ending must read as the meter that broke (UI labels: PREY, UNITY, BORDERS, CODE). */
+export const COLLAPSE_WORDS: Record<"food" | "unity" | "strength" | "honor", RegExp> = {
+  food: /\b(food|prey|hungr\w*|eat\w*|starv\w*|bags?|empty|hunt\w*|grain|supplies)\b/i,
+  unity: /\b(together|split|apart|quarrel\w*|argu\w*|divided|believ\w*|turned (back|away)|went home|left you|broke up|agree\w*|own cats)\b/i,
+  strength: /\b(borders?|guards?|fences?|walls?|defen\w*|protect\w*|warriors?|fighters?|army|attack\w*|pushed in|broke through|overrun)\b/i,
+  honor: /\b(word|promises?|trust\w*|code|honou?r|fair\w*|lies?|liars?|good name|nobody listen\w*)\b/i,
+};
+export function collapseTextIssues(ep: Episode): Issue[] {
+  const out: Issue[] = [];
+  for (const e of ep.endings) {
+    const m = e.collapseMeter as keyof typeof COLLAPSE_WORDS | undefined;
+    if (!m || !COLLAPSE_WORDS[m]) continue;
+    if (!COLLAPSE_WORDS[m].test(`${e.title} ${e.text}`))
+      out.push({ level: "warning", code: "ending.collapseText", message: `${e.id}: text does not read as a ${m} collapse (UI label ${({ food: "PREY", unity: "UNITY", strength: "BORDERS", honor: "CODE" } as const)[m]})`, path: e.id });
+  }
+  return out;
+}
+
+/**
+ * A turn with no beat and no eligible pool card is skipped, so the turn counter jumps (play-test: 6/13 after
+ * 5 choices). Count everyday pool cards (no meter/flag/relation condition) against the non-beat turns.
+ */
+export function thinPoolIssues(ep: Episode): Issue[] {
+  const beatTurns = new Set(ep.beats.map((b) => b.turn));
+  const poolTurns = ep.turns - [...beatTurns].filter((t) => t >= 1 && t <= ep.turns).length;
+  const everyday = (c: Episode["pool"][number]) =>
+    (c.conditions ?? []).every((x) => "alive" in x || "notTurned" in x);
+  if (ep.pool.some((c) => c.once === false && everyday(c))) return [];
+  const n = ep.pool.filter(everyday).length;
+  if (n >= poolTurns) return [];
+  return [{ level: "warning", code: "pool.thin", message: `Only ${n} everyday pool cards for ${poolTurns} non-beat turns: turns will be skipped and the turn counter jumps` }];
+}
+
+/** Words that frame an ending as a what-if rather than what really happened. */
+export const WHAT_IF = /\b(unlike in (the )?(real|true) (story|history|life)|unlike (the )?real|in real (life|history)|what if)\b/i;
+
 export function validateEpisode(
   ep: Episode,
-  opts?: { skipBalance?: boolean; topic?: Topic; sides?: SidesPolicy },
+  opts?: { skipBalance?: boolean; topic?: Topic; sides?: SidesPolicy; judgmentsDir?: string; groundingDir?: string },
 ): Issue[] {
   const issues: Issue[] = [];
   const balance: BalanceConfig = JSON.parse(
@@ -567,6 +663,7 @@ export function validateEpisode(
       });
     }
   }
+  issues.push(...revealDensityIssues(ep), ...collapseTextIssues(ep), ...thinPoolIssues(ep));
   if (wordCount(ep.reveal.whatHappened) > 180) {
     issues.push({ level: "error", code: "reveal.length", message: "whatHappened > 180 words" });
   }
@@ -636,18 +733,20 @@ export function validateEpisode(
     });
   }
 
+  // Stay-in-character proofread (pipeline/glossary.json): warning on drafts, error on approved unless a person recorded a voice exception.
+  issues.push(...voiceIssues(ep));
   issues.push(...clarityIssues(ep, balance.fkGradeMax.inWorld));
   issues.push(...attackIssues(ep));
-  // Kid-clarity judge (pipeline/prompts/kid-judge.md): an independent read by a reviewer that did not write it.
-  const judgment = join(ROOT, "pipeline/judgments", `${ep.id}.json`);
-  if (!existsSync(judgment)) {
-    issues.push({ level: "warning", code: "judge.missing", message: `No kid-clarity judgment at pipeline/judgments/${ep.id}.json` });
-  } else {
-    const j = JSON.parse(readFileSync(judgment, "utf8")) as { items?: { path: string; verdict: string; problem: string }[] };
-    for (const it of j.items ?? []) {
-      issues.push({ level: "error", code: `judge.${it.verdict}`, message: it.problem, path: it.path });
-    }
-  }
+  // LLM judges (kid clarity, history fidelity, safety/framing): stored reports can only add issues.
+  // New (draft) episodes need all three, judged on this exact version; legacy approved ones need none.
+  const strictNew = ep.review.status === "draft" && !ep.tutorial;
+  issues.push(...judgmentIssues(ep, opts?.judgmentsDir ?? join(ROOT, "pipeline/judgments"), strictNew));
+
+  // Grounding guards for new episodes: reveal citations and real-name leaks (SPEC §17.2 layers 3 and 5).
+  const topicForGuards = opts?.topic ?? findTopic(ep.id);
+  const grounding = topicForGuards ? loadGrounding(topicForGuards.id, opts?.groundingDir) : null;
+  issues.push(...revealCitationIssues(ep, grounding, strictNew));
+  issues.push(...allegoryLeakIssues(ep, grounding));
 
   // Dominated choices
   for (const card of [...ep.beats, ...ep.pool]) {
@@ -667,11 +766,14 @@ export function validateEpisode(
   }
 
   // Player side
-  const topic =
-    opts?.topic ??
-    (JSON.parse(readFileSync(join(ROOT, "pipeline/topics.json"), "utf8")) as Topic[]).find(
-      (t) => t.id === ep.id,
-    );
+  const topic = opts?.topic ?? findTopic(ep.id);
+  if (!topic && !ep.tutorial) {
+    issues.push({
+      level: "error",
+      code: "topic.missing",
+      message: `No topic in pipeline/topics.json for episode ${ep.id} (by id, or via episodes/upcoming.json)`,
+    });
+  }
   const sides: SidesPolicy =
     opts?.sides ??
     JSON.parse(readFileSync(join(ROOT, "pipeline/sides-policy.json"), "utf8"));
@@ -804,6 +906,20 @@ export function validateEpisode(
   // Balance
   if (!opts?.skipBalance) {
     const { stats, historyScore } = simulateEpisode(ep, balance.seeds);
+    // Blind-run guard (Stan, 30 Nov 2026): tapping without reading should rarely earn the BEST ending.
+    // A warning, not a balance window: the random-survival window above is unchanged.
+    if (!ep.tutorial) {
+      for (const [policy, label] of [["random", "random clicking"], ["firstShown", "always tapping the top button"]] as const) {
+        const b = blindStats(ep, policy, 400);
+        if (b.best > BLIND_BEST_MAX) {
+          issues.push({
+            level: "warning",
+            code: "blind.bestEnding",
+            message: `${label} reaches the best ending ${(b.best * 100).toFixed(1)}% of the time (cap ${BLIND_BEST_MAX * 100}%); make the best ending need a deliberate choice`,
+          });
+        }
+      }
+    }
     if (ep.tutorial) {
       // Design: random survival ≤ 20% on normal; history (best-teach path) survives.
       if (stats.randomSurvivalRate > 0.2) {
@@ -864,6 +980,46 @@ export function validateEpisode(
         code: "balance.length",
         message: `median length ${stats.medianLength} < ${ep.turns * balance.minMedianTurnsFraction}`,
       });
+    }
+    // Guardrail: a winning ending the real-history path never reaches is a what-if, so it must say so
+    // ("Unlike in real history, ...") instead of quietly contradicting the reveal.
+    if (!ep.tutorial && ep.reveal.mode !== "story") {
+      const seeds = Array.from({ length: 20 }, (_, i) => (i * 2654435761) >>> 0);
+      const histRuns = seeds.map((sd) => runPolicy(ep, sd, "history"));
+      const histEndings = new Set(histRuns.map((r) => r.endingId));
+      const histBest = Math.max(...ep.endings.filter((e) => histEndings.has(e.id)).map((e) => e.bonus));
+      for (const e of ep.endings) {
+        if (e.collapse || e.collapseMeter || histEndings.has(e.id) || e.bonus <= histBest) continue;
+        const text = `${e.title} ${e.text}`;
+        if (!WHAT_IF.test(text)) {
+          issues.push({
+            level: ep.review.status === "approved" ? "warning" : "error",
+            code: "ending.whatIf",
+            message: `Ending ${e.id} beats the real-history ending but is never reached by the history path, so it is a what-if; frame it (e.g. "Unlike in real history, ...") so it does not contradict the reveal`,
+            path: `endings.${e.id}`,
+          });
+        }
+      }
+    }
+
+    if (!ep.tutorial && balance.earlyCollapseBeforeTurn) {
+      const early = findEarlyCollapses(ep, balance.seeds, balance.earlyCollapseBeforeTurn);
+      if (early.length) {
+        const byPolicy = new Map<string, { n: number; turn: number; ending: string }>();
+        for (const e of early) {
+          const cur = byPolicy.get(e.policy);
+          byPolicy.set(e.policy, { n: (cur?.n ?? 0) + 1, turn: Math.min(cur?.turn ?? 99, e.turn), ending: e.endingId });
+        }
+        const worst = [...byPolicy.entries()].sort((x, y) => y[1].n - x[1].n).slice(0, 4);
+        issues.push({
+          // New guard (play-test feedback): enforced on drafts; already-approved episodes get a warning.
+          level: ep.review.status === "approved" ? "warning" : "error",
+          code: "balance.earlyCollapse",
+          message: `${early.length} run(s) collapse before turn ${balance.earlyCollapseBeforeTurn} with no warning card first: ${worst
+            .map(([p, v]) => `${p} ×${v.n} (turn ${v.turn}, ${v.ending})`)
+            .join("; ")}. Add a low-meter warning card that can fire first, or soften the early cost.`,
+        });
+      }
     }
     for (const e of ep.endings) {
       if ((stats.endingReachCounts[e.id] ?? 0) === 0) {
@@ -959,6 +1115,18 @@ export function validateEpisode(
   }
 
   return issues;
+}
+
+/** Topic for an episode: same id, or the `topic` of its card in episodes/upcoming.json. */
+export function findTopic(episodeId: string): Topic | undefined {
+  const topics = JSON.parse(readFileSync(join(ROOT, "pipeline/topics.json"), "utf8")) as Topic[];
+  const direct = topics.find((t) => t.id === episodeId);
+  if (direct) return direct;
+  const upPath = join(ROOT, "episodes/upcoming.json");
+  if (!existsSync(upPath)) return undefined;
+  const up = JSON.parse(readFileSync(upPath, "utf8")) as { id: string; topic?: string }[];
+  const card = up.find((u) => u.id === episodeId);
+  return card?.topic ? topics.find((t) => t.id === card.topic) : undefined;
 }
 
 function actorMatches(side: string, actor: string): boolean {

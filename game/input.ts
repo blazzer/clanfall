@@ -32,3 +32,10 @@ export function keyToAction(screen: InputScreen, key: string): InputAction {
 
   return { type: "none" };
 }
+
+/** Ignore clicks on a freshly rendered choice row so a double-click on Begin cannot pick a choice. */
+export const CHOICE_ARM_MS = 350;
+
+export function isChoiceArmed(now: number, renderedAt: number, delay = CHOICE_ARM_MS): boolean {
+  return now >= renderedAt + delay;
+}

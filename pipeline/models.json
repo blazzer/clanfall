@@ -1,0 +1,26 @@
+{
+  "_doc": "Model ids and prices (USD per million tokens) for the autopilot. Operator-maintained. Prices are used only for the --max-usd budget estimate; check them against the provider's price page before a real run.",
+  "default": "claude",
+  "providers": {
+    "claude": {
+      "kind": "anthropic",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "baseUrl": "https://api.anthropic.com",
+      "models": {
+        "writer": { "id": "claude-sonnet-4-5", "inPerM": 3, "outPerM": 15, "maxTokens": 16000 },
+        "judge": { "id": "claude-sonnet-4-5", "inPerM": 3, "outPerM": 15, "maxTokens": 8000 }
+      }
+    },
+    "openai": {
+      "kind": "openai-compatible",
+      "keyEnv": "OPENAI_API_KEY",
+      "baseUrl": "https://api.openai.com/v1",
+      "models": {
+        "writer": { "id": "gpt-4.1", "inPerM": 2, "outPerM": 8, "maxTokens": 16000 },
+        "judge": { "id": "gpt-4.1-mini", "inPerM": 0.4, "outPerM": 1.6, "maxTokens": 8000 }
+      }
+    }
+  },
+  "_judgeNote": "Using a different provider for judges than for the writer is allowed and encouraged (--judge-provider). A judge never sees the writer's prompt, only the episode and the grounding.",
+  "imageUsdPerCall": 0.04
+}

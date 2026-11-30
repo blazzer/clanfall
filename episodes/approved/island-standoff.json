@@ -502,6 +502,9 @@
             "meters": {
               "food": -15,
               "strength": 10
+            },
+            "relations": {
+              "rival": 10
             }
           }
         },
@@ -570,6 +573,15 @@
             },
             "relations": {
               "rival": 15
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "The sorry gift of fish still warmed the dens.",
+              "effects": {
+                "meters": {
+                  "unity": 5
+                }
+              }
             }
           }
         },
@@ -778,7 +790,7 @@
   "computed": {
     "historyScore": 137,
     "stats": {
-      "randomSurvivalRate": 0.595,
+      "randomSurvivalRate": 0.6,
       "historySurvivalRate": 1,
       "historyScore": 137,
       "bestScore": 217.895,
@@ -787,13 +799,13 @@
       "medianLength": 10,
       "endingReachCounts": {
         "collapse-food": 6,
-        "collapse-unity": 35,
+        "collapse-unity": 34,
         "collapse-strength": 43,
         "collapse-honor": 0,
-        "landslide": 33,
-        "quiet-peace": 217,
-        "open-peace": 12,
-        "cold-standoff": 69
+        "landslide": 29,
+        "quiet-peace": 219,
+        "open-peace": 14,
+        "cold-standoff": 70
       },
       "companionDeathReachable": {
         "reed-paw": true,
@@ -810,6 +822,10 @@
       "companionTurnReachable": {
         "reed-paw": false,
         "cliff-eye": false
+      },
+      "historicalTurnRates": {
+        "reed-paw": 0,
+        "cliff-eye": 0
       }
     },
     "validatorVersion": "0.1.0"

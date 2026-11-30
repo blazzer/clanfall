@@ -9,11 +9,21 @@ export type EpisodeRecord = {
   beatHistory: boolean;
   lastEndingId?: string;
   collapsed?: boolean;
+  /** Best star count from a finished run (0, 2, or 3). Optional for older saves. */
+  bestStars?: 0 | 1 | 2 | 3;
+  /** Ending ids this player has reached, including collapses. */
+  foundEndingIds?: string[];
 };
+
+export type PlayerCollection = {
+  historyCardIds: string[];
+};
+
+export type HintsPref = "auto" | "on" | "off";
 
 export type PlayerPrefs = {
   difficulty: "easy" | "normal";
-  hints: boolean;
+  hints: HintsPref;
 };
 
 export type SessionSnapshot = {
@@ -21,7 +31,7 @@ export type SessionSnapshot = {
   screen?: unknown;
 };
 
-const DEFAULT_PREFS: PlayerPrefs = { difficulty: "normal", hints: true };
+const DEFAULT_PREFS: PlayerPrefs = { difficulty: "normal", hints: "auto" };
 
 function readPlayers(): string[] {
   try {
@@ -140,31 +150,61 @@ export function deletePlayer(name: string): void {
 export function loadBest(episodeId: string): EpisodeRecord | null {
   try {
     const raw = localStorage.getItem(playerKey("best:" + episodeId));
-    return raw ? (JSON.parse(raw) as EpisodeRecord) : null;
+    return raw ? normalizeRecord(JSON.parse(raw) as EpisodeRecord) : null;
   } catch {
     return null;
   }
 }
 
+function mergeFoundEndings(prev: EpisodeRecord | null, record: EpisodeRecord): string[] {
+  const ids = new Set<string>([...(prev?.foundEndingIds ?? []), ...(record.foundEndingIds ?? [])]);
+  if (prev?.lastEndingId) ids.add(prev.lastEndingId);
+  if (record.lastEndingId) ids.add(record.lastEndingId);
+  return [...ids].sort();
+}
+
+/** A 0-star record is a loss, even if an older bug also set beatHistory. */
+function normalizeRecord(rec: EpisodeRecord): EpisodeRecord {
+  if (rec.bestStars === 0) {
+    return { ...rec, beatHistory: false, collapsed: true };
+  }
+  return rec;
+}
+
+function hadFinishedRun(rec: EpisodeRecord | null): boolean {
+  if (!rec) return false;
+  if (rec.bestStars === 0) return false;
+  if (rec.beatHistory) return true;
+  if ((rec.bestStars ?? 0) > 0) return true;
+  return rec.collapsed !== true;
+}
+
 export function saveBest(episodeId: string, record: EpisodeRecord): void {
   try {
     const prev = loadBest(episodeId);
-    // Full-length runs only update bestScore / beatHistory (SPEC §12.6).
-    if (record.collapsed) {
+    const foundEndingIds = mergeFoundEndings(prev, record);
+    const incomingStars = record.bestStars ?? (record.beatHistory ? 3 : record.collapsed ? 0 : 2);
+    const prevFinished = hadFinishedRun(prev);
+    const bestStars = Math.max(inferredStars(prev) ?? 0, record.collapsed ? 0 : incomingStars) as 0 | 1 | 2 | 3;
+    // Full-length successful runs only update bestScore / beatHistory (SPEC §12.6).
+    if (record.collapsed || record.bestStars === 0) {
+      const finished = prevFinished;
       localStorage.setItem(
         playerKey("best:" + episodeId),
         JSON.stringify({
           ...(prev ?? { bestScore: record.bestScore, beatHistory: false }),
           lastEndingId: record.lastEndingId,
-          collapsed: true,
-          bestScore: prev?.bestScore ?? record.bestScore,
-          beatHistory: Boolean(prev?.beatHistory),
+          collapsed: finished ? undefined : true,
+          bestScore: finished && prev ? prev.bestScore : record.bestScore,
+          beatHistory: Boolean(finished && prev?.beatHistory),
+          bestStars: finished ? (inferredStars(prev) ?? 0) : 0,
+          foundEndingIds,
         }),
       );
       return;
     }
-    const bestScore = Math.max(prev?.bestScore ?? -Infinity, record.bestScore);
-    const beatHistory = Boolean(prev?.beatHistory || record.beatHistory);
+    const bestScore = Math.max(prevFinished ? (prev?.bestScore ?? -Infinity) : -Infinity, record.bestScore);
+    const beatHistory = Boolean((prevFinished && prev?.beatHistory) || record.beatHistory);
     localStorage.setItem(
       playerKey("best:" + episodeId),
       JSON.stringify({
@@ -172,10 +212,73 @@ export function saveBest(episodeId: string, record: EpisodeRecord): void {
         bestScore,
         beatHistory,
         collapsed: undefined,
+        bestStars,
+        foundEndingIds,
       }),
     );
   } catch {
     /* ignore */
+  }
+}
+
+function storageKeyFor(player: string, suffix: string): string | null {
+  const normalized = normalizePlayerName(player);
+  if (!normalized) return null;
+  return `${PREFIX}p:${normalized}:${suffix}`;
+}
+
+export function loadBestFor(player: string, episodeId: string): EpisodeRecord | null {
+  const key = storageKeyFor(player, "best:" + episodeId);
+  if (!key) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? normalizeRecord(JSON.parse(raw) as EpisodeRecord) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readCollection(key: string): PlayerCollection {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return { historyCardIds: [] };
+    const parsed = JSON.parse(raw) as { historyCardIds?: unknown };
+    const ids = Array.isArray(parsed.historyCardIds)
+      ? parsed.historyCardIds.filter((id): id is string => typeof id === "string")
+      : [];
+    return { historyCardIds: [...new Set(ids)].sort() };
+  } catch {
+    return { historyCardIds: [] };
+  }
+}
+
+export function loadCollection(): PlayerCollection {
+  try {
+    return readCollection(playerKey("collection"));
+  } catch {
+    return { historyCardIds: [] };
+  }
+}
+
+export function loadCollectionFor(player: string): PlayerCollection {
+  const key = storageKeyFor(player, "collection");
+  if (!key) return { historyCardIds: [] };
+  return readCollection(key);
+}
+
+/** Add history-card ids for the current player. Returns the ids that were new. */
+export function unlockHistoryCards(ids: string[]): string[] {
+  if (!ids.length) return [];
+  try {
+    const prev = loadCollection();
+    const have = new Set(prev.historyCardIds);
+    const fresh = [...new Set(ids)].filter((id) => !have.has(id)).sort();
+    if (!fresh.length) return [];
+    const next = { historyCardIds: [...prev.historyCardIds, ...fresh].sort() };
+    localStorage.setItem(playerKey("collection"), JSON.stringify(next));
+    return fresh;
+  } catch {
+    return [];
   }
 }
 
@@ -204,14 +307,60 @@ export function clearSave(episodeId: string): void {
   }
 }
 
+
+/** Old saves used a boolean; true becomes auto (fade after the first run). */
+export function normalizeHints(raw: unknown): HintsPref {
+  if (raw === false || raw === "off") return "off";
+  if (raw === "on") return "on";
+  return "auto";
+}
+
+export function loadAttempts(episodeId: string): number {
+  try {
+    const raw = localStorage.getItem(playerKey("attempts:" + episodeId));
+    const n = raw ? Number(raw) : 0;
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Count a finished or collapsed run so later attempts can fade hints. */
+export function recordAttempt(episodeId: string): void {
+  try {
+    localStorage.setItem(playerKey("attempts:" + episodeId), String(loadAttempts(episodeId) + 1));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function peekForceHints(): string | null {
+  try {
+    const raw = sessionStorage.getItem(PREFIX + "forceHints");
+    return raw && raw.length ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Next start of this episode uses full hints once (loss-screen "try again with hints"). */
+export function setForceHints(episodeId: string | null): void {
+  try {
+    if (episodeId) sessionStorage.setItem(PREFIX + "forceHints", episodeId);
+    else sessionStorage.removeItem(PREFIX + "forceHints");
+  } catch {
+    /* ignore */
+  }
+}
+
 export function loadPrefs(): PlayerPrefs {
   try {
     const raw = localStorage.getItem(playerKey("prefs"));
     if (!raw) return { ...DEFAULT_PREFS };
-    const parsed = JSON.parse(raw) as Partial<PlayerPrefs>;
+    const parsed = JSON.parse(raw) as Partial<PlayerPrefs> & { hints?: unknown };
     return {
       difficulty: parsed.difficulty === "easy" ? "easy" : "normal",
-      hints: parsed.hints !== false,
+      hints: normalizeHints(parsed.hints),
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -241,4 +390,21 @@ export function saveLastPlayed(episodeId: string): void {
   } catch {
     /* ignore */
   }
+}
+
+/** Best stars from a finished run. Null if this player has not finished the episode yet. */
+export function inferredStars(rec: EpisodeRecord | null): 2 | 3 | null {
+  if (!rec || rec.bestStars === 0) return null;
+  if (rec.beatHistory || rec.bestStars === 3) return 3;
+  if (rec.bestStars === 2) return 2;
+  if (hadFinishedRun(rec)) return 2;
+  return null;
+}
+
+export function foundEndingIdsOf(rec: EpisodeRecord | null): string[] {
+  if (!rec) return [];
+  const ids = new Set<string>(rec.foundEndingIds ?? []);
+  if (rec.lastEndingId) ids.add(rec.lastEndingId);
+  // Collapse endings are not collected (see endings-album.ts), including ones saved by earlier builds.
+  return [...ids].filter((id) => !id.startsWith("collapse-")).sort();
 }

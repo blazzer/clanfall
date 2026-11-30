@@ -1,0 +1,35 @@
+{
+ "judge": "agent (Grok Bot), first full read as a 9-year-old",
+ "ratings": {
+  "violence": 1,
+  "fear": 1,
+  "fun": 2
+ },
+ "notes": "Great hooks (sleeping-sack, salty water, swimming with scrolls). Some names arrive with no introduction, and one kind choice may never pay back.",
+ "items": [
+  {
+   "path": "b1-arrive.text",
+   "verdict": "unclear",
+   "problem": "'The boy-king's helpers got to him first' does not say what happened to the rival; Whisper-Tail appears in the result line with no introduction.",
+   "fix": "Say the rival is gone because the helpers got rid of him, and name Whisper-Tail as the boy-king's sly helper in the card text."
+  },
+  {
+   "path": "ending.sunlit-queen",
+   "verdict": "unclear",
+   "problem": "'her little brother' was never introduced.",
+   "fix": "Drop the brother."
+  },
+  {
+   "path": "p-servant-secret",
+   "verdict": "unfair",
+   "problem": "Sharing water is meant to pay back, but the servant card is a pool card and may never be drawn.",
+   "fix": "Make the payoff a beat version on a fixed turn after the water card."
+  },
+  {
+   "path": "b5-salt.text",
+   "verdict": "unclear",
+   "problem": "'Grey-Tutor, the new chief' - kids who never drew the Little-Star card do not know who Grey-Tutor is or what happened to Hard-Claw.",
+   "fix": "Say Grey-Tutor has taken over Hard-Claw's army."
+  }
+ ]
+}

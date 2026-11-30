@@ -1,0 +1,4 @@
+{"judge": "agent (Grok Bot)",
+ "items": [
+  {"path": "b8-river.join-friends", "check": "fear", "severity": "warn", "problem": "A boy ruler is 'lost' in the river. Gentle, but it is a child's death.", "fix": "Keep it to one short sentence and do not repeat it in endings."}
+ ]}

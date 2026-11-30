@@ -2,7 +2,7 @@
   "episodeId": "island-standoff",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T19:04:21",
+  "generated": "2026-11-28T22:35:34",
   "complete": true,
   "assets": {
     "endings": {
@@ -45,10 +45,10 @@
   "prompts": {
     "key-art": "b4aa9b65d09cb0a7",
     "den": "383f80f4a052653c",
-    "ending-landslide": "46e6906efcf1e703",
-    "ending-quiet-peace": "7246ba9530b17162",
-    "ending-open-peace": "3fabcb4ce37aaa2b",
-    "ending-cold-standoff": "c0a4db3f46edfddf",
+    "ending-landslide": "17f74467d29fd015",
+    "ending-quiet-peace": "1b2815bf1a4b5a85",
+    "ending-open-peace": "a2b0d27f2bdefd47",
+    "ending-cold-standoff": "67607e906a9dac40",
     "portrait-reed-paw": "faca56ce1329db06",
     "portrait-cliff-eye": "2134135e3cf9aa12",
     "leader-rival": "e6fc16e6a4940926",
@@ -118,7 +118,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan",
+    "reviewer": "stan-delegated",
     "date": "2026-11-29"
   }
 }

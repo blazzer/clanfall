@@ -1,0 +1,225 @@
+{
+  "id": "great-flotilla",
+  "generated": "2026-11-29T23:08:19",
+  "assets": [
+    {
+      "id": "key-art",
+      "kind": "scene",
+      "title": "Key art (title screen)",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A small, quick raft with a blue woven sail races upwind across choppy waves. Behind it, a giant crescent of tall golden-sailed rafts fills the horizon. On the cliffs, hill fires blaze one after another. Leave the upper-left sky empty for a title.",
+      "rules": "Leave the upper-left sky calm and empty: the title is drawn there.",
+      "check": "title",
+      "promptFile": "01-key-art.md",
+      "promptHash": "0d5fde303e73d4b4",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: A small, quick raft with a blue woven sail races upwind across choppy waves. Behind it, a giant crescent of tall golden-sailed rafts fills the horizon. On the cliffs, hill fires blaze one after another. Leave the upper-left sky empty for a title.\n\nComposition rule: Leave the upper-left sky calm and empty: the title is drawn there.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "den",
+      "kind": "scene",
+      "title": "Leader's den background",
+      "refs": [
+        "den.png",
+        "palette-swatch.png"
+      ],
+      "scene": "Inside a wooden harbor hut on stilts, seen straight on like a stage. Rope coils, oars and fish baskets against the back wall, a chart of the sea scratched on bark, a blue paw banner of woven grass on a beam. A round window shows waves and a hill fire.",
+      "rules": "The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.",
+      "check": "bottom",
+      "promptFile": "02-den.md",
+      "promptHash": "b9f448d25e408cac",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Inside a wooden harbor hut on stilts, seen straight on like a stage. Rope coils, oars and fish baskets against the back wall, a chart of the sea scratched on bark, a blue paw banner of woven grass on a beam. A round window shows waves and a hill fire.\n\nComposition rule: The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-sailors-chest",
+      "kind": "scene",
+      "title": "Ending: The Sailors' Thanks",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Calm dawn on a harbor dock. A blue-dabbed cat hands small pouches of shells to a line of thin, smiling sailor cats with bandages; kits cheer. Warm and proud.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "sailors-chest",
+      "promptFile": "03-ending-sailors-chest.md",
+      "promptHash": "aac71d1502924e2e",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Calm dawn on a harbor dock. A blue-dabbed cat hands small pouches of shells to a line of thin, smiling sailor cats with bandages; kits cheer. Warm and proud.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-storm-wind",
+      "kind": "scene",
+      "title": "Ending: The Storm Wind",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Stormy dusk at sea. Far away, tall golden-sailed rafts are tossed by huge grey waves; in front, blue-sailed rafts sail safely home. No one shown hurt.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "storm-wind",
+      "promptFile": "04-ending-storm-wind.md",
+      "promptHash": "8847707689c3c29b",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Stormy dusk at sea. Far away, tall golden-sailed rafts are tossed by huge grey waves; in front, blue-sailed rafts sail safely home. No one shown hurt.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-slow-retreat",
+      "kind": "scene",
+      "title": "Ending: Blown Away",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Grey afternoon. A long line of tall golden-sailed rafts sails away over the horizon while blue-sailed rafts watch from a distance. Quiet relief.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "slow-retreat",
+      "promptFile": "05-ending-slow-retreat.md",
+      "promptHash": "886ab7b7fa52eecf",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Grey afternoon. A long line of tall golden-sailed rafts sails away over the horizon while blue-sailed rafts watch from a distance. Quiet relief.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-shore-held",
+      "kind": "scene",
+      "title": "Ending: Held at the River",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Evening at a river mouth. Blue-dabbed cats stand shoulder to shoulder on the bank; flat boats turn back on the water; a smoky glow over the hills. No wounds shown.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "shore-held",
+      "promptFile": "06-ending-shore-held.md",
+      "promptHash": "3638cb424899b989",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Evening at a river mouth. Blue-dabbed cats stand shoulder to shoulder on the bank; flat boats turn back on the water; a smoky glow over the hills. No wounds shown.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-close-call",
+      "kind": "scene",
+      "title": "Ending: A Close Call",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Morning on a cliff. A blue-dabbed cat and an old grey cat look out to sea where a few golden sails are still visible. Uneasy.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "close-call",
+      "promptFile": "07-ending-close-call.md",
+      "promptHash": "20264618fcb8533a",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.\n\nTime and light: bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn.\n\nScene: Morning on a cliff. A blue-dabbed cat and an old grey cat look out to sea where a few golden sails are still visible. Uneasy.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-bold",
+      "kind": "portrait",
+      "title": "Portrait: Bold-Whisker",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "bold",
+      "label": "Bold-Whisker",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "08-portrait-bold.md",
+      "promptHash": "e5bb6ae42ca562c6",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, wiry ginger tom with a gold earring, a wind-tangled mane of fur and a red scarf. Expression: grinning, daring.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-anchor",
+      "kind": "portrait",
+      "title": "Portrait: Grey-Anchor",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "anchor",
+      "label": "Grey-Anchor",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "09-portrait-anchor.md",
+      "promptHash": "d2bf3f9b8dd4028a",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, big calm silver-grey tom with a short tail, a rope coiled over one shoulder and a blue sash. Expression: steady, caring.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-watch",
+      "kind": "portrait",
+      "title": "Portrait: Watch-Eye",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "watch",
+      "label": "Watch-Eye",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "10-portrait-watch.md",
+      "promptHash": "3e2b56c78eb5558f",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, slim black cat with green eyes and a dark hood of woven grass. Expression: quiet, watchful.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-great",
+      "kind": "portrait",
+      "title": "Leader: Golden-Mane (Great-Raft Clan)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "great",
+      "label": "Golden-Mane",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "11-leader-great.md",
+      "promptHash": "f868b40958ec5959",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, large golden long-haired tom with a thick mane-like ruff and gold beads. Expression: proud, stern.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-marsh",
+      "kind": "portrait",
+      "title": "Leader: Far-Claw (The Marsh Army)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "marsh",
+      "label": "Far-Claw",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "12-leader-marsh.md",
+      "promptHash": "7bb5472a0816f93c",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, lean olive-brown tom with long claws and a reed cloak. Expression: patient, cunning.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-flat",
+      "kind": "portrait",
+      "title": "Leader: Swift-Boat (Flat-Water Clan)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "flat",
+      "label": "Swift-Boat",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "13-leader-flat.md",
+      "promptHash": "13b2cbf617827c18",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, small quick orange-and-white cat with wet fur and a little paddle. Expression: cheerful, brave.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    }
+  ]
+}

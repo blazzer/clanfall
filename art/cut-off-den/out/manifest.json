@@ -1,0 +1,45 @@
+{
+  "episodeId": "cut-off-den",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "long-frost",
+  "generated": "2026-11-29T22:58:09",
+  "complete": false,
+  "assets": {
+    "keyArt": "../long-frost/key-art.png",
+    "den": "../long-frost/den.png",
+    "portraits": {
+      "whip": {
+        "alive": "../long-frost/portrait-wren.png",
+        "fallen": "../long-frost/portrait-wren.fallen.png",
+        "turned": "../long-frost/portrait-wren.turned.png"
+      },
+      "wiggle": {
+        "alive": "../long-frost/portrait-lark.png",
+        "fallen": "../long-frost/portrait-lark.fallen.png",
+        "turned": "../long-frost/portrait-lark.turned.png"
+      },
+      "brick": {
+        "alive": "../long-frost/portrait-soot.png",
+        "fallen": "../long-frost/portrait-soot.fallen.png",
+        "turned": "../long-frost/portrait-soot.turned.png"
+      }
+    },
+    "leaders": {
+      "bear": "../long-frost/leader-marsh.png",
+      "den": "../long-frost/leader-marsh.png",
+      "sea": "../long-frost/leader-marsh.png"
+    },
+    "endings": {
+      "road-war": "../long-frost/ending-raid-feud.png",
+      "den-gave-in": "../long-frost/ending-deputy-banished.png",
+      "friends-over-fence": "../long-frost/ending-fair-winter.png",
+      "roads-open": "../long-frost/ending-held-line.png",
+      "talked-it-out": "../long-frost/ending-uneasy-frost.png",
+      "still-waiting": "../long-frost/ending-clan-divided.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses long-frost images. Regenerate from art/cut-off-den/direction.json."
+  }
+}

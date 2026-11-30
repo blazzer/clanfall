@@ -56,11 +56,40 @@ export function keyArtUrl(a: Art): string | null {
 export function denUrl(a: Art): string | null {
   return ep(a, a.episode?.assets.den);
 }
+
+const OUTDOOR_SPEAKERS = new Set(["scout", "envoy", "warrior"]);
+
+/** Reuse existing den or key art by speaker. Never uses ending or collapse art mid-run. */
+export function playSceneUrl(a: Art, speaker?: string): string | null {
+  const outdoor = Boolean(speaker && OUTDOOR_SPEAKERS.has(speaker));
+  if (outdoor) return keyArtUrl(a) ?? denUrl(a);
+  return denUrl(a) ?? keyArtUrl(a);
+}
 /** Ending scene by id; collapse endings use the shared scene for the meter. */
 export function endingUrl(a: Art, endingId: string, collapseMeter?: string): string | null {
   const own = ep(a, a.episode?.assets.endings?.[endingId]);
   if (own) return own;
   return collapseMeter ? sh(a, a.shared?.assets.collapse?.[collapseMeter]) : null;
+}
+
+export type EndingArtRef = {
+  id: string;
+  collapseMeter?: string;
+  leaderFalls?: boolean;
+};
+
+/** Same picture the end screen uses: the ending's own art, shared collapse art, or a sibling of the same kind. */
+export function resolveEndingUrl(a: Art, ending: EndingArtRef, siblings: EndingArtRef[] = []): string | null {
+  const own = endingUrl(a, ending.id, ending.collapseMeter);
+  if (own) return own;
+  if (ending.leaderFalls) {
+    for (const other of siblings) {
+      if (!other.leaderFalls || other.id === ending.id) continue;
+      const u = endingUrl(a, other.id);
+      if (u) return u;
+    }
+  }
+  return null;
 }
 /** Companion portrait. A missing variant falls back to `alive` (CSS tints fallen/turned). */
 export function companionUrl(a: Art, id: string, status: Status = "alive"): string | null {

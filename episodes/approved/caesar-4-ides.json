@@ -157,7 +157,7 @@
           "effects": {
             "meters": {
               "strength": 5,
-              "honor": -20,
+              "honor": -10,
               "food": -15,
               "unity": -10
             },
@@ -216,7 +216,7 @@
           "effects": {
             "meters": {
               "strength": 5,
-              "honor": -25,
+              "honor": -15,
               "unity": -15,
               "food": -10
             },
@@ -606,6 +606,15 @@
               "honor": -10,
               "unity": -5,
               "food": -5
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "Some kits still hoped for the hunt you promised.",
+              "effects": {
+                "meters": {
+                  "unity": 5
+                }
+              }
             }
           },
           "plain": "Promise there will be a big hunt soon."
@@ -1040,27 +1049,27 @@
   "computed": {
     "historyScore": 119.7,
     "stats": {
-      "randomSurvivalRate": 0.285,
+      "randomSurvivalRate": 0.315,
       "historySurvivalRate": 1,
       "historyScore": 119.7,
-      "bestScore": 194.7,
-      "bestBeatsHistoryBy": 0.6265664160401001,
+      "bestScore": 197.1,
+      "bestBeatsHistoryBy": 0.6466165413533834,
       "bestDiffersFromHistory": true,
       "medianLength": 10,
       "endingReachCounts": {
         "betrayed": 178,
         "warned": 30,
-        "leader-falls": 20,
+        "leader-falls": 24,
         "attacked-senate": 22,
         "attacked-crowd": 1,
-        "collapse-food": 60,
-        "collapse-unity": 30,
+        "collapse-food": 72,
+        "collapse-unity": 38,
         "collapse-strength": 0,
-        "collapse-honor": 57,
+        "collapse-honor": 30,
         "quiet-dawn": 9,
-        "crowned-ruin": 1,
+        "crowned-ruin": 2,
         "shared-rule": 1,
-        "uneasy": 9
+        "uneasy": 11
       },
       "companionDeathReachable": {
         "briar": true,
@@ -1086,8 +1095,8 @@
         "historyLeaderFall": 0.92,
         "historyLeaderFallWithout": 0.91,
         "keeperLeaderFall": 0,
-        "randomLeaderFall": 0.12,
-        "randomWarned": 0.645
+        "randomLeaderFall": 0.135,
+        "randomWarned": 0.72
       }
     },
     "validatorVersion": "0.1.0"

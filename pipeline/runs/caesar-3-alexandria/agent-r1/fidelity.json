@@ -1,0 +1,4 @@
+{"judge": "agent (Grok Bot), passages only", "checked": 30,
+ "items": [
+  {"kind": "unsupported", "where": "reveal.whatHappened[0]", "claim": "Julius Caesar chased his rival Pompey to Egypt", "problem": "Cited passages say Pompey fled to Egypt but not that Caesar was pursuing him.", "fix": "Also cite battle-of-the-nile-47-bc#2 ('After pursuing his rival Pompey to Egypt')."}
+ ]}

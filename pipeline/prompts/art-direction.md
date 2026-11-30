@@ -20,3 +20,9 @@ Write plain scene descriptions. Rules:
 - Cats for the player clan. Other clans may be dogs; say so in their `look`.
 
 Format: see `art/island-standoff/direction.json`.
+
+## Collapse scenes (play-test note)
+Losses currently all show the same shared collapse-honor picture, and kids noticed. When the shared art is next
+generated, give each meter its own collapse scene (empty food stores, a clan splitting up, broken walls, a leader
+nobody follows), and let an episode override a collapse scene in its own direction file when its setting differs
+(a ship at sea, a palace, a ring of walls).

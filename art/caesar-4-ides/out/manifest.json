@@ -2,12 +2,14 @@
   "episodeId": "caesar-4-ides",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T19:08:58",
+  "generated": "2026-11-28T22:44:47",
   "complete": true,
   "assets": {
     "endings": {
       "leader-falls": "ending-leader-falls.png",
+      "quiet-dawn": "ending-quiet-dawn.png",
       "crowned-ruin": "ending-crowned-ruin.png",
+      "shared-rule": "ending-shared-rule.png",
       "uneasy": "ending-uneasy.png"
     },
     "portraits": {
@@ -33,9 +35,9 @@
     "key-art.png": "7bab7ce32beaca01",
     "den.png": "947580d42e1dfe95",
     "ending-leader-falls.png": "d0f00849a9903ef3",
-    "ending-quiet-dawn.png": "95b9b70df7a63bbe",
+    "ending-quiet-dawn.png": "29a99b1cdbe8dc42",
     "ending-crowned-ruin.png": "f91464ccde8e5e9b",
-    "ending-shared-rule.png": "0393e06c3d59b04e",
+    "ending-shared-rule.png": "376942972a3a4421",
     "ending-uneasy.png": "dfbdc538458b6cab",
     "portrait-briar.png": "d4dc2e2c1d1706d6",
     "portrait-storm.png": "d70010ad09a4fb61",
@@ -45,11 +47,11 @@
   "prompts": {
     "key-art": "42870ff94147e53f",
     "den": "349de8f76d7f30de",
-    "ending-leader-falls": "23664a56a6ee4886",
-    "ending-quiet-dawn": "03826dac62eacc5e",
-    "ending-crowned-ruin": "365d72bf0e2fc203",
-    "ending-shared-rule": "e88eebe23645238c",
-    "ending-uneasy": "7a7fe97041cf6c37",
+    "ending-leader-falls": "7138c75c32c3c809",
+    "ending-quiet-dawn": "9037c6027c671f0f",
+    "ending-crowned-ruin": "8b0ae72e5ee855e8",
+    "ending-shared-rule": "aaf8c05b0a2bd1ea",
+    "ending-uneasy": "1a7bbf8ea71d0702",
     "portrait-briar": "50dc9635199121c6",
     "portrait-storm": "482f0cae3512ddfc",
     "leader-senate": "aeee02c170440590",
@@ -84,7 +86,7 @@
     {
       "asset": "ending-quiet-dawn",
       "level": "ok",
-      "msg": "style drift 19.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+      "msg": "style drift 17.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
     },
     {
       "asset": "ending-crowned-ruin",
@@ -94,7 +96,7 @@
     {
       "asset": "ending-shared-rule",
       "level": "ok",
-      "msg": "style drift 16.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+      "msg": "style drift 16.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
     },
     {
       "asset": "ending-uneasy",
@@ -124,7 +126,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan",
+    "reviewer": "stan-delegated",
     "date": "2026-11-29"
   }
 }

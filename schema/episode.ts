@@ -326,6 +326,12 @@ export const EpisodeSchema = z.object({
         url: z.string().url(),
       }),
     ),
+    /**
+     * Reveal citation map (SPEC §17.2 layer 3): reveal field path ("whatHappened", "whatTheyCouldntKnow",
+     * "beatNotes.<beatId>") -> one list of grounding passage ids per sentence, in order. Required for new
+     * (draft) episodes; checked deterministically by pipeline/guards/citations.ts.
+     */
+    citations: z.record(z.string(), z.array(z.array(z.string()))).optional(),
   }),
   review: z.object({
     status: z.enum(["draft", "approved"]),

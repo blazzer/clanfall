@@ -1,0 +1,44 @@
+{
+  "episodeId": "great-flotilla",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "island-standoff (+ one long-frost portrait)",
+  "generated": "2026-11-29T23:08:25",
+  "complete": false,
+  "assets": {
+    "keyArt": "../island-standoff/key-art.png",
+    "den": "../island-standoff/den.png",
+    "portraits": {
+      "bold": {
+        "alive": "../island-standoff/portrait-reed-paw.png",
+        "fallen": "../island-standoff/portrait-reed-paw.fallen.png",
+        "turned": "../island-standoff/portrait-reed-paw.turned.png"
+      },
+      "anchor": {
+        "alive": "../island-standoff/portrait-cliff-eye.png",
+        "fallen": "../island-standoff/portrait-cliff-eye.fallen.png",
+        "turned": "../island-standoff/portrait-cliff-eye.turned.png"
+      },
+      "watch": {
+        "alive": "../long-frost/portrait-wren.png",
+        "fallen": "../long-frost/portrait-wren.fallen.png",
+        "turned": "../long-frost/portrait-wren.turned.png"
+      }
+    },
+    "leaders": {
+      "great": "../island-standoff/leader-rival.png",
+      "marsh": "../island-standoff/leader-rival.png",
+      "flat": "../island-standoff/leader-island.png"
+    },
+    "endings": {
+      "sailors-chest": "../island-standoff/ending-open-peace.png",
+      "storm-wind": "../island-standoff/ending-landslide.png",
+      "slow-retreat": "../island-standoff/ending-quiet-peace.png",
+      "shore-held": "../island-standoff/ending-cold-standoff.png",
+      "close-call": "../island-standoff/ending-cold-standoff.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses island-standoff images. Regenerate from art/great-flotilla/direction.json."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "episodeId": "high-crossing",
+  "judgedAt": "2026-11-30",
+  "judge": "agent (Grok Bot), re-read after the stay-in-character proofread (glossary word swaps, e.g. boy-king -> kit-leader, army -> war-band; diff reviewed line by line)",
+  "episodeHash": "d39acc80e055ab7e",
+  "ratings": {
+    "violence": 1,
+    "fear": 2,
+    "fun": 3
+  },
+  "notes": "Play-test fixes checked: the 'big beasts' are now elephants everywhere (in the cards, glossary, companion and reveal). Stone-Den's position is consistent: the scout says they will wait on the far side, and the last card says they are waiting but not ready. The High-Rock ambush payoff now happens on a cliff path just past the pass, not 'on the way down'. The mountain cats in the hut are introduced on the hunger card before you trade with them. The BORDERS collapse is now 'No Guard Left' (fighters too worn out to guard the column), not 'Too Tired to Climb'. The what-if endings pay a little less, and two everyday cards (goats, campfire songs) fill the non-beat turns, so random play is a bit harder (random survival 0.505 -> 0.405) and turns are no longer skipped. The reveal is 9 short sentences, mentions the elephants crossing the river on rafts and waiting at the landslide, and names only Italy beyond the cast. Consistency pass: premise states the stake (if the march fails, Stone-Den wins for good).",
+  "items": []
+}

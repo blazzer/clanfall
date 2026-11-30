@@ -1,3 +1,4 @@
+import { choiceOrder } from "../engine/choice-order";
 import {
   choose,
   currentCard,
@@ -9,7 +10,7 @@ import {
 } from "../engine";
 import type { Episode, SimStats } from "../schema/episode";
 
-export type Policy = "random" | "history" | "fixed" | "keeper";
+export type Policy = "random" | "history" | "fixed" | "keeper" | "first" | "firstShown";
 
 export interface SimRun {
   seed: number;
@@ -22,6 +23,31 @@ export interface SimRun {
   beatChoices: Record<string, string>;
   leaderFell: boolean;
   warned: boolean;
+  /** Turn (cards played) when a meter collapse ended the run, if it did. */
+  collapseTurn?: number;
+  /** Had a low-meter warning card or an attack warning been shown before the run ended? */
+  sawWarningCard: boolean;
+}
+
+type AnyCond = Record<string, unknown>;
+function hasLowMeterCond(conds: unknown): boolean {
+  if (!Array.isArray(conds)) return false;
+  return conds.some((c: AnyCond) => {
+    if (typeof c !== "object" || c === null) return false;
+    if ("meter" in c && (c.op === "<" || c.op === "<=")) return true;
+    if ("all" in c) return hasLowMeterCond(c.all);
+    if ("any" in c) return hasLowMeterCond(c.any);
+    return false;
+  });
+}
+
+/** Ids of cards that only show when a meter is low: the game's warning cards. */
+export function warningCardIds(ep: Episode): Set<string> {
+  const ids = new Set<string>();
+  for (const c of [...ep.beats, ...ep.pool] as { id: string; conditions?: unknown }[]) {
+    if (hasLowMeterCond(c.conditions)) ids.add(c.id);
+  }
+  return ids;
 }
 
 function historicalIndex(card: { choices: { historical?: boolean }[] }): number {
@@ -59,14 +85,21 @@ export function runPolicy(
   let turnsPlayed = 0;
   const isBeat = (id: string) => ep.beats.some((b) => b.id === id);
   let warned = false;
+  let sawWarningCard = false;
+  const warnIds = warningCardIds(ep);
 
   while (!isOver(s)) {
     const card = currentCard(ep, s);
     if (!card) break;
     turnsPlayed += 1;
+    if (warnIds.has(card.id)) sawWarningCard = true;
     let idx = 0;
     if (policy === "history") {
       idx = historicalIndex(card);
+    } else if (policy === "first") {
+      idx = 0; // always the first choice in the episode file
+    } else if (policy === "firstShown") {
+      idx = choiceOrder(s.seed, card.id, card.choices.length)[0]!; // always the top button as the game shows it
     } else if (policy === "keeper") {
       idx = keeperIndex(card);
     } else if (policy === "fixed" && fixedBeatChoices && isBeat(card.id)) {
@@ -84,6 +117,7 @@ export function runPolicy(
   }
 
   const r = result(ep, s);
+  const collapsed = Boolean(r.ending.collapse || r.ending.collapseMeter);
   return {
     seed,
     survived: !(r.ending.collapse || r.ending.collapseMeter),
@@ -95,6 +129,8 @@ export function runPolicy(
     beatChoices,
     leaderFell: Boolean(r.ending.leaderFalls),
     warned,
+    sawWarningCard: sawWarningCard || warned,
+    ...(collapsed ? { collapseTurn: turnsPlayed } : {}),
   };
 }
 
@@ -293,6 +329,37 @@ export function simulateEpisode(
   };
 
   return { stats, historyScore };
+}
+
+export interface EarlyCollapse {
+  policy: string;
+  seed: number;
+  turn: number;
+  endingId: string;
+}
+
+/**
+ * Guardrail: no run may collapse before `beforeTurn` unless a warning card was shown first.
+ * Probes random play plus every single beat deviation from the historical path
+ * (pool choices random), so a silent early doom on any one choice is caught.
+ */
+export function findEarlyCollapses(ep: Episode, seedCount: number, beforeTurn: number): EarlyCollapse[] {
+  const seeds = Array.from({ length: seedCount }, (_, i) => (i * 2654435761) >>> 0);
+  const out: EarlyCollapse[] = [];
+  const check = (run: SimRun, policy: string) => {
+    if (run.collapseTurn !== undefined && run.collapseTurn < beforeTurn && !run.sawWarningCard) {
+      out.push({ policy, seed: run.seed, turn: run.collapseTurn, endingId: run.endingId });
+    }
+  };
+  for (const sd of seeds) check(runPolicy(ep, sd, "random"), "random");
+  for (const beat of ep.beats) {
+    for (let ci = 0; ci < beat.choices.length; ci++) {
+      const combo: Record<string, number> = {};
+      for (const b of ep.beats) combo[b.id] = b.id === beat.id ? ci : historicalIndex(b);
+      for (const sd of seeds) check(runPolicy(ep, sd, "fixed", combo), `${beat.id}=${beat.choices[ci]!.id}`);
+    }
+  }
+  return out;
 }
 
 export function isDominated(

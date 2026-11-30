@@ -1,0 +1,25 @@
+{
+  "episodeId": "trapped-palace",
+  "geography": "A bright harbour city of pale stone and palm trees beside a blue sea. On the right, a big palace of pale stone with gardens and steps going down to the water. A long stone bridge runs out to a little island with a tall lighthouse tower with a fire on top. Busy market streets fill the left. Far in the background, a wide brown river and a sandy desert.",
+  "timeOfDay": "hot bright afternoon turning to golden evening",
+  "clanColours": {"player": "blue", "river": "gold", "harbor": "orange", "hills": "green"},
+  "keyArt": "A sunlit harbour seen from the water. On the right, a pale stone palace with blue banners on its walls and a few blue-dabbed cats peeking over. In the harbour, many gold-bannered rafts. On a long bridge, a tall lighthouse with a fire on top. A sleek clever cat with a gold collar peeks out of a rolled-up woven sleeping sack on the palace steps. Leave the upper-left sky empty for a title.",
+  "den": "Inside a cool palace room of pale stone, seen straight on like a stage. Tall windows show the blue harbour. Rolled-up scrolls in wall niches. A blue paw banner on one wall. A rolled woven sleeping sack lies open on the floor.",
+  "endings": {
+    "shared-city": "Golden evening on palace steps. A young gold-collared tom and a clever gold-collared she-cat sit side by side; market cats with orange dabs gather below, calm. One blue-dabbed cat watches from a boat. Hopeful.",
+    "sunlit-queen": "Sunrise over the harbour. A clever she-cat with a gold collar stands at the top of the palace steps; a blue-bannered raft sails out past the lighthouse. Bright, proud.",
+    "talks-alone": "Afternoon. A gold-bannered camp by a river with its banner lowered; a few cats talk under a tree. The palace stands quiet in the distance. Calm but unsure.",
+    "won-alone": "Dusk by a wide river. Blue-dabbed cats stand guard at a gate, looking tired. The palace behind them has no banner. Quiet.",
+    "out-of-palace": "Grey morning. A tired harbour city with smoke from old fires; blue-bannered rafts slip out past the lighthouse. No fighting shown."
+  },
+  "companions": {
+    "sunsister": {"species": "cat", "look": "sleek dark-gold she-cat with green eyes, a thin gold collar and a clever half-smile", "expression": "clever, bold"},
+    "wavefin": {"species": "cat", "look": "wiry sea-grey cat with salt-crusted whiskers and a blue sash", "expression": "bold, practical"},
+    "reedcarrier": {"species": "cat", "look": "quiet tawny cat with long legs and a woven reed bag on his back", "expression": "calm, loyal"}
+  },
+  "leaders": {
+    "river": {"species": "cat", "look": "young golden tom, wearing a gold collar too big for him", "expression": "proud, sulky"},
+    "harbor": {"species": "cat", "look": "spotted brown market cat with an orange dab and a basket of fish", "expression": "loud, suspicious"},
+    "hills": {"species": "cat", "look": "dusty grey traveller with a green scarf and sand on his paws", "expression": "steady, friendly"}
+  }
+}

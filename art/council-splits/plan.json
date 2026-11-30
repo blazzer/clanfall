@@ -1,0 +1,208 @@
+{
+  "id": "council-splits",
+  "generated": "2026-11-29T23:41:24",
+  "assets": [
+    {
+      "id": "key-art",
+      "kind": "scene",
+      "title": "Key art (title screen)",
+      "refs": [
+        "key-art.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A crowded hall of cats on benches, arguing with raised paws. In the middle, a pine-green-scarfed cat holds up a drawing of two circles. Leave the upper-left wall empty for a title.",
+      "rules": "Leave the upper-left sky calm and empty: the title is drawn there.",
+      "check": "title",
+      "promptFile": "01-key-art.md",
+      "promptHash": "7494d0d0765c8a11",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: A crowded hall of cats on benches, arguing with raised paws. In the middle, a pine-green-scarfed cat holds up a drawing of two circles. Leave the upper-left wall empty for a title.\n\nComposition rule: Leave the upper-left sky calm and empty: the title is drawn there.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "den",
+      "kind": "scene",
+      "title": "Leader's den background",
+      "refs": [
+        "den.png",
+        "palette-swatch.png"
+      ],
+      "scene": "A tiny rented room with a table covered in papers, quills and ink, a jug of water, a pine-green banner on the wall. Through the window, a hot summer street.",
+      "rules": "The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.",
+      "check": "bottom",
+      "promptFile": "02-den.md",
+      "promptHash": "53fb0fc3c0313ee2",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: A tiny rented room with a table covered in papers, quills and ink, a jug of water, a pine-green banner on the wall. Through the window, a hot summer street.\n\nComposition rule: The lower third must be calm, EMPTY floor: no animals, no objects, no text box, no panel, no frame and no border anywhere in the image (the game draws its own text card and puts a speaker portrait there). Any cats stay in the upper two thirds.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-wide-yes",
+      "kind": "scene",
+      "title": "Ending: Everyone in the Middle",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "The meeting hall, doors open at last. Cats of every scarf colour cheer and shake paws. Warm late sunlight.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "wide-yes",
+      "promptFile": "03-ending-wide-yes.md",
+      "promptHash": "1e85db5b7e4075d0",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: The meeting hall, doors open at last. Cats of every scarf colour cheer and shake paws. Warm late sunlight.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-narrow-yes",
+      "kind": "scene",
+      "title": "Ending: Won by One",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "The meeting hall. Half the cats cheer, half fold their arms. The pine-green cat looks relieved.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "narrow-yes",
+      "promptFile": "04-ending-narrow-yes.md",
+      "promptHash": "0e7abdb1723e4ef7",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: The meeting hall. Half the cats cheer, half fold their arms. The pine-green cat looks relieved.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-big-win",
+      "kind": "scene",
+      "title": "Ending: The Big Dens Win",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "Navy-scarfed cats cheer while red-scarfed cats walk out the door with their bags.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "big-win",
+      "promptFile": "05-ending-big-win.md",
+      "promptHash": "59534784ceeb9d21",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: Navy-scarfed cats cheer while red-scarfed cats walk out the door with their bags.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "ending-no-deal",
+      "kind": "scene",
+      "title": "Ending: No Deal",
+      "refs": [
+        "@key-art",
+        "palette-swatch.png"
+      ],
+      "scene": "An empty meeting hall at dusk, papers on the floor, benches pushed back.",
+      "rules": "Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.",
+      "check": null,
+      "ending": "no-deal",
+      "promptFile": "06-ending-no-deal.md",
+      "promptHash": "21b469e04a8c730e",
+      "aspect": "16:9",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nAspect ratio 16:9, wide landscape.\n\nSetting: A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.\n\nTime and light: hot, hazy summer afternoons; dusty light through shut windows.\n\nScene: An empty meeting hall at dusk, papers on the floor, benches pushed back.\n\nComposition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-quill",
+      "kind": "portrait",
+      "title": "Portrait: Quill-Paw",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "quill",
+      "label": "Quill-Paw",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "07-portrait-quill.md",
+      "promptHash": "02c5b93a02ce0141",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, young lean grey tabby with a feather quill behind one ear and a pine-green scarf. Expression: eager, clever.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "portrait-kite",
+      "kind": "portrait",
+      "title": "Portrait: Old-Kite",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "kite",
+      "label": "Old-Kite",
+      "variants": true,
+      "group": "companion",
+      "promptFile": "08-portrait-kite.md",
+      "promptHash": "bfc5a48e85d46ca8",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, very old plump cat with tiny round spectacles, long white fur at the sides, a walking stick and a little kite tucked under one arm. Expression: twinkly, wise.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-big",
+      "kind": "portrait",
+      "title": "Leader: Quick-Quill (Big Dens)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "big",
+      "label": "Quick-Quill",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "09-leader-big.md",
+      "promptHash": "ed6b007d7de2535e",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, very slight thin cat with a huge stack of books and a navy scarf. Expression: earnest.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-tiny",
+      "kind": "portrait",
+      "title": "Leader: Hot-Tail (Small Dens)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "tiny",
+      "label": "Hot-Tail",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "10-leader-tiny.md",
+      "promptHash": "075d1f438993bbd8",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, big loud stout cat with a red scarf, standing on a bench. Expression: angry, worried.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-farfield",
+      "kind": "portrait",
+      "title": "Leader: Long-Stride (Far-Field Dens)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "farfield",
+      "label": "Long-Stride",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "11-leader-farfield.md",
+      "promptHash": "84924ae755b7b49d",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, tall calm cat with a wide-brimmed straw hat and a gold scarf. Expression: patient.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    },
+    {
+      "id": "leader-rivermouth",
+      "kind": "portrait",
+      "title": "Leader: Grey-Yew (River-Mouth Den)",
+      "refs": [
+        "portraits-cats.png",
+        "palette-swatch.png"
+      ],
+      "name": "rivermouth",
+      "label": "Grey-Yew",
+      "variants": false,
+      "group": "leader",
+      "promptFile": "12-leader-rivermouth.md",
+      "promptHash": "ab9ce76871935f07",
+      "aspect": "1:1",
+      "prompt": "Coarse blocky pixel art in the style of a voxel sandbox game seen in 2D: hard square pixels, no\nanti-aliasing, no gradients except stepped dithering, chunky shapes that stay readable at thumbnail size.\nUse ONLY the colours of the attached palette swatch; the nearest palette colour is always acceptable.\nCalm, warm, slightly melancholic storybook tone for children aged 8 to 14.\nFeral cats (or dogs) living in the wild as a clan: natural animal bodies on four legs, no clothing, no human\nobjects except simple clan markers (stones, banners of woven grass, bones, clay stripes).\nOriginal designs only: do not imitate any existing book, game or film characters.\nNo text, no letters, no numbers, no logos, no watermark, no signature.\n\nPalette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #2E5A80, #E8E3C8, #B9B59E, #F2A541, #FFE08A, #C4502B, #4E7A3A, #35562A, #6B9A4A, #5C4630, #6B6E78, #3A3C45, #8A8D96, #2A2B32, #D08A3E, #9C5F24, #8C8C94, #5E5E66, #2A2A30, #45454E, #7B5A3C, #553D27, #EADBC0, #F2EFE6, #D98C8C, #7A5BA6, #9E82C8, #3E8FB0, #68B4D4, #121219, #5FA04A, #3D6E2E, #1A1E2C, #232838, #2B3A5C, #C98A6B, #3C5A8A, #F0C27A, #3E4452, #7C8290, #4A5563, #B48FE0, #E6D4FF, #6A4C96\n\nSquare image, ONE character portrait on a flat, pure magenta (#FF00FF) background.\n\nSubject: a feral cat, grumpy grey cat with a travel bag over one shoulder. Expression: doubtful.\n\nHead and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.\n\nAvoid: smooth vector art, 3D render, photorealism, anime eyes, humanoid animals, clothing, weapons, blood, gore, guns, missiles, real flags, text, captions, UI frames, blurry upscale, soft gradients, depth of field"
+    }
+  ]
+}

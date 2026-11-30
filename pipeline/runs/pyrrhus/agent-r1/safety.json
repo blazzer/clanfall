@@ -1,0 +1,4 @@
+{ "judge": "agent (Grok Bot)",
+  "items": [
+    { "path": "b3-talks.gifts", "check": "violence", "severity": "warn", "problem": "Bribery is shown with a cost (Code -10, Plain-Fur refuses), which is right; flagging only so the reviewer confirms the framing.", "fix": "none needed" }
+  ] }

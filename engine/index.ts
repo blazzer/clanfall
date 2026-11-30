@@ -335,6 +335,59 @@ function finish(ep: Episode, state: GameState, reason: "collapse" | "end"): Game
   };
 }
 
+/** First turn on which a collapse is allowed on Easy (tutorial waits one turn longer). */
+export function earlyGraceLimit(ep: Episode): number {
+  return ep.tutorial ? 5 : 4;
+}
+
+function applyEarlyGrace(ep: Episode, state: GameState): GameState {
+  if (state.difficulty !== "easy") return state;
+  if (state.turn >= earlyGraceLimit(ep) || state.turn >= ep.turns) return state;
+  const zeros = metersAtZero(state.meters);
+  if (zeros.length === 0) return state;
+  const meters = { ...state.meters };
+  for (const k of zeros) meters[k] = 1;
+  return {
+    ...state,
+    meters,
+    earlyGraceMeters: zeros,
+    log: [
+      ...state.log,
+      {
+        turn: state.turn,
+        kind: "warning",
+        text: "Too soon to fall: a meter was about to run out. It holds at 1.",
+      },
+    ],
+  };
+}
+
+function applyLastChance(state: GameState, episodeTurns: number): GameState {
+  if (state.difficulty !== "easy" || state.lastChanceUsed) return state;
+  const zeros = metersAtZero(state.meters);
+  if (zeros.length === 0) return state;
+  const meters = { ...state.meters };
+  for (const k of zeros) meters[k] = 1;
+  const onFinalTurn = state.turn >= episodeTurns;
+  return {
+    ...state,
+    meters,
+    lastChanceUsed: true,
+    lastChanceMeters: zeros,
+    lastChanceOnFinalTurn: onFinalTurn,
+    log: [
+      ...state.log,
+      {
+        turn: state.turn,
+        kind: "warning",
+        text: onFinalTurn
+          ? "Last chance: a meter was about to run out. You held on by a whisker."
+          : "Last chance: a meter was about to run out. You have one more turn.",
+      },
+    ],
+  };
+}
+
 function landSkippedTurns(
   ep: Episode,
   state: GameState,
@@ -345,6 +398,8 @@ function landSkippedTurns(
   for (let t = fromTurnExclusive + 1; t <= toTurnInclusive; t++) {
     next = landDueDelayed({ ...next, turn: t }, ep);
     next = { ...next, meters: clampMeters(next.meters), turn: t };
+    next = applyEarlyGrace(ep, next);
+    next = applyLastChance(next, ep.turns);
     if (anyMeterAtZero(next.meters)) {
       return finish(ep, next, "collapse");
     }
@@ -361,8 +416,13 @@ function attachRewindSnapshot(
   s: GameState,
   preChoice: Omit<GameState, "rewindSnapshot"> | null,
 ): GameState {
-  if (s.difficulty !== "easy") return { ...s, rewindSnapshot: null };
-  return { ...s, rewindSnapshot: preChoice };
+  if (s.difficulty === "easy") return { ...s, rewindSnapshot: preChoice };
+  // Normal play has no mid-game rewind, but a collapse keeps the pre-choice
+  // snapshot so the loss screen can offer "retry this turn".
+  if (s.over && preChoice && s.log.some((e) => e.kind === "collapse")) {
+    return { ...s, rewindSnapshot: preChoice };
+  }
+  return { ...s, rewindSnapshot: null };
 }
 
 function diffTrend(
@@ -434,6 +494,8 @@ export function newGame(
     lastDelayedMessages: [],
     difficulty,
     rewindSnapshot: null,
+    lastChanceUsed: false,
+    lastChanceOnFinalTurn: false,
   };
 
   const sel = selectNextCard(ep, base, 1);
@@ -493,7 +555,7 @@ export function choose(ep: Episode, s: GameState, choiceIndex: number): GameStat
   const choice = card.choices[choiceIndex];
   if (!choice) throw new Error(`Invalid choice index ${choiceIndex}`);
 
-  const preChoiceSnapshot = s.difficulty === "easy" ? snapshotForRewind(s) : null;
+  const preChoiceSnapshot = snapshotForRewind(s);
 
   let next = applyChoiceEffects({ ...s, events: [] }, choice.effects, ep);
   next = {
@@ -515,6 +577,8 @@ export function choose(ep: Episode, s: GameState, choiceIndex: number): GameStat
   next = { ...next, meters: clampMeters(next.meters) };
   next = resolveCompanionBetrayals(ep, next);
   next = { ...next, trend: diffTrend(s, next) };
+  next = applyEarlyGrace(ep, next);
+  next = applyLastChance(next, ep.turns);
 
   if (anyMeterAtZero(next.meters)) {
     return attachRewindSnapshot(finish(ep, next, "collapse"), preChoiceSnapshot);

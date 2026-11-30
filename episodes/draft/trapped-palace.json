@@ -1,0 +1,1590 @@
+{
+  "schemaVersion": 1,
+  "id": "trapped-palace",
+  "title": "The Sunlit Palace",
+  "turns": 13,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Stone-Den Band"
+    },
+    {
+      "id": "river",
+      "name": "River-Crown Camp",
+      "startRelation": -5,
+      "leader": {
+        "name": "Reed-Crown",
+        "look": "golden-young",
+        "blurb": "The kit-leader. Young, proud, and easily led.",
+        "background": "About the age of an older kit. His helpers, Whisper-Tail and Hard-Claw, really run his camp."
+      }
+    },
+    {
+      "id": "harbor",
+      "name": "Market Crowd",
+      "startRelation": -10,
+      "leader": {
+        "name": "Loud-Basket",
+        "look": "spotted-brown",
+        "blurb": "Voice of the market cats. Hates strangers who boss them around.",
+        "background": "The market cats run the busiest harbor in the world. They do not like strangers telling them what to do."
+      }
+    },
+    {
+      "id": "hills",
+      "name": "Far-Hill Friends",
+      "startRelation": 15,
+      "leader": {
+        "name": "Far-Stride",
+        "look": "dusty-grey",
+        "blurb": "Leader of your friends far away. Coming to help, slowly.",
+        "background": "A friend from far across the desert. He is gathering cats from many clans to come and help you."
+      }
+    }
+  ],
+  "intro": {
+    "trueStoryFrom": "about 2,070 years ago",
+    "tagline": "Your little band is stuck in a foreign palace between two quarreling young rulers.",
+    "premise": "You lead a small band from Stone-Den, far across the sea. You came chasing your old rival, Proud-Mane. Now a kit-leader and his big sister are fighting over the Sunlit City, and you are stuck in their palace, in the middle. Friends are coming, but they need 12 turns to reach you.",
+    "goal": "Hold the palace for 12 turns, until help arrives. Leave the big den in peace.",
+    "map": "The palace sits on the harbor of the Sunlit City. A long bridge leads to the lighthouse island. The great river lies a few days east. The Far Hills lie beyond the desert.",
+    "you": "Leader of the Stone-Den band. Bold and quick, a long way from home.",
+    "yourClan": {
+      "blurb": "Stone-Den Band: a few tough cats far from home, with a handful of rafts.",
+      "background": "Only a small part of your clan came with you. Every cat counts, and no new ones can reach you unless the harbor stays open."
+    },
+    "rivals": [
+      {
+        "factionId": "river",
+        "blurb": "River-Crown Camp: the kit-leader and his helpers, with a huge war-band."
+      },
+      {
+        "factionId": "harbor",
+        "blurb": "Market Crowd: the big den's cats. They hate being bossed by strangers."
+      },
+      {
+        "factionId": "hills",
+        "blurb": "Far-Hill Friends: your friends, far across the desert."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "kit-leader",
+        "meaning": "A young cat who leads a clan before he is grown. Here the old clan-leader died, and his son (the kit-leader) and his daughter both want his place."
+      },
+      {
+        "term": "crown",
+        "meaning": "A gold ring worn on the head by the cat who rules."
+      },
+      {
+        "term": "will",
+        "meaning": "A message a leader leaves for after they are gone, saying who gets what. The old clan-leader's will said his son and daughter should rule together."
+      },
+      {
+        "term": "debt",
+        "meaning": "Something you owe. The old clan-leader borrowed a lot from your clan and never paid it back."
+      },
+      {
+        "term": "lighthouse",
+        "meaning": "A tall tower with a fire on top, so rafts can find the harbor at night. It stands on a small island joined to the big den by a long bridge."
+      },
+      {
+        "term": "scrolls",
+        "meaning": "Long rolled-up sheets with writing on them. The big den keeps more of them than any place in the world."
+      },
+      {
+        "term": "channel",
+        "meaning": "A narrow path of deep water between shallow spots, where only one raft at a time can pass."
+      }
+    ]
+  },
+  "startMeters": {
+    "food": 40,
+    "unity": 45,
+    "strength": 35,
+    "honor": 45
+  },
+  "companions": [
+    {
+      "id": "sunsister",
+      "name": "Sun-Sister",
+      "role": "friend",
+      "historicalFate": "survived",
+      "memorial": "Sun-Sister was the cleverest cat in the big den. She could make any crowd laugh and listen.",
+      "onDeath": {
+        "meters": {
+          "honor": -10,
+          "unity": -5
+        },
+        "relations": {
+          "harbor": -10
+        }
+      },
+      "blurb": "The kit-leader's big sister. Clever, brave, and full of plans.",
+      "background": "Thrown out by her brother's helpers, she wants her place in the big den back. She speaks the words of the ordinary cats of the big den, which her family never bothered to learn.",
+      "canTurn": true,
+      "trust": 55,
+      "historicallyTurned": false,
+      "motive": "Wants to rule her big den. She will be your friend if you help her, and find other friends if you trade her away.",
+      "turnsWhen": {
+        "all": [
+          {
+            "flag": "traded_sister"
+          },
+          {
+            "trust": "sunsister",
+            "op": "<=",
+            "value": 45
+          }
+        ]
+      },
+      "turnLine": "You gave me away to save yourself. I will find friends who keep their word.",
+      "onTurn": {
+        "meters": {
+          "unity": -5
+        },
+        "relations": {
+          "harbor": -15
+        }
+      }
+    },
+    {
+      "id": "wavefin",
+      "name": "Wave-Fin",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Wave-Fin always asked for the hardest job at sea, and he always did it well.",
+      "onDeath": {
+        "meters": {
+          "strength": -10,
+          "unity": -5
+        }
+      },
+      "blurb": "Your bold raft captain. He loves a narrow channel.",
+      "background": "A sea cat from a small island of great sailors. He is bold and practical, and he knows every trick on the water."
+    },
+    {
+      "id": "reedcarrier",
+      "name": "Reed-Carrier",
+      "role": "envoy",
+      "historicalFate": "survived",
+      "memorial": "Reed-Carrier never said much. He just got everyone where they needed to go.",
+      "onDeath": {
+        "meters": {
+          "honor": -5,
+          "unity": -5
+        },
+        "trust": {
+          "sunsister": -10
+        }
+      },
+      "blurb": "Sun-Sister's quiet helper. He can sneak anything anywhere.",
+      "background": "A quiet, loyal cat who carried Sun-Sister past her brother's guards. Calm hands, clever plans."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-arrive",
+      "turn": 1,
+      "speaker": "envoy",
+      "speakerFaction": "river",
+      "speakerLeader": "river",
+      "text": "You sail in chasing your old rival, Proud-Mane. You are too late. The kit-leader's sly helper, Whisper-Tail, had him killed on the beach, hoping to please you. Now the kit-leader and his big sister fight over the big den.",
+      "plain": "Your old rival was killed before you got here. The kit-leader and his sister are fighting. Their father owes you a debt.",
+      "choices": [
+        {
+          "id": "claim-debt",
+          "label": "Stay and ask for the debt",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "honor": -5
+            },
+            "relations": {
+              "river": -10,
+              "harbor": -15
+            }
+          },
+          "historical": true,
+          "after": "Whisper-Tail pays, slowly. He does not smile. The market cats grumble about greedy strangers.",
+          "plain": "Stay in the palace and ask the big den to pay what the father owed."
+        },
+        {
+          "id": "forgive-debt",
+          "label": "Stay, and forget the debt",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 10
+            },
+            "relations": {
+              "harbor": 15,
+              "river": 5
+            },
+            "delayed": {
+              "inTurns": 4,
+              "text": "The market cats remember that you forgot the debt. Some sneak you fish at night.",
+              "effects": {
+                "meters": {
+                  "food": 15,
+                  "unity": 5
+                },
+                "relations": {
+                  "harbor": 10
+                }
+              }
+            }
+          },
+          "after": "The market cats look at each other. A stranger who asks for nothing? They will remember this.",
+          "plain": "Stay to help, but tell them they owe you nothing."
+        },
+        {
+          "id": "back-boy",
+          "label": "Join the kit-leader's side",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "honor": -10,
+              "strength": 5
+            },
+            "relations": {
+              "river": 20,
+              "harbor": -5
+            },
+            "trust": {
+              "sunsister": -20,
+              "reedcarrier": -10
+            }
+          },
+          "after": "Whisper-Tail smiles a thin smile. Far away, the big sister hears the news.",
+          "plain": "Tell the kit-leader's helpers you are on their side."
+        }
+      ]
+    },
+    {
+      "id": "b2-bundle",
+      "turn": 3,
+      "speaker": "envoy",
+      "speakerCompanion": "reedcarrier",
+      "text": "At night, a quiet cat named Reed-Carrier comes to your door with a big rolled-up sleeping sack. Out climbs Sun-Sister, the kit-leader's big sister! The guards never saw her. 'My brother's helpers threw me out,' she says. 'Help me, and I will help you.'",
+      "plain": "The kit-leader's sister was smuggled in to see you. She wants your help to get her place back. Will you trust her?",
+      "choices": [
+        {
+          "id": "befriend",
+          "label": "Make Sun-Sister your friend",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            },
+            "relations": {
+              "river": -15
+            },
+            "trust": {
+              "sunsister": 15,
+              "reedcarrier": 10
+            }
+          },
+          "historical": true,
+          "after": "Sun-Sister laughs. She is clever, and she can talk to every cat in the big den in its own words.",
+          "plain": "Listen to her and become her friend."
+        },
+        {
+          "id": "both-rule",
+          "label": "Say both of them must rule together",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": -5,
+              "strength": -5
+            },
+            "relations": {
+              "river": -5,
+              "harbor": 5
+            },
+            "trust": {
+              "sunsister": 5
+            },
+            "setFlags": [
+              "fair_judge"
+            ]
+          },
+          "after": "Sun-Sister frowns, then nods. 'Fair,' she says. 'But my brother will not think so.'",
+          "plain": "Tell her you will treat her and her brother the same."
+        },
+        {
+          "id": "send-away",
+          "label": "Send her back out into the night",
+          "effects": {
+            "meters": {
+              "honor": -10,
+              "unity": 5
+            },
+            "relations": {
+              "river": 15
+            },
+            "trust": {
+              "reedcarrier": -10
+            },
+            "kill": [
+              "sunsister"
+            ]
+          },
+          "after": "Sun-Sister slips back into the dark streets alone. She is never seen again.",
+          "plain": "Do not get involved. Send her away."
+        }
+      ]
+    },
+    {
+      "id": "b3-crown",
+      "turn": 5,
+      "speaker": "scout",
+      "text": "The kit-leader finds his sister in your rooms. He throws his crown on the floor and yells, 'Betrayed!' Angry crowds bang on the palace gates. Outside, Whisper-Tail quietly sends for Hard-Claw's huge war-band.",
+      "plain": "The kit-leader is furious and the big den crowd is angry. A big war-band is on its way. How do you calm things down?",
+      "choices": [
+        {
+          "id": "read-will",
+          "label": "Read their father's will to the crowd",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": 5
+            },
+            "relations": {
+              "harbor": 15,
+              "river": -10
+            },
+            "trust": {
+              "sunsister": 5
+            },
+            "setFlags": [
+              "read_will"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "Hard-Claw's army arrives and fills the streets. Food is hard to find now.",
+              "effects": {
+                "meters": {
+                  "food": -15,
+                  "strength": -5
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "You pull the will from your scroll bag. The crowd listens. But a big war-band has started to march.",
+          "plain": "Read out loud the old rule: brother and sister must share the big den."
+        },
+        {
+          "id": "lock-boy",
+          "label": "Keep the kit-leader in your rooms",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -10
+            },
+            "relations": {
+              "harbor": -15,
+              "river": -20
+            },
+            "trust": {
+              "sunsister": 10
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "Hard-Claw's army arrives and fills the streets. Food is hard to find now.",
+              "effects": {
+                "meters": {
+                  "food": -15,
+                  "strength": -5
+                }
+              }
+            }
+          },
+          "after": "The kit-leader sulks in your rooms. The crowd outside gets louder.",
+          "plain": "Hold the kit-leader so his helpers cannot use him."
+        },
+        {
+          "id": "send-reed",
+          "label": "Send Reed-Carrier to talk to the war-band",
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "river": 5
+            },
+            "trust": {
+              "reedcarrier": 5
+            },
+            "kill": [
+              "reedcarrier"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "Hard-Claw's army arrives and fills the streets. Food is hard to find now.",
+              "effects": {
+                "meters": {
+                  "food": -15,
+                  "strength": -5
+                }
+              }
+            }
+          },
+          "after": "Hard-Claw is angry and wild, and he hates messengers. Reed-Carrier does not come back.",
+          "plain": "Send your quiet helper to ask Hard-Claw to stay away."
+        }
+      ]
+    },
+    {
+      "id": "b4-fire",
+      "turn": 7,
+      "speaker": "deputy",
+      "speakerCompanion": "wavefin",
+      "text": "Hard-Claw's war-band fills the streets. It is five times bigger than your band. His rafts gather in the harbor to cut you off from the sea. Wave-Fin says, 'If they close the harbor, no help can reach us.'",
+      "plain": "A much bigger war-band surrounds you, and enemy boats could block the sea. You need the harbor open so friends can come.",
+      "choices": [
+        {
+          "id": "burn-rafts",
+          "label": "Set the enemy rafts on fire",
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "honor": -5
+            },
+            "relations": {
+              "harbor": -10
+            },
+            "trust": {
+              "wavefin": 5
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "The wind blew the fire onto the shore. It burned storehouses full of the city's old scrolls.",
+              "effects": {
+                "meters": {
+                  "honor": -10
+                },
+                "relations": {
+                  "harbor": -10
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "The rafts burn. Then the wind turns toward the shore...",
+          "plain": "Burn their boats so they cannot block the harbor."
+        },
+        {
+          "id": "take-light",
+          "label": "Take the lighthouse island",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "food": 5,
+              "honor": 5
+            },
+            "relations": {
+              "river": -10
+            },
+            "trust": {
+              "wavefin": 10
+            }
+          },
+          "after": "Wave-Fin takes the island. The harbor stays half open.",
+          "plain": "Send Wave-Fin to grab the island that guards the harbor."
+        },
+        {
+          "id": "build-walls",
+          "label": "Build walls across the streets",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "food": -15,
+              "unity": -10
+            }
+          },
+          "after": "Your cats pile up stones all night. They are tired, but the walls hold.",
+          "plain": "Block the streets and dig in."
+        }
+      ]
+    },
+    {
+      "id": "b5-salt",
+      "turn": 8,
+      "speaker": "healer",
+      "text": "Your water tastes of salt! The kits are thirsty. Grey-Tutor has taken over Hard-Claw's war-band, and he poured seawater into your water pipes. Your cats want to run for the boats.",
+      "plain": "Someone made your water salty. Everyone is thirsty and scared. What do you do about the water?",
+      "choices": [
+        {
+          "id": "dig-wells",
+          "label": "Dig new wells near the sea",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "strength": -10
+            }
+          },
+          "historical": true,
+          "after": "'Water near the sea can hide sweet streams,' you say. You dig all night. Fresh water!",
+          "plain": "Dig for fresh water close to the shore."
+        },
+        {
+          "id": "share-water",
+          "label": "Share your last water with the servants",
+          "effects": {
+            "meters": {
+              "food": -15,
+              "honor": 10,
+              "unity": 5
+            },
+            "relations": {
+              "harbor": 10
+            },
+            "trust": {
+              "reedcarrier": 10,
+              "sunsister": 5
+            },
+            "setFlags": [
+              "shared_water"
+            ]
+          },
+          "after": "The servants bow low. One old servant whispers, 'I will not forget this.'",
+          "plain": "Give some of your clean water to the palace servants too."
+        },
+        {
+          "id": "ration",
+          "label": "Give each cat a tiny sip",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "unity": -20
+            }
+          },
+          "after": "Everyone gets a sip. Everyone is still thirsty and cross.",
+          "plain": "Make the clean water last by giving small sips."
+        }
+      ]
+    },
+    {
+      "id": "b5b-servant",
+      "turn": 9,
+      "speaker": "kit",
+      "conditions": [
+        {
+          "flag": "shared_water"
+        }
+      ],
+      "text": "The old palace servant you shared water with tugs your fur. 'Whisper-Tail sends secret notes to the war-band outside,' she says. 'I saw him.' She hands you a scrap of bark.",
+      "plain": "A servant you helped tells you a secret. One of the kit-leader's helpers is a spy.",
+      "choices": [
+        {
+          "id": "send-whisper",
+          "label": "Send Whisper-Tail out of the palace",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": 10
+            },
+            "relations": {
+              "river": -5
+            }
+          },
+          "historical": true,
+          "after": "Whisper-Tail is marched out the gate. No more secret notes.",
+          "plain": "Throw the spy out before he does more harm."
+        },
+        {
+          "id": "watch-whisper",
+          "label": "Watch him and send fake notes",
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "honor": -5
+            }
+          },
+          "after": "The war-band outside believes the wrong news and waits in the wrong place.",
+          "plain": "Let him keep spying, but give him wrong news to pass on."
+        }
+      ]
+    },
+    {
+      "id": "b5b-spy",
+      "turn": 9,
+      "speaker": "deputy",
+      "speakerCompanion": "wavefin",
+      "text": "Wave-Fin catches Whisper-Tail passing a note to the war-band outside. 'How long has he been doing this?' he growls. 'They know our plans!'",
+      "plain": "One of the kit-leader's helpers was caught spying. The enemy knows some of your plans.",
+      "choices": [
+        {
+          "id": "send-whisper-late",
+          "label": "Send Whisper-Tail out of the palace",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "unity": 5
+            },
+            "relations": {
+              "river": -5
+            }
+          },
+          "historical": true,
+          "after": "He is gone, but the war-band already knows where your walls are weak.",
+          "plain": "Throw the spy out now."
+        },
+        {
+          "id": "forgive-whisper",
+          "label": "Give him one more chance",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": -10
+            }
+          },
+          "after": "Whisper-Tail bows. You find another note two days later.",
+          "plain": "Tell him you trust him to stop."
+        }
+      ]
+    },
+    {
+      "id": "b6-bridge",
+      "turn": 10,
+      "speaker": "deputy",
+      "speakerCompanion": "wavefin",
+      "text": "On the long bridge to the lighthouse, enemy cats sneak up behind you! Your raft is so full that it starts to sink. Your scroll bag, with all your plans, is in your paws. Wave-Fin shouts, 'Swim for it!'",
+      "plain": "You are trapped on a bridge and your boat is sinking. You can swim, stay and fight, or pull back.",
+      "choices": [
+        {
+          "id": "swim",
+          "label": "Swim to shore with your scrolls held high",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "unity": 5,
+              "honor": 5
+            },
+            "relations": {
+              "river": -5
+            }
+          },
+          "historical": true,
+          "after": "You swim with one paw in the air, keeping the scrolls dry. Your cats cheer when you climb out.",
+          "plain": "Jump in and swim, holding your important scrolls above the water."
+        },
+        {
+          "id": "hold-bridge",
+          "label": "Stay and fight on the bridge",
+          "effects": {
+            "meters": {
+              "strength": -20,
+              "honor": 10,
+              "food": 5
+            },
+            "relations": {
+              "river": -10
+            },
+            "kill": [
+              "wavefin"
+            ]
+          },
+          "after": "Wave-Fin stays behind to cover you, and he does not come back.",
+          "plain": "Keep fighting for the bridge no matter what."
+        },
+        {
+          "id": "pull-back",
+          "label": "Pull back before the trap closes",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "honor": -5
+            },
+            "trust": {
+              "wavefin": 5
+            }
+          },
+          "after": "You get everyone off in time. The enemy keeps the bridge, but you keep your cats.",
+          "plain": "Leave the bridge now, while the way back is still open."
+        }
+      ]
+    },
+    {
+      "id": "b7-trade-sister",
+      "turn": 11,
+      "speaker": "envoy",
+      "speakerCompanion": "sunsister",
+      "conditions": [
+        {
+          "alive": "sunsister"
+        },
+        {
+          "notTurned": "sunsister"
+        },
+        {
+          "trust": "sunsister",
+          "op": ">=",
+          "value": 70
+        }
+      ],
+      "text": "Market cats say: 'Give back our kit-leader, and the fighting stops.' The kit-leader cries that he wants to stay. Sun-Sister whispers, 'Do not trust his tears. Let me ask him three questions, in front of the market cats.'",
+      "plain": "The big den wants the kit-leader back. His sister thinks he is tricking you, and wants to show everyone.",
+      "choices": [
+        {
+          "id": "sister-talks",
+          "label": "Let Sun-Sister question her brother",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": 5
+            },
+            "relations": {
+              "harbor": 25,
+              "river": -5
+            },
+            "trust": {
+              "sunsister": 10
+            },
+            "setFlags": [
+              "crowd_calm"
+            ]
+          },
+          "after": "Her brother's tears stop at the second question. The market cats see the trick, and many go home.",
+          "plain": "Let her show the market cats what he is really like."
+        },
+        {
+          "id": "free-boy-s",
+          "label": "Let the kit-leader go",
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "river": 10
+            },
+            "trust": {
+              "sunsister": -10
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "The boy-king ran straight to his army. 'Attack!' he cried.",
+              "effects": {
+                "meters": {
+                  "strength": -5,
+                  "unity": -10
+                },
+                "relations": {
+                  "river": -30
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "He hugs you goodbye. Sun-Sister shakes her head.",
+          "plain": "Send the kit-leader out to his cats."
+        },
+        {
+          "id": "safe-trade-s",
+          "label": "Free him only after their war-band steps back",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 5
+            },
+            "relations": {
+              "harbor": 10,
+              "river": 5
+            },
+            "setFlags": [
+              "safe_trade"
+            ]
+          },
+          "after": "The war-band steps back from the walls. Then the kit-leader walks out. He cannot attack right away.",
+          "plain": "Make the war-band move back from your walls first."
+        }
+      ]
+    },
+    {
+      "id": "b7-trade",
+      "turn": 11,
+      "speaker": "envoy",
+      "speakerFaction": "harbor",
+      "speakerLeader": "harbor",
+      "text": "Market cats come with a deal: 'Give us back our kit-leader, and the fighting stops.' The kit-leader cries. He says he wants to stay with you. Some of your cats whisper, 'Those tears look fake.'",
+      "plain": "The big den wants the kit-leader back and promises peace. He says he wants to stay. Some of your cats think he is tricking you.",
+      "choices": [
+        {
+          "id": "free-boy",
+          "label": "Let the kit-leader go",
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "river": 10
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "The boy-king ran straight to his army. 'Attack!' he cried.",
+              "effects": {
+                "meters": {
+                  "strength": -5,
+                  "unity": -10
+                },
+                "relations": {
+                  "river": -30
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "He hugs you goodbye and walks out the gate.",
+          "plain": "Send the kit-leader out to his cats."
+        },
+        {
+          "id": "safe-trade",
+          "label": "Free him only after their war-band steps back",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 5
+            },
+            "relations": {
+              "harbor": 10,
+              "river": 5
+            },
+            "setFlags": [
+              "safe_trade"
+            ]
+          },
+          "after": "The war-band steps back from the walls. Then the kit-leader walks out. He cannot attack right away.",
+          "plain": "Make the war-band move back from your walls first."
+        },
+        {
+          "id": "trade-sister",
+          "label": "Hand over Sun-Sister instead",
+          "effects": {
+            "meters": {
+              "honor": -20
+            },
+            "relations": {
+              "harbor": 15,
+              "river": 15
+            },
+            "trust": {
+              "sunsister": -30
+            },
+            "setFlags": [
+              "traded_sister"
+            ]
+          },
+          "after": "The market cats take Sun-Sister away. She looks back at you once, and her eyes are cold.",
+          "plain": "Give the big den the big sister, and keep the kit-leader."
+        }
+      ]
+    },
+    {
+      "id": "b8-river",
+      "turn": 13,
+      "speaker": "scout",
+      "text": "Your friends from the Far Hills have crossed the dry sands at last! The kit-leader's war-band waits for them by the great river. You can march out to join your friends, or try something else.",
+      "plain": "Help has come from far away. The enemy war-band waits by a river. Will you join your friends, make an offer, or stay inside?",
+      "choices": [
+        {
+          "id": "join-friends",
+          "label": "Sneak across the river and join your friends",
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "honor": 5
+            },
+            "relations": {
+              "river": -30,
+              "hills": 15
+            },
+            "setFlags": [
+              "won_river"
+            ]
+          },
+          "historical": true,
+          "after": "You cross where nobody is watching. The river camp runs. The kit-leader's boat tips over, and he is lost.",
+          "plain": "March out and cross the river where nobody is watching."
+        },
+        {
+          "id": "offer-share",
+          "label": "Offer the kit-leader half the big den",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "unity": 5,
+              "strength": -5
+            },
+            "relations": {
+              "river": 25,
+              "hills": -5
+            },
+            "setFlags": [
+              "offered_share"
+            ]
+          },
+          "after": "The kit-leader's camp goes quiet. Then his flag comes down. He will talk.",
+          "plain": "Send word: stop fighting, and he can rule with his sister."
+        },
+        {
+          "id": "stay-in",
+          "label": "Stay inside and let your friends fight",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "strength": 5,
+              "honor": -15
+            },
+            "relations": {
+              "hills": -20
+            }
+          },
+          "after": "Your friends fight without you. They win, but they do not look at you the same way.",
+          "plain": "Keep your band safe in the palace and wait."
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-little-star",
+      "weight": 3,
+      "once": true,
+      "speaker": "scout",
+      "text": "Little-Star is the kit-leader's little sister. She slipped out of the palace with her teacher, Grey-Tutor. Now the war-band outside calls her their leader. They fight harder for her.",
+      "plain": "The youngest sister ran away to the enemy war-band. Now they have a new leader and fight harder.",
+      "choices": [
+        {
+          "id": "guard-more",
+          "label": "Guard the palace gates better",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "Nobody else slips away.",
+          "plain": "Put more cats on the gates so nobody else gets out."
+        },
+        {
+          "id": "welcome-back",
+          "label": "Send word that she may come back safely",
+          "effects": {
+            "meters": {
+              "honor": 5
+            },
+            "relations": {
+              "river": 5,
+              "harbor": 5
+            }
+          },
+          "after": "Little-Star does not come back. But the big den hears that you were kind.",
+          "plain": "Promise Little-Star she will not be hurt if she returns."
+        }
+      ]
+    },
+    {
+      "id": "p-thirsty",
+      "weight": 2,
+      "speaker": "healer",
+      "text": "The palace is hot and crowded. Kits are tired and cranky. The healer asks for more food and shade for them, even if the warriors get less.",
+      "plain": "The young cats are hot and hungry. Help them, or keep the food for the fighters?",
+      "choices": [
+        {
+          "id": "kits-first",
+          "label": "Feed the kits first",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The kits nap in the shade. Your warriors are a bit hungry.",
+          "plain": "Give the best food and shade to the kits."
+        },
+        {
+          "id": "warriors-first",
+          "label": "Keep the food for the fighters",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -10
+            }
+          },
+          "historical": true,
+          "after": "The warriors are strong. The kits cry at night.",
+          "plain": "Warriors eat first; they guard the walls."
+        }
+      ]
+    },
+    {
+      "id": "p-channel",
+      "weight": 3,
+      "once": true,
+      "speaker": "deputy",
+      "speakerCompanion": "wavefin",
+      "text": "Enemy rafts wait past a narrow channel in the sea. Only one raft at a time can get through. Wave-Fin says, 'Let my four rafts go first. We will hold them while the rest of you come through.'",
+      "plain": "Enemy boats wait past a narrow gap. Wave-Fin offers to go first and hold them off. It is brave and risky.",
+      "choices": [
+        {
+          "id": "wavefin-first",
+          "label": "Let Wave-Fin go first",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "food": 5
+            },
+            "relations": {
+              "river": -10
+            },
+            "trust": {
+              "wavefin": 10
+            }
+          },
+          "historical": true,
+          "after": "Wave-Fin holds the gap. Your rafts get through and chase the enemy home.",
+          "plain": "Trust Wave-Fin's plan and follow him through."
+        },
+        {
+          "id": "stay-harbor",
+          "label": "Stay in the harbor",
+          "effects": {
+            "meters": {
+              "food": -10
+            },
+            "trust": {
+              "wavefin": -10
+            }
+          },
+          "after": "The enemy rafts stay outside. Wave-Fin paces the docks.",
+          "plain": "Do not risk the channel."
+        }
+      ]
+    },
+    {
+      "id": "p-sister-words",
+      "weight": 3,
+      "once": true,
+      "speaker": "envoy",
+      "speakerCompanion": "sunsister",
+      "conditions": [
+        {
+          "alive": "sunsister"
+        },
+        {
+          "notTurned": "sunsister"
+        }
+      ],
+      "text": "Sun-Sister says, 'My family never learned the old river words. I did. Let me talk to the market cats at the gate, and maybe they will listen.'",
+      "plain": "Sun-Sister speaks the language of the ordinary cats of the big den. She wants to talk to them for you.",
+      "choices": [
+        {
+          "id": "let-talk",
+          "label": "Let her talk to the market cats",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "relations": {
+              "harbor": 10
+            },
+            "trust": {
+              "sunsister": 10
+            }
+          },
+          "after": "The market cats laugh at her jokes. They throw fewer stones today.",
+          "plain": "Trust Sun-Sister to speak for you."
+        },
+        {
+          "id": "keep-inside",
+          "label": "Keep her safe inside",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "strength": 5
+            },
+            "trust": {
+              "sunsister": -10
+            }
+          },
+          "historical": true,
+          "after": "Sun-Sister sighs. 'You do not trust me yet,' she says.",
+          "plain": "It is too dangerous at the gate."
+        }
+      ]
+    },
+    {
+      "id": "p-turned-sister",
+      "weight": 6,
+      "once": true,
+      "speaker": "envoy",
+      "speakerCompanion": "sunsister",
+      "conditions": [
+        {
+          "turned": "sunsister"
+        }
+      ],
+      "text": "Sun-Sister now stands with the market cats. 'You gave me away like a basket of fish,' she calls. The market will not sell you food anymore.",
+      "plain": "Sun-Sister has turned against you. The big den will not help you now.",
+      "choices": [
+        {
+          "id": "say-sorry",
+          "label": "Say sorry in front of everyone",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": -5
+            },
+            "relations": {
+              "harbor": 5
+            }
+          },
+          "after": "Some cats nod. Sun-Sister does not.",
+          "plain": "Admit you were wrong, out loud."
+        },
+        {
+          "id": "hold-firm",
+          "label": "Say you did what you had to",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -10
+            },
+            "relations": {
+              "harbor": -10
+            }
+          },
+          "historical": true,
+          "after": "The market gates stay shut.",
+          "plain": "Do not say sorry."
+        }
+      ]
+    },
+    {
+      "id": "p-gossip",
+      "weight": 12,
+      "speaker": "elder",
+      "conditions": [
+        {
+          "meter": "honor",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "An old cat from your band takes you aside. 'The big den says Stone-Den cats break their word. Soon nobody will help us, not even our friends.'",
+      "plain": "Nobody trusts your word anymore. Fix it soon, or you could lose.",
+      "choices": [
+        {
+          "id": "keep-promise",
+          "label": "Make a promise, and keep it in public",
+          "effects": {
+            "meters": {
+              "honor": 20,
+              "food": -10
+            },
+            "relations": {
+              "harbor": 5
+            }
+          },
+          "after": "You pay every seller in front of the whole market. The whispers stop.",
+          "plain": "Promise the market cats fair prices, and pay them."
+        },
+        {
+          "id": "shrug",
+          "label": "Let them talk",
+          "effects": {
+            "meters": {
+              "strength": 5
+            }
+          },
+          "historical": true,
+          "after": "The whispers grow louder.",
+          "plain": "Words cannot hurt walls."
+        }
+      ]
+    },
+    {
+      "id": "p-hill-news",
+      "weight": 2,
+      "once": true,
+      "speaker": "scout",
+      "text": "A tired runner gets past the walls. 'Your friends from the Far Hills are coming,' he pants, 'but slowly. The desert is wide.'",
+      "plain": "Help is coming, but it is far away. Do you send guides to help them come faster?",
+      "choices": [
+        {
+          "id": "send-guides",
+          "label": "Send guides to show them the way",
+          "effects": {
+            "meters": {
+              "strength": -5
+            },
+            "relations": {
+              "hills": 15
+            }
+          },
+          "after": "Your guides slip out at night. Your friends will come by the short road.",
+          "plain": "Send some of your cats out to guide your friends."
+        },
+        {
+          "id": "wait-friends",
+          "label": "Wait for them to find the way",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "strength": 5
+            }
+          },
+          "historical": true,
+          "after": "You wait. And wait.",
+          "plain": "Keep every cat at the walls."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "Thirsty Walls",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The water and food ran out. Your band slipped away to the boats one by one, and the palace was empty."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Band Breaks Up",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "Your cats stopped listening to you. They argued, and small groups sailed home on their own."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "Walls Break",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "Your band was too small to hold the walls. You had to give up the palace and run for the sea."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "Nobody Believes You",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "No cat in the big den trusted your word anymore. Even your friends stopped coming. You sailed home with nothing."
+    },
+    {
+      "id": "shared-city",
+      "title": "Two Rulers, One Big Den",
+      "bonus": 40,
+      "conditions": [
+        {
+          "flag": "offered_share"
+        },
+        {
+          "alive": "sunsister"
+        },
+        {
+          "notTurned": "sunsister"
+        },
+        {
+          "any": [
+            {
+              "flag": "read_will"
+            },
+            {
+              "flag": "fair_judge"
+            },
+            {
+              "flag": "crowd_calm"
+            },
+            {
+              "flag": "safe_trade"
+            }
+          ]
+        }
+      ],
+      "text": "Unlike in real history, the kit-leader came to talk and kept his word. Brother and sister share the Sunlit City, and the market cats are calm. You sail home with your band, and the big den is still standing."
+    },
+    {
+      "id": "sunlit-queen",
+      "title": "The Sunlit Leader",
+      "bonus": 20,
+      "conditions": [
+        {
+          "flag": "won_river"
+        },
+        {
+          "alive": "sunsister"
+        },
+        {
+          "notTurned": "sunsister"
+        }
+      ],
+      "text": "The river battle is won. Sun-Sister rules the Sunlit City now. She thanks you, and you sail home with a powerful friend."
+    },
+    {
+      "id": "talks-alone",
+      "title": "Peace Without a Leader",
+      "bonus": 15,
+      "conditions": [
+        {
+          "flag": "offered_share"
+        }
+      ],
+      "text": "The kit-leader agrees to stop fighting. The big den is quiet, but the big sister is gone, and nobody is sure how long the peace will last."
+    },
+    {
+      "id": "won-alone",
+      "title": "A Win With No Friend",
+      "bonus": 5,
+      "conditions": [
+        {
+          "flag": "won_river"
+        }
+      ],
+      "text": "You won the river battle, but Sun-Sister is not by your side. The big den has no ruler it loves, and you must leave warriors to keep order."
+    },
+    {
+      "id": "out-of-palace",
+      "title": "Out of the Palace",
+      "bonus": 0,
+      "text": "You got out of the palace at last. The Sunlit City is tired and broken, and nobody is sure who rules it."
+    }
+  ],
+  "reveal": {
+    "realEvent": "The siege of Alexandria",
+    "when": "48–47 BC",
+    "where": "Alexandria and the Nile Delta, Egypt",
+    "factionMap": {
+      "player": "Caesar (trapped with a small force in Alexandria)",
+      "river": "King Ptolemy XIII, his advisers and the royal army",
+      "harbor": "The people of Alexandria",
+      "hills": "The relief army of Mithridates of Pergamum"
+    },
+    "companionMap": {
+      "sunsister": "Cleopatra VII",
+      "wavefin": "Euphranor of Rhodes",
+      "reedcarrier": "Apollodorus"
+    },
+    "whatHappened": "In 48 BC, Julius Caesar chased his rival Pompey to Egypt, but Pompey had been killed before he arrived. The young king, Ptolemy XIII, was at war with his older sister, Cleopatra. Caesar offered to settle the quarrel, and Cleopatra was smuggled into the palace to meet him. Caesar read out the old king's will: brother and sister should rule together. Then a royal army trapped his few thousand men in the palace. Caesar burned the enemy ships, and the enemy spoiled his water, so his men dug new wells. He let Ptolemy go when the city asked, and the boy went straight back to the war. In early 47 BC, a relief army arrived, and Caesar won a battle by the river. Ptolemy drowned, and Cleopatra became queen with her younger brother.",
+    "whatTheyCouldntKnow": "Caesar could not know that the king's advisers would call in a huge army, or that freeing Ptolemy would bring him straight back into the war. He also could not know when, or if, help would arrive.",
+    "beatNotes": {
+      "b1-arrive": "Pompey had been killed before Caesar arrived. Caesar stayed, asked for money that Ptolemy's father owed, and offered to settle the quarrel between the siblings.",
+      "b2-bundle": "Cleopatra had herself carried into the palace hidden in a bag, with her servant Apollodorus. She won Caesar over.",
+      "b3-crown": "Ptolemy threw off his crown and shouted that he had been betrayed. Caesar calmed the riot by reading the will, which said the two should rule together. Ptolemy's regent secretly called in a big army.",
+      "b4-fire": "Caesar set fire to the ships in the harbor and sent men to the lighthouse island. The fire spread to parts of the palace and the Great Library.",
+      "b5-salt": "The new enemy commander used seawater to spoil Caesar's water supply. Caesar's men dug new wells.",
+      "b6-bridge": "In the fight for the lighthouse bridge, Caesar's boat was swamped. He swam to shore holding important documents above the water. He lost the bridge and about eight hundred men.",
+      "b7-trade-sister": "The Alexandrians asked Caesar to give back Ptolemy XIII. He let the boy go, and Ptolemy at once told his soldiers to keep attacking.",
+      "b7-trade": "The Alexandrians asked Caesar to give back Ptolemy XIII. He let the boy go, and Ptolemy at once told his soldiers to keep attacking.",
+      "b8-river": "In 47 BC, a relief army came overland to help. Caesar's horsemen crossed the river unseen, and the Egyptian army broke. Ptolemy drowned while trying to flee by boat."
+    },
+    "sources": [
+      {
+        "title": "Siege of Alexandria (47 BC) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Siege_of_Alexandria_(47_BC)"
+      },
+      {
+        "title": "Battle of the Nile (47 BC) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_the_Nile_(47_BC)"
+      },
+      {
+        "title": "Cleopatra — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cleopatra"
+      },
+      {
+        "title": "Ptolemy XIII Theos Philopator — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ptolemy_XIII_Theos_Philopator"
+      }
+    ],
+    "citations": {
+      "whatHappened": [
+        [
+          "cleopatra#2",
+          "siege-of-alexandria-47-bc#5",
+          "battle-of-the-nile-47-bc#2",
+          "siege-of-alexandria-47-bc#6"
+        ],
+        [
+          "ptolemy-xiii-theos-philopator#4",
+          "cleopatra#2"
+        ],
+        [
+          "siege-of-alexandria-47-bc#7",
+          "cleopatra#2",
+          "siege-of-alexandria-47-bc#10"
+        ],
+        [
+          "siege-of-alexandria-47-bc#11"
+        ],
+        [
+          "cleopatra#27"
+        ],
+        [
+          "siege-of-alexandria-47-bc#13",
+          "siege-of-alexandria-47-bc#18"
+        ],
+        [
+          "siege-of-alexandria-47-bc#28"
+        ],
+        [
+          "battle-of-the-nile-47-bc#4",
+          "battle-of-the-nile-47-bc#1"
+        ],
+        [
+          "cleopatra#28",
+          "cleopatra#2"
+        ]
+      ],
+      "whatTheyCouldntKnow": [
+        [
+          "siege-of-alexandria-47-bc#9",
+          "siege-of-alexandria-47-bc#28"
+        ],
+        [
+          "battle-of-the-nile-47-bc#4"
+        ]
+      ],
+      "beatNotes.b1-arrive": [
+        [
+          "siege-of-alexandria-47-bc#6",
+          "cleopatra#2"
+        ],
+        [
+          "siege-of-alexandria-47-bc#7",
+          "cleopatra#2"
+        ]
+      ],
+      "beatNotes.b2-bundle": [
+        [
+          "siege-of-alexandria-47-bc#10"
+        ],
+        [
+          "siege-of-alexandria-47-bc#10"
+        ]
+      ],
+      "beatNotes.b3-crown": [
+        [
+          "siege-of-alexandria-47-bc#11"
+        ],
+        [
+          "siege-of-alexandria-47-bc#11"
+        ],
+        [
+          "siege-of-alexandria-47-bc#9"
+        ]
+      ],
+      "beatNotes.b4-fire": [
+        [
+          "siege-of-alexandria-47-bc#13"
+        ],
+        [
+          "siege-of-alexandria-47-bc#13"
+        ]
+      ],
+      "beatNotes.b5-salt": [
+        [
+          "siege-of-alexandria-47-bc#18"
+        ],
+        [
+          "siege-of-alexandria-47-bc#18"
+        ]
+      ],
+      "beatNotes.b6-bridge": [
+        [
+          "siege-of-alexandria-47-bc#27"
+        ],
+        [
+          "siege-of-alexandria-47-bc#27"
+        ],
+        [
+          "siege-of-alexandria-47-bc#27"
+        ]
+      ],
+      "beatNotes.b7-trade-sister": [
+        [
+          "siege-of-alexandria-47-bc#28"
+        ],
+        [
+          "siege-of-alexandria-47-bc#28"
+        ]
+      ],
+      "beatNotes.b7-trade": [
+        [
+          "siege-of-alexandria-47-bc#28"
+        ],
+        [
+          "siege-of-alexandria-47-bc#28"
+        ]
+      ],
+      "beatNotes.b8-river": [
+        [
+          "battle-of-the-nile-47-bc#4",
+          "siege-of-alexandria-47-bc#29"
+        ],
+        [
+          "battle-of-the-nile-47-bc#6",
+          "battle-of-the-nile-47-bc#7"
+        ],
+        [
+          "cleopatra#28"
+        ]
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-3-alexandria.json). Player side: Caesar (set by agent under Stan's delegation; confirm). Distinct mechanic: kindness with a guarantee. Generous choices pay back later (forgotten debt -> secret fish; shared water -> a servant exposes the spy; fair judging -> peace ending), but blind trust (freeing the boy-king with no guarantee) backfires, as it did in history."
+  },
+  "computed": {
+    "historyScore": 208.025,
+    "stats": {
+      "randomSurvivalRate": 0.57,
+      "historySurvivalRate": 1,
+      "historyScore": 208.025,
+      "bestScore": 235.85,
+      "bestBeatsHistoryBy": 0.13375796178343943,
+      "bestDiffersFromHistory": true,
+      "medianLength": 13,
+      "endingReachCounts": {
+        "collapse-food": 36,
+        "collapse-unity": 5,
+        "collapse-strength": 35,
+        "collapse-honor": 10,
+        "shared-city": 24,
+        "sunlit-queen": 254,
+        "talks-alone": 28,
+        "won-alone": 12,
+        "out-of-palace": 27
+      },
+      "companionDeathReachable": {
+        "sunsister": true,
+        "wavefin": true,
+        "reedcarrier": true
+      },
+      "historicalCompanionDeathRates": {
+        "sunsister": 0,
+        "wavefin": 0,
+        "reedcarrier": 0
+      },
+      "companionSurvivalReachable": {
+        "sunsister": true,
+        "wavefin": true,
+        "reedcarrier": true
+      },
+      "companionTurnReachable": {
+        "sunsister": true,
+        "wavefin": false,
+        "reedcarrier": false
+      },
+      "historicalTurnRates": {
+        "sunsister": 0,
+        "wavefin": 0,
+        "reedcarrier": 0
+      }
+    },
+    "validatorVersion": "0.1.0"
+  }
+}

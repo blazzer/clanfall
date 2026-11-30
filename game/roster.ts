@@ -44,6 +44,26 @@ export const STATUS_WORD: Record<CompanionStatus, string> = {
   turned: "turned against you",
 };
 
+const RELATION_KID: Record<RelationMood, string> = {
+  friendly: "is glad to stand with you",
+  warm: "feels friendly toward you",
+  wary: "isn't sure about you yet",
+  cold: "is keeping its distance",
+  hostile: "does not trust you",
+};
+
+/** A gentle, kid-facing line for how a clan's feelings changed. Never uses raw band labels. */
+export function relationChangeLine(name: string, start: number, now: number): string {
+  const from = relationMood(start);
+  const to = relationMood(now);
+  if (now > start && to !== from) return `${name} trusts you more now.`;
+  if (now < start && to !== from) {
+    if (to === "hostile" || to === "cold") return `${name} now distrusts you.`;
+    return `${name} is less sure of you now.`;
+  }
+  return `${name} ${RELATION_KID[to]}.`;
+}
+
 export function trendArrow(delta: number | undefined): string {
   if (!delta) return "";
   const cls = delta > 0 ? "up" : "down";
@@ -116,21 +136,37 @@ export function renderRosterStrip(
 }
 
 /** End-of-episode roll call: you, every companion, every rival clan, with the same icons as in play. */
-export function renderFates(ep: Episode, state: GameState, leaderFell: boolean): string {
+export function renderFates(
+  ep: Episode,
+  state: GameState,
+  leaderFell: boolean,
+  opts?: { collapsed?: boolean },
+): string {
+  const collapsed = Boolean(opts?.collapsed);
+  const lost = collapsed || leaderFell;
   const youStatus: CompanionStatus = leaderFell ? "fallen" : "alive";
-  const you = `<div class="fate-card" data-status="${youStatus}" data-profile="you" tabindex="0">
+  const youLine = leaderFell ? "you fell" : collapsed ? "the clan fell" : "you made it through";
+  // A standing leader in a lost clan must not get the green alive tick.
+  const youMark = leaderFell ? STATUS_ICON.fallen : collapsed ? "•" : STATUS_ICON.alive;
+  const youCardStatus = leaderFell ? "fallen" : collapsed ? "lost" : "alive";
+  const you = `<div class="fate-card" data-status="${youCardStatus}" data-profile="you" tabindex="0">
       <div class="roster-portrait" data-you="1" data-status="${youStatus}"></div>
       <strong>You</strong>
-      <div class="fate-status">${STATUS_ICON[youStatus]} ${leaderFell ? "you fell" : "you survived"}</div>
+      <div class="fate-status">${youMark} ${youLine}</div>
     </div>`;
   const comps = (ep.companions ?? [])
     .map((c) => {
       const st = companionStatus(state, c.id);
+      const death = state.log.find((e) => e.kind === "death" && e.text.startsWith(`${c.name} `));
+      const statusWord =
+        st === "fallen" && death
+          ? `fell on turn ${death.turn} after a choice you made`
+          : STATUS_WORD[st];
       const line = st === "fallen" ? c.memorial : st === "turned" ? (c.turnLine ?? "") : "";
       return `<div class="fate-card" data-status="${st}" data-profile="companion:${c.id}" tabindex="0">
         <div class="roster-portrait" data-pelt="${c.id}" data-status="${st}"></div>
         <strong>${c.name}</strong>
-        <div class="fate-status">${STATUS_ICON[st]} ${STATUS_WORD[st]}</div>
+        <div class="fate-status">${STATUS_ICON[st]} ${statusWord}</div>
         ${line ? `<p class="fate-line">${line}</p>` : ""}
       </div>`;
     })
@@ -143,11 +179,34 @@ export function renderFates(ep: Episode, state: GameState, leaderFell: boolean):
       return `<div class="fate-card clan"${f.leader ? ` data-profile="leader:${f.id}" tabindex="0"` : ""}>
         ${f.leader ? `<div class="roster-portrait" data-leaderface="${f.id}"></div>` : ""}
         <strong>${f.name}</strong>
-        <div class="fate-status">${relationMood(start)} → ${relationMood(rel)}</div>
+        <div class="fate-status">${relationChangeLine(f.name, start, rel)}</div>
         ${relationBar(rel)}
       </div>`;
     })
     .join("");
-  return `<div class="fates"><h3>Who is still with you</h3><div class="fate-row">${you}${comps}</div>
+  const heading = lost ? "How it ended" : "Who is still with you";
+  return `<div class="fates"><h3>${heading}</h3><div class="fate-row">${you}${comps}</div>
     <h3>The other clans</h3><div class="fate-row">${clans}</div></div>`;
 }
+
+/** One sentence for the ending text: who fell or turned. Empty if everyone stayed. */
+export function companionToll(ep: Episode, state: GameState): string {
+  const comps = ep.companions ?? [];
+  const fallen = comps.filter((c) => state.deadCompanions.includes(c.id)).map((c) => c.name);
+  const turned = comps
+    .filter((c) => !state.deadCompanions.includes(c.id) && state.turnedCompanions.includes(c.id))
+    .map((c) => c.name);
+  if (!fallen.length && !turned.length) return "";
+  const parts: string[] = [];
+  if (fallen.length === 1) parts.push(`${fallen[0]} fell`);
+  else if (fallen.length === 2) parts.push(`${fallen[0]} and ${fallen[1]} fell`);
+  else if (fallen.length > 2) parts.push(`${fallen.slice(0, -1).join(", ")}, and ${fallen[fallen.length - 1]} fell`);
+  if (turned.length === 1) parts.push(`${turned[0]} turned against you`);
+  else if (turned.length === 2) parts.push(`${turned[0]} and ${turned[1]} turned against you`);
+  else if (turned.length > 2) {
+    parts.push(`${turned.slice(0, -1).join(", ")}, and ${turned[turned.length - 1]} turned against you`);
+  }
+  if (parts.length === 1) return `${parts[0]}.`;
+  return `${parts[0]}, and ${parts[1]}.`;
+}
+

@@ -1,0 +1,1469 @@
+{
+  "schemaVersion": 1,
+  "id": "high-crossing",
+  "title": "The High Crossing",
+  "turns": 13,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Sun-Coast Clan"
+    },
+    {
+      "id": "stone",
+      "name": "Stone-Den",
+      "startRelation": -50,
+      "leader": {
+        "name": "Shield-Paw",
+        "look": "grey-stern",
+        "blurb": "Stone-Den's war chief. He waits for you on the far side.",
+        "background": "Stone-Den beat your clan in the last war and took your islands. Shield-Paw thinks you will come by sea."
+      }
+    },
+    {
+      "id": "riverbank",
+      "name": "River-Bank Clan",
+      "startRelation": -20,
+      "leader": {
+        "name": "Loud-Jaw",
+        "look": "brown-loud",
+        "blurb": "A clan waiting across the wide river to stop you.",
+        "background": "Stone-Den's friends asked them to stop you at the river."
+      }
+    },
+    {
+      "id": "tworiver",
+      "name": "Two-River Clan",
+      "startRelation": 0,
+      "leader": {
+        "name": "Old-Branch",
+        "look": "old-grey",
+        "blurb": "The older of two brothers fighting to be chief.",
+        "background": "A clan between two rivers, on the road to the mountains. Most of its cats want Old-Branch as chief."
+      }
+    },
+    {
+      "id": "highrock",
+      "name": "High-Rock Clan",
+      "startRelation": -10,
+      "leader": {
+        "name": "Stone-Ear",
+        "look": "rough-grey",
+        "blurb": "Mountain cats who guard the first pass.",
+        "background": "They guard the pass by day and sleep in their huts at night."
+      }
+    },
+    {
+      "id": "cliffcats",
+      "name": "Cliff-Cats",
+      "startRelation": 0,
+      "leader": {
+        "name": "Wide-Smile",
+        "look": "sly-white",
+        "blurb": "A mountain clan who bring gifts. Can they be trusted?",
+        "background": "They live high in the narrow passes and know every rock."
+      }
+    },
+    {
+      "id": "lowland",
+      "name": "Valley Clans",
+      "startRelation": 10,
+      "leader": {
+        "name": "Green-Paw",
+        "look": "young-tabby",
+        "blurb": "The clans of the green valley below the mountains.",
+        "background": "Stone-Den took some of their land. They wonder if you are a friend or just another raider."
+      }
+    }
+  ],
+  "intro": {
+    "trueStoryFrom": "about 2,244 years ago",
+    "tagline": "Lead the clan over a ridge that nobody thought could be crossed.",
+    "premise": "Stone-Den beat your Sun-Coast Clan in the last war. Everyone thinks you will attack by sea. Instead, you will march the long way round, over a wide river and snowy mountains, with your cats, carts and elephants. If the march fails, Stone-Den wins for good.",
+    "goal": "Get your column over the mountains, and keep enough cats to fight.",
+    "map": "Your march starts far to the west. The wide river is first, then the Two-River lands, then the high mountains. The green valley and Stone-Den's lands lie on the far side.",
+    "you": "Leader of the Sun-Coast Clan. Bold, clever, and you never give up.",
+    "yourClan": {
+      "blurb": "Sun-Coast Clan: a big clan from the warm coast.",
+      "background": "Your cats come from the hot coast and the desert. Most of them have never seen snow."
+    },
+    "rivals": [
+      {
+        "factionId": "stone",
+        "blurb": "Stone-Den: the clan you are marching to fight."
+      },
+      {
+        "factionId": "riverbank",
+        "blurb": "River-Bank Clan: waiting for you at the wide river."
+      },
+      {
+        "factionId": "tworiver",
+        "blurb": "Two-River Clan: two brothers fighting to be chief."
+      },
+      {
+        "factionId": "highrock",
+        "blurb": "High-Rock Clan: mountain guards of the first pass."
+      },
+      {
+        "factionId": "cliffcats",
+        "blurb": "Cliff-Cats: a mountain clan with gifts."
+      },
+      {
+        "factionId": "lowland",
+        "blurb": "Valley Clans: the cats waiting on the far side."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "column",
+        "meaning": "A long line of cats, carts and animals marching one behind another."
+      },
+      {
+        "term": "pass",
+        "meaning": "A low gap between mountains where a path can cross."
+      },
+      {
+        "term": "elephants",
+        "meaning": "Huge grey animals with long trunks and big ears. They are strong enough to carry very heavy loads."
+      },
+      {
+        "term": "landslide",
+        "meaning": "When rocks and earth slide down a mountain and cover the path."
+      }
+    ]
+  },
+  "startMeters": {
+    "food": 50,
+    "unity": 50,
+    "strength": 50,
+    "honor": 50
+  },
+  "companions": [
+    {
+      "id": "flank",
+      "name": "Flank-Runner",
+      "role": "deputy",
+      "historicalFate": "survived",
+      "memorial": "Flank-Runner always found the way nobody was watching.",
+      "onDeath": {
+        "meters": {
+          "strength": -10,
+          "unity": -5
+        }
+      },
+      "blurb": "Your fastest captain. Quiet, clever, loves a sneaky plan.",
+      "background": "He has led your scouts for years. He can build a boat from trees and rope in one night."
+    },
+    {
+      "id": "guide",
+      "name": "Far-Guide",
+      "role": "envoy",
+      "historicalFate": "survived",
+      "memorial": "Far-Guide crossed the mountains to bring you, and he made sure the kits got through.",
+      "onDeath": {
+        "meters": {
+          "unity": -10,
+          "honor": -5
+        }
+      },
+      "blurb": "A chief from the valley beyond the mountains. He came to show you the way.",
+      "background": "His clan lives on the far side of the mountains. Stone-Den took their land, and he wants your help to get it back."
+    },
+    {
+      "id": "tusk",
+      "name": "Tusk-Keeper",
+      "role": "friend",
+      "historicalFate": "survived",
+      "canTurn": true,
+      "trust": 55,
+      "historicallyTurned": false,
+      "motive": "Loves his elephants more than any plan. Abandon them, and he will take them home.",
+      "turnsWhen": {
+        "all": [
+          {
+            "flag": "left_beasts"
+          },
+          {
+            "trust": "tusk",
+            "op": "<=",
+            "value": 35
+          }
+        ]
+      },
+      "turnLine": "You left them to starve in the snow. I am taking them home.",
+      "onTurn": {
+        "meters": {
+          "strength": -10,
+          "unity": -5
+        }
+      },
+      "memorial": "Tusk-Keeper loved his elephants, and they loved him.",
+      "onDeath": {
+        "meters": {
+          "strength": -10
+        }
+      },
+      "blurb": "Keeper of the elephants. Gentle, strong, and very stubborn.",
+      "background": "He grew up with the elephants on the warm coast. They follow him anywhere, even into the snow."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-river",
+      "turn": 1,
+      "speaker": "deputy",
+      "speakerCompanion": "flank",
+      "text": "Your long column reaches the wide river. On the far bank, River-Bank warriors wait to attack you as you cross. Flank-Runner whispers, 'Let me take some cats upriver tonight. We cross where they cannot see, and hit them from behind.'",
+      "plain": "Enemies wait across a river. Your captain wants to sneak round and hit them from behind.",
+      "choices": [
+        {
+          "id": "flank",
+          "label": "Send Flank-Runner upriver tonight",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "honor": 5
+            },
+            "relations": {
+              "riverbank": -10
+            },
+            "trust": {
+              "flank": 10
+            }
+          },
+          "historical": true,
+          "after": "Five days of building boats. Then smoke rises behind the River-Bank camp, and you cross while they turn around.",
+          "plain": "Wait a few days while he crosses far away, then cross together."
+        },
+        {
+          "id": "charge-across",
+          "label": "Cross now, straight at them",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "food": 5
+            },
+            "relations": {
+              "riverbank": -20
+            },
+            "kill": [
+              "flank"
+            ]
+          },
+          "after": "You win the bank, but it costs you. Flank-Runner leads the first boat. He does not come back.",
+          "plain": "No waiting. Row hard and fight on the bank."
+        },
+        {
+          "id": "pay-river",
+          "label": "Pay River-Bank to let you pass",
+          "effects": {
+            "meters": {
+              "food": -15,
+              "unity": 5
+            },
+            "relations": {
+              "riverbank": 20
+            }
+          },
+          "after": "River-Bank takes your gifts and steps back. You cross in peace, with lighter food bags.",
+          "plain": "Give them food and shells for a safe crossing."
+        }
+      ]
+    },
+    {
+      "id": "b2-brothers",
+      "turn": 3,
+      "speaker": "envoy",
+      "speakerCompanion": "guide",
+      "text": "Between two rivers lives the Two-River Clan. Two brothers are fighting to be their chief. Far-Guide says, 'Most cats want the older brother, Old-Branch. Help him, and he will feed us and keep the road safe.'",
+      "plain": "Two brothers fight to lead a clan on your road. Helping one could bring food and a safe road.",
+      "choices": [
+        {
+          "id": "back-elder",
+          "label": "Help Old-Branch win",
+          "effects": {
+            "meters": {
+              "food": 15,
+              "honor": -5
+            },
+            "relations": {
+              "tworiver": 15
+            },
+            "trust": {
+              "guide": 5
+            }
+          },
+          "historical": true,
+          "after": "Old-Branch wins. He sends warm cloaks, food and his guards for the road. His younger brother runs off, angry.",
+          "plain": "Take the older brother's side."
+        },
+        {
+          "id": "make-peace",
+          "label": "Help the brothers make peace",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 15
+            },
+            "relations": {
+              "tworiver": 25
+            },
+            "trust": {
+              "guide": 10
+            },
+            "setFlags": [
+              "made_peace"
+            ],
+            "delayed": {
+              "inTurns": 4,
+              "text": "A runner from the Two-River brothers catches up with you. 'Both of us send food, and a guide who knows the snow.'",
+              "effects": {
+                "meters": {
+                  "food": 15,
+                  "strength": 5
+                }
+              }
+            }
+          },
+          "after": "It takes three long days. Then the brothers shake paws. 'We will remember who listened,' they say.",
+          "plain": "Take days to listen to both, and find a fair way."
+        },
+        {
+          "id": "pass-by",
+          "label": "Stay out of it and march on",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "relations": {
+              "tworiver": -5
+            }
+          },
+          "after": "You march past their fires. Nobody gives you food, and nobody guards your road.",
+          "plain": "Their quarrel is not your business."
+        }
+      ]
+    },
+    {
+      "id": "b3-pass",
+      "turn": 5,
+      "speaker": "scout",
+      "text": "The mountains begin. High-Rock warriors guard the first pass from a stone wall. Your scouts creep close and come back grinning. 'They only guard it by day. At night they go home to their huts to sleep.'",
+      "plain": "Mountain warriors block the pass by day, but they leave at night. How do you get through?",
+      "choices": [
+        {
+          "id": "night-trick",
+          "label": "Light fires, then climb at night",
+          "effects": {
+            "meters": {
+              "strength": -8,
+              "honor": -5,
+              "food": -4
+            },
+            "relations": {
+              "highrock": -15
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "Past the pass, the path runs along a cliff. High-Rock warriors attack your pack animals there, and some carts tumble over the edge.",
+              "effects": {
+                "meters": {
+                  "food": -10
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "Your fires burn all night. By dawn your best cats sit on top of the pass.",
+          "plain": "Make them think you are camping. Climb while they sleep."
+        },
+        {
+          "id": "ask-pass",
+          "label": "Ask High-Rock to let you through",
+          "effects": {
+            "meters": {
+              "food": -14,
+              "honor": 10,
+              "strength": -3
+            },
+            "relations": {
+              "highrock": 15
+            }
+          },
+          "after": "High-Rock takes the gifts and lets you pass, slowly, one cart at a time. It costs days.",
+          "plain": "Send gifts and a promise to harm nobody."
+        },
+        {
+          "id": "storm-wall",
+          "label": "Climb straight at their wall",
+          "effects": {
+            "meters": {
+              "strength": -18,
+              "honor": 5,
+              "food": -4
+            },
+            "relations": {
+              "highrock": -25
+            }
+          },
+          "after": "You win the wall, but many cats are hurt on the steep slope.",
+          "plain": "Fight your way up the slope."
+        }
+      ]
+    },
+    {
+      "id": "b4-gifts",
+      "turn": 7,
+      "speaker": "envoy",
+      "speakerCompanion": "guide",
+      "text": "Higher up, a clan called the Cliff-Cats comes with gifts: fat cattle, and kits to live with you as a promise. 'We will guide you through the narrow pass,' they say. Far-Guide frowns. 'Their smiles are too wide.'",
+      "plain": "A mountain clan brings gifts and offers to guide you. Your guide does not trust them.",
+      "choices": [
+        {
+          "id": "trust-guard",
+          "label": "Accept, but put strong cats at the back",
+          "effects": {
+            "meters": {
+              "food": 6,
+              "strength": -13
+            },
+            "trust": {
+              "guide": 10
+            }
+          },
+          "historical": true,
+          "after": "In the narrow pass, rocks rain down! But your strong cats at the back hold firm, and the trick fails.",
+          "plain": "Take the gifts and guides, and march ready for a trick."
+        },
+        {
+          "id": "trust-all",
+          "label": "Accept, and follow them happily",
+          "effects": {
+            "meters": {
+              "food": 6,
+              "strength": -23,
+              "honor": 10
+            },
+            "kill": [
+              "guide"
+            ]
+          },
+          "after": "In the narrow pass, rocks rain down. Far-Guide pushes the kits to safety. He does not come back.",
+          "plain": "They brought gifts. Trust them."
+        },
+        {
+          "id": "send-kits-home",
+          "label": "Send their kits home; go alone",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "food": -9,
+              "strength": -3
+            },
+            "relations": {
+              "cliffcats": 10
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "The Cliff-Cats remember that you sent their kits home safe. A basket of dried meat waits on a rock by your path.",
+              "effects": {
+                "meters": {
+                  "food": 10
+                }
+              }
+            }
+          },
+          "after": "The Cliff-Cats look surprised. You go the long way round, slowly, but nobody throws rocks at you.",
+          "plain": "Thank them, but say you do not need promises or guides."
+        }
+      ]
+    },
+    {
+      "id": "b5-snow",
+      "turn": 9,
+      "speaker": "elder",
+      "text": "Snow! Your cats come from the warm coast. They have never seen snow, and they are cold, hungry and scared. Many have been lost already. Some whisper about turning back.",
+      "plain": "Your cats are freezing and want to give up. How do you keep them going?",
+      "choices": [
+        {
+          "id": "show-valley",
+          "label": "Show them the green valley below",
+          "effects": {
+            "meters": {
+              "unity": 20,
+              "strength": -8,
+              "food": -4
+            }
+          },
+          "historical": true,
+          "after": "From the top, they see green fields far below. 'That is where we are going.' Tails go up.",
+          "plain": "Point to the warm lands below, where friends wait."
+        },
+        {
+          "id": "rest-days",
+          "label": "Rest for two more days",
+          "effects": {
+            "meters": {
+              "strength": 7,
+              "food": -19,
+              "unity": 5
+            }
+          },
+          "after": "Two days by the fires. The cats are warmer, but the food bags are almost empty.",
+          "plain": "Let everyone warm up and sleep."
+        },
+        {
+          "id": "push-on",
+          "label": "Push on through the snow",
+          "effects": {
+            "meters": {
+              "strength": -18,
+              "food": 1,
+              "unity": -5
+            }
+          },
+          "after": "You march on. The cats are too tired to complain, and too tired to sing.",
+          "plain": "No stopping. Every day up here is dangerous."
+        }
+      ]
+    },
+    {
+      "id": "b6-slide-guided",
+      "turn": 11,
+      "speaker": "scout",
+      "conditions": [
+        {
+          "flag": "made_peace"
+        }
+      ],
+      "text": "Going down, the path is gone! A landslide broke it for a long way. The Two-River guide sniffs the air. 'I know a safer way round, under the cliff. It is slow, but it is solid.'",
+      "plain": "A landslide broke your path. Your friends' guide knows another way.",
+      "choices": [
+        {
+          "id": "guide-way",
+          "label": "Follow the Two-River guide",
+          "effects": {
+            "meters": {
+              "food": -9,
+              "unity": 10,
+              "strength": -3
+            },
+            "trust": {
+              "tusk": 10
+            }
+          },
+          "after": "Under the cliff, step by step, everyone gets down. Even the elephants.",
+          "plain": "Take the slow, safe way he knows."
+        },
+        {
+          "id": "fix-path",
+          "label": "Everyone fixes the path, in turns",
+          "effects": {
+            "meters": {
+              "strength": -18,
+              "unity": 10,
+              "food": -4
+            },
+            "trust": {
+              "tusk": 5
+            }
+          },
+          "historical": true,
+          "after": "All night you dig in turns, singing to stay warm. By morning, the carts can pass.",
+          "plain": "Sick and healthy cats all dig, a few at a time."
+        }
+      ]
+    },
+    {
+      "id": "b6-slide",
+      "turn": 11,
+      "speaker": "scout",
+      "text": "Going down, the path is gone! A landslide broke it for a long way. The snow beside it is deep and slippery. Tusk-Keeper says, 'The elephants cannot climb through that snow.'",
+      "plain": "A landslide broke your path. You can fix it, try a way through deep snow, or leave the slow elephants.",
+      "choices": [
+        {
+          "id": "fix-path",
+          "label": "Everyone fixes the path, in turns",
+          "effects": {
+            "meters": {
+              "strength": -18,
+              "unity": 10,
+              "food": -4
+            },
+            "trust": {
+              "tusk": 5
+            }
+          },
+          "historical": true,
+          "after": "All night you dig in turns, singing to stay warm. By morning, the carts can pass.",
+          "plain": "Sick and healthy cats all dig, a few at a time."
+        },
+        {
+          "id": "snow-way",
+          "label": "Try a way round through the deep snow",
+          "effects": {
+            "meters": {
+              "food": -24,
+              "strength": -8
+            },
+            "kill": [
+              "tusk"
+            ]
+          },
+          "after": "The snow is too deep. Carts slide away. Tusk-Keeper goes back for a lost elephant. He does not come back.",
+          "plain": "It might be faster."
+        },
+        {
+          "id": "leave-beasts",
+          "label": "Leave the elephants behind",
+          "effects": {
+            "meters": {
+              "strength": -8,
+              "honor": -15,
+              "food": 1
+            },
+            "trust": {
+              "tusk": -25
+            },
+            "setFlags": [
+              "left_beasts"
+            ]
+          },
+          "after": "The cats go down fast. Behind you, the hungry elephants call out. Tusk-Keeper will not look at you.",
+          "plain": "Fix just enough path for cats, and go fast."
+        }
+      ]
+    },
+    {
+      "id": "b7-valley",
+      "turn": 13,
+      "speaker": "deputy",
+      "speakerCompanion": "flank",
+      "conditions": [
+        {
+          "alive": "flank"
+        }
+      ],
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Flank-Runner says, 'Stone-Den's war-band is waiting for us, but it is not ready yet. We could strike now.' The valley clans watch you, unsure.",
+      "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
+      "choices": [
+        {
+          "id": "rest-feed",
+          "label": "Rest and feed everyone first",
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "food": -10
+            },
+            "setFlags": [
+              "rested"
+            ]
+          },
+          "historical": true,
+          "after": "For days your cats just eat and sleep in the grass. Slowly, they look like warriors again.",
+          "plain": "Let your cats and animals eat and get strong again."
+        },
+        {
+          "id": "strike-now",
+          "label": "Strike Stone-Den now",
+          "effects": {
+            "meters": {
+              "strength": -20,
+              "honor": 5
+            },
+            "relations": {
+              "stone": -20
+            },
+            "setFlags": [
+              "struck_early"
+            ]
+          },
+          "after": "Your thin cats march on at once. Stone-Den's first camp is surprised, but your cats can barely stand.",
+          "plain": "Surprise is everything."
+        },
+        {
+          "id": "share-valley",
+          "label": "Share your last food with the valley clans",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 15,
+              "unity": 5
+            },
+            "relations": {
+              "lowland": 25
+            },
+            "setFlags": [
+              "valley_friends"
+            ]
+          },
+          "after": "The valley clans eat with you. Then they bring their own food, and their young cats ask to join you.",
+          "plain": "Show them you came as a friend, not a raider."
+        }
+      ]
+    },
+    {
+      "id": "b7-valley-alone",
+      "turn": 13,
+      "speaker": "deputy",
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Stone-Den's war-band is waiting, but it is not ready yet. The valley clans watch you, unsure.",
+      "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
+      "choices": [
+        {
+          "id": "rest-feed",
+          "label": "Rest and feed everyone first",
+          "effects": {
+            "meters": {
+              "strength": 15,
+              "food": -10
+            },
+            "setFlags": [
+              "rested"
+            ]
+          },
+          "historical": true,
+          "after": "For days your cats just eat and sleep in the grass. Slowly, they look like warriors again.",
+          "plain": "Let your cats and animals eat and get strong again."
+        },
+        {
+          "id": "strike-now",
+          "label": "Strike Stone-Den now",
+          "effects": {
+            "meters": {
+              "strength": -20,
+              "honor": 5
+            },
+            "relations": {
+              "stone": -20
+            },
+            "setFlags": [
+              "struck_early"
+            ]
+          },
+          "after": "Your thin cats march on at once. Stone-Den's first camp is surprised, but your cats can barely stand.",
+          "plain": "Surprise is everything."
+        },
+        {
+          "id": "share-valley",
+          "label": "Share your last food with the valley clans",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 15,
+              "unity": 5
+            },
+            "relations": {
+              "lowland": 25
+            },
+            "setFlags": [
+              "valley_friends"
+            ]
+          },
+          "after": "The valley clans eat with you. Then they bring their own food, and their young cats ask to join you.",
+          "plain": "Show them you came as a friend, not a raider."
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-goats",
+      "weight": 3,
+      "once": true,
+      "speaker": "scout",
+      "text": "A scout points up a cliff. 'Wild goats! If our best climbers go up, we could eat well tonight. But the rocks are loose.'",
+      "plain": "There are wild goats up a dangerous cliff. Hunt them?",
+      "choices": [
+        {
+          "id": "hunt-goats",
+          "label": "Send the best climbers up",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "strength": -10
+            }
+          },
+          "after": "The climbers come back scraped and proud, with dinner.",
+          "plain": "Good food, but tired climbers."
+        },
+        {
+          "id": "no-hunt",
+          "label": "Stay on the path",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -5
+            }
+          },
+          "historical": true,
+          "after": "You march on. The goats watch you go.",
+          "plain": "Nobody falls off a cliff for dinner."
+        }
+      ]
+    },
+    {
+      "id": "p-songs",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A young cat asks, 'Can we sing the old coast songs tonight? Everyone is so quiet. But a big fire would burn a lot of wood.'",
+      "plain": "A young cat wants a big campfire and singing to cheer everyone up.",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "Build a big fire and sing",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The coast songs echo off the mountains. Even the elephants sway.",
+          "plain": "Warm hearts, less wood for tomorrow."
+        },
+        {
+          "id": "quiet",
+          "label": "Keep the fires small and sleep",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "Small fires, early sleep. Nobody sings.",
+          "plain": "Save wood and rest."
+        }
+      ]
+    },
+    {
+      "id": "p-cloaks",
+      "weight": 3,
+      "once": true,
+      "speaker": "healer",
+      "text": "The cats from the hot desert shiver all night. The healer asks, 'Could the captains share their warm cloaks with them?'",
+      "plain": "Some cats are freezing. Share the captains' cloaks?",
+      "choices": [
+        {
+          "id": "share-cloaks",
+          "label": "Share the cloaks",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "The desert cats you kept warm now carry the heaviest loads, singing.",
+              "effects": {
+                "meters": {
+                  "strength": 10
+                }
+              }
+            }
+          },
+          "after": "The captains grumble, then laugh. Everyone is a little cold, and nobody freezes.",
+          "plain": "Captains will be cold too, but everyone stays alive."
+        },
+        {
+          "id": "captains-keep",
+          "label": "Captains keep their cloaks",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -10
+            }
+          },
+          "historical": true,
+          "after": "The captains sleep warm. The desert cats shiver and say nothing.",
+          "plain": "Leaders must stay strong."
+        }
+      ]
+    },
+    {
+      "id": "p-sick",
+      "weight": 3,
+      "once": true,
+      "speaker": "healer",
+      "text": "Some cats are sick from the cold and cannot walk. The healer says, 'If we carry them, we go slower. If we leave them, they will not make it.'",
+      "plain": "Sick cats cannot walk. Carry them, or leave them?",
+      "choices": [
+        {
+          "id": "carry",
+          "label": "Carry them on the carts",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 10,
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "The sick ride on the carts. Their friends take turns pushing.",
+          "plain": "Slower, but nobody is left behind."
+        },
+        {
+          "id": "leave-sick",
+          "label": "Leave them at a shelter with some food",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "strength": 5,
+              "unity": -10,
+              "honor": -10
+            }
+          },
+          "after": "You leave them in a cave with food. Nobody talks for a long time.",
+          "plain": "Go faster without them."
+        }
+      ]
+    },
+    {
+      "id": "p-behind",
+      "weight": 2,
+      "once": true,
+      "speaker": "scout",
+      "text": "A scout runs up the path. 'Stone-Den's war-band reached the river three days after we left! They turned back to wait for us on the other side of the mountains.'",
+      "plain": "The enemy just missed you. Now they will wait for you on the other side.",
+      "choices": [
+        {
+          "id": "hurry",
+          "label": "Hurry, before they get ready",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "unity": 5,
+              "food": -5
+            }
+          },
+          "after": "You speed up. Cats stumble on the stones.",
+          "plain": "Every day counts now."
+        },
+        {
+          "id": "steady",
+          "label": "Keep a steady pace",
+          "effects": {
+            "meters": {
+              "food": -5
+            }
+          },
+          "historical": true,
+          "after": "You keep going at the same pace. Stone-Den will be waiting.",
+          "plain": "Tired cats cannot fight."
+        }
+      ]
+    },
+    {
+      "id": "p-beasts-hungry",
+      "weight": 3,
+      "once": true,
+      "speaker": "deputy",
+      "speakerCompanion": "tusk",
+      "conditions": [
+        {
+          "alive": "tusk"
+        }
+      ],
+      "text": "Tusk-Keeper strokes a elephant's trunk. 'They are so hungry. Could they have some of our grain? They carry our heaviest loads.'",
+      "plain": "The elephants are starving. Give them some of your own food?",
+      "choices": [
+        {
+          "id": "feed-beasts",
+          "label": "Give them some grain",
+          "effects": {
+            "meters": {
+              "food": -10
+            },
+            "trust": {
+              "tusk": 10
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "The elephants you fed push a fallen tree off the path all by themselves.",
+              "effects": {
+                "meters": {
+                  "strength": 10,
+                  "unity": 5
+                }
+              }
+            }
+          },
+          "after": "The elephants munch happily. Tusk-Keeper hugs a trunk.",
+          "plain": "The cats eat less tonight."
+        },
+        {
+          "id": "no-grain",
+          "label": "Our food is for cats",
+          "effects": {
+            "meters": {
+              "unity": -5
+            },
+            "trust": {
+              "tusk": -10
+            }
+          },
+          "historical": true,
+          "after": "The elephants chew on bark and grow thinner.",
+          "plain": "The elephants must find their own food."
+        }
+      ]
+    },
+    {
+      "id": "p-hungry",
+      "weight": 12,
+      "speaker": "healer",
+      "conditions": [
+        {
+          "meter": "food",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "The healer shows you the food bags. 'Almost empty. Up here there is nothing to hunt.' Below the path, smoke rises from a hut where a family of mountain cats lives.",
+      "plain": "Food is almost gone. Find more now, or you could lose.",
+      "choices": [
+        {
+          "id": "trade-tools",
+          "label": "Trade spare tools with the hut cats",
+          "effects": {
+            "meters": {
+              "food": 20,
+              "strength": -10
+            }
+          },
+          "after": "The mountain cats give you cheese and dried meat. Tomorrow you will miss those tools.",
+          "plain": "The mountain cats in the hut will swap food for tools."
+        },
+        {
+          "id": "half-share",
+          "label": "Cut every share in half",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "unity": -10
+            }
+          },
+          "historical": true,
+          "after": "Half a share each. The cats walk slowly and grumble.",
+          "plain": "Make the food last."
+        }
+      ]
+    },
+    {
+      "id": "p-tired",
+      "weight": 12,
+      "speaker": "healer",
+      "conditions": [
+        {
+          "meter": "strength",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "The healer finds you at the back of the column. 'The cats are falling asleep as they walk. If we do not stop, they will fall off the path.'",
+      "plain": "Your cats are worn out. Rest them, or you could lose.",
+      "choices": [
+        {
+          "id": "camp",
+          "label": "Make camp for a whole day",
+          "effects": {
+            "meters": {
+              "strength": 20,
+              "food": -10
+            }
+          },
+          "after": "A whole day of sleep. The column moves again, a little faster.",
+          "plain": "Sleep, eat and get warm."
+        },
+        {
+          "id": "keep-marching",
+          "label": "Keep marching",
+          "effects": {
+            "meters": {
+              "food": 5
+            }
+          },
+          "historical": true,
+          "after": "The column keeps moving. Nobody speaks.",
+          "plain": "Every day up here is dangerous."
+        }
+      ]
+    },
+    {
+      "id": "p-doubt",
+      "weight": 12,
+      "speaker": "elder",
+      "conditions": [
+        {
+          "meter": "unity",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "Some captains meet in secret. 'This march is madness,' they say. 'Let us go home while we still can.'",
+      "plain": "Your cats want to give up and go home. Win them back now.",
+      "choices": [
+        {
+          "id": "speak",
+          "label": "Sit with them and listen",
+          "effects": {
+            "meters": {
+              "unity": 20,
+              "food": -5
+            }
+          },
+          "after": "You listen all night. By morning, they are with you again.",
+          "plain": "Hear their fears, then tell them the plan."
+        },
+        {
+          "id": "order",
+          "label": "Order them to march",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": -10
+            }
+          },
+          "historical": true,
+          "after": "They march. They do not smile.",
+          "plain": "No more talk."
+        }
+      ]
+    },
+    {
+      "id": "p-bad-name",
+      "weight": 12,
+      "speaker": "elder",
+      "conditions": [
+        {
+          "meter": "honor",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "An old cat walks beside you. 'The clans on this road say Sun-Coast cats cannot be trusted. Soon nobody will sell us food or show us the way.'",
+      "plain": "Nobody trusts your word anymore. Fix it soon, or you could lose.",
+      "choices": [
+        {
+          "id": "make-good",
+          "label": "Pay back what you took, in public",
+          "effects": {
+            "meters": {
+              "honor": 20,
+              "food": -10
+            }
+          },
+          "after": "You pay back every clan you can reach. The whispers stop.",
+          "plain": "Keep your word, even if it costs."
+        },
+        {
+          "id": "shrug",
+          "label": "Let them talk",
+          "effects": {
+            "meters": {
+              "strength": 5
+            }
+          },
+          "historical": true,
+          "after": "The whispers follow you up the mountain.",
+          "plain": "We will be gone soon."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "The Empty Bags",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The food ran out in the high snow. The column broke up, and small groups tried to find their own way home."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "Turned Back",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "Your cats stopped believing in the march. One night they turned around and went home without you."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "No Guard Left",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "Your fighters were too worn out to guard the column. Mountain raiders broke through, and the march was over."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "No Road Left",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "Every clan on the road had heard that your word meant nothing. Nobody would show you the way, and you were lost in the snow."
+    },
+    {
+      "id": "friends-below",
+      "title": "Friends on Both Sides",
+      "bonus": 38,
+      "conditions": [
+        {
+          "flag": "made_peace"
+        },
+        {
+          "flag": "valley_friends"
+        }
+      ],
+      "text": "Unlike in real history, you made friends on both sides of the mountains. Two-River guides showed you the safe way down, and the valley clans fed your cats and joined you. Stone-Den will have to face all of you."
+    },
+    {
+      "id": "lowland-welcome",
+      "title": "Welcome in the Valley",
+      "bonus": 30,
+      "conditions": [
+        {
+          "flag": "valley_friends"
+        }
+      ],
+      "text": "Unlike in real history, you came down as friends. The valley clans fed your thin cats, and many young cats joined your march."
+    },
+    {
+      "id": "over-the-top",
+      "title": "Over the Top",
+      "bonus": 30,
+      "conditions": [
+        {
+          "flag": "rested"
+        }
+      ],
+      "text": "You crossed the high pass. Many cats did not make it. But the rest are fed and strong again, on the far side of the mountains, and Stone-Den never thought you would come this way."
+    },
+    {
+      "id": "too-soon",
+      "title": "Too Soon",
+      "bonus": 5,
+      "conditions": [
+        {
+          "flag": "struck_early"
+        }
+      ],
+      "text": "Unlike in real history, you attacked at once. Your thin cats surprised one camp, but they were too tired to win more. You had to fall back and rest anyway."
+    },
+    {
+      "id": "made-it",
+      "title": "Made It",
+      "bonus": 15,
+      "text": "You made it over the mountains. It was hard, and it cost a lot, but your march will be remembered for a very long time."
+    }
+  ],
+  "reveal": {
+    "realEvent": "Hannibal's crossing of the Alps",
+    "when": "218 BC",
+    "where": "From Spain over the Alps into northern Italy",
+    "factionMap": {
+      "player": "Carthage (Hannibal)",
+      "stone": "The Roman Republic",
+      "riverbank": "The Cavares",
+      "tworiver": "Brancus's tribe",
+      "highrock": "The Allobroges",
+      "cliffcats": "The Centrones",
+      "lowland": "The Gauls of the Po Valley"
+    },
+    "companionMap": {
+      "flank": "Hanno",
+      "guide": "Magilus",
+      "tusk": "the mahouts"
+    },
+    "whatHappened": "In 218 BC, Hannibal led his army and his elephants over the Alps to attack the Roman Republic. Hanno crossed a wide river upriver and attacked the enemy from behind. The elephants crossed the river on rafts covered with soil. Hannibal helped Brancus win a fight to be chief, and got food and protection. In the mountains, he lit many camp-fires as a trick and took a pass at night. Later, a tribe brought gifts and then attacked in a narrow pass, but his rearguard held. At the end of October, snow and cold made his soldiers want to give up. On the way down, a landslide broke the path, and the starving elephants waited days for it to be fixed. He started with over 70,000 men and reached Italy with fewer than 35,000.",
+    "whatTheyCouldntKnow": "Hannibal did not know a great deal about the Alps. His soldiers, mostly from Africa and Iberia, were not used to the cold.",
+    "beatNotes": {
+      "b1-river": "Hanno took a group upriver, crossed on rafts and attacked the Cavares from behind. Hannibal had spent five days preparing.",
+      "b2-brothers": "Hannibal chose the side of the elder brother, Brancus. He got supplies and protection.",
+      "b3-pass": "The Allobroges left their pass at night. Hannibal lit many camp-fires, then took the pass. On the steep way down, many baggage animals were lost.",
+      "b4-gifts": "The Centrones brought gifts, cattle and hostages. Hannibal was suspicious. When they attacked, his rearguard held.",
+      "b5-snow": "It was the end of October. Snow and cold sapped morale. Hannibal pointed toward Italy to cheer his men.",
+      "b6-slide": "A landslide broke the path. Both the sick and the healthy were put to fixing it.",
+      "b6-slide-guided": "A landslide broke the path. Both the sick and the healthy were put to fixing it.",
+      "b7-valley": "Hannibal let his men and horses rest and recover near the plains.",
+      "b7-valley-alone": "Hannibal let his men and horses rest and recover near the plains."
+    },
+    "sources": [
+      {
+        "title": "Hannibal's crossing of the Alps — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hannibal's_crossing_of_the_Alps"
+      }
+    ],
+    "citations": {
+      "whatHappened": [
+        [
+          "hannibal-s-crossing-of-the-alps#1",
+          "hannibal-s-crossing-of-the-alps#2"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#47",
+          "hannibal-s-crossing-of-the-alps#52"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#50"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#64"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#70",
+          "hannibal-s-crossing-of-the-alps#71"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#76",
+          "hannibal-s-crossing-of-the-alps#78"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#80"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#83",
+          "hannibal-s-crossing-of-the-alps#85"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#86"
+        ]
+      ],
+      "whatTheyCouldntKnow": [
+        [
+          "hannibal-s-crossing-of-the-alps#19"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#80"
+        ]
+      ],
+      "beatNotes.b1-river": [
+        [
+          "hannibal-s-crossing-of-the-alps#47",
+          "hannibal-s-crossing-of-the-alps#52"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#55"
+        ]
+      ],
+      "beatNotes.b2-brothers": [
+        [
+          "hannibal-s-crossing-of-the-alps#64"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#64"
+        ]
+      ],
+      "beatNotes.b3-pass": [
+        [
+          "hannibal-s-crossing-of-the-alps#70"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#70",
+          "hannibal-s-crossing-of-the-alps#71"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#72"
+        ]
+      ],
+      "beatNotes.b4-gifts": [
+        [
+          "hannibal-s-crossing-of-the-alps#76"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#76"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#78",
+          "hannibal-s-crossing-of-the-alps#79"
+        ]
+      ],
+      "beatNotes.b5-snow": [
+        [
+          "hannibal-s-crossing-of-the-alps#80"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#80"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#81"
+        ]
+      ],
+      "beatNotes.b6-slide": [
+        [
+          "hannibal-s-crossing-of-the-alps#83"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#84"
+        ]
+      ],
+      "beatNotes.b6-slide-guided": [
+        [
+          "hannibal-s-crossing-of-the-alps#83"
+        ],
+        [
+          "hannibal-s-crossing-of-the-alps#84"
+        ]
+      ],
+      "beatNotes.b7-valley": [
+        [
+          "hannibal-s-crossing-of-the-alps#85"
+        ]
+      ],
+      "beatNotes.b7-valley-alone": [
+        [
+          "hannibal-s-crossing-of-the-alps#85"
+        ]
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/alps-crossing.json). Player side: Carthage (Hannibal), set from suggestedSide under Stan's delegation; confirm. Distinct mechanic: friends on the road. Every clan you treat fairly makes a later step easier (the Two-River guide knows a safe way past the landslide; the valley clans feed you at the end), while the mountains take food and strength every step. Cannae and later events are left out on purpose."
+  },
+  "computed": {
+    "historyScore": 200.375,
+    "stats": {
+      "randomSurvivalRate": 0.405,
+      "historySurvivalRate": 1,
+      "historyScore": 200.375,
+      "bestScore": 270.595,
+      "bestBeatsHistoryBy": 0.3504429195258891,
+      "bestDiffersFromHistory": true,
+      "medianLength": 13,
+      "endingReachCounts": {
+        "collapse-food": 25,
+        "collapse-unity": 0,
+        "collapse-strength": 98,
+        "collapse-honor": 0,
+        "friends-below": 17,
+        "lowland-welcome": 18,
+        "over-the-top": 249,
+        "too-soon": 19,
+        "made-it": 0
+      },
+      "companionDeathReachable": {
+        "flank": true,
+        "guide": true,
+        "tusk": true
+      },
+      "historicalCompanionDeathRates": {
+        "flank": 0,
+        "guide": 0,
+        "tusk": 0
+      },
+      "companionSurvivalReachable": {
+        "flank": true,
+        "guide": true,
+        "tusk": true
+      },
+      "companionTurnReachable": {
+        "flank": false,
+        "guide": false,
+        "tusk": true
+      },
+      "historicalTurnRates": {
+        "flank": 0,
+        "guide": 0,
+        "tusk": 0
+      }
+    },
+    "validatorVersion": "0.1.0"
+  }
+}

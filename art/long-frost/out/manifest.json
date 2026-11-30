@@ -2,7 +2,7 @@
   "episodeId": "long-frost",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T19:04:25",
+  "generated": "2026-11-28T22:35:38",
   "complete": true,
   "assets": {
     "endings": {
@@ -53,12 +53,12 @@
   "prompts": {
     "key-art": "606303699b1ba3fb",
     "den": "6d9f738e658274a3",
-    "ending-raid-feud": "aa86a56a7fc3bd42",
-    "ending-deputy-banished": "b595b8bc0e162fe1",
-    "ending-fair-winter": "c0f6fc04f67b2d3b",
-    "ending-held-line": "a0529f5b9ee8ac1d",
-    "ending-clan-divided": "b2ee1a518a3a3505",
-    "ending-uneasy-frost": "f707ed558d6f2f78",
+    "ending-raid-feud": "b894e54869de46d5",
+    "ending-deputy-banished": "a80befd0ed60fa2f",
+    "ending-fair-winter": "afc4b090334a4580",
+    "ending-held-line": "9390387c380be55f",
+    "ending-clan-divided": "be5a80525266dc28",
+    "ending-uneasy-frost": "3e8f45bf1bfd327b",
     "portrait-wren": "e7a247f449976a83",
     "portrait-lark": "aed1bf40d2976d4c",
     "portrait-soot": "70d8f875e82c9d53",
@@ -138,7 +138,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan",
+    "reviewer": "stan-delegated",
     "date": "2026-11-29"
   }
 }

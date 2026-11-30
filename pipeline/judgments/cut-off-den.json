@@ -1,0 +1,13 @@
+{
+  "episodeId": "cut-off-den",
+  "judgedAt": "2026-11-30",
+  "judge": "agent (Grok Bot), re-read after the stay-in-character proofread (glossary word swaps, e.g. boy-king -> kit-leader, army -> war-band; diff reviewed line by line)",
+  "episodeHash": "5e5d4184bfabcc24",
+  "ratings": {
+    "violence": 1,
+    "fear": 1,
+    "fun": 3
+  },
+  "notes": "Re-read after the new play-test guardrails. 'Roads Open, Hearts Too' now starts with 'Unlike in real history', since the real blockade ended without friendship. A new elder card warns when your word (CODE) is low and offers a public sorry; pushing down the road costs a little less CODE, so pushing twice no longer ends the game on turn 4 before any warning. Waiting on the foggy ledges costs a little less strength. Start food and unity are a little lower to keep random play in range. No other text changed. Consistency pass (r4): premise now names only Ring-Den and Bear-Hill and states the stake (if food runs out, Ring-Den must give in); reveal cut to 9 short sentences; UNITY and BORDERS collapse texts now fit their meters; two everyday cards (cargo choice, carriers' rest day) fill non-beat turns so no turn is skipped.",
+  "items": []
+}

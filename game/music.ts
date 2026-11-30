@@ -4,9 +4,9 @@
  */
 export type Mood = "calm" | "tense" | "battle" | "sad";
 
-const STORE = "clanfall:music";
 
 import { rng, themeFor, type Theme } from "./music-theme";
+import { parseSoundPrefs, SOUND_STORE, VOLUME_STORE } from "./sound-prefs";
 
 const MOOD: Record<Mood, { tempo: number; pad: number; arp: number; drums: number; bass: number; cutoff: number }> = {
   calm: { tempo: 1, pad: 0.08, arp: 0.05, drums: 0, bass: 0.04, cutoff: 1400 },
@@ -27,6 +27,8 @@ class Player {
   private theme: Theme = themeFor("menu");
   private mood: Mood = "calm";
   enabled = false;
+  volume = 0.8;
+  wanted = false;
 
   private ensure(): AudioContext {
     if (!this.ctx) {
@@ -57,7 +59,7 @@ class Player {
     void ctx.resume();
     this.enabled = true;
     this.master!.gain.cancelScheduledValues(ctx.currentTime);
-    this.master!.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 1.5);
+    this.master!.gain.linearRampToValueAtTime(this.volume * 0.9, ctx.currentTime + 1.5);
     if (this.timer === null) {
       this.next = ctx.currentTime + 0.1;
       this.timer = window.setInterval(() => this.tick(), 50);
@@ -76,6 +78,15 @@ class Player {
         this.timer = null;
       }
     }, 700);
+  }
+
+  setVolume(v: number): void {
+    this.volume = v;
+    if (this.ctx && this.master && this.enabled) {
+      const now = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setValueAtTime(this.volume * 0.9, now);
+    }
   }
 
   private tick(): void {
@@ -181,12 +192,30 @@ class Player {
 
 const player = new Player();
 
-export function musicOn(): boolean {
+
+function readPrefs() {
   try {
-    return localStorage.getItem(STORE) === "on";
+    return parseSoundPrefs(localStorage.getItem(SOUND_STORE), localStorage.getItem(VOLUME_STORE));
   } catch {
-    return false;
+    return parseSoundPrefs(null, null);
   }
+}
+
+function writePrefs(): void {
+  try {
+    localStorage.setItem(SOUND_STORE, player.wanted ? "on" : "off");
+    localStorage.setItem(VOLUME_STORE, String(player.volume));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function musicOn(): boolean {
+  return readPrefs().on;
+}
+
+export function soundVolume(): number {
+  return player.volume;
 }
 
 /** Set what should play: the episode (or "menu") and the mood of the screen. */
@@ -195,44 +224,88 @@ export function setMusic(id: string, mood: Mood): void {
 }
 
 export function toggleMusic(): boolean {
-  const on = !player.enabled;
-  try {
-    localStorage.setItem(STORE, on ? "on" : "off");
-  } catch {
-    /* ignore */
-  }
-  if (on) player.start();
+  player.wanted = !player.wanted;
+  writePrefs();
+  if (player.wanted) player.start();
   else player.stop();
-  return on;
+  return player.wanted;
+}
+
+export function setSoundVolume(volume: number): void {
+  player.volume = Math.min(1, Math.max(0, volume));
+  player.setVolume(player.volume);
+  writePrefs();
 }
 
 /** Is sound on? Sound effects follow the same toggle as the music. */
 export function soundOn(): boolean {
-  return player.enabled;
+  return player.enabled || player.wanted;
 }
 
-/** Fixed corner button. If music was left on, it starts at the first click (browsers need a gesture). */
+/** Fixed corner dock. If music was left on, it starts at the first click (browsers need a gesture). */
 export function installMusicToggle(): void {
+  const prefs = readPrefs();
+  player.wanted = prefs.on;
+  player.volume = prefs.volume;
+
+  const dock = document.createElement("div");
+  dock.id = "sound-dock";
+
   const btn = document.createElement("button");
   btn.id = "music-toggle";
   btn.className = "secondary small";
+
+  const vol = document.createElement("input");
+  vol.id = "sound-volume";
+  vol.type = "range";
+  vol.min = "0";
+  vol.max = "100";
+  vol.step = "1";
+  vol.setAttribute("aria-label", "Volume");
+
+  const readout = document.createElement("span");
+  readout.id = "sound-volume-readout";
+  readout.setAttribute("aria-hidden", "true");
+
+  const syncVolumeSlider = () => {
+    const pct = String(Math.round(player.volume * 100));
+    // Set the value after the slider is in the document so the thumb and
+    // the accessible value match the stored volume (they used to read 0).
+    vol.value = pct;
+    vol.defaultValue = pct;
+    vol.setAttribute("value", pct);
+    vol.setAttribute("aria-valuenow", pct);
+    vol.setAttribute("aria-valuetext", `${pct} percent`);
+    readout.textContent = `${pct}%`;
+  };
+
   const paint = () => {
-    btn.textContent = player.enabled ? "♪ Sound: on" : "♪ Sound: off";
-    btn.setAttribute("aria-pressed", String(player.enabled));
+    const on = player.wanted;
+    btn.textContent = on ? "♪ Sound: on" : "♪ Sound: off";
+    btn.setAttribute("aria-pressed", String(on));
+    vol.disabled = !on;
+    syncVolumeSlider();
   };
   btn.onclick = (e) => {
     e.stopPropagation();
     toggleMusic();
     paint();
   };
+  vol.oninput = (e) => {
+    e.stopPropagation();
+    setSoundVolume(Number(vol.value) / 100);
+    syncVolumeSlider();
+  };
+  dock.append(btn, vol, readout);
+  document.body.appendChild(dock);
   paint();
-  document.body.appendChild(btn);
-  if (musicOn()) {
+  syncVolumeSlider();
+  if (player.wanted) {
     const first = (e: Event) => {
-      if (e.target === btn) return; // the button's own click handles it
+      if (e.target === btn || e.target === vol) return;
       window.removeEventListener("pointerdown", first, true);
       window.removeEventListener("keydown", first, true);
-      if (!player.enabled) {
+      if (player.wanted && !player.enabled) {
         player.start();
         paint();
       }

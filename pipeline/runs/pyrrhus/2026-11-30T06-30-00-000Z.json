@@ -1,0 +1,78 @@
+{
+  "topic": "pyrrhus",
+  "episodeId": "costly-win",
+  "startedAt": "2026-11-30T06:30:00.000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [
+        "policy-score: generous choices (send-few, ask-talk, offer-judge) were pure unity/strength drains; the truce beat needed a pool-card flag that might never be drawn; with stay-gulf, 'share your food' led to food collapse 85% of runs"
+      ],
+      "warnings": [],
+      "step": "play-test-rules",
+      "result": "fail",
+      "note": "scripts/policy-score.ts"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 1,
+      "result": "ok",
+      "model": "agent",
+      "note": "delayed payoffs on send-few (+10 food), offer-judge (+10 unity +5 strength); truce opens on Soft-Word trust >= 75 too; pay-way is now 'help them fish' (strength now, food+unity later); p-grumble warning card at unity <= 25; reckless options cost more; start food 40"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "round": 1,
+      "result": "ok",
+      "note": "random 0.60, history 1.0, best +128%; kind/peace path 215 vs history 78 with random pool cards"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "round": 2,
+      "result": "ok",
+      "note": "pipeline/runs/pyrrhus/agent-r3/ (hash 4b46f3c53230a2d5)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "human-gate",
+      "result": "stop",
+      "note": "Draft at episodes/draft/costly-win.json; approve with npm run approve -- costly-win --reviewer stan"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T06:55:00.000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 1,
+        "fear": 1,
+        "fun": 3
+      },
+      "hash": "4b46f3c53230a2d5"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "4b46f3c53230a2d5"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "4b46f3c53230a2d5"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "episodeId": "shared",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T19:12:43",
+  "generated": "2026-11-28T22:36:22",
   "complete": true,
   "assets": {
     "endings": {},
@@ -186,7 +186,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan",
+    "reviewer": "stan-delegated",
     "date": "2026-11-29"
   }
 }

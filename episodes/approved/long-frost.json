@@ -217,7 +217,7 @@
           "plain": "Send Wren-Paw off to hunt by herself."
         }
       ],
-      "plain": "Wren-Paw, your little sister, is scared of Sootfang. She seems to know something about the missing food."
+      "plain": "Wren-Paw, a young apprentice, is scared of Sootfang. She seems to know something about the missing food."
     },
     {
       "id": "b3-scent",
@@ -1016,6 +1016,11 @@
         "wren": false,
         "lark": false,
         "soot": true
+      },
+      "historicalTurnRates": {
+        "wren": 0,
+        "lark": 0,
+        "soot": 1
       }
     },
     "validatorVersion": "0.1.0"

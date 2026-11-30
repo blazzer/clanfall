@@ -1,0 +1,41 @@
+{
+ "judge": "agent (Grok Bot, fresh read; did not consult reveal while judging cards)",
+ "ratings": {
+  "violence": 1,
+  "fear": 1,
+  "fun": 2
+ },
+ "notes": "The core idea lands for a 9-year-old: you keep winning and keep getting weaker. Soft-Word's 'rest by the fire' question is memorable. Cast is easy to tell apart.",
+ "items": [
+  {
+   "path": "b2-river",
+   "verdict": "unclear",
+   "problem": "The plain line says 'or step back', but no choice steps back; the third choice is to settle the quarrel with words.",
+   "fix": "Plain: 'The other clan is crossing the river to attack. You can fight, fight and chase them, or try to settle it with words.'"
+  },
+  {
+   "path": "b4-hill",
+   "verdict": "unclear",
+   "problem": "Plain line offers 'wait' but there is no waiting choice; it also hides the charge option.",
+   "fix": "Plain: 'The other clan came back bigger and waits on rocky hills. You can trick them onto flat ground, charge up the rocks, or go back.'"
+  },
+  {
+   "path": "b3-talks",
+   "verdict": "unclear",
+   "problem": "'envoy' is not a word most 9-year-olds know, and it is not in the glossary.",
+   "fix": "Add glossary entry: 'envoy: a cat sent to carry messages and make deals for a clan.'"
+  },
+  {
+   "path": "p-sunrock-doubt",
+   "verdict": "unclear",
+   "problem": "'master' reads oddly to kids (a dog's master?). Same word in p-turned-sunrock.",
+   "fix": "Use 'boss': 'you act like our new boss' / 'stayed as a boss'."
+  },
+  {
+   "path": "ending.river-peace",
+   "verdict": "unclear",
+   "problem": "Says you sail home 'with your friends' even when Soft-Word or Iron-Tooth fell on this path; kids notice when the ending contradicts the roll call.",
+   "fix": "Drop 'and your friends'; keep 'Soft-Word was right.'"
+  }
+ ]
+}

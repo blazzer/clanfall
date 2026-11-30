@@ -1,0 +1,144 @@
+{
+  "topic": "pyrrhus",
+  "episodeId": "costly-win",
+  "startedAt": "2026-11-29T23:30:00.000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "step": "topic-gate",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "note": "playerSide set from suggestedSide under Stan's delegation; Stan confirms at review"
+    },
+    {
+      "step": "ground",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "note": "4 articles, 140 passages, 0 withheld"
+    },
+    {
+      "step": "brief",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "model": "agent",
+      "note": "pipeline/briefs/pyrrhus.json; all quotes verified verbatim"
+    },
+    {
+      "step": "brief-gate",
+      "result": "ok",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "step": "allegorize",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "model": "agent",
+      "note": "generator script outside repo; 13 turns"
+    },
+    {
+      "step": "validate",
+      "result": "fail",
+      "errors": [
+        "[balance] random survival 0.61-0.645 > 0.60",
+        "[balance] history policy collapsed (strength, then unity)",
+        "[clarity] plain.fk / term 'circle'"
+      ],
+      "warnings": [],
+      "round": 0
+    },
+    {
+      "step": "repair",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "round": 1,
+      "model": "agent",
+      "note": "rebalanced deltas; start food/unity 50; reworded"
+    },
+    {
+      "step": "validate",
+      "result": "ok",
+      "errors": [],
+      "warnings": [
+        "[collapse] honor collapse never reached"
+      ],
+      "round": 1
+    },
+    {
+      "step": "judges",
+      "result": "fail",
+      "errors": [
+        "kid: 4 unclear + 1 unfair (plain-line mismatches, 'envoy' not in glossary, 'master', river-peace text)",
+        "fidelity: 4 overclaims (Appius Claudius tradition stated as fact x3; elephants 'won the battle')",
+        "safety: 1 warn"
+      ],
+      "warnings": [],
+      "round": 0,
+      "note": "pipeline/runs/pyrrhus/agent-r1/"
+    },
+    {
+      "step": "repair",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "round": 100,
+      "model": "agent"
+    },
+    {
+      "step": "validate",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "round": 100
+    },
+    {
+      "step": "judges",
+      "result": "ok",
+      "errors": [],
+      "warnings": [],
+      "round": 1,
+      "note": "pipeline/runs/pyrrhus/agent-r2/ and pipeline/judgments/costly-win*.json (hash 56e8ee51bd68298f)"
+    },
+    {
+      "step": "human-gate",
+      "result": "stop",
+      "errors": [],
+      "warnings": [],
+      "note": "Draft at episodes/draft/costly-win.json; play via ?draft-episodes; approve with npm run approve -- costly-win --reviewer stan"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T04:20:00.000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 1,
+        "fear": 1,
+        "fun": 2
+      },
+      "hash": "56e8ee51bd68298f"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "56e8ee51bd68298f"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "56e8ee51bd68298f"
+    }
+  }
+}

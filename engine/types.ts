@@ -78,6 +78,17 @@ export interface GameState {
   armed?: Record<string, number>;
   /** Pre-choice snapshot for one-step rewind (easy only). */
   rewindSnapshot: Omit<GameState, "rewindSnapshot"> | null;
+  /**
+   * Easy mode only: a meter already got one last-chance lift off zero.
+   * Optional so older saves still parse.
+   */
+  lastChanceUsed?: boolean;
+  /** Which meters were lifted on the last-chance turn. */
+  lastChanceMeters?: Array<"food" | "unity" | "strength" | "honor">;
+  /** True when last chance fired on the episode’s final turn (no extra turn left). */
+  lastChanceOnFinalTurn?: boolean;
+  /** Easy early-grace: meters lifted off zero before collapse is allowed. */
+  earlyGraceMeters?: Array<"food" | "unity" | "strength" | "honor">;
 }
 
 export interface GameResult {

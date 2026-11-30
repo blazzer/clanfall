@@ -1,0 +1,45 @@
+{
+  "episodeId": "costly-win",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "long-frost",
+  "generated": "2026-11-29T22:35:02",
+  "complete": false,
+  "assets": {
+    "keyArt": "../long-frost/key-art.png",
+    "den": "../long-frost/den.png",
+    "portraits": {
+      "softword": {
+        "alive": "../long-frost/portrait-lark.png",
+        "fallen": "../long-frost/portrait-lark.fallen.png",
+        "turned": "../long-frost/portrait-lark.turned.png"
+      },
+      "irontooth": {
+        "alive": "../long-frost/portrait-soot.png",
+        "fallen": "../long-frost/portrait-soot.fallen.png",
+        "turned": "../long-frost/portrait-soot.turned.png"
+      },
+      "sunrock": {
+        "alive": "../long-frost/portrait-wren.png",
+        "fallen": "../long-frost/portrait-wren.fallen.png",
+        "turned": "../long-frost/portrait-wren.turned.png"
+      }
+    },
+    "leaders": {
+      "spring": "../long-frost/leader-marsh.png",
+      "gulf": "../long-frost/leader-marsh.png",
+      "island": "../long-frost/leader-marsh.png",
+      "rafts": "../long-frost/leader-marsh.png"
+    },
+    "endings": {
+      "river-peace": "../long-frost/ending-fair-winter.png",
+      "uneasy-ruler": "../long-frost/ending-uneasy-frost.png",
+      "home-with-friends": "../long-frost/ending-held-line.png",
+      "costly-win": "../long-frost/ending-clan-divided.png",
+      "long-way-home": "../long-frost/ending-raid-feud.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses long-frost images. Regenerate from art/costly-win/direction.json."
+  }
+}

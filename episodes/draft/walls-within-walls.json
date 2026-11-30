@@ -1,0 +1,1535 @@
+{
+  "schemaVersion": 1,
+  "id": "walls-within-walls",
+  "title": "Walls Within Walls",
+  "turns": 13,
+  "factions": [
+    {
+      "id": "player",
+      "name": "Hill-Fire Clan"
+    },
+    {
+      "id": "stone",
+      "name": "Stone-Den",
+      "startRelation": -40,
+      "leader": {
+        "name": "Quick-Paw",
+        "look": "lean-grey",
+        "blurb": "Stone-Den's leader. Clever, fast, and a great digger of walls.",
+        "background": "A bold leader from far away who wants all the clans under Stone-Den. He has lost to you once."
+      }
+    },
+    {
+      "id": "river",
+      "name": "Oak-River Clan",
+      "startRelation": 5,
+      "leader": {
+        "name": "Proud-Oak",
+        "look": "big-brown",
+        "blurb": "Proud-Oak's rich clan. Strong, and used to being first.",
+        "background": "The richest clan of all. It joined you late, after your big win."
+      }
+    },
+    {
+      "id": "helpers",
+      "name": "The Far Clans",
+      "startRelation": 10,
+      "leader": {
+        "name": "Far-Horn",
+        "look": "golden-voice",
+        "blurb": "Clans from far away who may come to help you.",
+        "background": "Many clans who live far from the hill. They will come only if someone rides out to call them."
+      }
+    }
+  ],
+  "intro": {
+    "trueStoryFrom": "about 2,080 years ago",
+    "tagline": "Trapped in a walled den while a huge war-band waits outside. Help may come, or it may not.",
+    "premise": "Stone-Den has been taking the clans' land, one by one. Now, for the first time, the clans have joined together and chosen you to lead them. You just beat Stone-Den at your home hill! But Quick-Paw, their leader, is a great wall-digger. He will try to trap you on a hill inside a ring of walls.",
+    "goal": "Keep the clans together, and get them out of the ring of walls alive.",
+    "map": "Your home hill is in the south. The hill-den stands on a high hill between two small rivers, in the middle of the land. Proud-Oak's lands lie to the east. The Far Clans live in every direction beyond.",
+    "you": "Leader of the Hill-Fire Clan, chosen to lead all the clans. Young, proud and clever.",
+    "yourClan": {
+      "blurb": "Hill-Fire Clan: brave hill cats, leading a gathering of many clans.",
+      "background": "Many clans have never fought side by side before. They follow you for now, but each has its own chief and its own pride."
+    },
+    "rivals": [
+      {
+        "factionId": "stone",
+        "blurb": "Stone-Den: a far-off clan that builds walls faster than anyone."
+      },
+      {
+        "factionId": "river",
+        "blurb": "Oak-River Clan: Proud-Oak's rich clan, your newest friends."
+      },
+      {
+        "factionId": "helpers",
+        "blurb": "The Far Clans: friends who may come if you call them in time."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "hill-den",
+        "meaning": "A camp on top of a hill, with walls around it. Easy to guard, but hard to leave."
+      },
+      {
+        "term": "ring",
+        "meaning": "Stone-Den's long line of ditches and walls that goes all the way around the hill."
+      },
+      {
+        "term": "Wolf-Riders",
+        "meaning": "Fierce fighters on fast animals, from across the big river. Stone-Den hired them."
+      },
+      {
+        "term": "ditches",
+        "meaning": "Long, deep holes dug in the ground, hard to climb across."
+      },
+      {
+        "term": "signal fire",
+        "meaning": "A big fire lit on purpose, so friends far away know it is time to act."
+      }
+    ]
+  },
+  "startMeters": {
+    "food": 30,
+    "unity": 40,
+    "strength": 55,
+    "honor": 40
+  },
+  "companions": [
+    {
+      "id": "cousin",
+      "name": "Bright-Cousin",
+      "role": "friend",
+      "historicalFate": "survived",
+      "memorial": "Bright-Cousin always said, 'Together, at the same time.' He was right.",
+      "onDeath": {
+        "meters": {
+          "unity": -10,
+          "strength": -5
+        },
+        "relations": {
+          "helpers": -10
+        }
+      },
+      "blurb": "Your cousin. Bold, loyal, and the best planner in the clans.",
+      "background": "Your cousin from the Hill-Fire Clan. Every chief trusts him, so he is the one who will lead the helpers when they come."
+    },
+    {
+      "id": "oak",
+      "name": "Proud-Oak",
+      "role": "friend",
+      "historicalFate": "survived",
+      "memorial": "Proud-Oak was proud and prickly, but his clan was the strongest friend you had.",
+      "onDeath": {
+        "meters": {
+          "unity": -10
+        },
+        "relations": {
+          "river": -20
+        }
+      },
+      "blurb": "Chief of a big, rich clan. Joined you late, and wants to be in charge.",
+      "background": "His clan was Stone-Den's friend until your win. Now he has joined you, but he thinks his clan should lead.",
+      "canTurn": true,
+      "trust": 55,
+      "historicallyTurned": false,
+      "motive": "Wants his clan to be first. If you shame him or take what is his, he will make his own deal with Stone-Den.",
+      "turnsWhen": {
+        "all": [
+          {
+            "flag": "took_oak_grain"
+          },
+          {
+            "trust": "oak",
+            "op": "<=",
+            "value": 35
+          }
+        ]
+      },
+      "turnLine": "You took my clan's food and my clan's pride. We will look after ourselves.",
+      "onTurn": {
+        "meters": {
+          "unity": -10,
+          "strength": -5
+        },
+        "relations": {
+          "river": -20,
+          "stone": 10
+        }
+      }
+    },
+    {
+      "id": "farhorn",
+      "name": "Far-Horn",
+      "role": "envoy",
+      "historicalFate": "survived",
+      "memorial": "Far-Horn could talk any clan into anything. He went out into the dark for you.",
+      "onDeath": {
+        "meters": {
+          "honor": -5
+        },
+        "relations": {
+          "helpers": -10
+        }
+      },
+      "blurb": "A chief with a golden voice. He can bring clans from far away.",
+      "background": "A chief from the far coast who once was Stone-Den's friend. Now he rides for you, and every clan listens when he speaks."
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1-win",
+      "turn": 1,
+      "speaker": "deputy",
+      "speakerCompanion": "cousin",
+      "text": "You beat Stone-Den at your home hill! Their leader, Quick-Paw, pulls back. Now Proud-Oak's big clan wants to join you, but Proud-Oak wants to lead everyone. Bright-Cousin says, 'Quick-Paw will try to wall us in. Call the clans and choose one leader.'",
+      "plain": "You won a big fight. A strong clan wants to join you, but its chief wants to be in charge. Who leads?",
+      "choices": [
+        {
+          "id": "great-meeting",
+          "label": "Call a great meeting to choose a leader",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "honor": 5
+            },
+            "relations": {
+              "river": 10
+            },
+            "trust": {
+              "oak": -10
+            }
+          },
+          "historical": true,
+          "after": "The clans choose you. Proud-Oak claps, but his eyes stay cold.",
+          "plain": "Let all the clans vote for one leader."
+        },
+        {
+          "id": "oak-leads",
+          "label": "Let Proud-Oak lead the meeting",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": 5,
+              "strength": -5
+            },
+            "relations": {
+              "river": 20
+            },
+            "trust": {
+              "oak": 15
+            },
+            "delayed": {
+              "inTurns": 5,
+              "text": "Proud-Oak keeps his word. His best fighters come to guard your walls.",
+              "effects": {
+                "meters": {
+                  "strength": 15
+                }
+              },
+              "unless": {
+                "any": [
+                  {
+                    "turned": "oak"
+                  },
+                  {
+                    "dead": "oak"
+                  }
+                ]
+              }
+            }
+          },
+          "after": "Proud-Oak stands tall. 'You are wiser than I thought,' he says. 'My clan will remember.'",
+          "plain": "Give Proud-Oak the honor of running the meeting."
+        },
+        {
+          "id": "chase",
+          "label": "Chase Stone-Den right now",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "honor": 5,
+              "food": 10
+            },
+            "relations": {
+              "stone": -10
+            },
+            "trust": {
+              "cousin": 5
+            }
+          },
+          "after": "You chase them for two days. They get away, and your cats are worn out.",
+          "plain": "Run after Quick-Paw before he gets away."
+        }
+      ]
+    },
+    {
+      "id": "b2-battle",
+      "turn": 3,
+      "speaker": "envoy",
+      "speakerCompanion": "oak",
+      "text": "Quick-Paw has found new friends: wild Wolf-Riders from across the big river. Proud-Oak says, 'We are many! Let our riders charge them in the open!' Your old plan was slower: burn the fields, so Stone-Den goes hungry.",
+      "plain": "The enemy has new fast fighters. Proud-Oak wants a big open fight. Your old plan was to make them hungry instead.",
+      "choices": [
+        {
+          "id": "charge",
+          "label": "Charge with all your riders",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "unity": 5
+            },
+            "trust": {
+              "oak": 10
+            },
+            "delayed": {
+              "inTurns": 1,
+              "text": "The Wolf-Riders broke your riders. You must run to the hill-den on the high hill.",
+              "effects": {
+                "meters": {
+                  "strength": -10,
+                  "unity": -5
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "Your riders thunder off. Bright-Cousin frowns: 'I hope Proud-Oak is right.'",
+          "plain": "Fight a big riders' battle in the open."
+        },
+        {
+          "id": "burn-fields",
+          "label": "Keep the old plan: burn the fields",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "unity": -10
+            },
+            "relations": {
+              "stone": -10,
+              "river": -10
+            },
+            "trust": {
+              "oak": -10
+            },
+            "delayed": {
+              "inTurns": 3,
+              "text": "Stone-Den is hungry. Their cats dig slowly, and your hunters find their lost supply carts.",
+              "effects": {
+                "meters": {
+                  "strength": 10,
+                  "food": 5
+                },
+                "relations": {
+                  "stone": -5
+                }
+              }
+            }
+          },
+          "after": "Farm cats cry as their fields burn. Proud-Oak sulks. But Stone-Den will be hungry soon.",
+          "plain": "Do not fight. Burn the fields so Stone-Den's war-band finds nothing to eat."
+        },
+        {
+          "id": "oak-alone",
+          "label": "Let only Proud-Oak's riders fight",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -15,
+              "unity": -10
+            },
+            "relations": {
+              "river": -20
+            },
+            "trust": {
+              "oak": -15
+            },
+            "kill": [
+              "oak"
+            ]
+          },
+          "after": "Proud-Oak rides out at the front of his clan. The Wolf-Riders are too fast. He does not come back.",
+          "plain": "Keep your own cats safe and send Proud-Oak's clan."
+        }
+      ]
+    },
+    {
+      "id": "b3-ring",
+      "turn": 5,
+      "speaker": "deputy",
+      "speakerCompanion": "cousin",
+      "text": "You are safe in the hill-den, high on a hill. But Stone-Den is digging a long ring of ditches and walls all the way around the hill! Bright-Cousin says, 'Before the ring closes, I will ride out and bring every clan to help us!'",
+      "plain": "The enemy is building a wall all around your hill. Soon nobody can get in or out. Do you call for help now?",
+      "choices": [
+        {
+          "id": "send-riders",
+          "label": "Send all the riders out tonight",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "food": 10
+            },
+            "relations": {
+              "helpers": 20
+            },
+            "trust": {
+              "farhorn": 10
+            },
+            "setFlags": [
+              "cousin_out"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "The ring of walls is closed. No more food can come in.",
+              "effects": {
+                "meters": {
+                  "food": -15
+                }
+              }
+            }
+          },
+          "historical": true,
+          "after": "Bright-Cousin and Far-Horn lead the riders out in the dark. Fewer mouths to feed, and help is coming.",
+          "plain": "Every rider slips out to call the other clans."
+        },
+        {
+          "id": "send-farhorn",
+          "label": "Send only Far-Horn, quietly, on foot",
+          "effects": {
+            "relations": {
+              "helpers": 10
+            },
+            "trust": {
+              "farhorn": -5
+            },
+            "setFlags": [
+              "cousin_out"
+            ],
+            "kill": [
+              "farhorn"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "The ring of walls is closed. No more food can come in.",
+              "effects": {
+                "meters": {
+                  "food": -15
+                }
+              }
+            }
+          },
+          "after": "Bright-Cousin and Far-Horn slip out on foot. Far-Horn is caught and does not come back. Bright-Cousin gets through.",
+          "plain": "Keep your riders. Send one fast talker."
+        },
+        {
+          "id": "break-out",
+          "label": "Break out together before the ring closes",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "honor": 5,
+              "food": 5
+            },
+            "relations": {
+              "stone": -10
+            },
+            "setFlags": [
+              "cousin_out"
+            ],
+            "delayed": {
+              "inTurns": 1,
+              "text": "The ring of walls is closed. No more food can come in.",
+              "effects": {
+                "meters": {
+                  "food": -15
+                }
+              }
+            }
+          },
+          "after": "You crash into the half-built wall. Bright-Cousin and a few cats get out. Most are pushed back up the hill.",
+          "plain": "Everyone runs for a gap in the walls right now."
+        }
+      ]
+    },
+    {
+      "id": "b4-food-oak",
+      "turn": 7,
+      "speaker": "envoy",
+      "speakerCompanion": "oak",
+      "conditions": [
+        {
+          "alive": "oak"
+        },
+        {
+          "notTurned": "oak"
+        },
+        {
+          "trust": "oak",
+          "op": ">=",
+          "value": 65
+        }
+      ],
+      "text": "Food is running low. Too many cats, not enough grain. Then Proud-Oak comes to you. 'You let my clan lead once,' he says. 'Now my clan will help. We hid sacks of grain in our tents. Take them.'",
+      "plain": "Food is running out. Proud-Oak remembers that you were kind. He offers his hidden food.",
+      "choices": [
+        {
+          "id": "share-oak",
+          "label": "Thank Proud-Oak and share it with everyone",
+          "effects": {
+            "meters": {
+              "food": 2,
+              "unity": 10
+            },
+            "trust": {
+              "oak": 5
+            },
+            "delayed": {
+              "inTurns": 2,
+              "text": "Proud's-Oak's cats are proud to be thanked. They show you two more sacks they had hidden for a bad day.",
+              "effects": {
+                "meters": {
+                  "food": 15
+                }
+              }
+            }
+          },
+          "after": "Every clan eats the same. Proud-Oak's cats are cheered at every fire.",
+          "plain": "Put Proud-Oak's grain in with all the rest and share it fairly."
+        },
+        {
+          "id": "ration-oak",
+          "label": "Gather all grain and give small meals",
+          "effects": {
+            "meters": {
+              "food": 12,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "Everyone eats a little. The grain will last longer.",
+          "plain": "Collect every sack and give out tiny meals to make it last."
+        }
+      ]
+    },
+    {
+      "id": "b4-food",
+      "turn": 7,
+      "speaker": "healer",
+      "text": "Food is running low. Too many cats, not enough grain. Some clans are hiding food in their tents. The healer says, 'If every clan keeps its own, some kits will starve while others eat.'",
+      "plain": "Food is running out, and some clans are hiding food. How do you make it fair?",
+      "choices": [
+        {
+          "id": "ration",
+          "label": "Gather all grain and give small meals",
+          "effects": {
+            "meters": {
+              "food": 7,
+              "unity": -5
+            },
+            "trust": {
+              "oak": -5
+            }
+          },
+          "historical": true,
+          "after": "Everyone eats a little. Some chiefs grumble about their lost sacks.",
+          "plain": "Collect every sack and give out tiny meals to make it last."
+        },
+        {
+          "id": "warriors-first",
+          "label": "Feed the warriors first",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": -15,
+              "honor": -10,
+              "food": -8
+            }
+          },
+          "after": "The warriors are strong. Around the other fires, cats glare at them.",
+          "plain": "Fighters eat; everyone else waits."
+        },
+        {
+          "id": "take-oak",
+          "label": "Make Proud-Oak hand over his clan's food",
+          "effects": {
+            "meters": {
+              "food": 17,
+              "honor": -15,
+              "unity": -10
+            },
+            "relations": {
+              "river": -15
+            },
+            "trust": {
+              "oak": -25
+            },
+            "setFlags": [
+              "took_oak_grain"
+            ]
+          },
+          "after": "Your guards carry off Proud-Oak's sacks. He watches without a word.",
+          "plain": "Take Proud-Oak's hidden sacks by force."
+        }
+      ]
+    },
+    {
+      "id": "b5-outer",
+      "turn": 9,
+      "speaker": "scout",
+      "text": "Your scouts look down from the walls. 'Stone-Den is building a second ring of walls, facing out!' A wall against your friends. Far away, the smoke of many campfires rises. Your helpers are coming. How will you get ready?",
+      "plain": "The enemy built a second wall to stop your helpers. Your helpers are close. How do you get ready for them?",
+      "choices": [
+        {
+          "id": "rush-wall",
+          "label": "Attack the inner wall the moment they arrive",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "honor": 5,
+              "food": -8
+            },
+            "relations": {
+              "stone": -10
+            }
+          },
+          "historical": true,
+          "after": "You charge when you see your friends. But the ditches are deep, and it takes too long to cross them.",
+          "plain": "As soon as you see your friends, charge the wall."
+        },
+        {
+          "id": "fill-ditches",
+          "label": "Fill the ditches at night first",
+          "effects": {
+            "meters": {
+              "food": -13,
+              "honor": 5,
+              "strength": -5
+            },
+            "setFlags": [
+              "path_ready"
+            ]
+          },
+          "after": "All night you carry dirt and branches. By morning there is a path across.",
+          "plain": "Quietly fill the ditches with dirt and branches, so the way is ready."
+        },
+        {
+          "id": "signal-fire",
+          "label": "Agree on a signal fire with your helpers",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -13
+            },
+            "relations": {
+              "helpers": 10
+            },
+            "setFlags": [
+              "path_ready"
+            ]
+          },
+          "after": "A runner slips out with the plan. 'When the big fire burns, we all go at once.'",
+          "plain": "Send a message: attack together when the big fire is lit."
+        }
+      ]
+    },
+    {
+      "id": "b6-gap-ready",
+      "turn": 11,
+      "speaker": "deputy",
+      "speakerCompanion": "cousin",
+      "conditions": [
+        {
+          "flag": "path_ready"
+        },
+        {
+          "alive": "cousin"
+        }
+      ],
+      "text": "Bright-Cousin sends word from outside. 'I found a weak spot! A camp on a steep hill where their walls could not reach. At midday I attack it with our best cats. This time you are ready. Hit it with me from inside!'",
+      "plain": "Your cousin found a weak spot in the walls. Because you got ready, you can attack it together, from both sides.",
+      "choices": [
+        {
+          "id": "strike-together",
+          "label": "Strike the weak spot together",
+          "effects": {
+            "meters": {
+              "strength": -10,
+              "honor": 5,
+              "food": -8
+            },
+            "relations": {
+              "stone": -20
+            },
+            "trust": {
+              "cousin": 10
+            },
+            "setFlags": [
+              "gap_open"
+            ]
+          },
+          "after": "Inside and outside, you hit the same spot at the same time. The wall cracks open!",
+          "plain": "Attack the weak spot from inside at the same moment as your cousin."
+        },
+        {
+          "id": "everywhere",
+          "label": "Attack every weak part of the wall",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "food": -8
+            },
+            "relations": {
+              "stone": -15
+            }
+          },
+          "historical": true,
+          "after": "You attack everywhere at once. Stone-Den rushes cats to every spot, and the walls hold.",
+          "plain": "Spread out and attack all along the wall."
+        }
+      ]
+    },
+    {
+      "id": "b6-gap",
+      "turn": 11,
+      "speaker": "scout",
+      "text": "News from outside: Bright-Cousin found a weak spot, a camp on a steep hill where their walls could not reach. At midday he attacks it with the best cats. But your side of the wall is still full of deep ditches.",
+      "plain": "Your cousin is attacking a weak spot. Your side is not ready. What do you do?",
+      "choices": [
+        {
+          "id": "everywhere",
+          "label": "Attack every weak part of the wall",
+          "effects": {
+            "meters": {
+              "strength": -15,
+              "food": -8
+            },
+            "relations": {
+              "stone": -15
+            }
+          },
+          "historical": true,
+          "after": "You attack everywhere at once. Stone-Den rushes cats to every spot, and the walls hold.",
+          "plain": "Spread out and attack all along the wall."
+        },
+        {
+          "id": "cousin-alone",
+          "label": "Let Bright-Cousin attack alone",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -15,
+              "unity": -10,
+              "food": -8
+            },
+            "kill": [
+              "cousin"
+            ]
+          },
+          "after": "Bright-Cousin fights at the weak spot all afternoon. Then Stone-Den riders come up behind him. He does not come back.",
+          "plain": "Keep your cats inside and let him try."
+        },
+        {
+          "id": "hold-inside",
+          "label": "Wait inside for a better chance",
+          "effects": {
+            "meters": {
+              "food": -23,
+              "unity": -15
+            },
+            "relations": {
+              "helpers": -15
+            }
+          },
+          "after": "Outside, the fighting stops. Your helpers wonder why you never came.",
+          "plain": "Do not attack today."
+        }
+      ]
+    },
+    {
+      "id": "b7-gap",
+      "turn": 13,
+      "speaker": "deputy",
+      "speakerCompanion": "cousin",
+      "conditions": [
+        {
+          "flag": "gap_open"
+        }
+      ],
+      "text": "There is a gap in the walls! But Stone-Den is running to close it. Bright-Cousin shouts, 'Go now, all of you! Out through the gap!' Some chiefs are scared and want to stay on the hill.",
+      "plain": "You opened a hole in the walls, but it will not stay open long. Lead everyone out, or stay?",
+      "choices": [
+        {
+          "id": "lead-out",
+          "label": "Lead every clan out through the gap",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5,
+              "food": -8
+            },
+            "relations": {
+              "stone": -10
+            },
+            "setFlags": [
+              "broke_out"
+            ]
+          },
+          "after": "All night, cat after cat slips through the gap. By morning the hill-den is empty.",
+          "plain": "Everyone goes, now, together."
+        },
+        {
+          "id": "give-self-gap",
+          "label": "Stay and give yourself up",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "food": -8
+            },
+            "setFlags": [
+              "gave_self"
+            ]
+          },
+          "historical": true,
+          "after": "You put on your best collar, ride out alone, and sit down in front of Quick-Paw.",
+          "plain": "Walk out to Quick-Paw so he lets your clans go."
+        }
+      ]
+    },
+    {
+      "id": "b7-end",
+      "turn": 13,
+      "speaker": "elder",
+      "text": "The helpers have gone home. The walls held. In the hill-den, the food is almost gone. The clan chiefs meet around the fire, and everyone looks at you.",
+      "plain": "Help failed and food is almost gone. The chiefs want you to decide what happens now.",
+      "choices": [
+        {
+          "id": "give-self",
+          "label": "Give yourself up so your clans can live",
+          "effects": {
+            "meters": {
+              "honor": 10,
+              "food": -8
+            },
+            "setFlags": [
+              "gave_self"
+            ]
+          },
+          "historical": true,
+          "after": "You put on your best collar, ride out alone, and sit down in front of Quick-Paw.",
+          "plain": "Walk out to Quick-Paw alone, so he lets your clans go."
+        },
+        {
+          "id": "ask-terms",
+          "label": "Ask for fair terms for every clan",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "unity": 5,
+              "food": -8
+            },
+            "relations": {
+              "stone": 15
+            },
+            "setFlags": [
+              "asked_terms"
+            ]
+          },
+          "after": "Quick-Paw thinks a long time. 'Every clan goes home,' he says. 'But your clan obeys me now.'",
+          "plain": "Send Bright-Cousin's words: every clan goes home safe, or we fight on."
+        },
+        {
+          "id": "slip-away",
+          "label": "Slip out at night with a few cats",
+          "effects": {
+            "meters": {
+              "honor": -20,
+              "unity": -15,
+              "food": 2,
+              "strength": 5
+            },
+            "setFlags": [
+              "slipped_out"
+            ]
+          },
+          "after": "You get away. But the chiefs you left behind will never trust you again.",
+          "plain": "Escape in the dark, and leave the others."
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "id": "p-horses",
+      "weight": 3,
+      "once": true,
+      "speaker": "warrior",
+      "text": "A warrior says, 'Our horses eat as much grain as ten cats. If we send them out before the walls close, there is more food for us.'",
+      "plain": "Your horses eat a lot of food. Send them away?",
+      "choices": [
+        {
+          "id": "send-horses",
+          "label": "Send the horses out",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "The riders gallop away into the dark.",
+          "plain": "More food, but no riders."
+        },
+        {
+          "id": "keep-horses",
+          "label": "Keep the horses",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "food": -10
+            }
+          },
+          "after": "The horses stay, munching grain.",
+          "plain": "We may need riders later."
+        }
+      ]
+    },
+    {
+      "id": "p-songs",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A young cat asks, 'Can we sing the old clan songs tonight? Everyone is so scared. But the singing will carry over the walls.'",
+      "plain": "Young cats want to sing to cheer everyone up, but the enemy will hear.",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "Sing loud",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The old songs ring over the walls. Stone-Den's guards stop to listen.",
+          "plain": "Let Stone-Den hear that you are not afraid."
+        },
+        {
+          "id": "hush",
+          "label": "Keep quiet",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "A quiet night. Nobody sings.",
+          "plain": "Rest is better than songs."
+        }
+      ]
+    },
+    {
+      "id": "p-oak-doubt",
+      "weight": 3,
+      "once": true,
+      "speaker": "envoy",
+      "speakerCompanion": "oak",
+      "conditions": [
+        {
+          "alive": "oak"
+        },
+        {
+          "notTurned": "oak"
+        }
+      ],
+      "text": "Proud-Oak grumbles by the fire. 'My clan was the biggest in the land long before yours. Why do they cheer for you and not for me?'",
+      "plain": "Proud-Oak is jealous. He thinks his clan should be in charge.",
+      "choices": [
+        {
+          "id": "praise-oak",
+          "label": "Praise his clan in front of everyone",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "trust": {
+              "oak": 10
+            }
+          },
+          "after": "Proud-Oak puffs up his chest. His cats cheer the loudest.",
+          "plain": "Tell all the chiefs how strong and brave his clan is."
+        },
+        {
+          "id": "remind-vote",
+          "label": "Remind him that the clans voted",
+          "effects": {
+            "meters": {
+              "honor": 5,
+              "strength": 5
+            },
+            "trust": {
+              "oak": -10
+            }
+          },
+          "historical": true,
+          "after": "Proud-Oak says nothing. He sits a little farther from you tonight.",
+          "plain": "Tell him the clans chose, and that is that."
+        }
+      ]
+    },
+    {
+      "id": "p-turned-oak",
+      "weight": 6,
+      "once": true,
+      "speaker": "envoy",
+      "speakerCompanion": "oak",
+      "conditions": [
+        {
+          "turned": "oak"
+        }
+      ],
+      "text": "Proud-Oak's clan has slipped out to talk with Stone-Den. 'You took our food and our pride,' his runner says. 'We will look after ourselves now.'",
+      "plain": "Proud-Oak's clan has left you to make its own deal with the enemy.",
+      "choices": [
+        {
+          "id": "let-go",
+          "label": "Let them go",
+          "effects": {
+            "meters": {
+              "unity": -5,
+              "food": 5
+            }
+          },
+          "after": "There are fewer mouths to feed, and fewer cats on the walls.",
+          "plain": "Do not fight them. Keep your own cats ready."
+        },
+        {
+          "id": "call-back",
+          "label": "Send gifts and ask them back",
+          "effects": {
+            "meters": {
+              "food": -10,
+              "honor": 5
+            },
+            "relations": {
+              "river": 10
+            }
+          },
+          "historical": true,
+          "after": "A few of Proud-Oak's cats come back. Most do not.",
+          "plain": "Send food and kind words to win them back."
+        }
+      ]
+    },
+    {
+      "id": "p-traps",
+      "weight": 3,
+      "once": true,
+      "speaker": "scout",
+      "text": "Your scouts crawl back at dawn. 'In front of their walls there are hidden pits and sharp stakes, under the leaves. We cannot just run at the walls.'",
+      "plain": "The enemy put traps in front of the walls. Running straight at them would be very dangerous.",
+      "choices": [
+        {
+          "id": "map-traps",
+          "label": "Send scouts to mark every trap",
+          "effects": {
+            "meters": {
+              "strength": -5,
+              "honor": 5
+            },
+            "setFlags": [
+              "path_ready"
+            ]
+          },
+          "after": "Night after night your scouts mark the traps. Now you know the safe paths.",
+          "plain": "Find the traps carefully and mark them with sticks."
+        },
+        {
+          "id": "ignore-traps",
+          "label": "There is no time for that",
+          "effects": {
+            "meters": {
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "Your warriors sharpen their claws and try not to think about the pits.",
+          "plain": "Get ready to attack anyway."
+        }
+      ]
+    },
+    {
+      "id": "p-tired",
+      "weight": 12,
+      "speaker": "healer",
+      "conditions": [
+        {
+          "meter": "strength",
+          "op": "<=",
+          "value": 30
+        }
+      ],
+      "text": "The healer finds you on the wall. 'Our fighters are worn out,' she says. 'Many can barely stand. If we keep pushing them, the hill will fall.'",
+      "plain": "Your fighters are very tired. If you do not let them rest, you could lose.",
+      "choices": [
+        {
+          "id": "rest-warriors",
+          "label": "Let the fighters rest and eat",
+          "effects": {
+            "meters": {
+              "strength": 20,
+              "food": -10
+            }
+          },
+          "after": "The fighters sleep and eat. By night, they stand a little taller.",
+          "plain": "Give them extra food and a quiet day."
+        },
+        {
+          "id": "keep-watch",
+          "label": "Keep everyone on watch",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "honor": 5
+            }
+          },
+          "historical": true,
+          "after": "Nobody rests. The clans are proud, but very tired.",
+          "plain": "No rest. Everyone stays on the walls."
+        }
+      ]
+    },
+    {
+      "id": "p-cold",
+      "weight": 2,
+      "speaker": "healer",
+      "text": "The nights on the hill are getting cold. The kits shiver. The healer asks for wood from the walls to make fires.",
+      "plain": "The young cats are cold. Use some wall wood for fires?",
+      "choices": [
+        {
+          "id": "make-fires",
+          "label": "Use some wall wood for fires",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The kits sleep warm. The walls have a few gaps.",
+          "plain": "Keep the kits warm, even if the walls are thinner."
+        },
+        {
+          "id": "keep-walls",
+          "label": "Keep the walls strong",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -10
+            }
+          },
+          "historical": true,
+          "after": "The walls are strong. The kits shiver all night.",
+          "plain": "The walls come first."
+        }
+      ]
+    },
+    {
+      "id": "p-cousin-hope",
+      "weight": 2,
+      "once": true,
+      "speaker": "deputy",
+      "speakerCompanion": "cousin",
+      "conditions": [
+        {
+          "alive": "cousin"
+        },
+        {
+          "flag": "cousin_out"
+        }
+      ],
+      "text": "A runner sneaks in with a message from Bright-Cousin, outside. 'When the helpers come, we must hit the same place at the same time. Inside and outside together.'",
+      "plain": "Your cousin says the helpers and your clan must attack at the same time and in the same place.",
+      "choices": [
+        {
+          "id": "make-plan",
+          "label": "Send back a plan and a secret sign",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "honor": 5
+            },
+            "trust": {
+              "cousin": 10
+            },
+            "setFlags": [
+              "path_ready"
+            ]
+          },
+          "after": "You scratch a map on bark for the runner. 'Here,' it says. 'When the big fire burns.'",
+          "plain": "Pick a place and a sign, so you both know."
+        },
+        {
+          "id": "trust-luck",
+          "label": "Say you will know when the time comes",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "trust": {
+              "cousin": -5
+            }
+          },
+          "historical": true,
+          "after": "The runner slips back out. He looks worried.",
+          "plain": "Trust that it will work out."
+        }
+      ]
+    },
+    {
+      "id": "p-hungry-hunt",
+      "weight": 2,
+      "speaker": "warrior",
+      "text": "A young warrior asks, 'Can a few of us sneak down to the river and catch fish? The guards on that side look sleepy.'",
+      "plain": "Some young cats want to sneak out to fish. It is risky.",
+      "choices": [
+        {
+          "id": "let-fish",
+          "label": "Let them try, quietly",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "strength": -5
+            }
+          },
+          "after": "They come back wet, with fish. One was almost caught.",
+          "plain": "A few cats sneak down at night."
+        },
+        {
+          "id": "no-fish",
+          "label": "Too dangerous. Stay inside",
+          "effects": {
+            "meters": {
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "The young cats grumble and go to sleep hungry.",
+          "plain": "Nobody leaves the hill."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "collapse-food",
+      "title": "The Empty Den",
+      "collapseMeter": "food",
+      "bonus": -100,
+      "text": "The last grain was gone. The clans could not hold the hill any longer, and the walls closed around a hungry, quiet den."
+    },
+    {
+      "id": "collapse-unity",
+      "title": "The Clans Split",
+      "collapseMeter": "unity",
+      "bonus": -100,
+      "text": "The clans stopped trusting each other. Each chief made his own deal with Stone-Den, one by one."
+    },
+    {
+      "id": "collapse-strength",
+      "title": "The Walls Win",
+      "collapseMeter": "strength",
+      "bonus": -100,
+      "text": "Too many of your warriors were hurt. Nobody was left to stand on the walls, and Stone-Den walked in."
+    },
+    {
+      "id": "collapse-honor",
+      "title": "No One Follows",
+      "collapseMeter": "honor",
+      "bonus": -100,
+      "text": "The clans no longer believed your word. They stopped coming to your fire, and the great gathering was over."
+    },
+    {
+      "id": "broke-out",
+      "title": "Out of the Ring",
+      "bonus": 40,
+      "conditions": [
+        {
+          "flag": "broke_out"
+        }
+      ],
+      "text": "Unlike in real history, inside and outside struck together, and the clans slipped through the gap. Stone-Den's long walls guard an empty hill. Your clans are tired and hungry, but free to fight another day."
+    },
+    {
+      "id": "fair-terms",
+      "title": "Every Clan Goes Home",
+      "bonus": 25,
+      "conditions": [
+        {
+          "flag": "asked_terms"
+        },
+        {
+          "meter": "unity",
+          "op": ">=",
+          "value": 40
+        }
+      ],
+      "text": "Unlike in real history, Quick-Paw let every clan go home. Your own clan must live under Stone-Den's rule, but the clans are alive, and they remember who held them together."
+    },
+    {
+      "id": "leaders-gift",
+      "title": "The Leader's Gift",
+      "bonus": 10,
+      "conditions": [
+        {
+          "flag": "gave_self"
+        }
+      ],
+      "text": "You rode out alone and sat at Quick-Paw's feet, so your clans could live. Stone-Den won the land. But the clans never forgot the leader who gave himself for them."
+    },
+    {
+      "id": "slipped-out",
+      "title": "Alone in the Dark",
+      "bonus": 0,
+      "conditions": [
+        {
+          "flag": "slipped_out"
+        }
+      ],
+      "text": "You got away. The clans you left behind were taken under Stone-Den's rule, and none of them ever followed you again."
+    },
+    {
+      "id": "hill-falls",
+      "title": "The Ring Closes",
+      "bonus": 5,
+      "text": "Stone-Den's walls held, and the hill-den gave up. The great gathering of clans was over, but it had shown that the clans could stand together."
+    }
+  ],
+  "reveal": {
+    "realEvent": "The siege of Alesia",
+    "when": "52 BC",
+    "where": "Central Gaul (today's France)",
+    "factionMap": {
+      "player": "Gallic coalition (Vercingetorix)",
+      "stone": "The Roman army of Julius Caesar",
+      "river": "The Aedui",
+      "helpers": "The Gallic relief army"
+    },
+    "companionMap": {
+      "cousin": "Vercassivellaunus",
+      "oak": "Aeduan nobles such as Convictolitavis",
+      "farhorn": "Commius"
+    },
+    "whatHappened": "In 52 BC, many Gallic tribes joined together and chose Vercingetorix to lead them against Julius Caesar. They beat Caesar at Gergovia. Then the Aedui joined too and wanted to lead, but the tribes voted for Vercingetorix. His plan was to starve the Romans by burning the fields. After a lost battle on horseback, Vercingetorix pulled back to the hill town of Alesia. Caesar built a ring of walls around it, and Vercingetorix sent horsemen out to call for help. Caesar then built a second ring, facing outward. A huge army of helpers attacked from outside while the town attacked from inside, but they failed three times. The helpers went home, and Vercingetorix gave himself up to Caesar.",
+    "whatTheyCouldntKnow": "Vercingetorix could not know how fast and how strongly Caesar would build his walls. He also could not know that the inside and outside attacks would fail to meet in time.",
+    "beatNotes": {
+      "b1-win": "After Caesar's defeat at Gergovia, the Aedui joined the revolt and tried to claim the leadership. At a big meeting, the tribes chose Vercingetorix.",
+      "b2-battle": "The Aedui pushed for a big fight, so the Gauls gave up their plan to avoid battle. Caesar's horsemen broke the Gallic line.",
+      "b3-ring": "Caesar began walls around Alesia. Before they were finished, Vercingetorix sent all his cavalry out at night to call the tribes to help.",
+      "b4-food-oak": "Vercingetorix ordered all the grain to be brought to him and rationed it.",
+      "b4-food": "Vercingetorix ordered all the grain to be brought to him and rationed it.",
+      "b5-outer": "Caesar built a second line of walls facing outward against the relief army. When it attacked, the army inside was slowed down by having to fill the Roman trenches.",
+      "b6-gap-ready": "Vercassivellaunus led a huge attack on a weak Roman camp on a steep hillside. Vercingetorix attacked weak points from inside. Roman cavalry appeared behind the Gauls, and they fled.",
+      "b6-gap": "Vercassivellaunus led a huge attack on a weak Roman camp on a steep hillside. Vercingetorix attacked weak points from inside. Roman cavalry appeared behind the Gauls, and they fled.",
+      "b7-gap": "In real life the lines never broke. Vercingetorix surrendered to Caesar.",
+      "b7-end": "The relief army melted away. Vercingetorix offered to give himself up. He rode out, laid down his arms and sat at Caesar's feet."
+    },
+    "sources": [
+      {
+        "title": "Battle of Alesia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Alesia"
+      },
+      {
+        "title": "Battle of Gergovia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Gergovia"
+      },
+      {
+        "title": "Vercingetorix — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Vercingetorix"
+      }
+    ],
+    "citations": {
+      "whatHappened": [
+        [
+          "vercingetorix#3",
+          "battle-of-alesia#8",
+          "battle-of-alesia#1"
+        ],
+        [
+          "battle-of-gergovia#1"
+        ],
+        [
+          "vercingetorix#20"
+        ],
+        [
+          "vercingetorix#16",
+          "vercingetorix#22"
+        ],
+        [
+          "vercingetorix#22",
+          "vercingetorix#16",
+          "battle-of-alesia#16"
+        ],
+        [
+          "battle-of-alesia#18",
+          "battle-of-alesia#19"
+        ],
+        [
+          "battle-of-alesia#24"
+        ],
+        [
+          "battle-of-alesia#26",
+          "vercingetorix#24"
+        ],
+        [
+          "battle-of-alesia#30"
+        ]
+      ],
+      "whatTheyCouldntKnow": [
+        [
+          "battle-of-alesia#16"
+        ],
+        [
+          "battle-of-alesia#26"
+        ]
+      ],
+      "beatNotes.b1-win": [
+        [
+          "vercingetorix#20",
+          "vercingetorix#19"
+        ],
+        [
+          "vercingetorix#20"
+        ]
+      ],
+      "beatNotes.b2-battle": [
+        [
+          "vercingetorix#22"
+        ],
+        [
+          "vercingetorix#22"
+        ]
+      ],
+      "beatNotes.b3-ring": [
+        [
+          "battle-of-alesia#18"
+        ],
+        [
+          "battle-of-alesia#19"
+        ]
+      ],
+      "beatNotes.b4-food-oak": [
+        [
+          "battle-of-alesia#25"
+        ]
+      ],
+      "beatNotes.b4-food": [
+        [
+          "battle-of-alesia#25"
+        ]
+      ],
+      "beatNotes.b5-outer": [
+        [
+          "battle-of-alesia#24"
+        ],
+        [
+          "battle-of-alesia#26"
+        ]
+      ],
+      "beatNotes.b6-gap-ready": [
+        [
+          "battle-of-alesia#27"
+        ],
+        [
+          "battle-of-alesia#27"
+        ],
+        [
+          "battle-of-alesia#28"
+        ]
+      ],
+      "beatNotes.b6-gap": [
+        [
+          "battle-of-alesia#27"
+        ],
+        [
+          "battle-of-alesia#27"
+        ],
+        [
+          "battle-of-alesia#28"
+        ]
+      ],
+      "beatNotes.b7-gap": [
+        [
+          "battle-of-alesia#30"
+        ],
+        [
+          "battle-of-alesia#30"
+        ]
+      ],
+      "beatNotes.b7-end": [
+        [
+          "battle-of-alesia#30"
+        ],
+        [
+          "battle-of-alesia#30"
+        ],
+        [
+          "vercingetorix#25"
+        ]
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-1-alesia.json). Player side: Gallic coalition (recommended side; Stan asked for 'Caesar in Gaul', which this is, seen from the Gauls). Distinct mechanic: inside and outside must strike together. Preparation choices (fill ditches, signal fire, mark traps, plan with your cousin) unlock a version of turn 11 where the weak spot can really break; kindness to Proud-Oak returns as hidden grain on turn 7."
+  },
+  "computed": {
+    "historyScore": 143.39,
+    "stats": {
+      "randomSurvivalRate": 0.43,
+      "historySurvivalRate": 0.995,
+      "historyScore": 143.39,
+      "bestScore": 167.64,
+      "bestBeatsHistoryBy": 0.1691191854383151,
+      "bestDiffersFromHistory": true,
+      "medianLength": 13,
+      "endingReachCounts": {
+        "collapse-food": 106,
+        "collapse-unity": 24,
+        "collapse-strength": 11,
+        "collapse-honor": 0,
+        "broke-out": 13,
+        "fair-terms": 8,
+        "leaders-gift": 242,
+        "slipped-out": 18,
+        "hill-falls": 5
+      },
+      "companionDeathReachable": {
+        "cousin": true,
+        "oak": true,
+        "farhorn": true
+      },
+      "historicalCompanionDeathRates": {
+        "cousin": 0,
+        "oak": 0,
+        "farhorn": 0
+      },
+      "companionSurvivalReachable": {
+        "cousin": true,
+        "oak": true,
+        "farhorn": true
+      },
+      "companionTurnReachable": {
+        "cousin": false,
+        "oak": true,
+        "farhorn": false
+      },
+      "historicalTurnRates": {
+        "cousin": 0,
+        "oak": 0,
+        "farhorn": 0
+      }
+    },
+    "validatorVersion": "0.1.0"
+  }
+}

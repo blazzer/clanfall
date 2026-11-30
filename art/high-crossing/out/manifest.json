@@ -1,0 +1,47 @@
+{
+  "episodeId": "high-crossing",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "long-frost (winter scenes, portraits) + island-standoff/marsh-withdrawal leaders",
+  "generated": "2026-11-29T23:25:42",
+  "complete": false,
+  "assets": {
+    "keyArt": "../long-frost/key-art.png",
+    "den": "../long-frost/den.png",
+    "portraits": {
+      "flank": {
+        "alive": "../long-frost/portrait-lark.png",
+        "fallen": "../long-frost/portrait-lark.fallen.png",
+        "turned": "../long-frost/portrait-lark.turned.png"
+      },
+      "guide": {
+        "alive": "../long-frost/portrait-wren.png",
+        "fallen": "../long-frost/portrait-wren.fallen.png",
+        "turned": "../long-frost/portrait-wren.turned.png"
+      },
+      "tusk": {
+        "alive": "../long-frost/portrait-soot.png",
+        "fallen": "../long-frost/portrait-soot.fallen.png",
+        "turned": "../long-frost/portrait-soot.turned.png"
+      }
+    },
+    "leaders": {
+      "stone": "../island-standoff/leader-rival.png",
+      "riverbank": "../marsh-withdrawal/leader-rival.png",
+      "tworiver": "../long-frost/leader-marsh.png",
+      "highrock": "../island-standoff/leader-island.png",
+      "cliffcats": "../marsh-withdrawal/leader-island.png",
+      "lowland": "../long-frost/leader-marsh.png"
+    },
+    "endings": {
+      "friends-below": "../long-frost/ending-fair-winter.png",
+      "lowland-welcome": "../marsh-withdrawal/ending-open-deal.png",
+      "over-the-top": "../long-frost/ending-held-line.png",
+      "too-soon": "../long-frost/ending-uneasy-frost.png",
+      "made-it": "../island-standoff/ending-quiet-peace.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses long-frost winter art. Regenerate from art/high-crossing/direction.json (16 prompts)."
+  }
+}
