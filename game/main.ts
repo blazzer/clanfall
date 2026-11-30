@@ -378,15 +378,7 @@ function bindRecordsScreen(): void {
     return;
   }
   const compare = recordsCompareHtml(player, listPlayers(), episodeSummaries(), loadBestFor);
-  const album = endingsAlbumHtml(episodes, (id) => foundEndingIdsOf(loadBest(id)), {
-    artFor: (id, endingId, collapseMeter) => {
-      const ep = episodes.find((e) => e.id === id);
-      if (!ep) return null;
-      const ending = ep.endings.find((e) => e.id === endingId) ?? { id: endingId, collapseMeter };
-      return resolveEndingUrl(artOf(ep), ending, ep.endings);
-    },
-    reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
-  });
+  const album = albumHtmlFor(episodes);
   const gallery = historyGalleryHtml(episodes, loadCollection().historyCardIds);
   app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
       ${switchPlayerBar()}
@@ -560,6 +552,19 @@ function showRules(): void {
     `<ol class="rules">${RULES.map((r) => `<li><strong>${r.title}.</strong> ${r.text}</li>`).join("")}</ol>`,
     false,
   );
+}
+
+/** The endings collection (found ones named and pictured, the rest as spoiler-free teasers) for some episodes. */
+function albumHtmlFor(eps: Episode[]): string {
+  return endingsAlbumHtml(eps, (id) => foundEndingIdsOf(loadBest(id)), {
+    artFor: (id, endingId, collapseMeter) => {
+      const ep = episodes.find((e) => e.id === id);
+      if (!ep) return null;
+      const ending = ep.endings.find((e) => e.id === endingId) ?? { id: endingId, collapseMeter };
+      return resolveEndingUrl(artOf(ep), ending, ep.endings);
+    },
+    reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
+  });
 }
 
 function showModal(title: string, body: string, link = true): void {
@@ -1345,6 +1350,7 @@ function renderScreen(): void {
         })()}
         <button data-reveal="1">${ep.tutorial ? "What was going on" : "See what really happened"}</button>
         <button class="secondary" data-story="1">The story so far</button>
+        <button class="secondary" data-all-endings="1">All endings</button>
         <button class="secondary" data-again="1">Play again</button>
         <button class="secondary" data-picker="1">Episode list</button>
       </div>
@@ -1382,6 +1388,9 @@ function renderScreen(): void {
     }
     app.querySelector<HTMLButtonElement>("[data-story]")!.onclick = () =>
       showModal("The story so far", storySoFar(ep, state));
+    // Open for every outcome, happy or not: lost runs count as found endings too.
+    app.querySelector<HTMLButtonElement>("[data-all-endings]")!.onclick = () =>
+      showModal(`Endings: ${ep.title}`, albumHtmlFor([ep]), false);
     app.querySelector<HTMLButtonElement>("[data-again]")!.onclick = () => beginEpisode(ep);
     const revealBtn = app.querySelector<HTMLButtonElement>("[data-reveal]");
     if (revealBtn) {
