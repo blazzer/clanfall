@@ -19,7 +19,7 @@ export function sortForList(eps: Episode[]): Episode[] {
   return [...eps].sort((a, b) => Number(Boolean(b.tutorial)) - Number(Boolean(a.tutorial)));
 }
 
-/** The list has a fixed size: one pinned row plus this many cards in the scrolling grid. */
+/** The list has a fixed size of 25 episodes: one pinned (full row, outside the grid) plus 24 in the 3 x 8 grid. */
 export const EPISODE_SLOTS = 25;
 
 export type PickerProgress = {

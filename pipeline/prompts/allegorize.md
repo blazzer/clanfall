@@ -115,3 +115,6 @@ sentence, in order. Every number and proper name in a reveal sentence must appea
 - The reveal's whatHappened has at most 10 sentences of at most 22 words each (validator `reveal.dense`, `reveal.names`).
 - Each collapse ending must read as the meter the player sees break: PREY = food, UNITY = your own cats split, BORDERS = guards/defences fail, CODE = your word is broken (validator `ending.collapseText`).
   Say "his first big battle" or "a fort fed from the sea" instead of a fourth name.
+
+## Rule: how old the story is (intro.trueStoryFrom)
+Write it as "about N years ago", never an exact age. Round the age (2026 minus the event year) to the nearest 100 years for events before 1900 (BC included), to the nearest 10 for the 20th century, and to the nearest 5 from 2000 on. `pipeline/years-ago.ts` computes it; a test enforces it.

@@ -103,7 +103,7 @@ export function endingsAlbumHtml(
             const mark = art
               ? `<img class="ending-thumb" src="${esc(art)}" alt="">`
               : `<div class="ending-mark" aria-hidden="true">◉</div>`;
-            return `<li class="ending-tile found">${mark}<div class="tile-copy"><strong>${esc(item.title ?? "")}</strong><p>${esc(item.tease)}</p></div></li>`;
+            return `<li class="ending-tile found" data-ending-open="${esc(ep.id)}|${esc(item.id)}" role="button" tabindex="0" title="Click to open this ending">${mark}<div class="tile-copy"><strong>${esc(item.title ?? "")}</strong><p>${esc(item.tease)}</p></div></li>`;
           }
           return `<li class="ending-tile unfound"><div class="silhouette" aria-hidden="true"></div><div class="tile-copy"><strong>Not found yet</strong><p>${esc(item.tease)}</p></div></li>`;
         })
