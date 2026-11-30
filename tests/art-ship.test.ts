@@ -18,7 +18,7 @@ describe("production art shipping", () => {
 
   it("finds processed art manifests", () => {
     expect(all.map((x) => x.id).sort()).toEqual(
-      expect.arrayContaining(["caesar-4-ides", "island-standoff", "long-frost", "marsh-withdrawal", "shared"]),
+      expect.arrayContaining(["caesar-4-ides", "costly-win", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace"]),
     );
   });
 
@@ -29,7 +29,7 @@ describe("production art shipping", () => {
       .map((x) => x.id)
       .sort();
     expect(shipped).toEqual(approved);
-    expect(shipped).toEqual(["caesar-4-ides", "island-standoff", "long-frost", "marsh-withdrawal", "shared"]);
+    expect(shipped).toEqual(["caesar-4-ides", "costly-win", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace"]);
   });
 
   it("does not ship draft placeholder art", () => {

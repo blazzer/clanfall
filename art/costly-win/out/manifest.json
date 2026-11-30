@@ -1,45 +1,160 @@
 {
   "episodeId": "costly-win",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "long-frost",
-  "generated": "2026-11-29T22:35:02",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T02:50:05",
+  "complete": true,
   "assets": {
-    "keyArt": "../long-frost/key-art.png",
-    "den": "../long-frost/den.png",
+    "endings": {
+      "river-peace": "ending-river-peace.png",
+      "uneasy-ruler": "ending-uneasy-ruler.png",
+      "home-with-friends": "ending-home-with-friends.png",
+      "costly-win": "ending-costly-win.png",
+      "long-way-home": "ending-long-way-home.png"
+    },
     "portraits": {
       "softword": {
-        "alive": "../long-frost/portrait-lark.png",
-        "fallen": "../long-frost/portrait-lark.fallen.png",
-        "turned": "../long-frost/portrait-lark.turned.png"
+        "alive": "portrait-softword.png",
+        "fallen": "portrait-softword.fallen.png",
+        "turned": "portrait-softword.turned.png"
       },
       "irontooth": {
-        "alive": "../long-frost/portrait-soot.png",
-        "fallen": "../long-frost/portrait-soot.fallen.png",
-        "turned": "../long-frost/portrait-soot.turned.png"
+        "alive": "portrait-irontooth.png",
+        "fallen": "portrait-irontooth.fallen.png",
+        "turned": "portrait-irontooth.turned.png"
       },
       "sunrock": {
-        "alive": "../long-frost/portrait-wren.png",
-        "fallen": "../long-frost/portrait-wren.fallen.png",
-        "turned": "../long-frost/portrait-wren.turned.png"
+        "alive": "portrait-sunrock.png",
+        "fallen": "portrait-sunrock.fallen.png",
+        "turned": "portrait-sunrock.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "spring": "../long-frost/leader-marsh.png",
-      "gulf": "../long-frost/leader-marsh.png",
-      "island": "../long-frost/leader-marsh.png",
-      "rafts": "../long-frost/leader-marsh.png"
-    },
-    "endings": {
-      "river-peace": "../long-frost/ending-fair-winter.png",
-      "uneasy-ruler": "../long-frost/ending-uneasy-frost.png",
-      "home-with-friends": "../long-frost/ending-held-line.png",
-      "costly-win": "../long-frost/ending-clan-divided.png",
-      "long-way-home": "../long-frost/ending-raid-feud.png"
+      "spring": "leader-spring.png",
+      "gulf": "leader-gulf.png",
+      "island": "leader-island.png",
+      "rafts": "leader-rafts.png"
     }
   },
+  "inputs": {
+    "key-art.png": "0df9f41212523bb1",
+    "den.png": "b21a883b19c5e420",
+    "ending-river-peace.png": "b03527f258d8d61b",
+    "ending-uneasy-ruler.png": "9b020cb39f93e51e",
+    "ending-home-with-friends.png": "bb406faa06d01c19",
+    "ending-costly-win.png": "351b0873ef4c01b5",
+    "ending-long-way-home.png": "b9c605fe1d886bc3",
+    "portrait-softword.png": "95a404fa03a0d5aa",
+    "portrait-irontooth.png": "4ce67a4298d32ee5",
+    "portrait-sunrock.png": "a0acb556194b1ef4",
+    "leader-spring.png": "cdef76c6b683703f",
+    "leader-gulf.png": "130d66af2be3aecb",
+    "leader-island.png": "d58bf47212109905",
+    "leader-rafts.png": "94b69ff138029561"
+  },
+  "prompts": {
+    "key-art": "7587ff121d42ad99",
+    "den": "5465e18352e074ef",
+    "ending-river-peace": "46dd3b9b53305110",
+    "ending-uneasy-ruler": "f8fbbe54c98d5534",
+    "ending-home-with-friends": "a89035a44f4888d7",
+    "ending-costly-win": "51c2e6b807c50247",
+    "ending-long-way-home": "8b966b52acc14935",
+    "portrait-softword": "8e3ec21f6e7bff7c",
+    "portrait-irontooth": "429bb725f017a3f9",
+    "portrait-sunrock": "62d8fade176e6936",
+    "leader-spring": "6b69a4a420fd786e",
+    "leader-gulf": "1e0d4f41ac8422de",
+    "leader-island": "26a20770f8ec559f",
+    "leader-rafts": "caf6cf6928202dcf"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 12.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 202, busyness 0.07"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 14.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.33x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-river-peace",
+      "level": "ok",
+      "msg": "style drift 12.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-uneasy-ruler",
+      "level": "ok",
+      "msg": "style drift 16.3 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-home-with-friends",
+      "level": "ok",
+      "msg": "style drift 15.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-costly-win",
+      "level": "ok",
+      "msg": "style drift 15.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-long-way-home",
+      "level": "ok",
+      "msg": "style drift 17.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-softword:softword",
+      "level": "warn",
+      "msg": "model drew a full-body pose; cropped to head and shoulders, check the result"
+    },
+    {
+      "asset": "portrait-irontooth:irontooth",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-sunrock:sunrock",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-spring:spring",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-gulf:gulf",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-island:island",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-rafts:rafts",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses long-frost images. Regenerate from art/costly-win/direction.json."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }
