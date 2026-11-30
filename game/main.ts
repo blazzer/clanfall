@@ -1587,8 +1587,8 @@ window.addEventListener("keydown", (e) => {
 });
 
 installProfilePopups((key) => {
-  if (screen.name !== "play" && screen.name !== "briefing" && screen.name !== "fall" && screen.name !== "ending" && screen.name !== "reveal")
-    return null;
+  // Any screen that shows an episode can underline words (start splash, briefing, play, leave, fall, ending, reveal), so each must resolve them.
+  if (!("episode" in screen)) return null;
   const ep = screen.episode;
   const state = "state" in screen ? screen.state : newGame(ep, 1);
   const profile = key.startsWith("history:")
