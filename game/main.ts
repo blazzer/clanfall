@@ -47,7 +47,7 @@ import { renderRosterStrip, companionStatus, renderFates, companionToll } from "
 import { explainCard, storySoFar } from "./explain";
 import { aboutHtml } from "./about";
 import { recordFromRun, recordsCompareHtml, recordsExportPayload, recordsShell } from "./records";
-import { endingsAlbumHtml } from "./endings-album";
+import { countedEndings, endingsAlbumHtml } from "./endings-album";
 import { cardsForEpisode, cardById, historyCardBodyHtml, historyGalleryHtml } from "./history-cards";
 import { meterChanges } from "./meter-delta";
 import { buildQuiz, gradeQuiz, type Quiz } from "./who-quiz";
@@ -297,7 +297,7 @@ function episodeSummaries() {
     id: ep.id,
     title: ep.title,
     tutorial: ep.tutorial,
-    endingCount: ep.endings.length,
+    endingCount: countedEndings(ep.endings).length,
   }));
 }
 
@@ -842,7 +842,7 @@ function renderScreen(): void {
           const saved = loadSave(ep.id);
           const badge = best?.beatHistory ? " · Beat history" : "";
           const foundN = foundEndingIdsOf(best).length;
-          const endingsNote = foundN ? ` · Endings ${foundN} of ${ep.endings.length}` : "";
+          const endingsNote = foundN ? ` · Endings ${foundN} of ${countedEndings(ep.endings).length}` : "";
           const score = inferredStars(best)
             ? `Best ${best!.bestScore}`
             : best

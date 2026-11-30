@@ -405,5 +405,6 @@ export function foundEndingIdsOf(rec: EpisodeRecord | null): string[] {
   if (!rec) return [];
   const ids = new Set<string>(rec.foundEndingIds ?? []);
   if (rec.lastEndingId) ids.add(rec.lastEndingId);
-  return [...ids].sort();
+  // Collapse endings are not collected (see endings-album.ts), including ones saved by earlier builds.
+  return [...ids].filter((id) => !id.startsWith("collapse-")).sort();
 }

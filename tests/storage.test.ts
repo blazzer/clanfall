@@ -198,7 +198,7 @@ describe("records and collections", () => {
     expect(rec?.beatHistory).toBe(true);
     expect(rec?.collapsed).toBeUndefined();
     expect(rec?.bestStars).toBe(3);
-    expect(foundEndingIdsOf(rec)).toEqual(["collapse-food", "quiet-peace"]);
+    expect(foundEndingIdsOf(rec)).toEqual(["quiet-peace"]); // collapse endings are not collected
   });
 
   it("loadBestFor reads another player's record without switching session", () => {
