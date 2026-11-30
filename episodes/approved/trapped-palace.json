@@ -1535,8 +1535,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-3-alexandria.json). Player side: Caesar (set by agent under Stan's delegation; confirm). Distinct mechanic: kindness with a guarantee. Generous choices pay back later (forgotten debt -> secret fish; shared water -> a servant exposes the spy; fair judging -> peace ending), but blind trust (freeing the boy-king with no guarantee) backfires, as it did in history."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-3-alexandria.json). Player side: Caesar (set by agent under Stan's delegation; confirm). Distinct mechanic: kindness with a guarantee. Generous choices pay back later (forgotten debt -> secret fish; shared water -> a servant exposes the spy; fair judging -> peace ending), but blind trust (freeing the boy-king with no guarantee) backfires, as it did in history.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 208.025,
