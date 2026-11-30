@@ -1809,8 +1809,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/pyrrhus.json). Needs Stan's review."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/pyrrhus.json). Needs Stan's review.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 138.9,
