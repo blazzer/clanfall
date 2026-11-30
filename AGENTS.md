@@ -1,6 +1,7 @@
 # Agent rules (Cursor / Claude Code)
 
 Read `SPEC.md` before any work. It is the source of truth; if code and spec disagree, stop and ask.
+Then read `docs/DESIGN-NOTES.md`: decisions from real player feedback, the vocabulary and picker design, and the planned faction-attack mechanic.
 
 ## Working mode
 - Work on **one milestone at a time** (SPEC §9). Start each session by stating which milestone you are on

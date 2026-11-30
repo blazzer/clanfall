@@ -69,3 +69,7 @@ Write for about grade 7. `whatHappened` ≤ 180 words; `whatTheyCouldntKnow` ≤
 per beat. Sources are the Wikipedia URLs of the grounding files. Frame alternatives as "might have".
 
 Set `review.status` to `"draft"`. Do not write `computed`; the validator fills it in.
+
+
+## Vocabulary
+Words true in every episode (clan, kit, deputy, den, prey, ...) live in `episodes/vocabulary.json` and need no glossary entry. Any other word a 9-year-old could misread goes in `intro.glossary`. The game underlines every glossary word, cast name and clan name; make sure each is spelled the same way everywhere.

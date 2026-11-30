@@ -1,0 +1,13 @@
+[
+  { "term": "clan", "meaning": "A group of cats who live, hunt and fight together. Every clan has a leader and a territory." },
+  { "term": "leader", "meaning": "The cat who decides for the whole clan. In this game, that is you." },
+  { "term": "deputy", "meaning": "The leader's right paw. The deputy speaks for you when you are away and takes over if you fall." },
+  { "term": "kit", "meaning": "A baby cat. Kits cannot hunt or fight yet, so the clan has to protect them." },
+  { "term": "healer", "meaning": "The cat who knows herbs and looks after the sick and hurt." },
+  { "term": "elder", "meaning": "An old cat who has retired from hunting. Elders remember how things used to be." },
+  { "term": "warrior", "meaning": "A grown cat who hunts for the clan and guards it." },
+  { "term": "patrol", "meaning": "A small group of cats who walk the edge of the territory to watch for trouble.", "forms": ["patrols"] },
+  { "term": "den", "meaning": "A cat's home: a sheltered spot where the clan sleeps and meets." },
+  { "term": "prey", "meaning": "The mice, voles and birds the clan hunts to eat. It is also the name of your food meter." },
+  { "term": "border", "meaning": "The invisible line where one clan's land ends and the next begins. Cats mark it with scent.", "forms": ["borders"] }
+]
