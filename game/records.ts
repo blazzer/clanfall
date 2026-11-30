@@ -84,7 +84,7 @@ export function recordsCompareHtml(
   const names = players.length ? players : [currentPlayer];
   const note =
     names.length < 2
-      ? `<p class="records-note">When a sister or friend plays on this device too, their best runs will show here side by side.</p>`
+      ? `<p class="records-note">When a sibling or friend plays on this device too, their best runs will show here side by side.</p>`
       : `<p class="records-note">There is no winner here — just each player's best run, side by side.</p>`;
   const head = `<tr><th scope="col">Episode</th>${names
     .map((n) => `<th scope="col" class="player-col${n === currentPlayer ? " is-you" : ""}">${esc(n)}${n === currentPlayer ? ` <span class="you-mark">you</span>` : ""}</th>`)

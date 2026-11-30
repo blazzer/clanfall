@@ -2,7 +2,7 @@
   "episodeId": "island-standoff",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T22:35:34",
+  "generated": "2026-11-30T16:23:00",
   "complete": true,
   "assets": {
     "endings": {
@@ -118,7 +118,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan-delegated",
-    "date": "2026-11-29"
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

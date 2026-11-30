@@ -17,7 +17,10 @@ const load = (dir: string) =>
   readdirSync(`episodes/${dir}`)
     .filter((f) => f.endsWith(".json"))
     .map((f) => EpisodeSchema.parse(JSON.parse(readFileSync(`episodes/${dir}/${f}`, "utf8"))));
-const entries: AdminEntry[] = [...load("approved"), ...load("draft")].map((episode) => ({
+// No drafts may exist at any moment; make one by un-approving a copy so the draft path stays covered.
+const asDraft = (e: ReturnType<typeof load>[number]) => ({ ...structuredClone(e), id: `${e.id}-copy`, review: { status: "draft" as const } });
+const approvedEps = load("approved");
+const entries: AdminEntry[] = [...approvedEps, ...load("draft"), asDraft(approvedEps[0]!)].map((episode) => ({
   episode,
   art: { episode: null, shared: null, base: "./" },
 }));

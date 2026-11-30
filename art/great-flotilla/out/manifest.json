@@ -1,44 +1,152 @@
 {
   "episodeId": "great-flotilla",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "island-standoff (+ one long-frost portrait)",
-  "generated": "2026-11-29T23:08:25",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T16:20:07",
+  "complete": true,
   "assets": {
-    "keyArt": "../island-standoff/key-art.png",
-    "den": "../island-standoff/den.png",
+    "endings": {
+      "sailors-chest": "ending-sailors-chest.png",
+      "storm-wind": "ending-storm-wind.png",
+      "slow-retreat": "ending-slow-retreat.png",
+      "shore-held": "ending-shore-held.png",
+      "close-call": "ending-close-call.png"
+    },
     "portraits": {
       "bold": {
-        "alive": "../island-standoff/portrait-reed-paw.png",
-        "fallen": "../island-standoff/portrait-reed-paw.fallen.png",
-        "turned": "../island-standoff/portrait-reed-paw.turned.png"
+        "alive": "portrait-bold.png",
+        "fallen": "portrait-bold.fallen.png",
+        "turned": "portrait-bold.turned.png"
       },
       "anchor": {
-        "alive": "../island-standoff/portrait-cliff-eye.png",
-        "fallen": "../island-standoff/portrait-cliff-eye.fallen.png",
-        "turned": "../island-standoff/portrait-cliff-eye.turned.png"
+        "alive": "portrait-anchor.png",
+        "fallen": "portrait-anchor.fallen.png",
+        "turned": "portrait-anchor.turned.png"
       },
       "watch": {
-        "alive": "../long-frost/portrait-wren.png",
-        "fallen": "../long-frost/portrait-wren.fallen.png",
-        "turned": "../long-frost/portrait-wren.turned.png"
+        "alive": "portrait-watch.png",
+        "fallen": "portrait-watch.fallen.png",
+        "turned": "portrait-watch.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "great": "../island-standoff/leader-rival.png",
-      "marsh": "../island-standoff/leader-rival.png",
-      "flat": "../island-standoff/leader-island.png"
-    },
-    "endings": {
-      "sailors-chest": "../island-standoff/ending-open-peace.png",
-      "storm-wind": "../island-standoff/ending-landslide.png",
-      "slow-retreat": "../island-standoff/ending-quiet-peace.png",
-      "shore-held": "../island-standoff/ending-cold-standoff.png",
-      "close-call": "../island-standoff/ending-cold-standoff.png"
+      "great": "leader-great.png",
+      "marsh": "leader-marsh.png",
+      "flat": "leader-flat.png"
     }
   },
+  "inputs": {
+    "key-art.png": "b95bb5c65c7db105",
+    "den.png": "da06554d8739e8a6",
+    "ending-sailors-chest.png": "9a04d0e4fb96023d",
+    "ending-storm-wind.png": "1e29a560672e650d",
+    "ending-slow-retreat.png": "fb7c41ed7d1a0045",
+    "ending-shore-held.png": "9ffad00a603e8466",
+    "ending-close-call.png": "41575b31d0972966",
+    "portrait-bold.png": "08f8ec60e7d70d85",
+    "portrait-anchor.png": "96bd81885142295c",
+    "portrait-watch.png": "330f439b0b519652",
+    "leader-great.png": "97713710d6ebc92d",
+    "leader-marsh.png": "c2925b1a145a35a5",
+    "leader-flat.png": "9fc8f90b5b3ee084"
+  },
+  "prompts": {
+    "key-art": "0d5fde303e73d4b4",
+    "den": "b9f448d25e408cac",
+    "ending-sailors-chest": "aac71d1502924e2e",
+    "ending-storm-wind": "8847707689c3c29b",
+    "ending-slow-retreat": "886ab7b7fa52eecf",
+    "ending-shore-held": "3638cb424899b989",
+    "ending-close-call": "20264618fcb8533a",
+    "portrait-bold": "e5bb6ae42ca562c6",
+    "portrait-anchor": "d2bf3f9b8dd4028a",
+    "portrait-watch": "3e2b56c78eb5558f",
+    "leader-great": "f868b40958ec5959",
+    "leader-marsh": "7bb5472a0816f93c",
+    "leader-flat": "13b2cbf617827c18"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 15.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "title zone (upper-left): brightness 28, busyness 0.02"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 15.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.91x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-sailors-chest",
+      "level": "ok",
+      "msg": "style drift 14.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-storm-wind",
+      "level": "ok",
+      "msg": "style drift 16.3 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-slow-retreat",
+      "level": "ok",
+      "msg": "style drift 14.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-shore-held",
+      "level": "ok",
+      "msg": "style drift 15.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-close-call",
+      "level": "ok",
+      "msg": "style drift 16.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-bold:bold",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-anchor:anchor",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-watch:watch",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-great:great",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-marsh:marsh",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-flat:flat",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses island-standoff images. Regenerate from art/great-flotilla/direction.json."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

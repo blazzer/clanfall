@@ -1,0 +1,149 @@
+{
+  "time": "2026-11-30T03:02:12",
+  "runs": [
+    {
+      "asset": "key-art",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "27738db83a7724b6",
+      "ms": 27322,
+      "error": null
+    },
+    {
+      "asset": "den",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "718cc5137ffc5636",
+      "ms": 35014,
+      "error": null
+    },
+    {
+      "asset": "ending-friends-below",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "737b76df5105d9f1",
+      "ms": 20775,
+      "error": null
+    },
+    {
+      "asset": "ending-lowland-welcome",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "f031982d1a1bcadc",
+      "ms": 10935,
+      "error": null
+    },
+    {
+      "asset": "ending-over-the-top",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "a2c057171d52a360",
+      "ms": 9813,
+      "error": null
+    },
+    {
+      "asset": "ending-too-soon",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "bc7f420d5cdf2581",
+      "ms": 23330,
+      "error": null
+    },
+    {
+      "asset": "ending-made-it",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "58181e6d3285ca72",
+      "ms": 19017,
+      "error": null
+    },
+    {
+      "asset": "portrait-flank",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "1e1a2ff929a87678",
+      "ms": 24116,
+      "error": null
+    },
+    {
+      "asset": "portrait-guide",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "2f798e7dc3aa2c4a",
+      "ms": 18385,
+      "error": null
+    },
+    {
+      "asset": "portrait-tusk",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "9ae131b937943c33",
+      "ms": 15701,
+      "error": null
+    },
+    {
+      "asset": "leader-stone",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "2ebb4b61ce8bef18",
+      "ms": 12519,
+      "error": null
+    },
+    {
+      "asset": "leader-riverbank",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "4c9d01fa74498fac",
+      "ms": 9222,
+      "error": null
+    },
+    {
+      "asset": "leader-tworiver",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "170854f66a63dfb5",
+      "ms": 18426,
+      "error": null
+    },
+    {
+      "asset": "leader-highrock",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8b77ad70bd366616",
+      "ms": 22582,
+      "error": null
+    },
+    {
+      "asset": "leader-cliffcats",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "dee8a31924ccc3f7",
+      "ms": 15798,
+      "error": null
+    },
+    {
+      "asset": "leader-lowland",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8d5a39a30e6fac6f",
+      "ms": 8504,
+      "error": null
+    }
+  ]
+}

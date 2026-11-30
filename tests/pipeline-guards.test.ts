@@ -14,7 +14,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const sides = JSON.parse(readFileSync("pipeline/sides-policy.json", "utf8")) as SidesPolicy;
-const costly = () => EpisodeSchema.parse(JSON.parse(readFileSync("episodes/draft/costly-win.json", "utf8"))) as Episode;
+// costly-win is approved now; these guards are written against its draft-stage shape, so reset the review block.
+const costly = () => {
+  const raw = JSON.parse(readFileSync("episodes/approved/costly-win.json", "utf8"));
+  raw.review = { status: "draft", notes: raw.review?.notes };
+  return EpisodeSchema.parse(raw) as Episode;
+};
 const pyrrhus = loadGrounding("pyrrhus") as GroundingFile;
 const codes = (xs: { code: string; level: string }[]) => xs.filter((i) => i.level === "error").map((i) => i.code);
 
@@ -145,9 +150,8 @@ describe("topic gate + brief gate", () => {
     expect(codes(briefGateIssues({ ...b, contentFlags: [...b.contentFlags, "slavery: another flag"] }, side, ex))).toContain("brief.contentFlags");
     expect(exceptionsFor(raw, "pyrrhus")).toEqual([]);
     expect(exceptionsFor([{ ...raw[0], decidedBy: "agent" }], "great-compromise")).toEqual([]);
-    const ep = JSON.parse(readFileSync("episodes/draft/council-splits.json", "utf8"));
+    const ep = JSON.parse(readFileSync("episodes/approved/council-splits.json", "utf8"));
     expect(ep.reveal.whatHappened).toContain(ex[0].sentence);
-    expect(ep.review.status).toBe("draft");
   });
 });
 

@@ -1,0 +1,285 @@
+{
+  "topic": "caesar-4-ides",
+  "when": "45–44 BC (to 15 March 44 BC)",
+  "where": "Rome",
+  "actors": [
+    {
+      "id": "a1",
+      "name": "Julius Caesar",
+      "role": "dictator perpetuo",
+      "goal": "Hold power and honor while keeping popular support",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "appointed dictator perpetuo in early 44 BC"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "killed in battle",
+        "cause": "killed by a group of senators",
+        "cite": {
+          "file": "assassination-of-julius-caesar.txt",
+          "quote": "assassinated on the Ides of March (15 March), 44 BC"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Marcus Junius Brutus",
+      "role": "senator, trusted associate",
+      "goal": "Stop Caesar becoming king; claim to restore the republic",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "led by Marcus Junius Brutus, Gaius Cassius Longinus"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "lived past the Ides",
+        "cite": {
+          "file": "assassination-of-julius-caesar.txt",
+          "quote": "assassination failed to achieve its immediate objective"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Mark Antony",
+      "role": "co-consul, general",
+      "goal": "Support Caesar publicly; survive the crisis",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "Mark Antony, who had been elected co-consul with Caesar"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "detained outside during the attack",
+        "cite": {
+          "file": "assassination-of-julius-caesar.txt",
+          "quote": "Mark Antony was sent to dismiss the Senate. He was detained"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Decimus Junius Brutus Albinus",
+      "role": "Caesar's officer and conspirator",
+      "goal": "Bring Caesar to the Senate meeting",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "Decimus Brutus visited Caesar to successfully change his mind"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "lived past the Ides",
+        "cite": {
+          "file": "assassination-of-julius-caesar.txt",
+          "quote": "Decimus Junius Brutus Albinus"
+        }
+      }
+    }
+  ],
+  "companions": [
+    { "actorId": "a2", "relationToLeader": "friend", "diedInWindow": false },
+    { "actorId": "a3", "relationToLeader": "deputy", "diedInWindow": false }
+  ],
+  "timeline": [
+    {
+      "date": "early 44 BC",
+      "event": "Caesar made dictator in perpetuity",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "dictator perpetuo (\"dictator in perpetuity\") in early 44 BC"
+      }
+    },
+    {
+      "date": "January 44 BC",
+      "event": "Diadem on Caesar's statue; crowd calls him king; tribunes removed",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "discovered a diadem on the head of the statue of Caesar"
+      }
+    },
+    {
+      "date": "15 February 44 BC",
+      "event": "Lupercalia: Antony offers diadem; Caesar refuses",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "festival of the Lupercalia, on 15 February 44 BC"
+      }
+    },
+    {
+      "date": "22 February 44 BC",
+      "event": "Cassius and Brutus begin conspiracy talks",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "meeting between Cassius Longinus and his brother-in-law Marcus Brutus"
+      }
+    },
+    {
+      "date": "15 March 44 BC",
+      "event": "Ides: Caesar killed at a Senate meeting",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "assassinated on the Ides of March (15 March), 44 BC"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "decider": "a1",
+      "situation": "A crown-mark appears on Caesar's statue and some call him king. Tribunes remove it and arrest a shouter.",
+      "optionsOnTheTable": [
+        {
+          "option": "Remove the tribunes from office",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "had them removed from office and membership in the Senate"
+          }
+        },
+        {
+          "option": "Laugh it off and leave the tribunes alone",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "Caesar replied, \"I am not Rex, but Caesar\""
+          }
+        }
+      ],
+      "chosen": "Remove the tribunes from office",
+      "why": "Caesar saw the tribunes as creating opposition",
+      "couldntKnow": "Removing them fed the story that he scorned the old code",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "Caesar accused the tribunes of attempting to create opposition"
+      }
+    },
+    {
+      "id": "d2",
+      "decider": "a1",
+      "situation": "At Lupercalia, Antony places a diadem on Caesar's head before the crowd.",
+      "optionsOnTheTable": [
+        {
+          "option": "Refuse the crown and dedicate it to the gods",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "Caesar put it aside to use as a sacrifice"
+          }
+        },
+        {
+          "option": "Keep the crown and accept kingship",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "concerns that he wished to crown himself the king of Rome"
+          }
+        }
+      ],
+      "chosen": "Refuse the crown and dedicate it to the gods",
+      "why": "Crowd was mostly silent; Caesar said Jupiter alone is king",
+      "couldntKnow": "Many still believed the refusal was a test for support",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "Jupiter alone of the Romans is king"
+      }
+    },
+    {
+      "id": "d3",
+      "decider": "a1",
+      "situation": "Friends act as informal protectors in public; Senate meetings bar them.",
+      "optionsOnTheTable": [
+        {
+          "option": "Keep friends close in public",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "he asked his friends to protect him in public"
+          }
+        },
+        {
+          "option": "Walk without that close ring of friends",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "Caesar had no official bodyguards"
+          }
+        }
+      ],
+      "chosen": "Keep friends close in public",
+      "why": "He used friends rather than official guards",
+      "couldntKnow": "The chosen attack place would bar those friends",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "only senators were allowed in the Senate House"
+      }
+    },
+    {
+      "id": "d4",
+      "decider": "a1",
+      "situation": "On the Ides, warnings and dreams urge Caesar to stay home; Decimus urges him to the Senate.",
+      "optionsOnTheTable": [
+        {
+          "option": "Stay home and dismiss the meeting",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "convinced to stay home by Calpurnia, his wife"
+          }
+        },
+        {
+          "option": "Go to the Senate after Decimus's urging",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "Decimus Brutus visited Caesar to successfully change his mind"
+          }
+        }
+      ],
+      "chosen": "Go to the Senate after Decimus's urging",
+      "why": "Decimus shamed him for trusting dreams",
+      "couldntKnow": "The Senate meeting was the chosen place for the attack",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "last senate meeting before that date was on the 15th"
+      }
+    },
+    {
+      "id": "d5",
+      "decider": "a1",
+      "situation": "Pressure grows over reforms versus restoring older Senate power.",
+      "optionsOnTheTable": [
+        {
+          "option": "Keep the new reforms",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "liked Caesar's reforms, and did not want a purge"
+          }
+        },
+        {
+          "option": "Offer to share more power with the old Senate houses",
+          "cite": {
+            "file": "assassination-of-julius-caesar.txt",
+            "quote": "wanted to go back to the way things were before Caesar"
+          }
+        }
+      ],
+      "chosen": "Keep the new reforms",
+      "why": "His support rested on changes that helped many Romans",
+      "couldntKnow": "Some allies still joined a plot while keeping reforms as cover",
+      "cite": {
+        "file": "assassination-of-julius-caesar.txt",
+        "quote": "Brutus believed opposed Caesar the king, not Caesar the reformer"
+      }
+    }
+  ],
+  "outcome": "Caesar was killed by a group of senators on 15 March 44 BC. The killers did not restore the old republic as they hoped.",
+  "plausibleCounterfactuals": [
+    "Might have lived longer if he had stayed home on the Ides",
+    "Might have faced less hate if he had not removed the tribunes"
+  ],
+  "contentFlags": [],
+  "sideOptions": [
+    {
+      "actor": "a1",
+      "why": "Central decision-maker in 45–44 BC",
+      "concerns": "Leader death on history path; keep gore out of text",
+      "policyStatus": "allowed"
+    }
+  ]
+}

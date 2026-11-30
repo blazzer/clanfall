@@ -2,11 +2,15 @@
   "episodeId": "caesar-4-ides",
   "palette": 1,
   "source": "manual",
-  "generated": "2026-11-28T22:44:47",
+  "generated": "2026-11-30T16:56:25",
   "complete": true,
   "assets": {
     "endings": {
+      "betrayed": "ending-betrayed.png",
+      "warned": "ending-warned.png",
       "leader-falls": "ending-leader-falls.png",
+      "attacked-senate": "ending-attacked-senate.png",
+      "attacked-crowd": "ending-attacked-crowd.png",
       "quiet-dawn": "ending-quiet-dawn.png",
       "crowned-ruin": "ending-crowned-ruin.png",
       "shared-rule": "ending-shared-rule.png",
@@ -34,7 +38,11 @@
   "inputs": {
     "key-art.png": "7bab7ce32beaca01",
     "den.png": "947580d42e1dfe95",
+    "ending-betrayed.png": "018ccede40d882e6",
+    "ending-warned.png": "b84699133cadf6c3",
     "ending-leader-falls.png": "d0f00849a9903ef3",
+    "ending-attacked-senate.png": "81f05d42f0d8364d",
+    "ending-attacked-crowd.png": "31cc7e6ddddf96bf",
     "ending-quiet-dawn.png": "29a99b1cdbe8dc42",
     "ending-crowned-ruin.png": "f91464ccde8e5e9b",
     "ending-shared-rule.png": "376942972a3a4421",
@@ -47,7 +55,11 @@
   "prompts": {
     "key-art": "42870ff94147e53f",
     "den": "349de8f76d7f30de",
+    "ending-betrayed": "b356507f267695bb",
+    "ending-warned": "f1813db481afa331",
     "ending-leader-falls": "7138c75c32c3c809",
+    "ending-attacked-senate": "61333c5d37f2c258",
+    "ending-attacked-crowd": "11c44400f01272db",
     "ending-quiet-dawn": "9037c6027c671f0f",
     "ending-crowned-ruin": "8b0ae72e5ee855e8",
     "ending-shared-rule": "aaf8c05b0a2bd1ea",
@@ -79,9 +91,29 @@
       "msg": "lower third busyness is 0.89x the image average (must be <= 1.0)"
     },
     {
+      "asset": "ending-betrayed",
+      "level": "ok",
+      "msg": "style drift 12.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-warned",
+      "level": "ok",
+      "msg": "style drift 14.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
       "asset": "ending-leader-falls",
       "level": "ok",
       "msg": "style drift 10.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-attacked-senate",
+      "level": "ok",
+      "msg": "style drift 16.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-attacked-crowd",
+      "level": "ok",
+      "msg": "style drift 12.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
     },
     {
       "asset": "ending-quiet-dawn",
@@ -126,7 +158,7 @@
   ],
   "review": {
     "status": "approved",
-    "reviewer": "stan-delegated",
-    "date": "2026-11-29"
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

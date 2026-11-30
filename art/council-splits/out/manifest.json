@@ -1,39 +1,140 @@
 {
   "episodeId": "council-splits",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "caesar-4-ides (council hall scenes) + island-standoff leaders",
-  "generated": "2026-11-29T23:41:37",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T16:19:57",
+  "complete": true,
   "assets": {
-    "keyArt": "../caesar-4-ides/key-art.png",
-    "den": "../caesar-4-ides/den.png",
+    "endings": {
+      "wide-yes": "ending-wide-yes.png",
+      "narrow-yes": "ending-narrow-yes.png",
+      "big-win": "ending-big-win.png",
+      "no-deal": "ending-no-deal.png"
+    },
     "portraits": {
       "quill": {
-        "alive": "../caesar-4-ides/portrait-briar.png",
-        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
-        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+        "alive": "portrait-quill.png",
+        "fallen": "portrait-quill.fallen.png",
+        "turned": "portrait-quill.turned.png"
       },
       "kite": {
-        "alive": "../caesar-4-ides/portrait-storm.png",
-        "fallen": "../caesar-4-ides/portrait-storm.fallen.png",
-        "turned": "../caesar-4-ides/portrait-storm.turned.png"
+        "alive": "portrait-kite.png",
+        "fallen": "portrait-kite.fallen.png",
+        "turned": "portrait-kite.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "big": "../caesar-4-ides/leader-senate.png",
-      "tiny": "../caesar-4-ides/leader-crowd.png",
-      "farfield": "../island-standoff/leader-island.png",
-      "rivermouth": "../island-standoff/leader-rival.png"
-    },
-    "endings": {
-      "wide-yes": "../caesar-4-ides/ending-shared-rule.png",
-      "narrow-yes": "../caesar-4-ides/ending-uneasy.png",
-      "big-win": "../caesar-4-ides/ending-crowned-ruin.png",
-      "no-deal": "../caesar-4-ides/ending-quiet-dawn.png"
+      "big": "leader-big.png",
+      "tiny": "leader-tiny.png",
+      "farfield": "leader-farfield.png",
+      "rivermouth": "leader-rivermouth.png"
     }
   },
+  "inputs": {
+    "key-art.png": "e49d39d537a8c27a",
+    "den.png": "1fe7112c4823b406",
+    "ending-wide-yes.png": "592fb052014e42b5",
+    "ending-narrow-yes.png": "b83e78324bc71e12",
+    "ending-big-win.png": "2f677903fb4f10f9",
+    "ending-no-deal.png": "668f1eedf54321d2",
+    "portrait-quill.png": "267a5abff4491b6e",
+    "portrait-kite.png": "63eda641bcb14f17",
+    "leader-big.png": "65ae3e6d15fe2f06",
+    "leader-tiny.png": "4375bf17d88825f6",
+    "leader-farfield.png": "d04f8182c0344324",
+    "leader-rivermouth.png": "0a9a0bcf0175ddbb"
+  },
+  "prompts": {
+    "key-art": "7494d0d0765c8a11",
+    "den": "53fb0fc3c0313ee2",
+    "ending-wide-yes": "1e85db5b7e4075d0",
+    "ending-narrow-yes": "0e7abdb1723e4ef7",
+    "ending-big-win": "59534784ceeb9d21",
+    "ending-no-deal": "21b469e04a8c730e",
+    "portrait-quill": "02c5b93a02ce0141",
+    "portrait-kite": "bfc5a48e85d46ca8",
+    "leader-big": "ed6b007d7de2535e",
+    "leader-tiny": "075d1f438993bbd8",
+    "leader-farfield": "84924ae755b7b49d",
+    "leader-rivermouth": "ab9ce76871935f07"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 18.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "title zone (upper-left): brightness 22, busyness 0.18"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 15.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.92x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-wide-yes",
+      "level": "ok",
+      "msg": "style drift 21.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-narrow-yes",
+      "level": "ok",
+      "msg": "style drift 18.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-big-win",
+      "level": "ok",
+      "msg": "style drift 19.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-no-deal",
+      "level": "ok",
+      "msg": "style drift 10.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-quill:quill",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-kite:kite",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-big:big",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-tiny:tiny",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-farfield:farfield",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-rivermouth:rivermouth",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses caesar-4-ides council art. Regenerate from art/council-splits/direction.json (12 prompts)."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

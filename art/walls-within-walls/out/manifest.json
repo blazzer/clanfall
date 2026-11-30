@@ -1,44 +1,152 @@
 {
   "episodeId": "walls-within-walls",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "long-frost",
-  "generated": "2026-11-29T22:44:14",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T03:10:45",
+  "complete": true,
   "assets": {
-    "keyArt": "../long-frost/key-art.png",
-    "den": "../long-frost/den.png",
+    "endings": {
+      "broke-out": "ending-broke-out.png",
+      "fair-terms": "ending-fair-terms.png",
+      "leaders-gift": "ending-leaders-gift.png",
+      "slipped-out": "ending-slipped-out.png",
+      "hill-falls": "ending-hill-falls.png"
+    },
     "portraits": {
       "cousin": {
-        "alive": "../long-frost/portrait-wren.png",
-        "fallen": "../long-frost/portrait-wren.fallen.png",
-        "turned": "../long-frost/portrait-wren.turned.png"
+        "alive": "portrait-cousin.png",
+        "fallen": "portrait-cousin.fallen.png",
+        "turned": "portrait-cousin.turned.png"
       },
       "oak": {
-        "alive": "../long-frost/portrait-soot.png",
-        "fallen": "../long-frost/portrait-soot.fallen.png",
-        "turned": "../long-frost/portrait-soot.turned.png"
+        "alive": "portrait-oak.png",
+        "fallen": "portrait-oak.fallen.png",
+        "turned": "portrait-oak.turned.png"
       },
       "farhorn": {
-        "alive": "../long-frost/portrait-lark.png",
-        "fallen": "../long-frost/portrait-lark.fallen.png",
-        "turned": "../long-frost/portrait-lark.turned.png"
+        "alive": "portrait-farhorn.png",
+        "fallen": "portrait-farhorn.fallen.png",
+        "turned": "portrait-farhorn.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "stone": "../long-frost/leader-marsh.png",
-      "river": "../long-frost/leader-marsh.png",
-      "helpers": "../long-frost/leader-marsh.png"
-    },
-    "endings": {
-      "broke-out": "../long-frost/ending-fair-winter.png",
-      "fair-terms": "../long-frost/ending-uneasy-frost.png",
-      "leaders-gift": "../long-frost/ending-held-line.png",
-      "slipped-out": "../long-frost/ending-deputy-banished.png",
-      "hill-falls": "../long-frost/ending-clan-divided.png"
+      "stone": "leader-stone.png",
+      "river": "leader-river.png",
+      "helpers": "leader-helpers.png"
     }
   },
+  "inputs": {
+    "key-art.png": "ef12c26d90462448",
+    "den.png": "6d5a7c0ad141a88d",
+    "ending-broke-out.png": "d108d9e686dfedb6",
+    "ending-fair-terms.png": "48a9b6a8a373820e",
+    "ending-leaders-gift.png": "a205ae4baa6dfc86",
+    "ending-slipped-out.png": "78a76437b129e903",
+    "ending-hill-falls.png": "14514a5e778a58f3",
+    "portrait-cousin.png": "35fe9f7016797736",
+    "portrait-oak.png": "9f72b31abf195e34",
+    "portrait-farhorn.png": "871a1a29a1a89383",
+    "leader-stone.png": "7d237c2c8742bbef",
+    "leader-river.png": "67de129c4a0e531e",
+    "leader-helpers.png": "6eb86edd6d24b5c1"
+  },
+  "prompts": {
+    "key-art": "a86f20c1a08bead2",
+    "den": "68ca4d2ccc4c8fb2",
+    "ending-broke-out": "c41b212be5e88728",
+    "ending-fair-terms": "ae40e43b1d66143a",
+    "ending-leaders-gift": "8828c71d17f1c412",
+    "ending-slipped-out": "f9506540b423788c",
+    "ending-hill-falls": "1605ab9eefb73bb7",
+    "portrait-cousin": "eada62284c1a79c0",
+    "portrait-oak": "7ee58bed7f8a61ef",
+    "portrait-farhorn": "0ef96a99c8858d27",
+    "leader-stone": "141de4e09c549ee4",
+    "leader-river": "48be5f73a14c9407",
+    "leader-helpers": "0bd10becd5bd6345"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 17.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "title zone (upper-left): brightness 43, busyness 0.08"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 19.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.70x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-broke-out",
+      "level": "ok",
+      "msg": "style drift 17.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-fair-terms",
+      "level": "ok",
+      "msg": "style drift 21.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-leaders-gift",
+      "level": "ok",
+      "msg": "style drift 17.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-slipped-out",
+      "level": "ok",
+      "msg": "style drift 13.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-hill-falls",
+      "level": "ok",
+      "msg": "style drift 15.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-cousin:cousin",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-oak:oak",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-farhorn:farhorn",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-stone:stone",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-river:river",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-helpers:helpers",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses long-frost images. Regenerate from art/walls-within-walls/direction.json."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

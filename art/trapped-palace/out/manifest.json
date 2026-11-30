@@ -1,44 +1,152 @@
 {
   "episodeId": "trapped-palace",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "caesar-4-ides",
-  "generated": "2026-11-29T22:35:08",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T03:06:46",
+  "complete": true,
   "assets": {
-    "keyArt": "../caesar-4-ides/key-art.png",
-    "den": "../caesar-4-ides/den.png",
+    "endings": {
+      "shared-city": "ending-shared-city.png",
+      "sunlit-queen": "ending-sunlit-queen.png",
+      "talks-alone": "ending-talks-alone.png",
+      "won-alone": "ending-won-alone.png",
+      "out-of-palace": "ending-out-of-palace.png"
+    },
     "portraits": {
       "sunsister": {
-        "alive": "../caesar-4-ides/portrait-briar.png",
-        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
-        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+        "alive": "portrait-sunsister.png",
+        "fallen": "portrait-sunsister.fallen.png",
+        "turned": "portrait-sunsister.turned.png"
       },
       "wavefin": {
-        "alive": "../caesar-4-ides/portrait-storm.png",
-        "fallen": "../caesar-4-ides/portrait-storm.fallen.png",
-        "turned": "../caesar-4-ides/portrait-storm.turned.png"
+        "alive": "portrait-wavefin.png",
+        "fallen": "portrait-wavefin.fallen.png",
+        "turned": "portrait-wavefin.turned.png"
       },
       "reedcarrier": {
-        "alive": "../caesar-4-ides/portrait-briar.png",
-        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
-        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+        "alive": "portrait-reedcarrier.png",
+        "fallen": "portrait-reedcarrier.fallen.png",
+        "turned": "portrait-reedcarrier.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "river": "../caesar-4-ides/leader-senate.png",
-      "harbor": "../caesar-4-ides/leader-crowd.png",
-      "hills": "../caesar-4-ides/leader-crowd.png"
-    },
-    "endings": {
-      "shared-city": "../caesar-4-ides/ending-shared-rule.png",
-      "sunlit-queen": "../caesar-4-ides/ending-quiet-dawn.png",
-      "talks-alone": "../caesar-4-ides/ending-uneasy.png",
-      "won-alone": "../caesar-4-ides/ending-crowned-ruin.png",
-      "out-of-palace": "../caesar-4-ides/ending-uneasy.png"
+      "river": "leader-river.png",
+      "harbor": "leader-harbor.png",
+      "hills": "leader-hills.png"
     }
   },
+  "inputs": {
+    "key-art.png": "e85b39f3a29ed341",
+    "den.png": "91e4b6bbec59003a",
+    "ending-shared-city.png": "624f899258a18b62",
+    "ending-sunlit-queen.png": "ac64b5f04f451319",
+    "ending-talks-alone.png": "c3e0d176ba58f114",
+    "ending-won-alone.png": "07ea30ac2b0e05a0",
+    "ending-out-of-palace.png": "bc37cdaa38d2e31f",
+    "portrait-sunsister.png": "d2ef1b28fc1dceb6",
+    "portrait-wavefin.png": "15f84c139c942a28",
+    "portrait-reedcarrier.png": "88c780ccbb56357b",
+    "leader-river.png": "3a771c6af17fb823",
+    "leader-harbor.png": "52d2ead99d31b558",
+    "leader-hills.png": "e01a29a67748dfcf"
+  },
+  "prompts": {
+    "key-art": "c9e2784c27c88493",
+    "den": "ea8dc016ae8d3f34",
+    "ending-shared-city": "577beb46c2ae9265",
+    "ending-sunlit-queen": "bb5bc109db91b86b",
+    "ending-talks-alone": "b60eb19f28de2db4",
+    "ending-won-alone": "7f7836f1f893fa8b",
+    "ending-out-of-palace": "312fb5a243ff52f8",
+    "portrait-sunsister": "7189255151433b1d",
+    "portrait-wavefin": "4177d26e14a1f931",
+    "portrait-reedcarrier": "053eb4c81622b80c",
+    "leader-river": "dabe6f3723e9f8c4",
+    "leader-harbor": "fe6b82aef2f187a5",
+    "leader-hills": "ab3a1f3b6158cdee"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 19.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 185, busyness 0.08"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 22.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.67x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-shared-city",
+      "level": "ok",
+      "msg": "style drift 20.5 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-sunlit-queen",
+      "level": "ok",
+      "msg": "style drift 18.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-talks-alone",
+      "level": "ok",
+      "msg": "style drift 17.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-won-alone",
+      "level": "ok",
+      "msg": "style drift 18.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-out-of-palace",
+      "level": "ok",
+      "msg": "style drift 16.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-sunsister:sunsister",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-wavefin:wavefin",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-reedcarrier:reedcarrier",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-river:river",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-harbor:harbor",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-hills:hills",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses caesar-4-ides images. Regenerate from art/trapped-palace/direction.json."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

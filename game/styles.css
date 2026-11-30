@@ -1037,3 +1037,9 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
 .adm-endimg { width: 240px; border-radius: 4px; flex: none; }
 .adm-pre { background: #060a1a; padding: 0.5rem; overflow: auto; font-size: 0.75rem; }
 .adm-copied { white-space: pre-wrap; font-size: 0.8rem; color: #8fe0a0; }
+
+.ending-tile.found[data-ending-open] { cursor: pointer; }
+.ending-tile.found[data-ending-open]:hover, .ending-tile.found[data-ending-open]:focus-visible { border-color: var(--hilltop, #8fe0a0); outline: none; }
+.modal .ending-art { width: 100%; max-height: 50vh; object-fit: contain; }
+.ep-pinned { margin-bottom: .75rem; }
+.ep-pinned .ep-row { width: 100%; }

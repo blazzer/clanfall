@@ -20,7 +20,7 @@ describe("display turn counts choices, not skipped engine turns", () => {
     // The draft's content may or may not leave empty turns; the invariant is that
     // the visible turn always equals choices made + 1 and never runs ahead of the engine.
     const ep = EpisodeSchema.parse(
-      JSON.parse(readFileSync("episodes/draft/great-flotilla.json", "utf8")),
+      JSON.parse(readFileSync("episodes/approved/great-flotilla.json", "utf8")),
     );
     for (const seed of [1, 2, 3, 4, 5]) {
       let s = newGame(ep, seed, { difficulty: "normal" });

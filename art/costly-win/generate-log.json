@@ -1,0 +1,131 @@
+{
+  "time": "2026-11-30T02:09:49",
+  "runs": [
+    {
+      "asset": "key-art",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "7587ff121d42ad99",
+      "ms": 22852,
+      "error": null
+    },
+    {
+      "asset": "den",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "5465e18352e074ef",
+      "ms": 24655,
+      "error": null
+    },
+    {
+      "asset": "ending-river-peace",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "46dd3b9b53305110",
+      "ms": 19749,
+      "error": null
+    },
+    {
+      "asset": "ending-uneasy-ruler",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "f8fbbe54c98d5534",
+      "ms": 17742,
+      "error": null
+    },
+    {
+      "asset": "ending-home-with-friends",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "a89035a44f4888d7",
+      "ms": 29900,
+      "error": null
+    },
+    {
+      "asset": "ending-costly-win",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "51c2e6b807c50247",
+      "ms": 34884,
+      "error": null
+    },
+    {
+      "asset": "ending-long-way-home",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8b966b52acc14935",
+      "ms": 17892,
+      "error": null
+    },
+    {
+      "asset": "portrait-softword",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "8e3ec21f6e7bff7c",
+      "ms": 9342,
+      "error": null
+    },
+    {
+      "asset": "portrait-irontooth",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "429bb725f017a3f9",
+      "ms": 14905,
+      "error": null
+    },
+    {
+      "asset": "portrait-sunrock",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "62d8fade176e6936",
+      "ms": 24042,
+      "error": null
+    },
+    {
+      "asset": "leader-spring",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "6b69a4a420fd786e",
+      "ms": 14801,
+      "error": null
+    },
+    {
+      "asset": "leader-gulf",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "1e0d4f41ac8422de",
+      "ms": 14824,
+      "error": null
+    },
+    {
+      "asset": "leader-island",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "26a20770f8ec559f",
+      "ms": 28207,
+      "error": null
+    },
+    {
+      "asset": "leader-rafts",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "caf6cf6928202dcf",
+      "ms": 13299,
+      "error": null
+    }
+  ]
+}

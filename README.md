@@ -120,7 +120,7 @@ The same points are on the in-game About screen.
 
 ## Licence and credits
 
-- **Code:** MIT License, copyright Stan Ostashewski 2026. See [LICENSE](LICENSE).
+- **Code:** MIT License, copyright blazzer@github.com 2026. See [LICENSE](LICENSE).
 - **Episode text and reveals:** CC BY-SA 4.0, because they derive from Wikipedia and similar sources listed on each reveal.
 - **Images:** AI-generated with Google Gemini and processed by artkit. They are not photographs of real people or places.
 - **Title font:** a self-hosted bitmap. **Music and sound:** generated in the browser.

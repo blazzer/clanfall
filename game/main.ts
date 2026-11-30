@@ -420,6 +420,7 @@ function bindRecordsScreen(): void {
 function switchPlayerBar(): string {
   const name = getCurrentPlayer() ?? "?";
   return `<div class="player-bar">Playing as <strong>${name}</strong>
+    <button class="secondary small" data-home="1">Home</button>
     <button class="secondary small" data-records="1">Records</button>
     <button class="secondary small" data-about="1">About</button>
     <button class="secondary small" data-switch="1">Switch player</button>
@@ -686,6 +687,16 @@ function albumHtmlFor(eps: Episode[]): string {
     },
     reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
   });
+}
+
+/** A found ending opened from the collection: its full picture and text, as on the ending screen. */
+function endingDetailHtml(ep: Episode, endingId: string): string {
+  const ending = ep.endings.find((e) => e.id === endingId);
+  if (!ending) return "";
+  const u = resolveEndingUrl(artOf(ep), ending, ep.endings);
+  return `${u ? `<img class="ending-art" src="${u}" alt="">` : ""}
+    <h2 class="ending-name">${ending.title}</h2>
+    <p class="vscope">${ending.text}</p>`;
 }
 
 function showModal(title: string, body: string, link = true): void {
@@ -963,7 +974,7 @@ function renderScreen(): void {
           started: episodes.filter((e) => loadBest(e.id) || loadSave(e.id)).map((e) => e.id),
         };
         const { playNext, rest } = layoutPicker(episodes, progress);
-        const tile = (ep: Episode) => {
+        const tile = (ep: Episode, pinnedRow = false) => {
           const best = loadBest(ep.id);
           const saved = loadSave(ep.id);
           const badge = best?.beatHistory ? " · Beat history" : "";
@@ -989,10 +1000,14 @@ function renderScreen(): void {
             ? `<span class="tut-badge">Tutorial${isNext && !best && !saved ? " · start here" : ""}</span>`
             : "";
           const nextBadge = isNext && !ep.tutorial ? `<span class="next-badge">Play next</span>` : isNext && ep.tutorial && (best || saved) ? `<span class="next-badge">Play next</span>` : "";
-          const rules = ep.tutorial ? `<button class="secondary rules-btn" data-rules="1">Explain rules</button>` : "";
+          // "Explain rules" lives next to the pinned episode, not inside a grid cell.
+          const rules = pinnedRow ? `<button class="secondary rules-btn" data-rules="1">Explain rules</button>` : "";
           return `<div class="ep-row${ep.tutorial ? " tutorial" : ""}${isNext ? " play-next" : ""}"><button class="tile ep-tile" data-ep="${ep.id}"${style}>${nextBadge}${tut}<strong>${ep.title}</strong><div class="tagline">${tagline(ep)}</div><div class="ep-meta">${score}${badge}${endingsNote}</div>${cont}</button>${rules}</div>`;
         };
-        const built = rest.filter((ep) => matches(facets, ep.id, pickerFilter)).map((ep) => tile(ep));
+        // Pinned (full row, outside the grid): what to play next, else the last played, else the tutorial, else the first.
+        const pinned =
+          playNext ?? rest.find((e) => e.id === progress.lastPlayedId) ?? rest.find((e) => e.tutorial) ?? rest[0] ?? null;
+        const built = rest.filter((ep) => ep !== pinned && matches(facets, ep.id, pickerFilter)).map((ep) => tile(ep));
         const soon = shownSoon()
           .slice(0, Math.max(0, EPISODE_SLOTS - rest.length))
           .map(
@@ -1000,7 +1015,8 @@ function renderScreen(): void {
               `<div class="tile ep-tile soon" aria-disabled="true"><span class="soon-badge">Coming soon</span><strong>${u.title}</strong><div class="tagline">${u.tagline}</div>${facetTags(u.id)}</div>`,
           );
         const cells = [...built, ...soon];
-        return `<h2 class="soon-h">Episodes (${built.length})</h2>
+        return `${pinned ? `<div class="ep-pinned">${tile(pinned, true)}</div>` : ""}
+      <h2 class="soon-h">${pinned ? "More episodes" : "Episodes"} (${built.length})</h2>
       <div class="ep-grid">${cells.join("") || `<p class="hint">No stories match these filters.</p>`}</div>`;
       })()}
     </div>`;
@@ -1746,9 +1762,35 @@ installProfilePopups((key) => {
   return { profile, image };
 });
 
+function openEndingFromTile(el: Element): boolean {
+  const tile = el.closest<HTMLElement>("[data-ending-open]");
+  if (!tile) return false;
+  const [epId, endingId] = tile.dataset.endingOpen!.split("|");
+  const ep = episodes.find((x) => x.id === epId);
+  if (!ep || !endingId) return false;
+  const ending = ep.endings.find((x) => x.id === endingId);
+  showModal(ending?.title ?? "Ending", endingDetailHtml(ep, endingId), false);
+  return true;
+}
+// Document-level so tiles inside a modal (the per-episode "All endings" list) work too.
+document.addEventListener("click", (e) => {
+  if (e.target instanceof Element && openEndingFromTile(e.target)) e.preventDefault();
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target instanceof Element && e.target.matches("[data-ending-open]")) {
+    e.preventDefault();
+    openEndingFromTile(e.target);
+  }
+});
+
 document.getElementById("app")!.addEventListener("click", (e) => {
   const el = e.target;
   if (!(el instanceof Element)) return;
+  if (el.closest("[data-home]")) {
+    e.preventDefault();
+    setScreen(getCurrentPlayer() ? { name: "picker" } : { name: "who" });
+    return;
+  }
   if (el.closest("[data-about]")) {
     e.preventDefault();
     setScreen({ name: "about" });

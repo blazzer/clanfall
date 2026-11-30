@@ -362,7 +362,9 @@ they are, what they want, or what the clan names mean.
 **Change:** new episode field and a new screen between the picker and the first card.
 ```ts
 intro: {
-  trueStoryFrom: string;   // "2,000 years ago". No real names. Shown as "A true story from ___".
+  trueStoryFrom: string;   // "about 2,100 years ago". No real names. Shown as "A true story from ___".
+                           // RULE (pipeline/years-ago.ts): always "about N years ago", N rounded: event before 1900 (incl. BC)
+                           // to the nearest 100; 1900-1999 to the nearest 10; 2000+ to the nearest 5. Never an exact "2044 years".
   premise: string;         // ≤ 60 words, in-world: where you are, what you want, what threatens you
   goal: string;            // ≤ 15 words
   yourClan: { blurb: string };                         // ≤ 25 words

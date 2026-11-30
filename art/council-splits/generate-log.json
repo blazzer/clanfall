@@ -1,0 +1,113 @@
+{
+  "time": "2026-11-30T02:14:25",
+  "runs": [
+    {
+      "asset": "key-art",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "7494d0d0765c8a11",
+      "ms": 24505,
+      "error": null
+    },
+    {
+      "asset": "den",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "53fb0fc3c0313ee2",
+      "ms": 20807,
+      "error": null
+    },
+    {
+      "asset": "ending-wide-yes",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "1e85db5b7e4075d0",
+      "ms": 21182,
+      "error": null
+    },
+    {
+      "asset": "ending-narrow-yes",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "0e7abdb1723e4ef7",
+      "ms": 10274,
+      "error": null
+    },
+    {
+      "asset": "ending-big-win",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "59534784ceeb9d21",
+      "ms": 22857,
+      "error": null
+    },
+    {
+      "asset": "ending-no-deal",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "21b469e04a8c730e",
+      "ms": 21865,
+      "error": null
+    },
+    {
+      "asset": "portrait-quill",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "02c5b93a02ce0141",
+      "ms": 26442,
+      "error": null
+    },
+    {
+      "asset": "portrait-kite",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "bfc5a48e85d46ca8",
+      "ms": 17435,
+      "error": null
+    },
+    {
+      "asset": "leader-big",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "ed6b007d7de2535e",
+      "ms": 27922,
+      "error": null
+    },
+    {
+      "asset": "leader-tiny",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "075d1f438993bbd8",
+      "ms": 23830,
+      "error": null
+    },
+    {
+      "asset": "leader-farfield",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "84924ae755b7b49d",
+      "ms": 27860,
+      "error": null
+    },
+    {
+      "asset": "leader-rivermouth",
+      "status": "ok",
+      "tries": 1,
+      "model": "gemini-nano-banana-2.1",
+      "promptHash": "ab9ce76871935f07",
+      "ms": 23098,
+      "error": null
+    }
+  ]
+}
