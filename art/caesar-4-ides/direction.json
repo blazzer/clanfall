@@ -14,7 +14,11 @@
     "quiet-dawn": "Early morning. The clan wakes around a smouldering campfire in the cave camp; one cat with a blue clay dab sits by the fire, watching the sunrise over the hills. Soft gold light, relief.",
     "crowned-ruin": "Grey afternoon. A woven grass ring lies dropped on the ground in front of the Moon-Stone. The cave camp stands half empty; two groups of cats walk away in opposite directions down the slope. Muted and quiet.",
     "shared-rule": "Golden evening. At the Moon-Stone circle the High Circle elders with purple dabs and the River Crowd cats with orange fur sit together around the round pale stone, one blue-dabbed cat among them. The pale stone glows softly. Hopeful, slow.",
-    "uneasy": "Dusk. The Moon-Stone circle half in shadow. Cats sit in small separate groups on the terrace and look at each other without speaking, a thin moon above. Cool and watchful."
+    "uneasy": "Dusk. The Moon-Stone circle half in shadow. Cats sit in small separate groups on the terrace and look at each other without speaking, a thin moon above. Cool and watchful.",
+    "betrayed": "Night at the Moon-Stone circle. One cat with a blue clay dab lies still and small on the flat ground by the pale stone; a friend-cat with a brown coat stands a few steps away with its head turned aside, among the High Circle elders with purple dabs. Cold blue palette, one small warm ember. No injury and no fighting shown.",
+    "warned": "Dusk at the door of a stone meeting hall. A brown-coated friend-cat stands in the doorway with one paw raised, whispering; a cat with a blue clay dab turns away and walks off toward the glowing cave camp on the hillside. Behind the door, shadowed purple-dabbed cats look at the floor. Quiet relief, thin moon above.",
+    "attacked-senate": "Evening on a narrow path along the hillside. Long shadows of three purple-dabbed elder cats stand across the path ahead; a lone blue-dabbed cat's shadow is still. Cold blue palette. The path leads back toward the distant cave camp, warm light in its mouth. No injury and no fighting shown.",
+    "attacked-crowd": "Grey dusk on the river bank. A crowd of orange-furred River Crowd cats stands in a half ring by the water with their backs half turned; one blue-dabbed cat sits alone at the water's edge, small, no friend beside it. Cold palette with one small warm ember. No injury and no fighting shown."
   },
   "companions": {
     "briar": {
