@@ -138,6 +138,8 @@ describe("turncoat rules", () => {
   it("flags missing motive, unreadable trust, and more than one invented turncoat", () => {
     const ep = structuredClone(load("caesar-4-ides"));
     const storm = ep.companions!.find((c) => c.id === "storm")!;
+    // Storm-Paw's trust now moves (he protects against the crowd); strip it to test the unreadable-trust rule.
+    for (const b of [...ep.beats, ...ep.pool]) for (const c of b.choices) if (c.effects.trust) delete c.effects.trust.storm;
     Object.assign(storm, { canTurn: true, turnsWhen: { flag: "x" } });
     const briar = ep.companions!.find((c) => c.id === "briar")!;
     briar.historicallyTurned = false;

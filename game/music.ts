@@ -206,13 +206,18 @@ export function toggleMusic(): boolean {
   return on;
 }
 
+/** Is sound on? Sound effects follow the same toggle as the music. */
+export function soundOn(): boolean {
+  return player.enabled;
+}
+
 /** Fixed corner button. If music was left on, it starts at the first click (browsers need a gesture). */
 export function installMusicToggle(): void {
   const btn = document.createElement("button");
   btn.id = "music-toggle";
   btn.className = "secondary small";
   const paint = () => {
-    btn.textContent = player.enabled ? "♪ Music: on" : "♪ Music: off";
+    btn.textContent = player.enabled ? "♪ Sound: on" : "♪ Sound: off";
     btn.setAttribute("aria-pressed", String(player.enabled));
   };
   btn.onclick = (e) => {

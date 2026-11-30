@@ -178,6 +178,53 @@ export const CompanionSchema = z.object({
 });
 export type Companion = z.infer<typeof CompanionSchema>;
 
+
+/**
+ * A faction that can attack the leader when its attitude is strained. Opt-in per episode; calibrated by
+ * simulation (docs/attack-simulation.md). Attitude is `state.relations[faction]` (-100..100).
+ */
+export const AttackRuleSchema = z
+  .object({
+    id: z.string().min(1),
+    faction: z.string().min(1),
+    /** Companion who can stand between the leader and this faction. Protects only while alive, not turned, trust >= minTrust. */
+    protector: z.string().min(1).optional(),
+    /** Armed (warning shown) when the relation is at or below this. */
+    strainedAt: z.number().min(-100).max(0),
+    /** Turns between the warning and the first possible attack. 1 = the very next turn. */
+    grace: z.number().int().min(1).max(4),
+    /** Attacks cannot come before this turn (the warning still can). Lets an episode keep its historical middle. */
+    fromTurn: z.number().int().min(1).max(14).optional(),
+    /** No attack while this holds (for example: the leader already walked into the meeting, which has its own ending). */
+    unless: ConditionSchema.optional(),
+    minTrust: z.number().min(0).max(100),
+    pUnprotected: z.number().min(0).max(1),
+    pProtected: z.number().min(0).max(1),
+    /** Optional harsher odds once the relation is at or below hostileAt. */
+    hostileAt: z.number().min(-100).max(0).optional(),
+    pHostileUnprotected: z.number().min(0).max(1).optional(),
+    pHostileProtected: z.number().min(0).max(1).optional(),
+    /** When the protector holds and the attack still comes: both fall, only the protector falls, else the attack fails. */
+    split: z.object({ both: z.number().min(0).max(1), companion: z.number().min(0).max(1) }),
+    /** Ending used when the leader falls. Must have leaderFalls: true. */
+    leaderEnding: z.string().min(1),
+    text: z.object({
+      /** Shown once when the faction becomes dangerous. Warning only: no hint of what will happen. */
+      warning: z.string().min(1).max(220),
+      /** Result lines for the attack screen. */
+      leader: z.string().min(1).max(220),
+      both: z.string().min(1).max(220).optional(),
+      companion: z.string().min(1).max(220).optional(),
+      repelled: z.string().min(1).max(220),
+    }),
+  })
+  .refine((r) => (r.hostileAt === undefined) === (r.pHostileUnprotected === undefined) && (r.hostileAt === undefined) === (r.pHostileProtected === undefined), {
+    message: "hostileAt, pHostileUnprotected and pHostileProtected go together",
+  })
+  .refine((r) => r.hostileAt === undefined || r.hostileAt < r.strainedAt, { message: "hostileAt must be below strainedAt" })
+  .refine((r) => r.split.both + r.split.companion <= 1, { message: "split.both + split.companion must be <= 1" });
+export type AttackRule = z.infer<typeof AttackRuleSchema>;
+
 export const SimStatsSchema = z.object({
   randomSurvivalRate: z.number(),
   historySurvivalRate: z.number(),
@@ -192,6 +239,16 @@ export const SimStatsSchema = z.object({
   companionSurvivalReachable: z.record(z.string(), z.boolean()).optional(),
   companionTurnReachable: z.record(z.string(), z.boolean()).optional(),
   historicalTurnRates: z.record(z.string(), z.number()).optional(),
+  /** Present only for episodes with `attacks`. Rates are 0..1. */
+  attackStats: z
+    .object({
+      historyLeaderFall: z.number(),
+      historyLeaderFallWithout: z.number(),
+      keeperLeaderFall: z.number(),
+      randomLeaderFall: z.number(),
+      randomWarned: z.number(),
+    })
+    .optional(),
 });
 export type SimStats = z.infer<typeof SimStatsSchema>;
 
@@ -251,6 +308,7 @@ export const EpisodeSchema = z.object({
   beats: z.array(BeatSchema).min(1),
   pool: z.array(PoolCardSchema),
   endings: z.array(EndingSchema).min(1),
+  attacks: z.array(AttackRuleSchema).max(4).optional(),
   tutorial: z.boolean().optional(),
   reveal: z.object({
     mode: z.enum(["history", "story"]).optional(),

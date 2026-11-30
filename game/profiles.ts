@@ -1,6 +1,6 @@
 import type { GameState } from "../engine";
 import type { Episode } from "../schema/episode";
-import { companionStatus, relationMood, trustMood } from "./roster";
+import { companionStatus, relationMood, showsTrust, trustMood } from "./roster";
 
 /** What a profile popup shows. `key` is what elements carry in data-profile. */
 export type Profile = {
@@ -39,7 +39,7 @@ export function buildProfile(ep: Episode, state: GameState, key: string): Profil
     const lines = [c.background ?? c.blurb ?? `Your ${ROLE_LABEL[c.role]?.toLowerCase() ?? c.role}.`];
     if (status === "fallen") lines.push(c.memorial);
     else if (status === "turned") lines.push("Has turned against you.");
-    else if (c.canTurn) lines.push(`Trust: ${trustMood(state.trust[c.id] ?? c.trust ?? 60)}.`);
+    else if (showsTrust(ep, c.id)) lines.push(`Trust: ${trustMood(state.trust[c.id] ?? c.trust ?? 60)}.`);
     return { key, kind: "companion", name: c.name, subtitle: ROLE_LABEL[c.role] ?? c.role, lines, status };
   }
   if (kind === "leader") {

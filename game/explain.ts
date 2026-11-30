@@ -94,6 +94,10 @@ export function storyItems(ep: Episode, state: GameState): StoryItem[] {
       items.push({ turn: e.turn, kind: "death", icon: "✕", html: `<strong>${e.text}</strong>` });
     } else if (e.kind === "turned") {
       items.push({ turn: e.turn, kind: "turned", icon: "⚡", html: `<strong>${e.text}</strong>` });
+    } else if (e.kind === "warning") {
+      items.push({ turn: e.turn, kind: "warning", icon: "⚠", html: `<strong>${e.text}</strong>` });
+    } else if (e.kind === "attack") {
+      items.push({ turn: e.turn, kind: "attack", icon: "⚔", html: `<strong>${e.text}</strong>` });
     } else if (e.kind === "delayed") {
       items.push({ turn: e.turn, kind: "delayed", icon: "✦", html: e.text });
     } else {
@@ -117,6 +121,6 @@ export function storySoFar(ep: Episode, state: GameState): string {
         .map((it) => `<li class="st-${it.kind}"><span class="st-turn">Turn ${it.turn}</span><span class="st-icon">${it.icon}</span><span>${it.html}</span></li>`)
         .join("")}</ol>`
     : `<p><em>Nothing has happened yet. Your first choice starts the story.</em></p>`;
-  const legend = `<p class="ex-note">✕ a cat fell · ⚡ a cat turned against you · ✦ an old choice came back · ▲▼ which way a meter moved</p>`;
+  const legend = `<p class="ex-note">✕ a cat fell · ⚡ a cat turned against you · ⚠ a clan is angry · ⚔ you were attacked · ✦ an old choice came back · ▲▼ which way a meter moved</p>`;
   return `<h3>How it started</h3>${recap}${gloss}<h3>What you have done</h3>${timeline}${legend}`;
 }
