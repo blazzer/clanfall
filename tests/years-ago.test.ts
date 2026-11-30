@@ -23,7 +23,7 @@ describe("years-ago rule", () => {
     expect(eventYear("a long frost")).toBeNull();
   });
   it("every approved episode follows it", () => {
-    for (const f of readdirSync("episodes/approved")) {
+    for (const f of readdirSync("episodes/approved").filter((f) => f.endsWith(".json"))) {
       const ep = JSON.parse(readFileSync(`episodes/approved/${f}`, "utf8"));
       const y = eventYear(ep.reveal.when);
       if (y === null || !ep.intro) continue;

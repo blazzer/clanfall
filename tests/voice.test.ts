@@ -43,7 +43,7 @@ describe("stay-in-character proofread", () => {
     expect(voiceIssues(a, tiny, [ex])).toEqual([]);
   });
   it("every shipped episode (approved and draft) is clean", () => {
-    for (const d of ["approved", "draft"]) for (const f of readdirSync(`episodes/${d}`)) {
+    for (const d of ["approved", "draft"]) for (const f of readdirSync(`episodes/${d}`).filter((x) => x.endsWith(".json"))) {
       const raw = JSON.parse(readFileSync(`episodes/${d}/${f}`, "utf8"));
       expect(voiceIssues(raw, g).map((i) => `${f} ${i.path} ${i.message}`)).toEqual([]);
       expect(playerTexts(raw).length).toBeGreaterThan(20);
