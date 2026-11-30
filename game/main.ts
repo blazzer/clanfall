@@ -43,6 +43,15 @@ import {
   setForceHints,
 } from "./storage";
 import { verdictFor } from "./verdict";
+import {
+  adminEpisodeHtml,
+  adminListHtml,
+  approveMessage,
+  changesMessage,
+  type AdminEntry,
+  type AdminFilter,
+  type RawManifest,
+} from "./admin";
 import { renderRosterStrip, companionStatus, renderFates, companionToll } from "./roster";
 import { explainCard, storySoFar } from "./explain";
 import { aboutHtml } from "./about";
@@ -112,7 +121,9 @@ type Screen =
   | { name: "reveal"; episode: Episode; state: GameState }
   | { name: "delete-confirm"; target: string; heldMs: number }
   | { name: "about" }
-  | { name: "records" };
+  | { name: "records" }
+  | { name: "admin"; filter: AdminFilter }
+  | { name: "admin-episode"; id: string };
 
 const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
 const HOLD_MS = 1200;
@@ -378,15 +389,7 @@ function bindRecordsScreen(): void {
     return;
   }
   const compare = recordsCompareHtml(player, listPlayers(), episodeSummaries(), loadBestFor);
-  const album = endingsAlbumHtml(episodes, (id) => foundEndingIdsOf(loadBest(id)), {
-    artFor: (id, endingId, collapseMeter) => {
-      const ep = episodes.find((e) => e.id === id);
-      if (!ep) return null;
-      const ending = ep.endings.find((e) => e.id === endingId) ?? { id: endingId, collapseMeter };
-      return resolveEndingUrl(artOf(ep), ending, ep.endings);
-    },
-    reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
-  });
+  const album = albumHtmlFor(episodes);
   const gallery = historyGalleryHtml(episodes, loadCollection().historyCardIds);
   app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
       ${switchPlayerBar()}
@@ -541,6 +544,116 @@ function narrow(): string {
   return `<div class="narrow"><p>Please play on a computer<br/>(at least 1024×640).</p></div>`;
 }
 
+/**
+ * DEV-only admin mode (game/admin.ts): lists every episode, approved or draft, and shows all its art and text
+ * without playing. Read-only; approvals are run by the assistant on Stan's word. Not in production builds.
+ */
+let adminEntries: AdminEntry[] | null = null;
+async function loadAdminEntries(): Promise<AdminEntry[]> {
+  if (adminEntries) return adminEntries;
+  const base = import.meta.env.BASE_URL ?? "./";
+  const raw = async (id: string): Promise<RawManifest | null> => {
+    try {
+      const r = await fetch(`${base}art/${id}/manifest.json`, { cache: "no-cache" });
+      return r.ok ? ((await r.json()) as RawManifest) : null;
+    } catch {
+      return null;
+    }
+  };
+  const shared = await raw("shared");
+  const parsed = [...Object.values(episodeModules), ...Object.values(draftModules)].flatMap((m) => {
+    const r = EpisodeSchema.safeParse(m);
+    return r.success ? [r.data] : [];
+  });
+  adminEntries = await Promise.all(
+    parsed.map(async (episode) => ({ episode, art: { episode: await raw(episode.id), shared, base } })),
+  );
+  return adminEntries;
+}
+
+const adminNoteKey = (id: string) => `clanfall-admin-notes:${id}`;
+const adminNotes = (id: string) => {
+  try {
+    return localStorage.getItem(adminNoteKey(id)) ?? "";
+  } catch {
+    return "";
+  }
+};
+
+function renderAdmin(): void {
+  const sc = screen;
+  app.innerHTML = `<div class="screen admin-screen"><p class="adm-lede">Loading episodes…</p></div>`;
+  void loadAdminEntries().then((entries) => {
+    if (screen !== sc) return;
+    const host = (html: string) => {
+      app.innerHTML = `<div class="screen admin-screen">${html}</div>`;
+    };
+    if (sc.name === "admin") {
+      host(adminListHtml(entries, sc.filter));
+      app.querySelectorAll<HTMLElement>("[data-adm-filter]").forEach((b) => {
+        b.onclick = () => setScreen({ name: "admin", filter: b.dataset.admFilter as AdminFilter });
+      });
+      app.querySelectorAll<HTMLElement>("[data-adm-open]").forEach((b) => {
+        b.onclick = () => {
+          setScreen({ name: "admin-episode", id: b.dataset.admOpen! });
+          window.scrollTo(0, 0);
+        };
+      });
+      return;
+    }
+    if (sc.name !== "admin-episode") return;
+    const entry = entries.find((e) => e.episode.id === sc.id);
+    if (!entry) return host(`<p>Unknown episode.</p><button data-adm-back="1">Back</button>`);
+    host(adminEpisodeHtml(entry, adminNotes(sc.id)));
+    app.querySelectorAll<HTMLElement>("[data-adm-back]").forEach((b) => {
+      b.onclick = () => setScreen({ name: "admin", filter: "all" });
+    });
+    const box = app.querySelector<HTMLTextAreaElement>("[data-adm-notes]")!;
+    box.oninput = () => {
+      try {
+        localStorage.setItem(adminNoteKey(sc.id), box.value);
+      } catch {
+        /* notes are a convenience only */
+      }
+    };
+    app.querySelectorAll<HTMLElement>("[data-adm-flag]").forEach((b) => {
+      b.onclick = () => {
+        box.value = `${box.value}${box.value && !box.value.endsWith("\n") ? "\n" : ""}[${b.dataset.admFlag}] `;
+        box.focus();
+        box.oninput?.(new Event("input"));
+      };
+    });
+    app.querySelectorAll<HTMLElement>("[data-adm-copy]").forEach((b) => {
+      b.onclick = async () => {
+        const text = b.dataset.admCopy === "approve" ? approveMessage(entry.episode, entry.art) : changesMessage(entry.episode, box.value);
+        let ok = true;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          ok = false;
+        }
+        app.querySelector<HTMLElement>(".adm-copied")!.textContent = ok ? "Copied. Paste it to the assistant." : "Could not copy; select this text:\n" + text;
+      };
+    });
+  });
+}
+
+function installAdminToggle(): void {
+  const bar = document.createElement("div");
+  bar.className = "adm-bar";
+  const sync = () => {
+    const on = screen.name === "admin" || screen.name === "admin-episode";
+    bar.innerHTML = `<label><input type="checkbox" ${on ? "checked" : ""}/> Admin mode <span>(dev only)</span></label>`;
+    bar.querySelector("input")!.onchange = (e) => {
+      if ((e.target as HTMLInputElement).checked) setScreen({ name: "admin", filter: "all" });
+      else setScreen(getCurrentPlayer() ? { name: "picker" } : { name: "who" });
+    };
+  };
+  sync();
+  document.body.prepend(bar);
+  new MutationObserver(sync).observe(document.getElementById("app")!, { childList: true });
+}
+
 const arts = new Map<string, Art>();
 let pageBg: string | null = null;
 
@@ -560,6 +673,19 @@ function showRules(): void {
     `<ol class="rules">${RULES.map((r) => `<li><strong>${r.title}.</strong> ${r.text}</li>`).join("")}</ol>`,
     false,
   );
+}
+
+/** The endings collection (found ones named and pictured, the rest as spoiler-free teasers) for some episodes. */
+function albumHtmlFor(eps: Episode[]): string {
+  return endingsAlbumHtml(eps, (id) => foundEndingIdsOf(loadBest(id)), {
+    artFor: (id, endingId, collapseMeter) => {
+      const ep = episodes.find((e) => e.id === id);
+      if (!ep) return null;
+      const ending = ep.endings.find((e) => e.id === endingId) ?? { id: endingId, collapseMeter };
+      return resolveEndingUrl(artOf(ep), ending, ep.endings);
+    },
+    reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
+  });
 }
 
 function showModal(title: string, body: string, link = true): void {
@@ -1345,6 +1471,7 @@ function renderScreen(): void {
         })()}
         <button data-reveal="1">${ep.tutorial ? "What was going on" : "See what really happened"}</button>
         <button class="secondary" data-story="1">The story so far</button>
+        <button class="secondary" data-all-endings="1">All endings</button>
         <button class="secondary" data-again="1">Play again</button>
         <button class="secondary" data-picker="1">Episode list</button>
       </div>
@@ -1382,6 +1509,9 @@ function renderScreen(): void {
     }
     app.querySelector<HTMLButtonElement>("[data-story]")!.onclick = () =>
       showModal("The story so far", storySoFar(ep, state));
+    // Open for every outcome, happy or not: lost runs count as found endings too.
+    app.querySelector<HTMLButtonElement>("[data-all-endings]")!.onclick = () =>
+      showModal(`Endings: ${ep.title}`, albumHtmlFor([ep]), false);
     app.querySelector<HTMLButtonElement>("[data-again]")!.onclick = () => beginEpisode(ep);
     const revealBtn = app.querySelector<HTMLButtonElement>("[data-reveal]");
     if (revealBtn) {
@@ -1453,6 +1583,11 @@ function renderScreen(): void {
 
   if (screen.name === "records") {
     bindRecordsScreen();
+    return;
+  }
+
+  if (import.meta.env.DEV && (screen.name === "admin" || screen.name === "admin-episode")) {
+    renderAdmin();
     return;
   }
 
@@ -1629,6 +1764,7 @@ document.getElementById("app")!.addEventListener("click", (e) => {
   }
 });
 
+if (import.meta.env.DEV) installAdminToggle();
 installMusicToggle();
 render();
 void Promise.all(episodes.map(async (e) => arts.set(e.id, await loadArt(e.id)))).then(() => {
