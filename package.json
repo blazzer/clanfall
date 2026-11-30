@@ -17,7 +17,8 @@
     "episode": "tsx pipeline/autopilot.ts",
     "judge": "tsx pipeline/judges.ts record",
     "ledger:stats": "tsx pipeline/ledger.ts",
-    "approve": "tsx pipeline/approve.ts"
+    "approve": "tsx pipeline/approve.ts",
+    "build:itch": "npm run build && python3 scripts/pack-itch.py"
   },
   "dependencies": {
     "zod": "^3.24.2"

@@ -56,16 +56,23 @@ The dev server defaults to Vite’s usual local URL. The production-shaped copy 
 
 - `npm run build` — typecheck the app and write a static site into `dist/`.
 - `npm run preview` — serve `dist/` locally.
+- `npm run build:itch` — the same build, then a zip with `index.html` at the root, written to `/workspace/clanfall/release/clanfall-itch.zip` (outside `dist/`, which can be wiped). Override the destination with `CLANFALL_ITCH_ZIP`.
 - `npm run typecheck` and `npm run lint` — TypeScript and ESLint.
 - `npm run validate -- episodes/approved/<file>.json` — run the episode validator (Monte-Carlo balance, citations, judges, and the other guards). Do not loosen the thresholds in `pipeline/balance.config.json` to make an episode pass; fix the episode.
 
-Drafts: `npm run dev`, then open the app with `?draft-episodes`. That flag is ignored in a production build.
+Drafts: `npm run dev`, then open the app with `?draft-episodes`. That flag is ignored in a production build. Draft episodes and placeholder art (`review.status` other than `approved`) are not copied into `dist/`.
 
-The Vite `base` is already relative (`./`), so a static `dist/` can be opened under a subpath or inside an iframe. Packaging for GitHub Pages and itch.io is documented once the production-build scripts are on this branch.
+The `base` path for a static host is configurable. Leave `VITE_BASE` unset to use relative `./` URLs, which work in a GitHub Pages subpath and inside itch.io’s iframe. To force an absolute prefix:
+
+```bash
+VITE_BASE=/your-repo-name/ npm run build
+```
+
+A GitHub Actions workflow in `.github/workflows/pages.yml` runs the tests and can deploy `dist/` to GitHub Pages. It is not run from this repository copy; enabling it is a publish-time choice, and it currently watches the `main` branch.
 
 ## Tests
 
-The automated suite is **29 test files, 191 tests**, run with Vitest (`npm test`). It includes a 1,000-run determinism check on the engine (same seed and choices yield identical state), schema and validator tests, pipeline guard and judge tests, and UI-facing tests for Records, reveals, Easy-mode safety nets, and the like.
+The automated suite is **31 test files, 196 tests**, run with Vitest (`npm test`). It includes a 1,000-run determinism check on the engine (same seed and choices yield identical state), schema and validator tests, pipeline guard and judge tests, and UI-facing tests for Records, reveals, Easy-mode safety nets, and the like.
 
 ## Architecture
 
@@ -106,8 +113,8 @@ The shipped game does not call an AI, and it does not need a network connection 
 Clanfall is meant to be COPPA-friendly as a static game:
 
 - No accounts, no analytics, no advertising, no tracking pixels, and no cookies set by the game.
-- No runtime network requests except the same-origin art manifests above.
-- Player names, progress, records and sound settings stay in this browser’s `localStorage` on this device. You can export a local Records file; it is not uploaded.
+- No runtime network requests except the same-origin art manifests above. Those files stay on the same host as the game; nothing is sent off-device.
+- Player names, progress, records and sound settings stay in this browser’s `localStorage` on this device. The current session (which player is playing, and a hint override) uses `sessionStorage`. You can export a local Records file; it is not uploaded.
 
 The same points are on the in-game About screen.
 

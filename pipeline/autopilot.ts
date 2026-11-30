@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EpisodeSchema, type Episode, type SimStats } from "../schema/episode";
-import { BriefSchema, briefGateIssues, type Brief } from "./brief";
+import { BriefSchema, briefGateIssues, exceptionsFor, type Brief } from "./brief";
 import { groundTopic, injectionReason, loadGrounding, passagesForPrompt, type FetchLike, type GroundingFile } from "./ground";
 import { briefCitationIssues } from "./guards/citations";
 import { topicGate, type GateTopic, type SidesPolicy } from "./guards/topic-gate";
@@ -243,7 +243,7 @@ export async function runAutopilot(o: AutopilotOptions): Promise<AutopilotResult
         return errs.length ? { ok: false, errors: errs.map(fmt) } : { ok: true, value: r.data };
       },
     );
-    const gateB = briefGateIssues(brief, topic!.playerSide);
+    const gateB = briefGateIssues(brief, topic!.playerSide, loadContentExceptions(o.topicId));
     record({ step: "brief-gate", result: errorsOf(gateB).length ? "stop" : "ok", errors: errorsOf(gateB).map(fmt), warnings: gateB.filter((i) => i.level === "warning").map(fmt) });
     if (errorsOf(gateB).length) throw new Stop("stopped", "Brief content gate failed", gateB);
     mkdirSync(P.briefs, { recursive: true });
@@ -384,6 +384,11 @@ export async function runAutopilot(o: AutopilotOptions): Promise<AutopilotResult
     ledger.flush();
     throw e;
   }
+}
+
+/** Human-recorded content-flag exceptions (pipeline/content-exceptions.json); missing file means none. */
+function loadContentExceptions(topicId: string, path = join(ROOT, "pipeline/content-exceptions.json")) {
+  return existsSync(path) ? exceptionsFor(JSON.parse(readFileSync(path, "utf8")), topicId) : [];
 }
 
 function loadDotEnv(path = join(ROOT, ".env")): Record<string, string> {

@@ -1,7 +1,7 @@
 {
   "episodeId": "high-crossing",
   "judgedAt": "2026-11-29",
-  "episodeHash": "4366c82418a7a021",
-  "judge": "agent (Grok Bot), separate read per judge",
+  "episodeHash": "a335f67f1c49a508",
+  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass",
   "items": []
 }

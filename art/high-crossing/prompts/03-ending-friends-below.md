@@ -22,7 +22,7 @@ Setting: Huge snowy mountains with a narrow zig-zag path, deep gorges and a brok
 
 Time and light: cold bright mornings and blue snowy dusk in the mountains; warm golden afternoon in the green lowlands for the endings.
 
-Scene: Golden afternoon in green fields below the mountains. Orange-dabbed, teal-dabbed and green-dabbed cats share food around a big fire; a long-trunked beast eats grass nearby. Warm and hopeful.
+Scene: Golden afternoon in green fields below the mountains. Orange-dabbed, teal-dabbed and green-dabbed cats share food around a big fire; an elephant eats grass nearby. Warm and hopeful.
 
 Composition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.
 

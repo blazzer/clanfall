@@ -307,7 +307,7 @@ ep = {
  "intro": {
   "trueStoryFrom": "about 2,070 years ago",
   "tagline": "Your little band is stuck in a foreign palace between two quarreling young rulers.",
-  "premise": "You lead a small band from Stone-Den, your own clan, far across the sea. You chased your old rival, Proud-Mane, to the Sunlit City. A boy-king and his big sister are fighting over the city, and you will be stuck in the middle, inside their palace. Your friends from the Far Hills can reach you in 12 turns.",
+  "premise": "You lead a small band from Stone-Den, far across the sea. You came chasing your old rival, Proud-Mane. Now a boy-king and his big sister are fighting over the Sunlit City, and you are stuck in their palace, in the middle. Friends are coming, but they need 12 turns to reach you.",
   "goal": "Hold the palace for 12 turns, until help arrives. Leave the city in peace.",
   "map": "The palace sits on the harbor of the Sunlit City; a long bridge leads to the lighthouse island; the great river lies a few days east, and the Far Hills lie beyond the desert.",
   "you": "Leader of the Stone-Den band. Bold and quick, a long way from home.",
@@ -337,7 +337,7 @@ ep = {
   "factionMap": {"player": "Caesar (trapped with a small force in Alexandria)", "river": "King Ptolemy XIII, his advisers and the royal army",
                  "harbor": "The people of Alexandria", "hills": "The relief army of Mithridates of Pergamum"},
   "companionMap": {"sunsister": "Cleopatra VII", "wavefin": "Euphranor of Rhodes", "reedcarrier": "Apollodorus"},
-  "whatHappened": "In 48 BC, Julius Caesar chased his rival Pompey to Egypt. Pompey had been killed before Caesar arrived. Egypt's young king, Ptolemy XIII, was at war with his older sister, Cleopatra. Caesar stayed and offered to settle the quarrel. Cleopatra was smuggled into the palace to meet him, and they became allies. Caesar read out the old king's will: brother and sister should rule together. Then a royal army of 20,000 trapped his few thousand men in the palace. Caesar burned the enemy ships, and the fire spread to part of the city. The enemy spoiled his water with seawater, so his men dug new wells. In a fight for the lighthouse bridge, Caesar swam to safety holding his papers above the water. He let Ptolemy go when the city asked, and the boy went straight back to the war. In early 47 BC, a relief army arrived, and Caesar won a battle by the river. Ptolemy drowned when his boat tipped over. Cleopatra became queen with her younger brother.",
+  "whatHappened": "In 48 BC, Julius Caesar chased his rival Pompey to Egypt, but Pompey had been killed before he arrived. The young king, Ptolemy XIII, was at war with his older sister, Cleopatra. Caesar offered to settle the quarrel, and Cleopatra was smuggled into the palace to meet him. Caesar read out the old king's will: brother and sister should rule together. Then a royal army trapped his few thousand men in the palace. Caesar burned the enemy ships, and the enemy spoiled his water, so his men dug new wells. He let Ptolemy go when the city asked, and the boy went straight back to the war. In early 47 BC, a relief army arrived, and Caesar won a battle by the river. Ptolemy drowned, and Cleopatra became queen with her younger brother.",
   "whatTheyCouldntKnow": "Caesar could not know that the king's advisers would call in a huge army, or that freeing Ptolemy would bring him straight back into the war. He also could not know when, or if, help would arrive.",
   "beatNotes": {
    "b1-arrive": "Pompey had been killed before Caesar arrived. Caesar stayed, asked for money that Ptolemy's father owed, and offered to settle the quarrel between the siblings.",
@@ -361,7 +361,7 @@ ep = {
 
 S="siege-of-alexandria-47-bc#"; N="battle-of-the-nile-47-bc#"; C="cleopatra#"; P="ptolemy-xiii-theos-philopator#"
 ep["reveal"]["citations"] = {
- "whatHappened": [[C+"2", S+"5", N+"2"], [S+"6", C+"2"], [P+"4", C+"2"], [S+"7", C+"2"], [S+"10"], [S+"11"], [C+"27"], [S+"13"], [S+"18"], [S+"27"], [S+"28"], [N+"4", N+"1"], [C+"28"], [C+"2"]],
+ "whatHappened": [["cleopatra#2", "siege-of-alexandria-47-bc#5", "battle-of-the-nile-47-bc#2", "siege-of-alexandria-47-bc#6"], ["ptolemy-xiii-theos-philopator#4", "cleopatra#2"], ["siege-of-alexandria-47-bc#7", "cleopatra#2", "siege-of-alexandria-47-bc#10"], ["siege-of-alexandria-47-bc#11"], ["cleopatra#27"], ["siege-of-alexandria-47-bc#13", "siege-of-alexandria-47-bc#18"], ["siege-of-alexandria-47-bc#28"], ["battle-of-the-nile-47-bc#4", "battle-of-the-nile-47-bc#1"], ["cleopatra#28", "cleopatra#2"]],
  "whatTheyCouldntKnow": [[S+"9", S+"28"], [N+"4"]],
  "beatNotes.b1-arrive": [[S+"6", C+"2"], [S+"7", C+"2"]],
  "beatNotes.b2-bundle": [[S+"10"], [S+"10"]],

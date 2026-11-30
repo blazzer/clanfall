@@ -3,19 +3,19 @@
   "geography": "Huge snowy mountains with a narrow zig-zag path, deep gorges and a broken stretch of path from a landslide. Far below on one side, a wide brown river; on the other side, green fields and warm meadows at the foot of the peaks.",
   "timeOfDay": "cold bright mornings and blue snowy dusk in the mountains; warm golden afternoon in the green lowlands for the endings",
   "clanColours": {"player": "orange", "stone": "grey", "riverbank": "brown", "tworiver": "teal", "highrock": "white", "cliffcats": "pale yellow", "lowland": "green"},
-  "keyArt": "A long line of orange-dabbed cats, carts and two huge grey long-trunked beasts winds up a snowy mountain path. The leader stands on a rock pointing down toward green fields far below. Leave the upper-left sky empty for a title.",
+  "keyArt": "A long line of orange-dabbed cats, carts and two grey elephants winds up a snowy mountain path. The leader stands on a rock pointing down toward green fields far below. Leave the upper-left sky empty for a title.",
   "den": "A camp tent on a snowy ledge, seen straight on like a stage. Rolled maps on a box, a small fire, warm cloaks hanging, an orange sun banner of woven grass. Through the tent flap, white peaks.",
   "endings": {
-    "friends-below": "Golden afternoon in green fields below the mountains. Orange-dabbed, teal-dabbed and green-dabbed cats share food around a big fire; a long-trunked beast eats grass nearby. Warm and hopeful.",
+    "friends-below": "Golden afternoon in green fields below the mountains. Orange-dabbed, teal-dabbed and green-dabbed cats share food around a big fire; an elephant eats grass nearby. Warm and hopeful.",
     "lowland-welcome": "Green fields at the foot of the mountains. Green-dabbed cats carry baskets of food to thin orange-dabbed cats who smile and bow.",
-    "over-the-top": "Evening at the foot of the snowy peaks. Tired orange-dabbed cats sleep in tall grass beside their carts; the long-trunked beasts graze. Quiet relief.",
+    "over-the-top": "Evening at the foot of the snowy peaks. Tired orange-dabbed cats sleep in tall grass beside their carts; the elephants graze. Quiet relief.",
     "too-soon": "Grey morning. Thin orange-dabbed cats sit exhausted beside a captured grey fence of stakes, too tired to go on. No wounds shown.",
     "made-it": "A rocky slope at the foot of the mountains. A few orange-dabbed cats look back up at the snowy peaks they came over. Proud and tired."
   },
   "companions": {
     "flank": {"species": "cat", "look": "lean quick sandy tom with a coil of rope over one shoulder and an orange headband", "expression": "sly, ready"},
     "guide": {"species": "cat", "look": "tall long-haired green-eyed tom in a woven green cloak with a walking staff", "expression": "warm, persuasive"},
-    "tusk": {"species": "cat", "look": "big gentle dark-brown tom with a leather apron, standing beside a huge grey long-trunked beast", "expression": "gentle, stubborn"}
+    "tusk": {"species": "cat", "look": "big gentle dark-brown tom with a leather apron, standing beside a huge grey elephant", "expression": "gentle, stubborn"}
   },
   "leaders": {
     "stone": {"species": "cat", "look": "stern grey tom with a round shield and a short red cape", "expression": "watchful"},

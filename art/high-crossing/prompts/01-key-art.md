@@ -22,7 +22,7 @@ Setting: Huge snowy mountains with a narrow zig-zag path, deep gorges and a brok
 
 Time and light: cold bright mornings and blue snowy dusk in the mountains; warm golden afternoon in the green lowlands for the endings.
 
-Scene: A long line of orange-dabbed cats, carts and two huge grey long-trunked beasts winds up a snowy mountain path. The leader stands on a rock pointing down toward green fields far below. Leave the upper-left sky empty for a title.
+Scene: A long line of orange-dabbed cats, carts and two grey elephants winds up a snowy mountain path. The leader stands on a rock pointing down toward green fields far below. Leave the upper-left sky empty for a title.
 
 Composition rule: Leave the upper-left sky calm and empty: the title is drawn there.
 

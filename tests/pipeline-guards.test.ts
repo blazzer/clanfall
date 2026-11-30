@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EpisodeSchema, type Episode } from "../schema/episode";
-import { BriefSchema, briefGateIssues } from "../pipeline/brief";
+import { BriefSchema, briefGateIssues, exceptionsFor } from "../pipeline/brief";
 import { groundTopic, injectionReason, loadGrounding, passagesForPrompt, sanitize, splitPassages, type GroundingFile } from "../pipeline/ground";
 import { briefCitationIssues, revealCitationIssues } from "../pipeline/guards/citations";
 import { allegoryLeakIssues } from "../pipeline/guards/leak";
@@ -134,6 +134,21 @@ describe("topic gate + brief gate", () => {
     expect(codes(briefGateIssues(b, "Epirus (Pyrrhus)"))).toEqual([]);
     expect(codes(briefGateIssues({ ...b, contentFlags: ["genocide"] }, "Epirus (Pyrrhus)")).length).toBeGreaterThan(0);
   });
+  it("a human content exception clears only that flag on that topic, and its sentence is in the reveal", () => {
+    const raw = JSON.parse(readFileSync("pipeline/content-exceptions.json", "utf8"));
+    const b = BriefSchema.parse(JSON.parse(readFileSync("pipeline/briefs/great-compromise.json", "utf8")));
+    const side = "Connecticut delegation (Roger Sherman)";
+    expect(codes(briefGateIssues(b, side))).toContain("brief.contentFlags");
+    const ex = exceptionsFor(raw, "great-compromise");
+    expect(ex).toHaveLength(1);
+    expect(codes(briefGateIssues(b, side, ex))).not.toContain("brief.contentFlags");
+    expect(codes(briefGateIssues({ ...b, contentFlags: [...b.contentFlags, "slavery: another flag"] }, side, ex))).toContain("brief.contentFlags");
+    expect(exceptionsFor(raw, "pyrrhus")).toEqual([]);
+    expect(exceptionsFor([{ ...raw[0], decidedBy: "agent" }], "great-compromise")).toEqual([]);
+    const ep = JSON.parse(readFileSync("episodes/draft/council-splits.json", "utf8"));
+    expect(ep.reveal.whatHappened).toContain(ex[0].sentence);
+    expect(ep.review.status).toBe("draft");
+  });
 });
 
 describe("judges", () => {
@@ -254,5 +269,13 @@ describe("play-test guardrails", () => {
     e.title = "Too Tired to Climb";
     e.text = "Your cats were too weak to climb any higher.";
     expect(collapseTextIssues(bad).map((i) => i.path)).toContain(e.id);
+  });
+
+  it("warns when the pool is too thin to fill every non-beat turn", async () => {
+    const { thinPoolIssues } = await import("../pipeline/validate");
+    const ep = costly();
+    const thin = structuredClone(ep);
+    thin.pool = thin.pool.filter((c) => (c.conditions ?? []).length > 0);
+    expect(thinPoolIssues(thin).map((i) => i.code)).toEqual(["pool.thin"]);
   });
 });

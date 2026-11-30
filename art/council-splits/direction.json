@@ -1,0 +1,25 @@
+{
+  "episodeId": "council-splits",
+  "geography": "A big wooden meeting hall in a summer town, windows shut tight, long benches in rows, a raised chair at the front with a painted sun on its back. Outside: green hills, farms and a river.",
+  "timeOfDay": "hot, hazy summer afternoons; dusty light through shut windows",
+  "clanColours": {"player": "pine green", "big": "navy blue", "tiny": "red", "farfield": "gold", "rivermouth": "grey"},
+  "keyArt": "A crowded hall of cats on benches, arguing with raised paws. In the middle, a pine-green-scarfed cat holds up a drawing of two circles. Leave the upper-left wall empty for a title.",
+  "den": "A tiny rented room with a table covered in papers, quills and ink, a jug of water, a pine-green banner on the wall. Through the window, a hot summer street.",
+  "endings": {
+    "wide-yes": "The meeting hall, doors open at last. Cats of every scarf colour cheer and shake paws. Warm late sunlight.",
+    "narrow-yes": "The meeting hall. Half the cats cheer, half fold their arms. The pine-green cat looks relieved.",
+    "big-win": "Navy-scarfed cats cheer while red-scarfed cats walk out the door with their bags.",
+    "no-deal": "An empty meeting hall at dusk, papers on the floor, benches pushed back."
+  },
+  "companions": {
+    "quill": {"species": "cat", "look": "young lean grey tabby with a feather quill behind one ear and a pine-green scarf", "expression": "eager, clever"},
+    "kite": {"species": "cat", "look": "very old plump cat with tiny round spectacles, long white fur at the sides, a walking stick and a little kite tucked under one arm", "expression": "twinkly, wise"}
+  },
+  "leaders": {
+    "big": {"species": "cat", "look": "very slight thin cat with a huge stack of books and a navy scarf", "expression": "earnest"},
+    "tiny": {"species": "cat", "look": "big loud stout cat with a red scarf, standing on a bench", "expression": "angry, worried"},
+    "farfield": {"species": "cat", "look": "tall calm cat with a wide-brimmed straw hat and a gold scarf", "expression": "patient"},
+    "rivermouth": {"species": "cat", "look": "grumpy grey cat with a travel bag over one shoulder", "expression": "doubtful"}
+  },
+  "notes": "Collapse endings use the shared collapse scenes (art/shared); see the collapse-image note in pipeline/prompts/art-direction.md. No flags, uniforms or real buildings."
+}

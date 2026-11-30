@@ -374,6 +374,21 @@ export function collapseTextIssues(ep: Episode): Issue[] {
   return out;
 }
 
+/**
+ * A turn with no beat and no eligible pool card is skipped, so the turn counter jumps (play-test: 6/13 after
+ * 5 choices). Count everyday pool cards (no meter/flag/relation condition) against the non-beat turns.
+ */
+export function thinPoolIssues(ep: Episode): Issue[] {
+  const beatTurns = new Set(ep.beats.map((b) => b.turn));
+  const poolTurns = ep.turns - [...beatTurns].filter((t) => t >= 1 && t <= ep.turns).length;
+  const everyday = (c: Episode["pool"][number]) =>
+    (c.conditions ?? []).every((x) => "alive" in x || "notTurned" in x);
+  if (ep.pool.some((c) => c.once === false && everyday(c))) return [];
+  const n = ep.pool.filter(everyday).length;
+  if (n >= poolTurns) return [];
+  return [{ level: "warning", code: "pool.thin", message: `Only ${n} everyday pool cards for ${poolTurns} non-beat turns: turns will be skipped and the turn counter jumps` }];
+}
+
 /** Words that frame an ending as a what-if rather than what really happened. */
 export const WHAT_IF = /\b(unlike in (the )?(real|true) (story|history|life)|unlike (the )?real|in real (life|history)|what if)\b/i;
 
@@ -646,7 +661,7 @@ export function validateEpisode(
       });
     }
   }
-  issues.push(...revealDensityIssues(ep), ...collapseTextIssues(ep));
+  issues.push(...revealDensityIssues(ep), ...collapseTextIssues(ep), ...thinPoolIssues(ep));
   if (wordCount(ep.reveal.whatHappened) > 180) {
     issues.push({ level: "error", code: "reveal.length", message: "whatHappened > 180 words" });
   }

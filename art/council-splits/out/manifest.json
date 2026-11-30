@@ -1,0 +1,39 @@
+{
+  "episodeId": "council-splits",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "caesar-4-ides (council hall scenes) + island-standoff leaders",
+  "generated": "2026-11-29T23:41:37",
+  "complete": false,
+  "assets": {
+    "keyArt": "../caesar-4-ides/key-art.png",
+    "den": "../caesar-4-ides/den.png",
+    "portraits": {
+      "quill": {
+        "alive": "../caesar-4-ides/portrait-briar.png",
+        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
+        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+      },
+      "kite": {
+        "alive": "../caesar-4-ides/portrait-storm.png",
+        "fallen": "../caesar-4-ides/portrait-storm.fallen.png",
+        "turned": "../caesar-4-ides/portrait-storm.turned.png"
+      }
+    },
+    "leaders": {
+      "big": "../caesar-4-ides/leader-senate.png",
+      "tiny": "../caesar-4-ides/leader-crowd.png",
+      "farfield": "../island-standoff/leader-island.png",
+      "rivermouth": "../island-standoff/leader-rival.png"
+    },
+    "endings": {
+      "wide-yes": "../caesar-4-ides/ending-shared-rule.png",
+      "narrow-yes": "../caesar-4-ides/ending-uneasy.png",
+      "big-win": "../caesar-4-ides/ending-crowned-ruin.png",
+      "no-deal": "../caesar-4-ides/ending-quiet-dawn.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses caesar-4-ides council art. Regenerate from art/council-splits/direction.json (12 prompts)."
+  }
+}

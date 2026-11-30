@@ -1,13 +1,13 @@
 {
   "episodeId": "great-flotilla",
   "judgedAt": "2026-11-29",
-  "episodeHash": "b7c05c0ab49e6339",
-  "judge": "agent (Grok Bot), read after the what-if and reveal fixes",
+  "episodeHash": "9005a0af6c08b1a7",
+  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass",
   "ratings": {
     "violence": 2,
     "fear": 1,
     "fun": 3
   },
-  "notes": "Clear two-enemy puzzle: see them in time, then keep the flotilla and the Marsh Army apart. Kindness pays later: staying in line brings food and safe rafts two turns on; helping Flat-Water brings a shared catch; long talks make the enemy sail late. Food and raft warning cards appear before a collapse. Two companion losses are told gently ('does not come back'). Read-through fixes made before this record: two winning endings that went against real history (no big battle; enemy reached the coast) now open with 'Unlike in the real story'; the reveal cut to three hard names (Drake, Parma, Dutch) plus Spain/England.",
+  "notes": "Play-test fixes checked: the premise now says plainly that if the flotilla picks up the Marsh Army and lands, your clan loses its home, and the goal is 'Keep the flotilla and the Marsh Army apart, so they never land' (the 'apart' goal is also set up on turns 1 and 3). The premise names no leaders. The sighting card no longer mentions signal fires, so it reads right if you patrolled at sea instead. The delayed raid payoff now looks back ('Thanks to Bold-Whisker's raid, you had a whole extra year'). The best ending needs Bold-Whisker and Grey-Anchor alive and the sailors paid, and Bold-Whisker's loss now costs UNITY too, so a reckless run no longer earns 'The Sailors' Thanks'. The food warning can now repeat, so a caring run that runs low on PREY is warned each time. Three everyday cards (wood, fishing boats, kits) fill the non-beat turns, so turns no longer get skipped. The reveal is 10 short sentences with no hard names beyond the cast. Collapse texts match their meters. r3 scripted check (scripts/play-sequence.ts, 200 seeds): the reckless play-test path (charge in, grab the prize, send Watch-Eye alone, attack the crescent, pay) never reaches the best ending (166 strength and 34 unity collapses, most warned first). The caring path reaches The Sailors' Thanks in 178/200 runs; 14 of its 22 PREY collapses saw the warning first. Warning cards now outweigh everyday cards (weight 40); start UNITY 40; the fishing rescue gives +15 food.",
   "items": []
 }

@@ -56,7 +56,7 @@
   "intro": {
     "trueStoryFrom": "about 2,300 years ago",
     "tagline": "You win every fight, and every win costs you a friend.",
-    "premise": "You lead the Crag Clan, famous for its fighters and its badgers. Across the sea, Gulf-Shore begs for help against Spring-Hollow, a clan that never seems to run out of warriors. You are sure you can win. Your old adviser asks: then what?",
+    "premise": "You lead the Crag Clan, famous for its fighters and its badgers. Across the sea, Gulf-Shore begs for help against Spring-Hollow, a huge clan that never runs out of warriors. You can win battles. But every fighter you lose is gone for good.",
     "goal": "Help your friends, but bring your clan home strong.",
     "map": "Your Crag camp sits in mountains across a narrow sea from Gulf-Shore; Spring-Hollow lies up the long valley north of Gulf-Shore; Sun-Island lies across a small strait to the south, and the Wave-Rafts hold the Big Rock at its far tip.",
     "you": "Leader of the Crag Clan. Brave, clever, and always looking for the next fight.",
@@ -1004,6 +1004,145 @@
   ],
   "pool": [
     {
+      "id": "p-feast",
+      "weight": 3,
+      "once": true,
+      "speaker": "deputy",
+      "speakerCompanion": "irontooth",
+      "text": "Iron-Tooth growls. 'Gulf-Shore cats spend all day at feasts and games. They want us to fight their war while they play!'",
+      "plain": "The clan you came to help is partying instead of training. Make them train?",
+      "choices": [
+        {
+          "id": "close-feasts",
+          "label": "Close the feast halls; everyone trains",
+          "effects": {
+            "meters": {
+              "unity": 5
+            },
+            "relations": {
+              "gulf": -10
+            }
+          },
+          "historical": true,
+          "after": "The feast halls shut. Gulf-Shore cats drill in the sun, grumbling.",
+          "plain": "Their war, their fighters too."
+        },
+        {
+          "id": "let-feast",
+          "label": "Let them have their fun",
+          "effects": {
+            "meters": {
+              "unity": -5
+            },
+            "relations": {
+              "gulf": 10
+            }
+          },
+          "after": "The music plays on. Your fighters train alone, and mutter.",
+          "plain": "Keep your friends happy."
+        }
+      ]
+    },
+    {
+      "id": "p-letter",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A kit brings a letter from the Crag. 'When are you coming home? The den is quiet without you.'",
+      "plain": "Your home clan misses you and asks when you will come back.",
+      "choices": [
+        {
+          "id": "promise-soon",
+          "label": "Promise to come home soon",
+          "effects": {
+            "meters": {
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "You write, 'Soon.' You hope it is true.",
+          "plain": "A promise you may not keep."
+        },
+        {
+          "id": "tell-truth",
+          "label": "Tell them the truth: not yet",
+          "effects": {
+            "meters": {
+              "honor": 5
+            }
+          },
+          "after": "You write, 'Not yet. There is more to do.' It is the truth.",
+          "plain": "Honest, but hard to read."
+        }
+      ]
+    },
+    {
+      "id": "p-badgers",
+      "weight": 3,
+      "once": true,
+      "speaker": "healer",
+      "text": "The badger keeper is worried. 'The badgers are sore from the long march. They need a quiet day.'",
+      "plain": "Your big badgers need a day of rest.",
+      "choices": [
+        {
+          "id": "rest-badgers",
+          "label": "Give them a quiet day",
+          "effects": {
+            "meters": {
+              "honor": 5
+            }
+          },
+          "after": "The badgers sleep all day in the shade.",
+          "plain": "The camp waits for them."
+        },
+        {
+          "id": "march-badgers",
+          "label": "Keep them marching",
+          "effects": {
+            "meters": {
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "The badgers plod on, heads low. The fighters are glad to keep moving.",
+          "plain": "There is no time."
+        }
+      ]
+    },
+    {
+      "id": "p-songs",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "Some young fighters want to sing the old Crag songs tonight, loud enough for the whole camp. The older fighters want to sleep.",
+      "plain": "Young cats want to sing; old cats want to sleep.",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "Let them sing",
+          "effects": {
+            "meters": {
+              "unity": 5
+            }
+          },
+          "historical": true,
+          "after": "The old songs echo across the camp.",
+          "plain": "Cheer up the camp."
+        },
+        {
+          "id": "sleep",
+          "label": "Quiet, everyone sleeps",
+          "effects": {
+            "meters": {
+              "honor": 5
+            }
+          },
+          "after": "The camp falls quiet early.",
+          "plain": "Rest is important too."
+        }
+      ]
+    },
+    {
       "id": "p-what-then",
       "weight": 3,
       "speaker": "envoy",
@@ -1472,7 +1611,7 @@
       "irontooth": "Milo",
       "sunrock": "Sosistratos"
     },
-    "whatHappened": "In 281 BC, a Greek city in Italy asked King Pyrrhus to fight Rome for it. His adviser Cineas told him to be happy with what he had. Pyrrhus did not listen. In 280 BC, Pyrrhus beat the Romans in his first big battle. But he lost many of his best men. Cineas offered Rome peace, but Rome said no. In 279 BC, Pyrrhus won again, at Asculum. The story says he cried, \"Another such victory and we are lost!\" The Romans could replace their soldiers. He could not. In 278 BC, he went to Sicily to fight Carthage. He forced the cities there to pay for ships, and they turned against him. In 275 BC, a night march went wrong, and he went home. Today a \"Pyrrhic victory\" means a win that costs too much.",
+    "whatHappened": "In 281 BC, a Greek city asked Pyrrhus to fight Rome for it. His adviser Cineas told him to be happy with what he had, but Pyrrhus did not listen. In 280 BC, Pyrrhus won his first big battle, but he lost many of his best men. Cineas offered Rome peace, but Rome said no. In 279 BC, Pyrrhus won again, at Asculum. The Romans could replace their soldiers, but he could not. Then he went to Sicily to fight Carthage, and the cities there turned against him. In 275 BC, a night march went wrong, and he went home. Today a \"Pyrrhic victory\" means a win that costs too much.",
     "whatTheyCouldntKnow": "Pyrrhus could not know how fast Rome could raise new armies. He could not know that Rome would say no to peace. He also could not know that Rome would take his friends' towns while he was in Sicily.",
     "beatNotes": {
       "b1-call": "Cineas asked Pyrrhus what he would do after winning everything. Pyrrhus said they would rest and enjoy themselves. Cineas said they could do that already. Pyrrhus went to war anyway.",
@@ -1511,14 +1650,8 @@
           "pyrrhus-of-epirus#28"
         ],
         [
-          "cineas#3"
-        ],
-        [
+          "cineas#3",
           "cineas#6"
-        ],
-        [
-          "pyrrhic-war#18",
-          "pyrrhus-of-epirus#31"
         ],
         [
           "pyrrhic-war#18",
@@ -1535,19 +1668,11 @@
           "pyrrhus-of-epirus#33"
         ],
         [
-          "battle-of-asculum#22"
-        ],
-        [
-          "battle-of-asculum#21"
-        ],
-        [
           "battle-of-asculum#21"
         ],
         [
           "pyrrhus-of-epirus#34",
-          "pyrrhic-war#28"
-        ],
-        [
+          "pyrrhic-war#28",
           "pyrrhus-of-epirus#37",
           "pyrrhus-of-epirus#38"
         ],
@@ -1688,25 +1813,25 @@
     "notes": "Agent-as-LLM draft (pipeline/briefs/pyrrhus.json). Needs Stan's review."
   },
   "computed": {
-    "historyScore": 129.5,
+    "historyScore": 138.9,
     "stats": {
-      "randomSurvivalRate": 0.595,
+      "randomSurvivalRate": 0.585,
       "historySurvivalRate": 1,
-      "historyScore": 129.5,
-      "bestScore": 291.325,
-      "bestBeatsHistoryBy": 1.2496138996138995,
+      "historyScore": 138.9,
+      "bestScore": 296.3,
+      "bestBeatsHistoryBy": 1.1331893448524117,
       "bestDiffersFromHistory": true,
       "medianLength": 13,
       "endingReachCounts": {
-        "collapse-food": 20,
-        "collapse-unity": 26,
-        "collapse-strength": 43,
+        "collapse-food": 25,
+        "collapse-unity": 21,
+        "collapse-strength": 42,
         "collapse-honor": 0,
-        "river-peace": 10,
-        "uneasy-ruler": 10,
-        "home-with-friends": 26,
-        "costly-win": 263,
-        "long-way-home": 30
+        "river-peace": 8,
+        "uneasy-ruler": 8,
+        "home-with-friends": 32,
+        "costly-win": 266,
+        "long-way-home": 26
       },
       "companionDeathReachable": {
         "softword": true,

@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["node", "vitest/globals"]
   },
-  "include": ["schema/**/*.ts", "engine/**/*.ts", "pipeline/**/*.ts", "tests/**/*.ts", "vitest.config.ts"]
+  "include": ["schema/**/*.ts", "engine/**/*.ts", "pipeline/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "vite-base.ts"]
 }

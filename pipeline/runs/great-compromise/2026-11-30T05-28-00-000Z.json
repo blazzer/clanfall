@@ -1,0 +1,93 @@
+{
+  "topic": "great-compromise",
+  "episodeId": "council-splits",
+  "startedAt": "2026-11-30T05-28-00-000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "topic-gate",
+      "result": "ok",
+      "note": "New topic great-compromise replaces the WWII may-1940 topic for the council-splits slot at the parent's request; playerSide Connecticut delegation (Roger Sherman) set from suggestedSide under Stan's delegation; confirm at review"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "ground",
+      "result": "ok",
+      "note": "4 articles (Connecticut Compromise, Constitutional Convention, Virginia Plan, New Jersey Plan), 190 passages, 0 suspicious"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief",
+      "result": "blocked",
+      "note": "pipeline/briefs/great-compromise.json; quotes verified. Brief-gate ERROR brief.contentFlags: the Three-Fifths Compromise (slavery) was adopted as part of this compromise, and SPEC §10 excludes slavery as a topic. Operator decision required. Drafting continued so the operator can judge a finished draft; nothing approved"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "allegorize",
+      "result": "ok",
+      "note": "mechanic: count the votes; bloc support tracked as relations; compromise moves that build support on both sides beat history's one-vote win; off-history choices swing harder; food and border upkeep"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "result": "ok",
+      "note": "0 errors, 1 warning (no companion can turn)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "simulate",
+      "result": "ok",
+      "note": "random 0.515, history 1.0 (172), best +23%; no early collapse without a warning"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "result": "ok",
+      "note": "kid/fidelity/safety 0 items; safety note asks for the operator's decision on the content flag"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "art",
+      "result": "ok",
+      "note": "direction.json + 12 prompts; placeholder borrows caesar-4-ides council art"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T05-50-00-000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 0,
+        "fear": 1,
+        "fun": 2
+      },
+      "hash": "5d8a929b3e1199e2"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "5d8a929b3e1199e2"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "5d8a929b3e1199e2"
+    }
+  }
+}

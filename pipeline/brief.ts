@@ -55,11 +55,39 @@ export type Brief = z.infer<typeof BriefSchema>;
 
 const SUICIDE = /\b(suicide|took (his|her|their) own life|killed (himself|herself|themselves))\b/i;
 
-/** Stops the pipeline: content flags, a suicide inside the window, or a side that differs from the operator's. */
-export function briefGateIssues(b: Brief, playerSide: string | null): Issue[] {
+/**
+ * A person's recorded decision to keep ONE content flag on ONE topic (pipeline/content-exceptions.json).
+ * It clears only that exact flag text for that topic id; every other flag, and the general exclusions, still stop the pipeline.
+ */
+export const ContentExceptionSchema = z.object({
+  topicId: z.string().min(1),
+  flag: z.string().min(1),
+  decidedBy: z.string().min(1),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  decision: z.string().min(1),
+  sentence: z.string().min(1),
+});
+export type ContentException = z.infer<typeof ContentExceptionSchema>;
+const BOT_DECIDER = /^(agent|bot|autopilot|llm|ai|model|claude|grok|stan-delegated)\b/i;
+
+/** Valid exceptions for a topic. Entries decided by a bot, or malformed, are ignored (so the flag still stops). */
+export function exceptionsFor(raw: unknown, topicId: string): ContentException[] {
+  const list = z.array(z.unknown()).safeParse(raw);
+  if (!list.success) return [];
+  return list.data.flatMap((x) => {
+    const r = ContentExceptionSchema.safeParse(x);
+    return r.success && r.data.topicId === topicId && !BOT_DECIDER.test(r.data.decidedBy.trim()) ? [r.data] : [];
+  });
+}
+
+/** Stops the pipeline: content flags (unless a person recorded an exception for that exact flag), a suicide inside the window, or a side that differs from the operator's. */
+export function briefGateIssues(b: Brief, playerSide: string | null, exceptions: ContentException[] = []): Issue[] {
   const issues: Issue[] = [];
   const err = (code: string, message: string, path?: string) => issues.push({ level: "error", code: `brief.${code}`, message, ...(path ? { path } : {}) });
-  if (b.contentFlags.length) err("contentFlags", `Content flags raised: ${b.contentFlags.join(", ")}`);
+  const open = b.contentFlags.filter((f) => !exceptions.some((x) => x.flag === f));
+  if (open.length) err("contentFlags", `Content flags raised: ${open.join(", ")}`);
+  for (const x of exceptions.filter((x) => b.contentFlags.includes(x.flag)))
+    issues.push({ level: "warning", code: "brief.contentException", message: `Flag kept by ${x.decidedBy} on ${x.date}: ${x.flag}` });
   b.actors.forEach((a, i) => {
     const text = `${a.fate.outcome} ${a.fate.cause ?? ""}`;
     if (a.fate.inWindow && SUICIDE.test(text)) err("suicideInWindow", `${a.name}: suicide inside the window excludes the topic`, `actors[${i}]`);

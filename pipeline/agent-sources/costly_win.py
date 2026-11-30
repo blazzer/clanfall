@@ -169,6 +169,42 @@ beats = [
 ]
 
 pool = [
+ {"id": "p-feast", "weight": 3, "once": True, "speaker": "deputy", "speakerCompanion": "irontooth",
+  "text": "Iron-Tooth growls. 'Gulf-Shore cats spend all day at feasts and games. They want us to fight their war while they play!'",
+  "plain": "The clan you came to help is partying instead of training. Make them train?",
+  "choices": [
+   ch("close-feasts", "Close the feast halls; everyone trains", "Their war, their fighters too.",
+      meters={"unity": 5}, rel={"gulf": -10}, after="The feast halls shut. Gulf-Shore cats drill in the sun, grumbling.", hist=True),
+   ch("let-feast", "Let them have their fun", "Keep your friends happy.",
+      meters={"unity": -5}, rel={"gulf": 10}, after="The music plays on. Your fighters train alone, and mutter."),
+  ]},
+ {"id": "p-letter", "weight": 3, "once": True, "speaker": "kit",
+  "text": "A kit brings a letter from the Crag. 'When are you coming home? The den is quiet without you.'",
+  "plain": "Your home clan misses you and asks when you will come back.",
+  "choices": [
+   ch("promise-soon", "Promise to come home soon", "A promise you may not keep.",
+      meters={"unity": 5}, after="You write, 'Soon.' You hope it is true.", hist=True),
+   ch("tell-truth", "Tell them the truth: not yet", "Honest, but hard to read.",
+      meters={"honor": 5}, after="You write, 'Not yet. There is more to do.' It is the truth."),
+  ]},
+ {"id": "p-badgers", "weight": 3, "once": True, "speaker": "healer",
+  "text": "The badger keeper is worried. 'The badgers are sore from the long march. They need a quiet day.'",
+  "plain": "Your big badgers need a day of rest.",
+  "choices": [
+   ch("rest-badgers", "Give them a quiet day", "The camp waits for them.",
+      meters={"honor": 5}, after="The badgers sleep all day in the shade."),
+   ch("march-badgers", "Keep them marching", "There is no time.",
+      meters={"unity": 5}, after="The badgers plod on, heads low. The fighters are glad to keep moving.", hist=True),
+  ]},
+ {"id": "p-songs", "weight": 3, "once": True, "speaker": "kit",
+  "text": "Some young fighters want to sing the old Crag songs tonight, loud enough for the whole camp. The older fighters want to sleep.",
+  "plain": "Young cats want to sing; old cats want to sleep.",
+  "choices": [
+   ch("sing", "Let them sing", "Cheer up the camp.",
+      meters={"unity": 5}, after="The old songs echo across the camp.", hist=True),
+   ch("sleep", "Quiet, everyone sleeps", "Rest is important too.",
+      meters={"honor": 5}, after="The camp falls quiet early."),
+  ]},
  {"id": "p-what-then", "weight": 3, "speaker": "envoy", "speakerCompanion": "softword",
   "conditions": [{"flag": "won_river"}],
   "text": "Soft-Word sits by you. 'You won. Next you will want the island. Then the far shore. When does it end?' Your warriors want another fight.",
@@ -321,7 +357,7 @@ ep = {
  "intro": {
   "trueStoryFrom": "about 2,300 years ago",
   "tagline": "You win every fight, and every win costs you a friend.",
-  "premise": "You lead the Crag Clan, famous for its fighters and its badgers. Across the sea, Gulf-Shore begs for help against Spring-Hollow, a clan that never seems to run out of warriors. You are sure you can win. Your old adviser asks: then what?",
+  "premise": "You lead the Crag Clan, famous for its fighters and its badgers. Across the sea, Gulf-Shore begs for help against Spring-Hollow, a huge clan that never runs out of warriors. You can win battles. But every fighter you lose is gone for good.",
   "goal": "Help your friends, but bring your clan home strong.",
   "map": "Your Crag camp sits in mountains across a narrow sea from Gulf-Shore; Spring-Hollow lies up the long valley north of Gulf-Shore; Sun-Island lies across a small strait to the south, and the Wave-Rafts hold the Big Rock at its far tip.",
   "you": "Leader of the Crag Clan. Brave, clever, and always looking for the next fight.",
@@ -349,7 +385,7 @@ ep = {
   "factionMap": {"player": "Epirus (Pyrrhus)", "spring": "Roman Republic", "gulf": "Tarentum and its Italian allies",
                  "island": "Greek cities of Sicily (Syracuse)", "rafts": "Carthage"},
   "companionMap": {"softword": "Cineas", "irontooth": "Milo", "sunrock": "Sosistratos"},
-  "whatHappened": "In 281 BC, a Greek city in Italy asked King Pyrrhus to fight Rome for it. His adviser Cineas told him to be happy with what he had. Pyrrhus did not listen. In 280 BC, Pyrrhus beat the Romans in his first big battle. But he lost many of his best men. Cineas offered Rome peace, but Rome said no. In 279 BC, Pyrrhus won again, at Asculum. The story says he cried, \"Another such victory and we are lost!\" The Romans could replace their soldiers. He could not. In 278 BC, he went to Sicily to fight Carthage. He forced the cities there to pay for ships, and they turned against him. In 275 BC, a night march went wrong, and he went home. Today a \"Pyrrhic victory\" means a win that costs too much.",
+  "whatHappened": "In 281 BC, a Greek city asked Pyrrhus to fight Rome for it. His adviser Cineas told him to be happy with what he had, but Pyrrhus did not listen. In 280 BC, Pyrrhus won his first big battle, but he lost many of his best men. Cineas offered Rome peace, but Rome said no. In 279 BC, Pyrrhus won again, at Asculum. The Romans could replace their soldiers, but he could not. Then he went to Sicily to fight Carthage, and the cities there turned against him. In 275 BC, a night march went wrong, and he went home. Today a \"Pyrrhic victory\" means a win that costs too much.",
   "whatTheyCouldntKnow": "Pyrrhus could not know how fast Rome could raise new armies. He could not know that Rome would say no to peace. He also could not know that Rome would take his friends' towns while he was in Sicily.",
   "beatNotes": {
    "b1-call": "Cineas asked Pyrrhus what he would do after winning everything. Pyrrhus said they would rest and enjoy themselves. Cineas said they could do that already. Pyrrhus went to war anyway.",
@@ -373,9 +409,7 @@ ep = {
 }
 
 ep["reveal"]["citations"] = {
- "whatHappened": [["pyrrhic-war#2", "pyrrhus-of-epirus#28"], ["cineas#3"], ["cineas#6"], ["pyrrhic-war#18", "pyrrhus-of-epirus#31"], ["pyrrhic-war#18", "pyrrhus-of-epirus#31"],
-   ["cineas#7", "pyrrhic-war#20", "cineas#8", "pyrrhic-war#21"], ["pyrrhic-war#25", "pyrrhus-of-epirus#33"], ["battle-of-asculum#22"], ["battle-of-asculum#21"], ["battle-of-asculum#21"],
-   ["pyrrhus-of-epirus#34", "pyrrhic-war#28"], ["pyrrhus-of-epirus#37", "pyrrhus-of-epirus#38"], ["pyrrhus-of-epirus#40", "pyrrhus-of-epirus#42"], ["pyrrhus-of-epirus#1"]],
+ "whatHappened": [["pyrrhic-war#2", "pyrrhus-of-epirus#28"], ["cineas#3", "cineas#6"], ["pyrrhic-war#18", "pyrrhus-of-epirus#31"], ["cineas#7", "pyrrhic-war#20", "cineas#8", "pyrrhic-war#21"], ["pyrrhic-war#25", "pyrrhus-of-epirus#33"], ["battle-of-asculum#21"], ["pyrrhus-of-epirus#34", "pyrrhic-war#28", "pyrrhus-of-epirus#37", "pyrrhus-of-epirus#38"], ["pyrrhus-of-epirus#40", "pyrrhus-of-epirus#42"], ["pyrrhus-of-epirus#1"]],
  "whatTheyCouldntKnow": [["battle-of-asculum#22", "battle-of-asculum#21", "pyrrhic-war#21"], ["cineas#8", "pyrrhic-war#21"], ["pyrrhic-war#1", "pyrrhic-war#33", "battle-of-asculum#23"]],
  "beatNotes.b1-call": [["cineas#3"], ["cineas#4"], ["cineas#4"], ["cineas#6"]],
  "beatNotes.b2-river": [["pyrrhic-war#14", "pyrrhic-war#15"], ["pyrrhic-war#15"], ["pyrrhic-war#16", "pyrrhic-war#18"]],

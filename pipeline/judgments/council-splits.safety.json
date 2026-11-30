@@ -1,0 +1,8 @@
+{
+  "episodeId": "council-splits",
+  "judgedAt": "2026-11-29",
+  "episodeHash": "5d8a929b3e1199e2",
+  "judge": "agent (Grok Bot), separate read per judge",
+  "items": [],
+  "notes": "No violence. Two gentle off-history companion losses. One reveal sentence names the Three-Fifths Compromise plainly as unfair, without detail. SPEC §10 excludes slavery as a topic, so the brief raises a content flag (brief-gate error). The operator must decide whether this topic and that sentence stay before any approval."
+}

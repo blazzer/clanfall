@@ -148,6 +148,24 @@ beats = [
 ]
 
 pool = [
+ {"id": "p-horses", "weight": 3, "once": True, "speaker": "warrior",
+  "text": "A warrior says, 'Our horses eat as much grain as ten cats. If we send them out before the walls close, there is more food for us.'",
+  "plain": "Your horses eat a lot of food. Send them away?",
+  "choices": [
+   ch("send-horses", "Send the horses out", "More food, but no riders.",
+      meters={"food": 10, "unity": -5}, after="The riders gallop away into the dark.", hist=True),
+   ch("keep-horses", "Keep the horses", "We may need riders later.",
+      meters={"strength": 5, "food": -10}, after="The horses stay, munching grain."),
+  ]},
+ {"id": "p-songs", "weight": 3, "once": True, "speaker": "kit",
+  "text": "A young cat asks, 'Can we sing the old clan songs tonight? Everyone is so scared. But the singing will carry over the walls.'",
+  "plain": "Young cats want to sing to cheer everyone up, but the enemy will hear.",
+  "choices": [
+   ch("sing", "Sing loud", "Let Stone-Den hear that you are not afraid.",
+      meters={"unity": 10, "strength": -5}, after="The old songs ring over the walls. Stone-Den's guards stop to listen."),
+   ch("hush", "Keep quiet", "Rest is better than songs.",
+      meters={"strength": 5, "unity": -5}, after="A quiet night. Nobody sings.", hist=True),
+  ]},
  {"id": "p-oak-doubt", "weight": 3, "once": True, "speaker": "envoy", "speakerCompanion": "oak",
   "conditions": [{"alive": "oak"}, {"notTurned": "oak"}],
   "text": "Proud-Oak grumbles by the fire. 'My clan was the biggest in the land long before yours. Why do they cheer for you and not for me?'",
@@ -309,7 +327,7 @@ ep = {
   "factionMap": {"player": "Gallic coalition (Vercingetorix)", "stone": "The Roman army of Julius Caesar",
                  "river": "The Aedui", "helpers": "The Gallic relief army"},
   "companionMap": {"cousin": "Vercassivellaunus", "oak": "Aeduan nobles such as Convictolitavis", "farhorn": "Commius"},
-  "whatHappened": "In 52 BC, many Gallic tribes joined together for the first time. They chose Vercingetorix to lead them against Julius Caesar. They beat Caesar at Gergovia. Then the Aedui joined too, and wanted to lead. But the tribes voted for Vercingetorix. His plan was to starve the Romans by burning the fields. The Gauls fought a big battle on horseback instead, and Caesar's horsemen broke their line. Vercingetorix pulled back to the hill town of Alesia. Caesar built a ring of walls around it. Vercingetorix sent his horsemen out to call for help. Caesar then built a second ring, facing outward. In the town, Vercingetorix collected all the grain and gave out small meals. A huge army of helpers attacked from outside, while the town attacked from inside. They failed three times. The helpers went home, and Vercingetorix gave himself up to Caesar.",
+  "whatHappened": "In 52 BC, many Gallic tribes joined together and chose Vercingetorix to lead them against Julius Caesar. They beat Caesar at Gergovia. Then the Aedui joined too and wanted to lead, but the tribes voted for Vercingetorix. His plan was to starve the Romans by burning the fields. After a lost battle on horseback, Vercingetorix pulled back to the hill town of Alesia. Caesar built a ring of walls around it, and Vercingetorix sent horsemen out to call for help. Caesar then built a second ring, facing outward. A huge army of helpers attacked from outside while the town attacked from inside, but they failed three times. The helpers went home, and Vercingetorix gave himself up to Caesar.",
   "whatTheyCouldntKnow": "Vercingetorix could not know how fast and how strongly Caesar would build his walls. He also could not know that the inside and outside attacks would fail to meet in time.",
   "beatNotes": {
    "b1-win": "After Caesar's defeat at Gergovia, the Aedui joined the revolt and tried to claim the leadership. At a big meeting, the tribes chose Vercingetorix.",
@@ -333,7 +351,7 @@ ep = {
 
 A="battle-of-alesia#"; V="vercingetorix#"; G="battle-of-gergovia#"
 ep["reveal"]["citations"] = {
- "whatHappened": [[V+"3", A+"8", A+"1"], [V+"3", A+"8", A+"1"], [G+"1"], [V+"20"], [V+"20"], [V+"16", V+"22"], [V+"22", V+"16"], [A+"16"], [A+"18", A+"19"], [A+"18", A+"19"], [A+"24"], [A+"25"], [A+"26"], [V+"24"], [A+"30"]],
+ "whatHappened": [["vercingetorix#3", "battle-of-alesia#8", "battle-of-alesia#1"], ["battle-of-gergovia#1"], ["vercingetorix#20"], ["vercingetorix#16", "vercingetorix#22"], ["vercingetorix#22", "vercingetorix#16", "battle-of-alesia#16"], ["battle-of-alesia#18", "battle-of-alesia#19"], ["battle-of-alesia#24"], ["battle-of-alesia#26", "vercingetorix#24"], ["battle-of-alesia#30"]],
  "whatTheyCouldntKnow": [[A+"16"], [A+"26"]],
  "beatNotes.b1-win": [[V+"20", V+"19"], [V+"20"]],
  "beatNotes.b2-battle": [[V+"22"], [V+"22"]],

@@ -78,7 +78,7 @@
   "intro": {
     "trueStoryFrom": "about 2,244 years ago",
     "tagline": "Lead the clan over a ridge that nobody thought could be crossed.",
-    "premise": "Stone-Den beat your Sun-Coast Clan in the last war. Now everyone thinks you will attack by sea. Instead, you will march the long way round: across a wide river and over the snowy mountains, with your cats, carts and big beasts.",
+    "premise": "Stone-Den beat your Sun-Coast Clan in the last war. Everyone thinks you will attack by sea. Instead, you will march the long way round, over a wide river and snowy mountains, with your cats, carts and elephants. If the march fails, Stone-Den wins for good.",
     "goal": "Get your column over the mountains, and keep enough cats to fight.",
     "map": "Your march starts far to the west. The wide river is first, then the Two-River lands, then the high mountains. The green valley and Stone-Den's lands lie on the far side.",
     "you": "Leader of the Sun-Coast Clan. Bold, clever, and you never give up.",
@@ -122,8 +122,8 @@
         "meaning": "A low gap between mountains where a path can cross."
       },
       {
-        "term": "big beasts",
-        "meaning": "Huge, strong animals with long trunks that carry heavy loads."
+        "term": "elephants",
+        "meaning": "Huge grey animals with long trunks and big ears. They are strong enough to carry very heavy loads."
       },
       {
         "term": "landslide",
@@ -176,7 +176,7 @@
       "canTurn": true,
       "trust": 55,
       "historicallyTurned": false,
-      "motive": "Loves his beasts more than any plan. Abandon them, and he will take them home.",
+      "motive": "Loves his elephants more than any plan. Abandon them, and he will take them home.",
       "turnsWhen": {
         "all": [
           {
@@ -196,14 +196,14 @@
           "unity": -5
         }
       },
-      "memorial": "Tusk-Keeper loved his big beasts, and they loved him.",
+      "memorial": "Tusk-Keeper loved his elephants, and they loved him.",
       "onDeath": {
         "meters": {
           "strength": -10
         }
       },
-      "blurb": "Keeper of the big beasts. Gentle, strong, and very stubborn.",
-      "background": "He grew up with the big beasts on the warm coast. They follow him anywhere, even into the snow."
+      "blurb": "Keeper of the elephants. Gentle, strong, and very stubborn.",
+      "background": "He grew up with the elephants on the warm coast. They follow him anywhere, even into the snow."
     }
   ],
   "beats": [
@@ -364,7 +364,7 @@
             },
             "delayed": {
               "inTurns": 1,
-              "text": "High-Rock warriors attack your pack animals on the steep path down. Some carts tumble over the edge.",
+              "text": "Past the pass, the path runs along a cliff. High-Rock warriors attack your pack animals there, and some carts tumble over the edge.",
               "effects": {
                 "meters": {
                   "food": -10
@@ -551,7 +551,7 @@
               "tusk": 10
             }
           },
-          "after": "Under the cliff, step by step, everyone gets down. Even the big beasts.",
+          "after": "Under the cliff, step by step, everyone gets down. Even the elephants.",
           "plain": "Take the slow, safe way he knows."
         },
         {
@@ -577,8 +577,8 @@
       "id": "b6-slide",
       "turn": 11,
       "speaker": "scout",
-      "text": "Going down, the path is gone! A landslide broke it for a long way. The snow beside it is deep and slippery. Tusk-Keeper says, 'The big beasts cannot climb through that snow.'",
-      "plain": "A landslide broke your path. You can fix it, try a way through deep snow, or leave the slow beasts.",
+      "text": "Going down, the path is gone! A landslide broke it for a long way. The snow beside it is deep and slippery. Tusk-Keeper says, 'The elephants cannot climb through that snow.'",
+      "plain": "A landslide broke your path. You can fix it, try a way through deep snow, or leave the slow elephants.",
       "choices": [
         {
           "id": "fix-path",
@@ -609,12 +609,12 @@
               "tusk"
             ]
           },
-          "after": "The snow is too deep. Carts slide away. Tusk-Keeper goes back for a lost beast. He does not come back.",
+          "after": "The snow is too deep. Carts slide away. Tusk-Keeper goes back for a lost elephant. He does not come back.",
           "plain": "It might be faster."
         },
         {
           "id": "leave-beasts",
-          "label": "Leave the big beasts behind",
+          "label": "Leave the elephants behind",
           "effects": {
             "meters": {
               "strength": -8,
@@ -628,7 +628,7 @@
               "left_beasts"
             ]
           },
-          "after": "The cats go down fast. Behind you, the hungry beasts call out. Tusk-Keeper will not look at you.",
+          "after": "The cats go down fast. Behind you, the hungry elephants call out. Tusk-Keeper will not look at you.",
           "plain": "Fix just enough path for cats, and go fast."
         }
       ]
@@ -643,7 +643,7 @@
           "alive": "flank"
         }
       ],
-      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Flank-Runner says, 'Stone-Den's army is still far away. We could strike now, before they are ready.' The valley clans watch you, unsure.",
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Flank-Runner says, 'Stone-Den's army is waiting for us, but it is not ready yet. We could strike now.' The valley clans watch you, unsure.",
       "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
       "choices": [
         {
@@ -705,7 +705,7 @@
       "id": "b7-valley-alone",
       "turn": 13,
       "speaker": "deputy",
-      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Stone-Den's army is still far away. The valley clans watch you, unsure.",
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Stone-Den's army is waiting, but it is not ready yet. The valley clans watch you, unsure.",
       "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
       "choices": [
         {
@@ -765,6 +765,76 @@
     }
   ],
   "pool": [
+    {
+      "id": "p-goats",
+      "weight": 3,
+      "once": true,
+      "speaker": "scout",
+      "text": "A scout points up a cliff. 'Wild goats! If our best climbers go up, we could eat well tonight. But the rocks are loose.'",
+      "plain": "There are wild goats up a dangerous cliff. Hunt them?",
+      "choices": [
+        {
+          "id": "hunt-goats",
+          "label": "Send the best climbers up",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "strength": -10
+            }
+          },
+          "after": "The climbers come back scraped and proud, with dinner.",
+          "plain": "Good food, but tired climbers."
+        },
+        {
+          "id": "no-hunt",
+          "label": "Stay on the path",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -5
+            }
+          },
+          "historical": true,
+          "after": "You march on. The goats watch you go.",
+          "plain": "Nobody falls off a cliff for dinner."
+        }
+      ]
+    },
+    {
+      "id": "p-songs",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A young cat asks, 'Can we sing the old coast songs tonight? Everyone is so quiet. But a big fire would burn a lot of wood.'",
+      "plain": "A young cat wants a big campfire and singing to cheer everyone up.",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "Build a big fire and sing",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The coast songs echo off the mountains. Even the elephants sway.",
+          "plain": "Warm hearts, less wood for tomorrow."
+        },
+        {
+          "id": "quiet",
+          "label": "Keep the fires small and sleep",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "Small fires, early sleep. Nobody sings.",
+          "plain": "Save wood and rest."
+        }
+      ]
+    },
     {
       "id": "p-cloaks",
       "weight": 3,
@@ -893,8 +963,8 @@
           "alive": "tusk"
         }
       ],
-      "text": "Tusk-Keeper strokes a big beast's trunk. 'They are so hungry. Could they have some of our grain? They carry our heaviest loads.'",
-      "plain": "The big beasts are starving. Give them some of your own food?",
+      "text": "Tusk-Keeper strokes a elephant's trunk. 'They are so hungry. Could they have some of our grain? They carry our heaviest loads.'",
+      "plain": "The elephants are starving. Give them some of your own food?",
       "choices": [
         {
           "id": "feed-beasts",
@@ -908,7 +978,7 @@
             },
             "delayed": {
               "inTurns": 2,
-              "text": "The big beasts you fed push a fallen tree off the path all by themselves.",
+              "text": "The elephants you fed push a fallen tree off the path all by themselves.",
               "effects": {
                 "meters": {
                   "strength": 10,
@@ -917,7 +987,7 @@
               }
             }
           },
-          "after": "The beasts munch happily. Tusk-Keeper hugs a trunk.",
+          "after": "The elephants munch happily. Tusk-Keeper hugs a trunk.",
           "plain": "The cats eat less tonight."
         },
         {
@@ -932,8 +1002,8 @@
             }
           },
           "historical": true,
-          "after": "The beasts chew on bark and grow thinner.",
-          "plain": "The beasts must find their own food."
+          "after": "The elephants chew on bark and grow thinner.",
+          "plain": "The elephants must find their own food."
         }
       ]
     },
@@ -948,20 +1018,20 @@
           "value": 30
         }
       ],
-      "text": "The healer shows you the food bags. 'Almost empty. Up here there is nothing to hunt. We must find food soon, or the cats will be too weak to walk.'",
+      "text": "The healer shows you the food bags. 'Almost empty. Up here there is nothing to hunt.' Below the path, smoke rises from a hut where a family of mountain cats lives.",
       "plain": "Food is almost gone. Find more now, or you could lose.",
       "choices": [
         {
           "id": "trade-tools",
-          "label": "Trade spare tools for food",
+          "label": "Trade spare tools with the hut cats",
           "effects": {
             "meters": {
               "food": 20,
               "strength": -10
             }
           },
-          "after": "The hut cats give you cheese and dried meat. Tomorrow you will miss those tools.",
-          "plain": "A mountain hut will swap food for tools."
+          "after": "The mountain cats give you cheese and dried meat. Tomorrow you will miss those tools.",
+          "plain": "The mountain cats in the hut will swap food for tools."
         },
         {
           "id": "half-share",
@@ -1117,10 +1187,10 @@
     },
     {
       "id": "collapse-strength",
-      "title": "Too Tired to Climb",
+      "title": "No Guard Left",
       "collapseMeter": "strength",
       "bonus": -100,
-      "text": "Your cats were too weak to climb any higher. The mountains won, and the march was over."
+      "text": "Your fighters were too worn out to guard the column. Mountain raiders broke through, and the march was over."
     },
     {
       "id": "collapse-honor",
@@ -1132,7 +1202,7 @@
     {
       "id": "friends-below",
       "title": "Friends on Both Sides",
-      "bonus": 45,
+      "bonus": 38,
       "conditions": [
         {
           "flag": "made_peace"
@@ -1146,7 +1216,7 @@
     {
       "id": "lowland-welcome",
       "title": "Welcome in the Valley",
-      "bonus": 35,
+      "bonus": 30,
       "conditions": [
         {
           "flag": "valley_friends"
@@ -1199,9 +1269,9 @@
     "companionMap": {
       "flank": "Hanno",
       "guide": "Magilus",
-      "tusk": "the elephant drivers"
+      "tusk": "the mahouts"
     },
-    "whatHappened": "In 218 BC, Hannibal led his army over the Alps into Italy to take the war to the Roman Republic. His army first had to cross a wide river. Hanno crossed upriver and attacked the enemy from behind. Then Hannibal helped Brancus win a fight to be chief. In return he got food and protection. In the mountains, he lit many camp-fires as a trick and took a pass at night. Later, a tribe brought gifts and then attacked in a narrow pass. Hannibal had expected a trick, and his rearguard held. At the end of October, snow and cold made his soldiers want to give up. Hannibal pointed toward Italy to cheer them. On the way down, a landslide broke the path. Both the sick and the healthy fixed it. He started with over 70,000 men and reached Italy with fewer than 35,000.",
+    "whatHappened": "In 218 BC, Hannibal led his army and his elephants over the Alps to attack the Roman Republic. Hanno crossed a wide river upriver and attacked the enemy from behind. The elephants crossed the river on rafts covered with soil. Hannibal helped Brancus win a fight to be chief, and got food and protection. In the mountains, he lit many camp-fires as a trick and took a pass at night. Later, a tribe brought gifts and then attacked in a narrow pass, but his rearguard held. At the end of October, snow and cold made his soldiers want to give up. On the way down, a landslide broke the path, and the starving elephants waited days for it to be fixed. He started with over 70,000 men and reached Italy with fewer than 35,000.",
     "whatTheyCouldntKnow": "Hannibal did not know a great deal about the Alps. His soldiers, mostly from Africa and Iberia, were not used to the cold.",
     "beatNotes": {
       "b1-river": "Hanno took a group upriver, crossed on rafts and attacked the Cavares from behind. Hannibal had spent five days preparing.",
@@ -1227,14 +1297,11 @@
           "hannibal-s-crossing-of-the-alps#2"
         ],
         [
-          "hannibal-s-crossing-of-the-alps#44"
-        ],
-        [
           "hannibal-s-crossing-of-the-alps#47",
           "hannibal-s-crossing-of-the-alps#52"
         ],
         [
-          "hannibal-s-crossing-of-the-alps#64"
+          "hannibal-s-crossing-of-the-alps#50"
         ],
         [
           "hannibal-s-crossing-of-the-alps#64"
@@ -1244,22 +1311,15 @@
           "hannibal-s-crossing-of-the-alps#71"
         ],
         [
-          "hannibal-s-crossing-of-the-alps#76"
-        ],
-        [
+          "hannibal-s-crossing-of-the-alps#76",
           "hannibal-s-crossing-of-the-alps#78"
         ],
         [
           "hannibal-s-crossing-of-the-alps#80"
         ],
         [
-          "hannibal-s-crossing-of-the-alps#81"
-        ],
-        [
-          "hannibal-s-crossing-of-the-alps#83"
-        ],
-        [
-          "hannibal-s-crossing-of-the-alps#84"
+          "hannibal-s-crossing-of-the-alps#83",
+          "hannibal-s-crossing-of-the-alps#85"
         ],
         [
           "hannibal-s-crossing-of-the-alps#86"
@@ -1358,24 +1418,24 @@
     "notes": "Agent-as-LLM draft (pipeline/briefs/alps-crossing.json). Player side: Carthage (Hannibal), set from suggestedSide under Stan's delegation; confirm. Distinct mechanic: friends on the road. Every clan you treat fairly makes a later step easier (the Two-River guide knows a safe way past the landslide; the valley clans feed you at the end), while the mountains take food and strength every step. Cannae and later events are left out on purpose."
   },
   "computed": {
-    "historyScore": 202,
+    "historyScore": 200.375,
     "stats": {
-      "randomSurvivalRate": 0.505,
+      "randomSurvivalRate": 0.405,
       "historySurvivalRate": 1,
-      "historyScore": 202,
-      "bestScore": 272.92,
-      "bestBeatsHistoryBy": 0.3510891089108912,
+      "historyScore": 200.375,
+      "bestScore": 270.595,
+      "bestBeatsHistoryBy": 0.3504429195258891,
       "bestDiffersFromHistory": true,
-      "medianLength": 12,
+      "medianLength": 13,
       "endingReachCounts": {
-        "collapse-food": 32,
+        "collapse-food": 25,
         "collapse-unity": 0,
-        "collapse-strength": 71,
+        "collapse-strength": 98,
         "collapse-honor": 0,
-        "friends-below": 16,
-        "lowland-welcome": 28,
-        "over-the-top": 257,
-        "too-soon": 22,
+        "friends-below": 17,
+        "lowland-welcome": 18,
+        "over-the-top": 249,
+        "too-soon": 19,
         "made-it": 0
       },
       "companionDeathReachable": {

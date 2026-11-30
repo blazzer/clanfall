@@ -45,7 +45,7 @@
   "intro": {
     "trueStoryFrom": "about 78 years ago",
     "tagline": "Every path to a den is blocked. Keep its cats fed without starting a fight.",
-    "premise": "After a long war, the clans share the land, and a big den called Ring-Den lies deep inside Bear-Hill's lands. You protect it. Now Iron-Jaw has blocked every road and river into the den. He thinks you will give up.",
+    "premise": "After a long war, a big den called Ring-Den sits deep inside Bear-Hill's lands. You promised to protect it. Now Bear-Hill has blocked every road and river into the den. If its food runs out, Ring-Den must give in.",
     "goal": "Keep the den fed, warm and free, and do not start a war.",
     "map": "Your lands are in the west. Bear-Hill's lands are in the east, all around Ring-Den. Three high ridge paths lead over the mountains from your lands down to the den's landing meadows.",
     "you": "Leader of the Far-Wing Clans. Calm and stubborn.",
@@ -869,6 +869,77 @@
   ],
   "pool": [
     {
+      "id": "p-cargo",
+      "weight": 3,
+      "once": true,
+      "speaker": "envoy",
+      "speakerCompanion": "brick",
+      "text": "Brick-Paw holds up two lists. 'Tomorrow's carriers can bring flour or firewood. Not both. Winter is coming, but the den is hungry now.'",
+      "plain": "You can send food or firewood tomorrow, not both.",
+      "choices": [
+        {
+          "id": "send-flour",
+          "label": "Send flour",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "unity": -5
+            }
+          },
+          "after": "Fresh bread in Ring-Den tonight. The fires burn low.",
+          "plain": "Food today."
+        },
+        {
+          "id": "send-wood",
+          "label": "Send firewood",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -10
+            }
+          },
+          "historical": true,
+          "after": "Stacks of wood pile up in the den. Dinner is small.",
+          "plain": "Warmth for the winter."
+        }
+      ]
+    },
+    {
+      "id": "p-rest-day",
+      "weight": 3,
+      "once": true,
+      "speaker": "healer",
+      "text": "The healer says, 'The carriers have not had a day off in weeks. They are making mistakes on the ridge path.'",
+      "plain": "The carriers are tired and making mistakes. Give them a rest day?",
+      "choices": [
+        {
+          "id": "give-rest",
+          "label": "Give half of them a day off",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "food": -10
+            }
+          },
+          "after": "Half the carriers sleep. The other half work twice as hard.",
+          "plain": "Fewer trips today."
+        },
+        {
+          "id": "no-rest",
+          "label": "Keep every carrier working",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "honor": -5
+            }
+          },
+          "historical": true,
+          "after": "The carriers keep going. Some stumble.",
+          "plain": "The den needs every load."
+        }
+      ]
+    },
+    {
       "id": "p-road-again",
       "weight": 8,
       "once": true,
@@ -1194,14 +1265,14 @@
       "title": "The Den Gives Up",
       "collapseMeter": "unity",
       "bonus": -100,
-      "text": "The den cats lost hope and made their own deal with Bear-Hill."
+      "text": "Your own clans could not agree on what to do. The den cats lost hope and made their own deal with Bear-Hill."
     },
     {
       "id": "collapse-strength",
       "title": "The Carriers Fall",
       "collapseMeter": "strength",
       "bonus": -100,
-      "text": "Too many carriers were worn out. The line over the ridge stopped, and the den was alone."
+      "text": "Too many carriers were worn out, and nobody was left to guard the ridge paths. Bear-Hill closed them, and the den was alone."
     },
     {
       "id": "collapse-honor",
@@ -1297,7 +1368,7 @@
       "wiggle": "Gail Halvorsen",
       "brick": "Berlin's unloading crews"
     },
-    "whatHappened": "In June 1948 the Soviet Union blocked every railway, road and canal into the western part of Berlin. Only the air corridors stayed open. American and British planes started an airlift, which everyone thought would last three weeks. In July, some leaders in Washington said it was doomed to fail. William Tunner took charge and made strict new rules. After a day of accidents in bad weather, each plane got only one chance to land. Berliners unloaded the planes in record time for extra rations. Pilot Gail Halvorsen dropped candy to children on little parachutes. For winter, thousands of workers built a new airport's first runway mostly by hand. In December, almost 85 percent of West Berliners voted against the communist parties. On Easter 1949 the airlift carried 12,941 tons of coal in one day. On 12 May 1949 the Soviets lifted the blockade.",
+    "whatHappened": "In June 1948 the Soviet Union blocked every railway, road and canal into West Berlin. Only the air corridors stayed open, so planes started an airlift that everyone thought would last three weeks. Some leaders said it was doomed to fail. William Tunner took charge and made strict new rules: each plane got only one chance to land. The city's people unloaded the planes in record time. Pilot Gail Halvorsen dropped candy to children on little parachutes. For winter, thousands of workers built a new runway mostly by hand. In one day in April 1949, the airlift carried 12,941 tons of coal. On 12 May 1949 the blockade was lifted.",
     "whatTheyCouldntKnow": "At the start, nobody knew whether planes could feed a whole city for a whole winter. Nobody knew how long Stalin would keep the roads closed.",
     "beatNotes": {
       "b1-cut": "The Soviets blocked all land routes, saying there were technical difficulties. General Clay chose an airlift. A plan to force a way through on the ground was turned down.",
@@ -1325,9 +1396,7 @@
           "berlin-blockade#31"
         ],
         [
-          "berlin-blockade#31"
-        ],
-        [
+          "berlin-blockade#31",
           "berlin-blockade#35",
           "berlin-blockade#2"
         ],
@@ -1336,9 +1405,7 @@
         ],
         [
           "berlin-blockade#45",
-          "berlin-blockade#47"
-        ],
-        [
+          "berlin-blockade#47",
           "berlin-blockade#50",
           "berlin-blockade#52"
         ],
@@ -1351,9 +1418,6 @@
         ],
         [
           "berlin-blockade#65"
-        ],
-        [
-          "berlin-blockade#87"
         ],
         [
           "berlin-blockade#72",
@@ -1479,26 +1543,26 @@
     "notes": "Agent-as-LLM draft (pipeline/briefs/ridge-airlift.json). Player side: Western Allies / West Berlin (suggested side). Distinct mechanic: holding out by building a supply system. Organizing early (Whip-Tail's line, the one-try rule, the third meadow) pays back every later turn; using force on the road warns, then can start a war; kindness to the kits and even to Bear-Hill's villages pays back later."
   },
   "computed": {
-    "historyScore": 248,
+    "historyScore": 208.975,
     "stats": {
-      "randomSurvivalRate": 0.58,
-      "historySurvivalRate": 1,
-      "historyScore": 248,
-      "bestScore": 275.195,
-      "bestBeatsHistoryBy": 0.10965725806451611,
+      "randomSurvivalRate": 0.515,
+      "historySurvivalRate": 0.875,
+      "historyScore": 208.975,
+      "bestScore": 252.875,
+      "bestBeatsHistoryBy": 0.2100729752362723,
       "bestDiffersFromHistory": true,
-      "medianLength": 12,
+      "medianLength": 13,
       "endingReachCounts": {
-        "collapse-food": 8,
-        "collapse-unity": 31,
-        "collapse-strength": 43,
-        "collapse-honor": 3,
-        "road-war": 13,
-        "den-gave-in": 31,
-        "friends-over-fence": 27,
-        "roads-open": 231,
-        "talked-it-out": 13,
-        "still-waiting": 28
+        "collapse-food": 39,
+        "collapse-unity": 37,
+        "collapse-strength": 41,
+        "collapse-honor": 6,
+        "road-war": 15,
+        "den-gave-in": 18,
+        "friends-over-fence": 25,
+        "roads-open": 209,
+        "talked-it-out": 9,
+        "still-waiting": 29
       },
       "companionDeathReachable": {
         "whip": true,

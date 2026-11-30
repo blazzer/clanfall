@@ -1,0 +1,355 @@
+{
+ "topic": "great-compromise",
+ "when": "May–July 1787",
+ "where": "Philadelphia, United States",
+ "playerSide": "Connecticut delegation (Roger Sherman)",
+ "actors": [
+  {
+   "id": "a1",
+   "name": "Roger Sherman",
+   "role": "Connecticut delegate",
+   "goal": "a two-house compromise between large and small states",
+   "cite": {
+    "passage": "constitutional-convention-united-states#64",
+    "quote": "originally been crafted and proposed by Sherman on June 11"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "his compromise passed",
+    "cite": {
+     "passage": "connecticut-compromise#11",
+     "quote": "a compromise was reached on a 5–4 vote of the states"
+    }
+   }
+  },
+  {
+   "id": "a2",
+   "name": "Oliver Ellsworth",
+   "role": "Connecticut delegate",
+   "goal": "pass the compromise",
+   "cite": {
+    "passage": "connecticut-compromise#10",
+    "quote": "Oliver Ellsworth, a leading proponent of the Connecticut Compromise"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived",
+    "cite": {
+     "passage": "constitutional-convention-united-states#68",
+     "quote": "Oliver Ellsworth of Connecticut"
+    }
+   }
+  },
+  {
+   "id": "a3",
+   "name": "Benjamin Franklin",
+   "role": "Pennsylvania delegate",
+   "goal": "make the compromise acceptable to large states",
+   "cite": {
+    "passage": "connecticut-compromise#9",
+    "quote": "Benjamin Franklin modified Sherman's proposal"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived",
+    "cite": {
+     "passage": "constitutional-convention-united-states#69",
+     "quote": "Franklin proposed and the committee adopted a compromise"
+    }
+   }
+  },
+  {
+   "id": "a4",
+   "name": "James Madison",
+   "role": "Virginia delegate, leader of the large states",
+   "goal": "representation by population in both houses",
+   "cite": {
+    "passage": "connecticut-compromise#5",
+    "quote": "James Madison and Hamilton were two of the leaders"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "opposed the compromise and lost",
+    "cite": {
+     "passage": "connecticut-compromise#10",
+     "quote": "each vigorously opposed the compromise"
+    }
+   }
+  },
+  {
+   "id": "a5",
+   "name": "Gunning Bedford Jr.",
+   "role": "Delaware delegate",
+   "goal": "protect the small states",
+   "cite": {
+    "passage": "constitutional-convention-united-states#66",
+    "quote": "comments made on June 30 by Gunning Bedford Jr."
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "small states got equal votes in one house",
+    "cite": {
+     "passage": "connecticut-compromise#11",
+     "quote": "Every state was given equal representation"
+    }
+   }
+  },
+  {
+   "id": "a6",
+   "name": "John Lansing Jr. and Robert Yates",
+   "role": "New York delegates",
+   "goal": "stop a strong national government",
+   "cite": {
+    "passage": "constitutional-convention-united-states#22",
+    "quote": "John Lansing Jr. and Robert Yates, abandoned the convention on July 10"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "left the convention",
+    "cite": {
+     "passage": "constitutional-convention-united-states#22",
+     "quote": "New York was unable to vote on any further proposals"
+    }
+   }
+  }
+ ],
+ "companions": [
+  {
+   "actorId": "a2",
+   "relationToLeader": "fellow Connecticut delegate",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Young, sharp lawyer who pushes the compromise.",
+   "cite": {
+    "passage": "connecticut-compromise#10",
+    "quote": "a leading proponent of the Connecticut Compromise"
+   }
+  },
+  {
+   "actorId": "a3",
+   "relationToLeader": "ally from a large state",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Oldest delegate; witty peacemaker.",
+   "cite": {
+    "passage": "connecticut-compromise#9",
+    "quote": "to make it more acceptable to the larger states"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "date": "May 29, 1787",
+   "event": "Randolph proposes the Virginia Plan: both houses by population.",
+   "cite": {
+    "passage": "connecticut-compromise#2",
+    "quote": "Edmund Randolph of the Virginia delegation proposed the creation of a bicameral legislature"
+   }
+  },
+  {
+   "date": "June 11, 1787",
+   "event": "Sherman proposes the two-house compromise.",
+   "cite": {
+    "passage": "constitutional-convention-united-states#64",
+    "quote": "proposed by Sherman on June 11"
+   }
+  },
+  {
+   "date": "June 15, 1787",
+   "event": "Paterson proposes the New Jersey Plan.",
+   "cite": {
+    "passage": "connecticut-compromise#3",
+    "quote": "on June 15, 1787, William Paterson of the New Jersey delegation propose"
+   }
+  },
+  {
+   "date": "June 19, 1787",
+   "event": "The New Jersey Plan is rejected.",
+   "cite": {
+    "passage": "connecticut-compromise#7",
+    "quote": "the delegates rejected the New Jersey Plan"
+   }
+  },
+  {
+   "date": "June 30, 1787",
+   "event": "Bedford says the small states do not trust the large ones.",
+   "cite": {
+    "passage": "constitutional-convention-united-states#67",
+    "quote": "I do not, gentlemen, trust you."
+   }
+  },
+  {
+   "date": "July 2, 1787",
+   "event": "Deadlock: five for, five against, one divided; sent to a committee.",
+   "cite": {
+    "passage": "connecticut-compromise#7",
+    "quote": "resulting in five states in favor, five opposed, and one divided"
+   }
+  },
+  {
+   "date": "July 10, 1787",
+   "event": "Two New York delegates leave.",
+   "cite": {
+    "passage": "constitutional-convention-united-states#22",
+    "quote": "abandoned the convention on July 10"
+   }
+  },
+  {
+   "date": "July 16, 1787",
+   "event": "The Great Compromise passes 5–4.",
+   "cite": {
+    "passage": "connecticut-compromise#11",
+    "quote": "a compromise was reached on a 5–4 vote of the states"
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d1",
+   "decider": "a1",
+   "situation": "Large and small states are deadlocked over votes.",
+   "optionsOnTheTable": [
+    {
+     "option": "Population in one house, equal votes in the other",
+     "cite": {
+      "passage": "connecticut-compromise#9",
+      "quote": "each State should have one vote and no more"
+     }
+    },
+    {
+     "option": "Population in both houses (Virginia Plan)",
+     "cite": {
+      "passage": "connecticut-compromise#2",
+      "quote": "proportional to its population"
+     }
+    },
+    {
+     "option": "Equal votes only (New Jersey Plan)",
+     "cite": {
+      "passage": "connecticut-compromise#3",
+      "quote": "In response, on June 15, 1787"
+     }
+    }
+   ],
+   "chosen": "The two-house compromise",
+   "why": "protect both the people and the states",
+   "cite": {
+    "passage": "constitutional-convention-united-states#64",
+    "quote": "defending the rights and interests of the states"
+   }
+  },
+  {
+   "id": "d2",
+   "decider": "a3",
+   "situation": "Large states dislike the compromise.",
+   "optionsOnTheTable": [
+    {
+     "option": "Money bills start in the House",
+     "cite": {
+      "passage": "connecticut-compromise#9",
+      "quote": "revenue bills originate in the House"
+     }
+    },
+    {
+     "option": "Leave the plan unchanged",
+     "cite": {
+      "passage": "connecticut-compromise#9",
+      "quote": "partly because the larger states disliked it"
+     }
+    }
+   ],
+   "chosen": "Add the money-bill rule",
+   "why": "win large-state support",
+   "cite": {
+    "passage": "constitutional-convention-united-states#69",
+    "quote": "To gain large state support"
+   }
+  },
+  {
+   "id": "d3",
+   "decider": "a6",
+   "situation": "The convention goes further than New York's delegates want.",
+   "optionsOnTheTable": [
+    {
+     "option": "Leave the convention",
+     "cite": {
+      "passage": "constitutional-convention-united-states#22",
+      "quote": "with no intention of returning"
+     }
+    },
+    {
+     "option": "Stay and vote",
+     "cite": {
+      "passage": "constitutional-convention-united-states#22",
+      "quote": "required all three of its delegates to be present"
+     }
+    }
+   ],
+   "chosen": "Leave",
+   "why": "opposed the direction of the convention",
+   "cite": {
+    "passage": "constitutional-convention-united-states#22",
+    "quote": "abandoned the convention on July 10"
+   }
+  },
+  {
+   "id": "d4",
+   "decider": "a1",
+   "situation": "The July 2 vote ends in a tie.",
+   "optionsOnTheTable": [
+    {
+     "option": "Send the question to a committee of one delegate per state",
+     "cite": {
+      "passage": "connecticut-compromise#8",
+      "quote": "The problem was referred to a committee consisting of one delegate from each state"
+     }
+    },
+    {
+     "option": "Keep debating on the floor",
+     "cite": {
+      "passage": "connecticut-compromise#7",
+      "quote": "the Convention reached a deadlock"
+     }
+    }
+   ],
+   "chosen": "Committee",
+   "why": "break the deadlock",
+   "cite": {
+    "passage": "connecticut-compromise#8",
+    "quote": "to reach a compromise"
+   }
+  }
+ ],
+ "outcome": "On July 16, 1787 the Connecticut (Great) Compromise passed 5–4: representation by population in the House and equal votes per state in the Senate, with money bills starting in the House.",
+ "plausibleCounterfactuals": [
+  "SPECULATION: earlier trust-building between large and small states could have produced a wider vote.",
+  "SPECULATION: keeping New York's delegates in the room would have changed the count."
+ ],
+ "sideOptions": [
+  {
+   "actor": "a1",
+   "why": "recommended: suggested side; a mediator kids can follow",
+   "concerns": "none",
+   "policyStatus": "allowed"
+  },
+  {
+   "actor": "a4",
+   "why": "",
+   "concerns": "large-state view",
+   "policyStatus": "allowed"
+  },
+  {
+   "actor": "a5",
+   "why": "",
+   "concerns": "small-state view",
+   "policyStatus": "allowed"
+  }
+ ],
+ "contentFlags": [
+  "slavery: the Three-Fifths Compromise was adopted as part of the Connecticut Compromise"
+ ],
+ "filters": [
+  "The Three-Fifths Compromise and slavery are not allegorised; the reveal names them plainly in one sentence as unfair. Operator review requested.",
+  "Franklin's and Ellsworth's possible deaths are fiction (both survived); they are savable and survive on the history path."
+ ]
+}

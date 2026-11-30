@@ -45,8 +45,8 @@
   "intro": {
     "trueStoryFrom": "about 438 years ago",
     "tagline": "A giant clan sails its rafts toward your small shore. Hold the line.",
-    "premise": "Golden-Mane's Great-Raft Clan is huge and rich. Your Small-Shore Clan is small, but your rafts are quick. Golden-Mane plans to send a giant flotilla to pick up Far-Claw's Marsh Army and carry it across the narrow sea to your shore.",
-    "goal": "Keep the flotilla and the Marsh Army apart. Then look after your sailors.",
+    "premise": "A huge clan is coming to take your home. Its giant flotilla will pick up the Marsh Army across the sea and land it on your shore. If they land, your clan loses everything. Your Small-Shore rafts are few, but quick.",
+    "goal": "Keep the flotilla and the Marsh Army apart, so they never land.",
     "map": "Your shore is in the north, across a narrow sea. Golden-Mane's lands are far to the south-west. The Marsh Army waits in ports to the east, where Flat-Water's little boats guard the shallow marsh waters.",
     "you": "Leader of the Small-Shore Clan. Clever and careful, and never in a hurry.",
     "yourClan": {
@@ -92,7 +92,7 @@
   },
   "startMeters": {
     "food": 46,
-    "unity": 50,
+    "unity": 40,
     "strength": 50,
     "honor": 50
   },
@@ -105,7 +105,8 @@
       "memorial": "Bold-Whisker never asked permission and never ran from a fight.",
       "onDeath": {
         "meters": {
-          "strength": -10
+          "strength": -10,
+          "unity": -10
         }
       },
       "blurb": "A daring raft captain. Brave, lucky, and very fond of treasure.",
@@ -171,7 +172,7 @@
       "turn": 1,
       "speaker": "deputy",
       "speakerCompanion": "bold",
-      "text": "Golden-Mane's clan is building the biggest flotilla ever. They want to sail across the sea and take your shore. Bold-Whisker grins. 'Let me sail to their harbor and burn their food before they are ready!'",
+      "text": "Golden-Mane's clan is building the biggest flotilla ever. They will pick up the Marsh Army and carry it to your shore. Bold-Whisker grins. 'Let me sail to their harbor and burn their food before they are ready!'",
       "plain": "A giant clan is building rafts to invade you. Your boldest captain wants to strike first.",
       "choices": [
         {
@@ -191,7 +192,7 @@
             },
             "delayed": {
               "inTurns": 2,
-              "text": "Their flotilla is a year late. Your shipwrights use the time to finish fast new rafts.",
+              "text": "Thanks to Bold-Whisker's raid, you had a whole extra year. Your shipwrights finished fast new rafts.",
               "effects": {
                 "meters": {
                   "strength": 10
@@ -251,7 +252,7 @@
       "turn": 3,
       "speaker": "envoy",
       "speakerCompanion": "watch",
-      "text": "Watch-Eye spreads a map. 'When their flotilla comes, we must know at once. Let us build a chain of signal fires on every hill along the shore. One fire lights the next.'",
+      "text": "Watch-Eye spreads a map. 'If their flotilla meets the Marsh Army, we are lost. We must know the moment it comes. Let us build a chain of signal fires on every hill along the shore. One fire lights the next.'",
       "plain": "Your spy chief wants fires on the hills, so you know when the enemy comes.",
       "choices": [
         {
@@ -294,7 +295,8 @@
           "label": "Save the food; we will see them",
           "effects": {
             "meters": {
-              "food": 10
+              "food": 5,
+              "unity": -5
             },
             "trust": {
               "watch": -10
@@ -315,7 +317,7 @@
           "flag": "warned"
         }
       ],
-      "text": "The signal fires blaze from hill to hill! The Great Flotilla is here: a giant crescent of big, slow rafts, full of fighters. Grey-Anchor says, 'They want to jump onto our rafts. Stay upwind, out of reach.'",
+      "text": "Your lookouts spot them in time! The Great Flotilla is here: a giant crescent of big, slow rafts, full of fighters. Grey-Anchor says, 'They want to jump onto our rafts. Stay upwind, out of reach.'",
       "plain": "The enemy has arrived, and you saw them in time. Their fighters are strong up close.",
       "choices": [
         {
@@ -802,6 +804,113 @@
   ],
   "pool": [
     {
+      "id": "p-wood",
+      "weight": 3,
+      "once": true,
+      "speaker": "deputy",
+      "speakerCompanion": "anchor",
+      "text": "Grey-Anchor needs wood to fix the rafts. 'The old oaks by the shrine are the best wood. But the shore cats love those trees.'",
+      "plain": "You need wood to fix the rafts. The best trees are special to your cats.",
+      "choices": [
+        {
+          "id": "cut-oaks",
+          "label": "Cut the old oaks",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "honor": -15
+            }
+          },
+          "after": "The oaks come down. The rafts are strong. The shore cats are sad.",
+          "plain": "The rafts come first."
+        },
+        {
+          "id": "buy-wood",
+          "label": "Trade fish for wood from inland",
+          "effects": {
+            "meters": {
+              "food": -5,
+              "strength": 5,
+              "honor": 5
+            }
+          },
+          "historical": true,
+          "after": "Carts of wood arrive from inland. The old oaks still stand.",
+          "plain": "Slower and costly, but the oaks stay."
+        }
+      ]
+    },
+    {
+      "id": "p-fishers",
+      "weight": 3,
+      "once": true,
+      "speaker": "elder",
+      "text": "The fishing families come to you. 'You want our boats for the fleet. But if we do not fish, who will feed the shore?'",
+      "plain": "Fishing cats ask if they must give their boats to the fleet.",
+      "choices": [
+        {
+          "id": "take-boats",
+          "label": "Take their boats for the fleet",
+          "effects": {
+            "meters": {
+              "strength": 10,
+              "unity": -10
+            }
+          },
+          "historical": true,
+          "after": "The fishing boats join the fleet. Dinner is thin tonight.",
+          "plain": "Every boat helps."
+        },
+        {
+          "id": "keep-fishing",
+          "label": "Let them keep fishing",
+          "effects": {
+            "meters": {
+              "food": 5,
+              "strength": -10,
+              "honor": -5
+            }
+          },
+          "after": "The fishing boats go out at dawn and come back full.",
+          "plain": "Food matters too."
+        }
+      ]
+    },
+    {
+      "id": "p-kits",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A group of kits marches up to you. 'We want to help! We can carry stones to the rafts, or sit on the hills and watch the sea.'",
+      "plain": "Young cats want to help with the defence.",
+      "choices": [
+        {
+          "id": "kits-watch",
+          "label": "Let them watch the sea from the hills",
+          "effects": {
+            "meters": {
+              "unity": 5,
+              "food": -10
+            }
+          },
+          "after": "Little heads poke over every hill, staring at the sea.",
+          "plain": "Many eyes are good."
+        },
+        {
+          "id": "kits-home",
+          "label": "Thank them and send them home",
+          "effects": {
+            "meters": {
+              "honor": 5
+            }
+          },
+          "historical": true,
+          "after": "The kits go home, a little sad, but safe.",
+          "plain": "It is too dangerous."
+        }
+      ]
+    },
+    {
       "id": "p-sick",
       "weight": 3,
       "once": true,
@@ -988,7 +1097,7 @@
     },
     {
       "id": "p-tired",
-      "weight": 12,
+      "weight": 40,
       "speaker": "healer",
       "conditions": [
         {
@@ -1028,7 +1137,7 @@
     },
     {
       "id": "p-worried",
-      "weight": 12,
+      "weight": 40,
       "speaker": "elder",
       "conditions": [
         {
@@ -1069,7 +1178,8 @@
     },
     {
       "id": "p-hungry",
-      "weight": 12,
+      "weight": 40,
+      "once": false,
       "speaker": "healer",
       "conditions": [
         {
@@ -1086,7 +1196,7 @@
           "label": "Send the small boats out fishing",
           "effects": {
             "meters": {
-              "food": 20,
+              "food": 15,
               "strength": -10
             }
           },
@@ -1098,8 +1208,8 @@
           "label": "Cut every sailor's share in half",
           "effects": {
             "meters": {
-              "food": 5,
-              "unity": -10
+              "food": 10,
+              "unity": -5
             }
           },
           "historical": true,
@@ -1122,14 +1232,14 @@
       "title": "The Shore Runs",
       "collapseMeter": "unity",
       "bonus": -100,
-      "text": "The shore cats lost hope and ran inland. There was nobody left to defend the coast."
+      "text": "Your clan split apart. The shore cats lost hope and ran inland, and nobody stayed together to face the flotilla."
     },
     {
       "id": "collapse-strength",
       "title": "No Rafts Left",
       "collapseMeter": "strength",
       "bonus": -100,
-      "text": "Your rafts were too battered to sail. The flotilla crossed the sea unopposed."
+      "text": "Your rafts were too battered to guard the shore. With no defence left, the flotilla crossed the sea."
     },
     {
       "id": "collapse-honor",
@@ -1145,6 +1255,12 @@
       "conditions": [
         {
           "flag": "paid"
+        },
+        {
+          "alive": "bold"
+        },
+        {
+          "alive": "anchor"
         },
         {
           "any": [
@@ -1217,7 +1333,7 @@
       "anchor": "Lord Howard of Effingham",
       "watch": "Francis Walsingham"
     },
-    "whatHappened": "In 1588 Spain sent a huge fleet, the Armada, to invade England. In 1587 Francis Drake raided a Spanish harbour. That set the Spanish plans back by a year. When the Armada came, signal fires on the hills spread the news. The English ships were faster. They stayed upwind and fought from a distance. The Armada anchored near the coast to wait for Parma's army. But Parma's army was not ready, and a Dutch fleet blocked its ports. At night the English sent burning ships at the Armada. The Spanish cut their anchors and scattered. The next day the English attacked until they ran out of shot. On the long way home, storms wrecked many Spanish ships. Many of the sailors who had saved England were then sent home sick and without pay.",
+    "whatHappened": "In 1588, Spain sent a huge fleet, the Armada, to invade England. Its orders were to join Parma's army and carry it across the sea. In 1587, Francis Drake raided a Spanish harbour and set the plans back a year. When the Armada came, signal fires on the hills spread the news. The ships of England were faster, so they stayed upwind and fought from a distance. The Armada anchored to wait for Parma, but his army was not ready. A Dutch fleet also blocked its ports. At night, burning ships were sent at the Armada, and it scattered. On the long way home, bad weather wrecked many Spanish ships. Many sailors who had saved England were then sent home sick and without pay.",
     "whatTheyCouldntKnow": "Nobody knew if Parma's army could cross. Nobody knew that storms would wreck so many Spanish ships on the way home.",
     "beatNotes": {
       "b1-strike": "In April 1587 Drake raided Cádiz. He destroyed about 30 ships and many supplies.",
@@ -1244,7 +1360,6 @@
           "spanish-armada#1"
         ],
         [
-          "spanish-armada#20",
           "spanish-armada#1"
         ],
         [
@@ -1255,26 +1370,20 @@
           "spanish-armada#29"
         ],
         [
-          "spanish-armada#2"
-        ],
-        [
+          "spanish-armada#1",
+          "spanish-armada#2",
           "spanish-armada#31",
           "spanish-armada#32"
         ],
         [
-          "spanish-armada#38"
+          "spanish-armada#38",
+          "spanish-armada#39"
         ],
         [
           "spanish-armada#39"
         ],
         [
           "spanish-armada#44"
-        ],
-        [
-          "spanish-armada#44"
-        ],
-        [
-          "spanish-armada#50"
         ],
         [
           "spanish-armada#3",
@@ -1386,24 +1495,24 @@
     "notes": "Agent-as-LLM draft (pipeline/briefs/great-flotilla.json). Player side: England (suggested side). Distinct mechanic: facing invaders means keeping two enemies apart and fighting from a distance. Warning fires decide whether you see them in time; burning rafts or helping Flat-Water keep the second army from joining; the history path ends with the sailors unpaid, and paying them is the better what-if."
   },
   "computed": {
-    "historyScore": 141,
+    "historyScore": 138.275,
     "stats": {
-      "randomSurvivalRate": 0.595,
-      "historySurvivalRate": 1,
-      "historyScore": 141,
-      "bestScore": 272.47,
-      "bestBeatsHistoryBy": 0.9324113475177307,
+      "randomSurvivalRate": 0.58,
+      "historySurvivalRate": 0.96,
+      "historyScore": 138.275,
+      "bestScore": 252.325,
+      "bestBeatsHistoryBy": 0.8248056409329234,
       "bestDiffersFromHistory": true,
-      "medianLength": 12,
+      "medianLength": 13,
       "endingReachCounts": {
-        "collapse-food": 42,
-        "collapse-unity": 0,
-        "collapse-strength": 40,
+        "collapse-food": 48,
+        "collapse-unity": 12,
+        "collapse-strength": 57,
         "collapse-honor": 0,
-        "sailors-chest": 27,
-        "storm-wind": 261,
-        "slow-retreat": 35,
-        "shore-held": 23,
+        "sailors-chest": 20,
+        "storm-wind": 233,
+        "slow-retreat": 39,
+        "shore-held": 19,
         "close-call": 0
       },
       "companionDeathReachable": {

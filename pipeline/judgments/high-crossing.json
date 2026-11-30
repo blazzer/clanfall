@@ -1,13 +1,13 @@
 {
   "episodeId": "high-crossing",
   "judgedAt": "2026-11-29",
-  "episodeHash": "4366c82418a7a021",
-  "judge": "agent (Grok Bot), separate read per judge",
+  "episodeHash": "a335f67f1c49a508",
+  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass",
   "ratings": {
     "violence": 1,
     "fear": 2,
     "fun": 3
   },
-  "notes": "A bold march kids can feel: every step in the mountains costs food and strength, and every clan you treat fairly makes a later step easier (the Two-River brothers' guide knows a safe way past the landslide; sending the Cliff-Cats' kits home brings food later; sharing with the valley clans brings friends). Warnings come before any meter runs out. Fear 2 for snow, rockfalls and a landslide; losses are told gently ('does not come back', 'many cats did not make it'). Read-through fixes before this record: no cats eat cart animals (they trade tools for food), and the last card no longer says Stone-Den does not know you are there, since a scout card says they will be waiting. Better endings that did not happen start with 'Unlike in real history'.",
+  "notes": "Play-test fixes checked: the 'big beasts' are now elephants everywhere (in the cards, glossary, companion and reveal). Stone-Den's position is consistent: the scout says they will wait on the far side, and the last card says they are waiting but not ready. The High-Rock ambush payoff now happens on a cliff path just past the pass, not 'on the way down'. The mountain cats in the hut are introduced on the hunger card before you trade with them. The BORDERS collapse is now 'No Guard Left' (fighters too worn out to guard the column), not 'Too Tired to Climb'. The what-if endings pay a little less, and two everyday cards (goats, campfire songs) fill the non-beat turns, so random play is a bit harder (random survival 0.505 -> 0.405) and turns are no longer skipped. The reveal is 9 short sentences, mentions the elephants crossing the river on rafts and waiting at the landslide, and names only Italy beyond the cast. Consistency pass: premise states the stake (if the march fails, Stone-Den wins for good).",
   "items": []
 }

@@ -18,7 +18,7 @@ Palette (nearest colour is fine): #141C33, #0B1022, #24345E, #1F3B5C, #162B45, #
 
 Square image, ONE character portrait on a flat, pure magenta (#FF00FF) background.
 
-Subject: a feral cat, big gentle dark-brown tom with a leather apron, standing beside a huge grey long-trunked beast. Expression: gentle, stubborn.
+Subject: a feral cat, big gentle dark-brown tom with a leather apron, standing beside a huge grey elephant. Expression: gentle, stubborn.
 
 Head and shoulders only (chest-up). The head fills about 60 percent of the image height. Three-quarter view facing right, strong dark outline, one clear distinguishing feature. No body below the chest, no legs, no tail, no floor, no frame, no shadow.
 

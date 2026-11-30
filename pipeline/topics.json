@@ -402,5 +402,23 @@
       "approvedBy": "stan",
       "date": "2026-11-28"
     }
+  },
+  {
+    "id": "great-compromise",
+    "event": "Connecticut (Great) Compromise at the US Constitutional Convention, 1787",
+    "articles": [
+      "Connecticut Compromise",
+      "Constitutional Convention (United States)",
+      "Virginia Plan",
+      "New Jersey Plan"
+    ],
+    "notes": "Council-and-rivals episode (council-splits). Kid focus: big vs small states, how voting by size vs equal votes was settled by a two-house compromise. The Three-Fifths Compromise and slavery are outside this allegory: filtered, and noted for operator review.",
+    "window": {
+      "start": "1787-05-25",
+      "end": "1787-07-16"
+    },
+    "playerSide": "Connecticut delegation (Roger Sherman)",
+    "playerSideNote": "Set from suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review.",
+    "suggestedSide": "Connecticut delegation (Roger Sherman)"
   }
 ]

@@ -155,6 +155,24 @@ beats = [
 ]
 
 pool = [
+ {"id": "p-cargo", "weight": 3, "once": True, "speaker": "envoy", "speakerCompanion": "brick",
+  "text": "Brick-Paw holds up two lists. 'Tomorrow's carriers can bring flour or firewood. Not both. Winter is coming, but the den is hungry now.'",
+  "plain": "You can send food or firewood tomorrow, not both.",
+  "choices": [
+   ch("send-flour", "Send flour", "Food today.",
+      meters={"food": 10, "unity": -5}, after="Fresh bread in Ring-Den tonight. The fires burn low."),
+   ch("send-wood", "Send firewood", "Warmth for the winter.",
+      meters={"unity": 5, "food": -10}, after="Stacks of wood pile up in the den. Dinner is small.", hist=True),
+  ]},
+ {"id": "p-rest-day", "weight": 3, "once": True, "speaker": "healer",
+  "text": "The healer says, 'The carriers have not had a day off in weeks. They are making mistakes on the ridge path.'",
+  "plain": "The carriers are tired and making mistakes. Give them a rest day?",
+  "choices": [
+   ch("give-rest", "Give half of them a day off", "Fewer trips today.",
+      meters={"strength": 10, "food": -10}, after="Half the carriers sleep. The other half work twice as hard."),
+   ch("no-rest", "Keep every carrier working", "The den needs every load.",
+      meters={"food": 5, "honor": -5}, after="The carriers keep going. Some stumble.", hist=True),
+  ]},
  {"id": "p-road-again", "weight": 8, "once": True, "speaker": "scout",
   "conditions": [{"flag": "pushed_road"}],
   "text": "Your wagon guards are face to face with Iron-Jaw's warriors on the road. Nobody has struck yet. Your guard chief asks, 'Do we push through, or pull back?'",
@@ -237,9 +255,9 @@ endings = [
  {"id": "collapse-food", "title": "The Empty Baskets", "collapseMeter": "food", "bonus": -100,
   "text": "The baskets ran out before the roads opened. Ring-Den had to give in to Bear-Hill."},
  {"id": "collapse-unity", "title": "The Den Gives Up", "collapseMeter": "unity", "bonus": -100,
-  "text": "The den cats lost hope and made their own deal with Bear-Hill."},
+  "text": "Your own clans could not agree on what to do. The den cats lost hope and made their own deal with Bear-Hill."},
  {"id": "collapse-strength", "title": "The Carriers Fall", "collapseMeter": "strength", "bonus": -100,
-  "text": "Too many carriers were worn out. The line over the ridge stopped, and the den was alone."},
+  "text": "Too many carriers were worn out, and nobody was left to guard the ridge paths. Bear-Hill closed them, and the den was alone."},
  {"id": "collapse-honor", "title": "Nobody Trusts You", "collapseMeter": "honor", "bonus": -100,
   "text": "You broke too many promises. Your friends stopped helping, and the den was given up."},
  {"id": "road-war", "title": "War on the Road", "bonus": -40,
@@ -301,7 +319,7 @@ ep = {
  "intro": {
   "trueStoryFrom": "about 78 years ago",
   "tagline": "Every path to a den is blocked. Keep its cats fed without starting a fight.",
-  "premise": "After a long war, the clans share the land, and a big den called Ring-Den lies deep inside Bear-Hill's lands. You protect it. Now Iron-Jaw has blocked every road and river into the den. He thinks you will give up.",
+  "premise": "After a long war, a big den called Ring-Den sits deep inside Bear-Hill's lands. You promised to protect it. Now Bear-Hill has blocked every road and river into the den. If its food runs out, Ring-Den must give in.",
   "goal": "Keep the den fed, warm and free, and do not start a war.",
   "map": "Your lands are in the west. Bear-Hill's lands are in the east, all around Ring-Den. Three high ridge paths lead over the mountains from your lands down to the den's landing meadows.",
   "you": "Leader of the Far-Wing Clans. Calm and stubborn.",
@@ -330,7 +348,7 @@ ep = {
   "factionMap": {"player": "Western Allies / West Berlin", "bear": "The Soviet Union",
                  "den": "The people of West Berlin", "sea": "Britain and the Royal Air Force"},
   "companionMap": {"whip": "William H. Tunner", "wiggle": "Gail Halvorsen", "brick": "Berlin's unloading crews"},
-  "whatHappened": "In June 1948 the Soviet Union blocked every railway, road and canal into the western part of Berlin. Only the air corridors stayed open. American and British planes started an airlift, which everyone thought would last three weeks. In July, some leaders in Washington said it was doomed to fail. William Tunner took charge and made strict new rules. After a day of accidents in bad weather, each plane got only one chance to land. Berliners unloaded the planes in record time for extra rations. Pilot Gail Halvorsen dropped candy to children on little parachutes. For winter, thousands of workers built a new airport's first runway mostly by hand. In December, almost 85 percent of West Berliners voted against the communist parties. On Easter 1949 the airlift carried 12,941 tons of coal in one day. On 12 May 1949 the Soviets lifted the blockade.",
+  "whatHappened": "In June 1948 the Soviet Union blocked every railway, road and canal into West Berlin. Only the air corridors stayed open, so planes started an airlift that everyone thought would last three weeks. Some leaders said it was doomed to fail. William Tunner took charge and made strict new rules: each plane got only one chance to land. The city's people unloaded the planes in record time. Pilot Gail Halvorsen dropped candy to children on little parachutes. For winter, thousands of workers built a new runway mostly by hand. In one day in April 1949, the airlift carried 12,941 tons of coal. On 12 May 1949 the blockade was lifted.",
   "whatTheyCouldntKnow": "At the start, nobody knew whether planes could feed a whole city for a whole winter. Nobody knew how long Stalin would keep the roads closed.",
   "beatNotes": {
    "b1-cut": "The Soviets blocked all land routes, saying there were technical difficulties. General Clay chose an airlift. A plan to force a way through on the ground was turned down.",
@@ -362,7 +380,7 @@ for bt in ep["beats"]:
 
 B="berlin-blockade#"
 ep["reveal"]["citations"] = {
- "whatHappened": [[B+"1", B+"31"], [B+"31"], [B+"35", B+"2"], [B+"43"], [B+"45", B+"47"], [B+"50", B+"52"], [B+"57"], [B+"77", B+"79"], [B+"65"], [B+"87"], [B+"72", B+"71"], [B+"82"]],
+ "whatHappened": [["berlin-blockade#1", "berlin-blockade#31"], ["berlin-blockade#31", "berlin-blockade#35", "berlin-blockade#2"], ["berlin-blockade#43"], ["berlin-blockade#45", "berlin-blockade#47", "berlin-blockade#50", "berlin-blockade#52"], ["berlin-blockade#57"], ["berlin-blockade#77", "berlin-blockade#79"], ["berlin-blockade#65"], ["berlin-blockade#72", "berlin-blockade#71"], ["berlin-blockade#82"]],
  "whatTheyCouldntKnow": [[B+"43", B+"61"], [B+"86"]],
  "beatNotes.b1-cut": [[B+"31"], [B+"35"], [B+"32"]],
  "beatNotes.b2-whip": [[B+"45", B+"46"], [B+"47"]],

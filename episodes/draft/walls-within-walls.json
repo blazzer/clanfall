@@ -860,6 +860,76 @@
   ],
   "pool": [
     {
+      "id": "p-horses",
+      "weight": 3,
+      "once": true,
+      "speaker": "warrior",
+      "text": "A warrior says, 'Our horses eat as much grain as ten cats. If we send them out before the walls close, there is more food for us.'",
+      "plain": "Your horses eat a lot of food. Send them away?",
+      "choices": [
+        {
+          "id": "send-horses",
+          "label": "Send the horses out",
+          "effects": {
+            "meters": {
+              "food": 10,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "The riders gallop away into the dark.",
+          "plain": "More food, but no riders."
+        },
+        {
+          "id": "keep-horses",
+          "label": "Keep the horses",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "food": -10
+            }
+          },
+          "after": "The horses stay, munching grain.",
+          "plain": "We may need riders later."
+        }
+      ]
+    },
+    {
+      "id": "p-songs",
+      "weight": 3,
+      "once": true,
+      "speaker": "kit",
+      "text": "A young cat asks, 'Can we sing the old clan songs tonight? Everyone is so scared. But the singing will carry over the walls.'",
+      "plain": "Young cats want to sing to cheer everyone up, but the enemy will hear.",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "Sing loud",
+          "effects": {
+            "meters": {
+              "unity": 10,
+              "strength": -5
+            }
+          },
+          "after": "The old songs ring over the walls. Stone-Den's guards stop to listen.",
+          "plain": "Let Stone-Den hear that you are not afraid."
+        },
+        {
+          "id": "hush",
+          "label": "Keep quiet",
+          "effects": {
+            "meters": {
+              "strength": 5,
+              "unity": -5
+            }
+          },
+          "historical": true,
+          "after": "A quiet night. Nobody sings.",
+          "plain": "Rest is better than songs."
+        }
+      ]
+    },
+    {
       "id": "p-oak-doubt",
       "weight": 3,
       "once": true,
@@ -1250,7 +1320,7 @@
       "oak": "Aeduan nobles such as Convictolitavis",
       "farhorn": "Commius"
     },
-    "whatHappened": "In 52 BC, many Gallic tribes joined together for the first time. They chose Vercingetorix to lead them against Julius Caesar. They beat Caesar at Gergovia. Then the Aedui joined too, and wanted to lead. But the tribes voted for Vercingetorix. His plan was to starve the Romans by burning the fields. The Gauls fought a big battle on horseback instead, and Caesar's horsemen broke their line. Vercingetorix pulled back to the hill town of Alesia. Caesar built a ring of walls around it. Vercingetorix sent his horsemen out to call for help. Caesar then built a second ring, facing outward. In the town, Vercingetorix collected all the grain and gave out small meals. A huge army of helpers attacked from outside, while the town attacked from inside. They failed three times. The helpers went home, and Vercingetorix gave himself up to Caesar.",
+    "whatHappened": "In 52 BC, many Gallic tribes joined together and chose Vercingetorix to lead them against Julius Caesar. They beat Caesar at Gergovia. Then the Aedui joined too and wanted to lead, but the tribes voted for Vercingetorix. His plan was to starve the Romans by burning the fields. After a lost battle on horseback, Vercingetorix pulled back to the hill town of Alesia. Caesar built a ring of walls around it, and Vercingetorix sent horsemen out to call for help. Caesar then built a second ring, facing outward. A huge army of helpers attacked from outside while the town attacked from inside, but they failed three times. The helpers went home, and Vercingetorix gave himself up to Caesar.",
     "whatTheyCouldntKnow": "Vercingetorix could not know how fast and how strongly Caesar would build his walls. He also could not know that the inside and outside attacks would fail to meet in time.",
     "beatNotes": {
       "b1-win": "After Caesar's defeat at Gergovia, the Aedui joined the revolt and tried to claim the leadership. At a big meeting, the tribes chose Vercingetorix.",
@@ -1286,15 +1356,7 @@
           "battle-of-alesia#1"
         ],
         [
-          "vercingetorix#3",
-          "battle-of-alesia#8",
-          "battle-of-alesia#1"
-        ],
-        [
           "battle-of-gergovia#1"
-        ],
-        [
-          "vercingetorix#20"
         ],
         [
           "vercingetorix#20"
@@ -1305,14 +1367,8 @@
         ],
         [
           "vercingetorix#22",
-          "vercingetorix#16"
-        ],
-        [
+          "vercingetorix#16",
           "battle-of-alesia#16"
-        ],
-        [
-          "battle-of-alesia#18",
-          "battle-of-alesia#19"
         ],
         [
           "battle-of-alesia#18",
@@ -1322,12 +1378,7 @@
           "battle-of-alesia#24"
         ],
         [
-          "battle-of-alesia#25"
-        ],
-        [
-          "battle-of-alesia#26"
-        ],
-        [
+          "battle-of-alesia#26",
           "vercingetorix#24"
         ],
         [
@@ -1433,25 +1484,25 @@
     "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-1-alesia.json). Player side: Gallic coalition (recommended side; Stan asked for 'Caesar in Gaul', which this is, seen from the Gauls). Distinct mechanic: inside and outside must strike together. Preparation choices (fill ditches, signal fire, mark traps, plan with your cousin) unlock a version of turn 11 where the weak spot can really break; kindness to Proud-Oak returns as hidden grain on turn 7."
   },
   "computed": {
-    "historyScore": 143,
+    "historyScore": 143.39,
     "stats": {
-      "randomSurvivalRate": 0.5,
-      "historySurvivalRate": 1,
-      "historyScore": 143,
-      "bestScore": 170.26,
-      "bestBeatsHistoryBy": 0.19062937062937058,
+      "randomSurvivalRate": 0.43,
+      "historySurvivalRate": 0.995,
+      "historyScore": 143.39,
+      "bestScore": 167.64,
+      "bestBeatsHistoryBy": 0.1691191854383151,
       "bestDiffersFromHistory": true,
       "medianLength": 13,
       "endingReachCounts": {
-        "collapse-food": 94,
-        "collapse-unity": 21,
-        "collapse-strength": 7,
-        "collapse-honor": 1,
-        "broke-out": 29,
-        "fair-terms": 7,
-        "leaders-gift": 238,
-        "slipped-out": 22,
-        "hill-falls": 8
+        "collapse-food": 106,
+        "collapse-unity": 24,
+        "collapse-strength": 11,
+        "collapse-honor": 0,
+        "broke-out": 13,
+        "fair-terms": 8,
+        "leaders-gift": 242,
+        "slipped-out": 18,
+        "hill-falls": 5
       },
       "companionDeathReachable": {
         "cousin": true,

@@ -1,0 +1,13 @@
+{
+  "episodeId": "council-splits",
+  "judgedAt": "2026-11-29",
+  "episodeHash": "5d8a929b3e1199e2",
+  "judge": "agent (Grok Bot), separate read per judge",
+  "ratings": {
+    "violence": 0,
+    "fear": 1,
+    "fun": 2
+  },
+  "notes": "A council episode with no battles. You win by counting votes: support from the Big Dens, Small Dens, Far-Field Dens and River-Mouth is tracked as relations. Picking a side wins one bloc and loses the other. Meeting in the middle (a shared meal, hearing Hot-Tail's fear, asking River-Mouth to stay) costs food now and pays back later. Only support on both sides gets the better-than-history ending, which is framed 'Unlike in real history'. Pressure comes from food running low away from home and unpaid border guards, with warning cards for every meter. Two companions can be lost off the history path: Old-Kite if you force an all-night session in the heat, and Quill-Paw if you send him home across a flooded river. Both are told gently. Read-through fixes before this record: the Far-Field card's historical choice is now 'listen' (North Carolina did switch to equal votes); 'pencil' became 'quill'; the reveal was cut to 9 short sentences. Fun is 2 rather than 3: talk-heavy cards are less exciting than the war episodes, though the vote count gives a clear goal.",
+  "items": []
+}

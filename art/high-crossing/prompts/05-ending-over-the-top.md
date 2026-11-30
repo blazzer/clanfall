@@ -22,7 +22,7 @@ Setting: Huge snowy mountains with a narrow zig-zag path, deep gorges and a brok
 
 Time and light: cold bright mornings and blue snowy dusk in the mountains; warm golden afternoon in the green lowlands for the endings.
 
-Scene: Evening at the foot of the snowy peaks. Tired orange-dabbed cats sleep in tall grass beside their carts; the long-trunked beasts graze. Quiet relief.
+Scene: Evening at the foot of the snowy peaks. Tired orange-dabbed cats sleep in tall grass beside their carts; the elephants graze. Quiet relief.
 
 Composition rule: Show the same place as this episode's key art (the first attached image), seen from the same distance. Draw nothing that this prompt does not name: no landmarks, terrain or objects copied from the reference images.
 

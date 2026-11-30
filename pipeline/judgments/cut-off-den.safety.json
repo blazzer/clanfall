@@ -1,7 +1,7 @@
 {
   "episodeId": "cut-off-den",
   "judgedAt": "2026-11-29",
-  "episodeHash": "8738250402d5a8b1",
-  "judge": "agent (Grok Bot), r3 read after the new guardrails",
+  "episodeHash": "3defbf6899b21093",
+  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass",
   "items": []
 }
