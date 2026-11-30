@@ -1,8 +1,8 @@
 {
   "episodeId": "walls-within-walls",
-  "judgedAt": "2026-11-29",
-  "episodeHash": "558a8ef54026242a",
-  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass, passages only",
+  "judgedAt": "2026-11-30",
+  "judge": "agent (Grok Bot), re-read after the stay-in-character proofread and the map-sentence split (word swaps and sentence splits only; diff reviewed line by line), passages only",
+  "episodeHash": "86d78e7c27e47981",
   "checked": 25,
   "items": []
 }

@@ -102,6 +102,11 @@ sentence, in order. Every number and proper name in a reveal sentence must appea
   to him, in kid words, no euphemisms) and gives a concrete goal ("help arrives in 6 turns", "the enemy will wall you
   in"). The main threat appears by turn 2. Any surprising choice (burn the fields, swim with the scrolls) has a
   one-line why, or is set up by an earlier card.
+- **Stay in character.** Player-facing text uses cat-world words, never real-world ones. Use the glossary in
+  `pipeline/glossary.json`: a young ruler is a **kit-leader** (never "boy-king"); king becomes clan-leader; queen becomes
+  leader; army becomes war-band; soldiers become warriors; city becomes big den; ships become boats; senate becomes
+  council; people become cats; money becomes trade-shells. Use no dates (BC/AD) and no modern objects outside the reveal.
+  The validator flags these words (`voice.realWord`), and `npm run proofread -- <id> --fix` swaps the safe ones.
 - **Vary repeated scenes.** Two beats in a row must not offer the same companion doing the same thing.
 
 ## Reveal style from play-testing

@@ -643,7 +643,7 @@
           "alive": "flank"
         }
       ],
-      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Flank-Runner says, 'Stone-Den's army is waiting for us, but it is not ready yet. We could strike now.' The valley clans watch you, unsure.",
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Flank-Runner says, 'Stone-Den's war-band is waiting for us, but it is not ready yet. We could strike now.' The valley clans watch you, unsure.",
       "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
       "choices": [
         {
@@ -705,7 +705,7 @@
       "id": "b7-valley-alone",
       "turn": 13,
       "speaker": "deputy",
-      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Stone-Den's army is waiting, but it is not ready yet. The valley clans watch you, unsure.",
+      "text": "You made it down! Green grass, warm sun. Your cats are thin and tired. Stone-Den's war-band is waiting, but it is not ready yet. The valley clans watch you, unsure.",
       "plain": "You crossed the mountains. Strike the enemy now, rest, or share with the valley clans?",
       "choices": [
         {
@@ -922,7 +922,7 @@
       "weight": 2,
       "once": true,
       "speaker": "scout",
-      "text": "A scout runs up the path. 'Stone-Den's army reached the river three days after we left! They turned back to wait for us on the other side of the mountains.'",
+      "text": "A scout runs up the path. 'Stone-Den's war-band reached the river three days after we left! They turned back to wait for us on the other side of the mountains.'",
       "plain": "The enemy just missed you. Now they will wait for you on the other side.",
       "choices": [
         {

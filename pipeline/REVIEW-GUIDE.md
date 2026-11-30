@@ -101,8 +101,8 @@ You can approve with placeholder art, but the art pass is still open.
 `npm run approve -- high-crossing --reviewer "Stan"`
 
 ## trapped-palace: "The Sunlit Palace"
-- **What happens:** Your little band is stuck in a foreign palace while a boy-king and his big sister fight over the throne.
-- **What it teaches:** the Siege of Alexandria. Generosity backed by a guarantee pays off (shared-city, +40). Blind trust, such as freeing the boy-king, backfires as it did in history.
+- **What happens:** Your little band is stuck in a foreign palace while a kit-leader and his big sister fight over the throne.
+- **What it teaches:** the Siege of Alexandria. Generosity backed by a guarantee pays off (shared-city, +40). Blind trust, such as freeing the kit-leader, backfires as it did in history.
 - **Mechanic:** kindness with a guarantee.
 - **Side:** Caesar.
 - **Open decisions:**
@@ -113,8 +113,8 @@ You can approve with placeholder art, but the art pass is still open.
 `npm run approve -- trapped-palace --reviewer "Stan"`
 
 ## walls-within-walls: "Walls Within Walls"
-- **What happens:** The clans finally unite and choose you to lead them. Now you are trapped in a walled den while Stone-Den's huge army waits outside, and help may or may not come.
-- **What it teaches:** the Siege of Alesia. The people inside and outside must strike together, and preparation is what makes the breakout possible (broke-out, +40).
+- **What happens:** The clans finally unite and choose you to lead them. Now you are trapped in a walled den while Stone-Den's huge war-band waits outside, and help may or may not come.
+- **What it teaches:** the Siege of Alesia. The cats inside and outside must strike together, and preparation is what makes the breakout possible (broke-out, +40).
 - **Mechanic:** coordinate inside and outside. Your kindness to Proud-Oak comes back as hidden grain.
 - **Side:** the Gallic coalition (Vercingetorix). You asked for "Caesar in Gaul"; this is that story told from the Gauls' side.
 - **Open decisions:**
@@ -126,7 +126,18 @@ You can approve with placeholder art, but the art pass is still open.
 ---
 
 ### For all drafts
+- **Stay-in-character proofread (30 Nov):** a new guard flags real-world words in player text (`npm run proofread -- --all`) and suggests the cat-world word from `pipeline/glossary.json`. It found 127 hits in 5 drafts and none in the 4 approved episodes: 125 were auto-fixed and 2 were reworded by hand. All are fixed. Please skim them:
+  - **trapped-palace:** "boy-king" → "kit-leader" (33 strings), "king"/"queen" → "clan-leader"/"leader" (ending titles are now "The Sunlit Leader" and "Peace Without a Leader"), "city" → "big den" ("Two Rulers, One Big Den"; the name "Sunlit City" is kept), "army" → "war-band", "soldiers" → "warriors", "ships" → "boats", "his people" → "his cats". The intro glossary's "king"/"queen" entries became one "kit-leader" entry. One choice label was shortened to stay under 8 words ("Offer the kit-leader half the big den"), and the Little-Star card was split into shorter sentences to stay under reading grade 5.5.
+  - **great-flotilla:** "Marsh Army" → "Marsh War-band" (the faction name and everywhere it appears), "Your people" → "Your cats", "no big empire" → "no great clan-lands".
+  - **high-crossing, walls-within-walls:** "army" → "war-band".
+  - **cut-off-den:** the shell-money glossary line now says "trade-shells" instead of "money".
+  - **Coming-soon card** (`episodes/upcoming.json`, walls-within-walls): "huge army" → "huge war-band".
+  - **Approved episodes:** no changes needed. On approved episodes this check is now an error, so a stray word cannot ship.
+  - **Map polish:** the intro maps of costly-win, trapped-palace and walls-within-walls were long semicolon chains of 34 to 41 words. Each is now 4 short sentences, and one trapped-palace card sentence was split too.
+  - **For you to decide (not changed):** high-crossing has elephants, cattle and a "hut" with a "family of mountain cats". Animals are in-world, but tell us if the elephants feel off.
+  - Judge reports for the 5 changed drafts were re-recorded after a line-by-line read of the diff (word swaps only).
 - **Turn counter:** turns with no story beat and no eligible everyday card are skipped by design, which can make the counter jump. The validator now warns about this (`pool.thin`), and every draft has been filled to avoid it.
+- **Blind runs (30 Nov):** `npm run blind-stats` measures random clicking and always tapping the top button. Random play reaches the best ending 0–14% of the time and survives 23–59% of runs; the survival range is the validator window, so kids are not walled off. Before this fix, the top button was usually the historical choice. Always tapping it survived 100% of runs in 3 episodes and reached the best ending 76% of the time in cut-off-den. The game now shuffles each card's choices per run (seeded and stable on rewind), so top-button tapping is no better than random. The new `blind.bestEnding` warning (cap 15%) flags only **marsh-withdrawal** (approved, ~16%). It has not been rebalanced; that is your call.
 - **Before approving several at once:** run `npm run validate` and `npm test`.
 
 ---

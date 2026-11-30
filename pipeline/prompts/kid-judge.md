@@ -44,3 +44,4 @@ rates violence or fear 3. Fix the episode, then judge again from scratch.
 - Do two cards in a row repeat the same companion doing the same thing?
 - Does a winning ending say something happened that the reveal says did not, without "Unlike in real history"?
 - Is the reveal one dense paragraph with many hard names? Ask for short, dated sentences with at most three names.
+- Does any card, choice or ending break character with a human or real-world word ("boy-king", "army", "people", "city", a date)? Name the cat-world word from pipeline/glossary.json (kit-leader, war-band, cats, big den).

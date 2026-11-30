@@ -1,3 +1,4 @@
+import { choiceOrder } from "../engine/choice-order";
 import "./styles.css";
 import "./mobile.css";
 import {
@@ -1122,8 +1123,9 @@ function renderScreen(): void {
           <p class="text">${card.text}</p>
           <button class="secondary small explain-btn" data-explain="1" title="Explain this in plain words">? Explain</button>
           <div class="choices">
-            ${card.choices
-              .map((ch, i) => {
+            ${choiceOrder(state.seed, card.id, card.choices.length)
+              .map((i, pos) => {
+                const ch = card.choices[i]!;
                 const level = currentHintLevel(ep.id);
                 const why =
                   ch.why && (ep.tutorial || level === "full")
@@ -1133,7 +1135,7 @@ function renderScreen(): void {
                   ch.obvious && (ep.tutorial || level === "full")
                     ? `<span class="obvious">obvious</span> `
                     : "";
-                return `<button data-choice="${i}">${mark}${choiceLabel(ch, i, ep, level, state.difficulty)}${why}</button>`;
+                return `<button data-choice="${i}">${mark}${choiceLabel(ch, pos, ep, level, state.difficulty)}${why}</button>`;
               })
               .join("")}
           </div>
@@ -1191,7 +1193,7 @@ function renderScreen(): void {
       };
     });
     app.querySelector<HTMLButtonElement>("[data-explain]")!.onclick = () =>
-      showModal("Explain", explainCard(ep, card, ep.tutorial === true ? "full" : currentHintLevel(ep.id)));
+      showModal("Explain", explainCard(ep, card, ep.tutorial === true ? "full" : currentHintLevel(ep.id), choiceOrder(state.seed, card.id, card.choices.length)));
     app.querySelector<HTMLButtonElement>("[data-story]")!.onclick = () =>
       showModal("The story so far", storySoFar(ep, state));
     const rewindBtn = app.querySelector<HTMLButtonElement>("[data-rewind]");
@@ -1493,7 +1495,9 @@ window.addEventListener("keydown", (e) => {
   if (action.type === "none") return;
 
   if (screen.name === "play" && action.type === "choose") {
-    pickChoice(screen.episode, screen.state, action.index);
+    const shown = currentCard(screen.episode, screen.state);
+    const order = shown ? choiceOrder(screen.state.seed, shown.id, shown.choices.length) : [];
+    pickChoice(screen.episode, screen.state, order[action.index] ?? action.index);
     return;
   }
   if (screen.name === "play" && action.type === "leave") {

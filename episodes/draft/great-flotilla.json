@@ -21,13 +21,13 @@
     },
     {
       "id": "marsh",
-      "name": "The Marsh Army",
+      "name": "The Marsh War-band",
       "startRelation": -30,
       "leader": {
         "name": "Far-Claw",
         "look": "lean-brown",
         "blurb": "Golden-Mane's best fighters, waiting in the marsh ports across the narrow sea.",
-        "background": "A huge army that can cross the narrow sea in flat boats, if the flotilla comes to guard them."
+        "background": "A huge war-band that can cross the narrow sea in flat boats, if the flotilla comes to guard them."
       }
     },
     {
@@ -45,13 +45,13 @@
   "intro": {
     "trueStoryFrom": "about 438 years ago",
     "tagline": "A giant clan sails its rafts toward your small shore. Hold the line.",
-    "premise": "A huge clan is coming to take your home. Its giant flotilla will pick up the Marsh Army across the sea and land it on your shore. If they land, your clan loses everything. Your Small-Shore rafts are few, but quick.",
-    "goal": "Keep the flotilla and the Marsh Army apart, so they never land.",
-    "map": "Your shore is in the north, across a narrow sea. Golden-Mane's lands are far to the south-west. The Marsh Army waits in ports to the east, where Flat-Water's little boats guard the shallow marsh waters.",
+    "premise": "A huge clan is coming to take your home. Its giant flotilla will pick up the Marsh War-band across the sea and land it on your shore. If they land, your clan loses everything. Your Small-Shore rafts are few, but quick.",
+    "goal": "Keep the flotilla and the Marsh War-band apart, so they never land.",
+    "map": "Your shore is in the north, across a narrow sea. Golden-Mane's lands are far to the south-west. The Marsh War-band waits in ports to the east, where Flat-Water's little boats guard the shallow marsh waters.",
     "you": "Leader of the Small-Shore Clan. Clever and careful, and never in a hurry.",
     "yourClan": {
       "blurb": "Small-Shore Clan: a small island clan with quick rafts.",
-      "background": "Your clan has no big empire, but your raft-builders have made new, fast rafts that turn on a whisker."
+      "background": "Your clan has no great clan-lands, but your raft-builders have made new, fast rafts that turn on a whisker."
     },
     "rivals": [
       {
@@ -60,7 +60,7 @@
       },
       {
         "factionId": "marsh",
-        "blurb": "The Marsh Army: Golden-Mane's best fighters, waiting to cross."
+        "blurb": "The Marsh War-band: Golden-Mane's best fighters, waiting to cross."
       },
       {
         "factionId": "flat",
@@ -172,7 +172,7 @@
       "turn": 1,
       "speaker": "deputy",
       "speakerCompanion": "bold",
-      "text": "Golden-Mane's clan is building the biggest flotilla ever. They will pick up the Marsh Army and carry it to your shore. Bold-Whisker grins. 'Let me sail to their harbor and burn their food before they are ready!'",
+      "text": "Golden-Mane's clan is building the biggest flotilla ever. They will pick up the Marsh War-band and carry it to your shore. Bold-Whisker grins. 'Let me sail to their harbor and burn their food before they are ready!'",
       "plain": "A giant clan is building rafts to invade you. Your boldest captain wants to strike first.",
       "choices": [
         {
@@ -252,7 +252,7 @@
       "turn": 3,
       "speaker": "envoy",
       "speakerCompanion": "watch",
-      "text": "Watch-Eye spreads a map. 'If their flotilla meets the Marsh Army, we are lost. We must know the moment it comes. Let us build a chain of signal fires on every hill along the shore. One fire lights the next.'",
+      "text": "Watch-Eye spreads a map. 'If their flotilla meets the Marsh War-band, we are lost. We must know the moment it comes. Let us build a chain of signal fires on every hill along the shore. One fire lights the next.'",
       "plain": "Your spy chief wants fires on the hills, so you know when the enemy comes.",
       "choices": [
         {
@@ -530,8 +530,8 @@
       "turn": 9,
       "speaker": "deputy",
       "speakerCompanion": "anchor",
-      "text": "The flotilla drops anchor near the far shore, packed tight. They wait for Far-Claw's Marsh Army to come out in flat boats. If they join up, they will cross together. Grey-Anchor says, 'Burning rafts, on the wind.'",
-      "plain": "The enemy fleet is waiting for a second army. If they join up, they will invade. Stop them now.",
+      "text": "The flotilla drops anchor near the far shore, packed tight. They wait for Far-Claw's Marsh War-band to come out in flat boats. If they join up, they will cross together. Grey-Anchor says, 'Burning rafts, on the wind.'",
+      "plain": "The enemy fleet is waiting for a second war-band. If they join up, they will invade. Stop them now.",
       "choices": [
         {
           "id": "fireships",
@@ -555,7 +555,7 @@
         },
         {
           "id": "help-flat",
-          "label": "Help Flat-Water keep the Marsh Army in",
+          "label": "Help Flat-Water keep the Marsh War-band in",
           "effects": {
             "meters": {
               "food": -24,
@@ -580,7 +580,7 @@
             }
           },
           "after": "Flat-Water's little boats sit in every marsh stream. 'Nobody gets out,' they promise.",
-          "plain": "Send food to your small friends who block the Marsh Army's ports."
+          "plain": "Send food to your small friends who block the Marsh War-band's ports."
         },
         {
           "id": "attack-now",
@@ -659,8 +659,8 @@
           "flag": "flat_holds"
         }
       ],
-      "text": "Swift-Boat of Flat-Water waves from his little boat. 'The Marsh Army never got out! Their flat boats are stuck.' The flotilla still waits at anchor, and its food is running low.",
-      "plain": "Your friends kept the second army stuck. The enemy fleet is waiting, hungry.",
+      "text": "Swift-Boat of Flat-Water waves from his little boat. 'The Marsh War-band never got out! Their flat boats are stuck.' The flotilla still waits at anchor, and its food is running low.",
+      "plain": "Your friends kept the second war-band stuck. The enemy fleet is waiting, hungry.",
       "choices": [
         {
           "id": "fight",
@@ -701,8 +701,8 @@
       "id": "b6-joined",
       "turn": 11,
       "speaker": "scout",
-      "text": "Far-Claw's Marsh Army is coming out in its flat boats! The flotilla guards them. Soon enemy fighters may land on your shore. Every cat looks to you.",
-      "plain": "The second army is coming across. Defend your shore!",
+      "text": "Far-Claw's Marsh War-band is coming out in its flat boats! The flotilla guards them. Soon enemy fighters may land on your shore. Every cat looks to you.",
+      "plain": "The second war-band is coming across. Defend your shore!",
       "choices": [
         {
           "id": "river",
@@ -1020,8 +1020,8 @@
           "alive": "watch"
         }
       ],
-      "text": "Watch-Eye wants to sneak across the sea himself, to see if Far-Claw's Marsh Army is ready to sail. 'Nobody else knows what to look for,' he says.",
-      "plain": "Your spy chief wants to go himself to see if the second army is ready.",
+      "text": "Watch-Eye wants to sneak across the sea himself, to see if Far-Claw's Marsh War-band is ready to sail. 'Nobody else knows what to look for,' he says.",
+      "plain": "Your spy chief wants to go himself to see if the second war-band is ready.",
       "choices": [
         {
           "id": "let-go",
@@ -1147,7 +1147,7 @@
         }
       ],
       "text": "The shore cats are frightened. 'The flotilla is huge,' they say. 'Will anyone protect our homes?' Some are packing to run.",
-      "plain": "Your people are scared and might run. Calm them now.",
+      "plain": "Your cats are scared and might run. Calm them now.",
       "choices": [
         {
           "id": "speak",

@@ -48,7 +48,7 @@ function choiceBlock(ch: Choice, i: number, ep: Episode, level: HintLevel): stri
 }
 
 /** Body of the Explain panel for the card on screen. */
-export function explainCard(ep: Episode, card: Card, level: HintLevel): string {
+export function explainCard(ep: Episode, card: Card, level: HintLevel, order?: number[]): string {
   const situation = card.plain ?? card.text;
   const terms = (ep.intro?.glossary ?? []).filter((g) =>
     `${card.text} ${card.choices.map((c) => c.label).join(" ")}`.toLowerCase().includes(g.term.toLowerCase()),
@@ -63,7 +63,7 @@ export function explainCard(ep: Episode, card: Card, level: HintLevel): string {
         ? `<p class="ex-note">The hint under each choice says which way things tend to move. Later runs will fade these hints.</p>`
         : "";
   return `<h3>What is happening</h3><p>${situation}</p>${gloss}
-    <h3>Your choices</h3>${card.choices.map((c, i) => choiceBlock(c, i, ep, level)).join("")}${iconsNote}`;
+    <h3>Your choices</h3>${(order ?? card.choices.map((_, i) => i)).map((ci, pos) => choiceBlock(card.choices[ci]!, pos, ep, level)).join("")}${iconsNote}`;
 }
 
 function firstSentence(t: string): string {

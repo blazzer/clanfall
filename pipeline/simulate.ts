@@ -1,3 +1,4 @@
+import { choiceOrder } from "../engine/choice-order";
 import {
   choose,
   currentCard,
@@ -9,7 +10,7 @@ import {
 } from "../engine";
 import type { Episode, SimStats } from "../schema/episode";
 
-export type Policy = "random" | "history" | "fixed" | "keeper";
+export type Policy = "random" | "history" | "fixed" | "keeper" | "first" | "firstShown";
 
 export interface SimRun {
   seed: number;
@@ -95,6 +96,10 @@ export function runPolicy(
     let idx = 0;
     if (policy === "history") {
       idx = historicalIndex(card);
+    } else if (policy === "first") {
+      idx = 0; // always the first choice in the episode file
+    } else if (policy === "firstShown") {
+      idx = choiceOrder(s.seed, card.id, card.choices.length)[0]!; // always the top button as the game shows it
     } else if (policy === "keeper") {
       idx = keeperIndex(card);
     } else if (policy === "fixed" && fixedBeatChoices && isBeat(card.id)) {

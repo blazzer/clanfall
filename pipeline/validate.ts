@@ -8,6 +8,8 @@ import { writeReviewSheet } from "./review-sheet";
 import { judgmentIssues } from "./judges";
 import { loadGrounding } from "./ground";
 import { revealCitationIssues } from "./guards/citations";
+import { voiceIssues } from "./guards/voice";
+import { blindStats, BLIND_BEST_MAX } from "./blind-stats";
 import { allegoryLeakIssues } from "./guards/leak";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -98,7 +100,7 @@ function wholeWordMatch(haystack: string, term: string): boolean {
   return re.test(haystack);
 }
 
-function inWorldTexts(ep: Episode): { path: string; text: string }[] {
+export function inWorldTexts(ep: Episode): { path: string; text: string }[] {
   const out: { path: string; text: string }[] = [];
   out.push({ path: "title", text: ep.title });
   for (const f of ep.factions) out.push({ path: `factions.${f.id}.name`, text: f.name });
@@ -731,6 +733,8 @@ export function validateEpisode(
     });
   }
 
+  // Stay-in-character proofread (pipeline/glossary.json): warning on drafts, error on approved unless a person recorded a voice exception.
+  issues.push(...voiceIssues(ep));
   issues.push(...clarityIssues(ep, balance.fkGradeMax.inWorld));
   issues.push(...attackIssues(ep));
   // LLM judges (kid clarity, history fidelity, safety/framing): stored reports can only add issues.
@@ -902,6 +906,20 @@ export function validateEpisode(
   // Balance
   if (!opts?.skipBalance) {
     const { stats, historyScore } = simulateEpisode(ep, balance.seeds);
+    // Blind-run guard (Stan, 30 Nov 2026): tapping without reading should rarely earn the BEST ending.
+    // A warning, not a balance window: the random-survival window above is unchanged.
+    if (!ep.tutorial) {
+      for (const [policy, label] of [["random", "random clicking"], ["firstShown", "always tapping the top button"]] as const) {
+        const b = blindStats(ep, policy, 400);
+        if (b.best > BLIND_BEST_MAX) {
+          issues.push({
+            level: "warning",
+            code: "blind.bestEnding",
+            message: `${label} reaches the best ending ${(b.best * 100).toFixed(1)}% of the time (cap ${BLIND_BEST_MAX * 100}%); make the best ending need a deliberate choice`,
+          });
+        }
+      }
+    }
     if (ep.tutorial) {
       // Design: random survival ≤ 20% on normal; history (best-teach path) survives.
       if (stats.randomSurvivalRate > 0.2) {

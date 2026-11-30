@@ -15,7 +15,7 @@
       "leader": {
         "name": "Reed-Crown",
         "look": "golden-young",
-        "blurb": "The boy-king. Young, proud, and easily led.",
+        "blurb": "The kit-leader. Young, proud, and easily led.",
         "background": "About the age of an older kit. His helpers, Whisper-Tail and Hard-Claw, really run his camp."
       }
     },
@@ -45,9 +45,9 @@
   "intro": {
     "trueStoryFrom": "about 2,070 years ago",
     "tagline": "Your little band is stuck in a foreign palace between two quarreling young rulers.",
-    "premise": "You lead a small band from Stone-Den, far across the sea. You came chasing your old rival, Proud-Mane. Now a boy-king and his big sister are fighting over the Sunlit City, and you are stuck in their palace, in the middle. Friends are coming, but they need 12 turns to reach you.",
-    "goal": "Hold the palace for 12 turns, until help arrives. Leave the city in peace.",
-    "map": "The palace sits on the harbor of the Sunlit City; a long bridge leads to the lighthouse island; the great river lies a few days east, and the Far Hills lie beyond the desert.",
+    "premise": "You lead a small band from Stone-Den, far across the sea. You came chasing your old rival, Proud-Mane. Now a kit-leader and his big sister are fighting over the Sunlit City, and you are stuck in their palace, in the middle. Friends are coming, but they need 12 turns to reach you.",
+    "goal": "Hold the palace for 12 turns, until help arrives. Leave the big den in peace.",
+    "map": "The palace sits on the harbor of the Sunlit City. A long bridge leads to the lighthouse island. The great river lies a few days east. The Far Hills lie beyond the desert.",
     "you": "Leader of the Stone-Den band. Bold and quick, a long way from home.",
     "yourClan": {
       "blurb": "Stone-Den Band: a few tough cats far from home, with a handful of rafts.",
@@ -56,11 +56,11 @@
     "rivals": [
       {
         "factionId": "river",
-        "blurb": "River-Crown Camp: the boy-king and his helpers, with a huge army."
+        "blurb": "River-Crown Camp: the kit-leader and his helpers, with a huge war-band."
       },
       {
         "factionId": "harbor",
-        "blurb": "Market Crowd: the city's cats. They hate being bossed by strangers."
+        "blurb": "Market Crowd: the big den's cats. They hate being bossed by strangers."
       },
       {
         "factionId": "hills",
@@ -69,12 +69,8 @@
     ],
     "glossary": [
       {
-        "term": "king",
-        "meaning": "The cat who rules a city. A queen is a cat who rules too. Here the old king died, and his son and daughter both want his place."
-      },
-      {
-        "term": "queen",
-        "meaning": "A cat who rules a city, like a king."
+        "term": "kit-leader",
+        "meaning": "A young cat who leads a clan before he is grown. Here the old clan-leader died, and his son (the kit-leader) and his daughter both want his place."
       },
       {
         "term": "crown",
@@ -82,19 +78,19 @@
       },
       {
         "term": "will",
-        "meaning": "A message a leader leaves for after they are gone, saying who gets what. The old king's will said his son and daughter should rule together."
+        "meaning": "A message a leader leaves for after they are gone, saying who gets what. The old clan-leader's will said his son and daughter should rule together."
       },
       {
         "term": "debt",
-        "meaning": "Something you owe. The old king borrowed a lot from your clan and never paid it back."
+        "meaning": "Something you owe. The old clan-leader borrowed a lot from your clan and never paid it back."
       },
       {
         "term": "lighthouse",
-        "meaning": "A tall tower with a fire on top, so rafts can find the harbor at night. It stands on a small island joined to the city by a long bridge."
+        "meaning": "A tall tower with a fire on top, so rafts can find the harbor at night. It stands on a small island joined to the big den by a long bridge."
       },
       {
         "term": "scrolls",
-        "meaning": "Long rolled-up sheets with writing on them. The city keeps more of them than any place in the world."
+        "meaning": "Long rolled-up sheets with writing on them. The big den keeps more of them than any place in the world."
       },
       {
         "term": "channel",
@@ -114,7 +110,7 @@
       "name": "Sun-Sister",
       "role": "friend",
       "historicalFate": "survived",
-      "memorial": "Sun-Sister was the cleverest cat in the city. She could make any crowd laugh and listen.",
+      "memorial": "Sun-Sister was the cleverest cat in the big den. She could make any crowd laugh and listen.",
       "onDeath": {
         "meters": {
           "honor": -10,
@@ -124,12 +120,12 @@
           "harbor": -10
         }
       },
-      "blurb": "The boy-king's big sister. Clever, brave, and full of plans.",
-      "background": "Thrown out by her brother's helpers, she wants her place in the city back. She speaks the words of the ordinary city cats, which her family never bothered to learn.",
+      "blurb": "The kit-leader's big sister. Clever, brave, and full of plans.",
+      "background": "Thrown out by her brother's helpers, she wants her place in the big den back. She speaks the words of the ordinary cats of the big den, which her family never bothered to learn.",
       "canTurn": true,
       "trust": 55,
       "historicallyTurned": false,
-      "motive": "Wants to rule her city. She will be your friend if you help her, and find other friends if you trade her away.",
+      "motive": "Wants to rule her big den. She will be your friend if you help her, and find other friends if you trade her away.",
       "turnsWhen": {
         "all": [
           {
@@ -193,8 +189,8 @@
       "speaker": "envoy",
       "speakerFaction": "river",
       "speakerLeader": "river",
-      "text": "You sail in chasing your old rival, Proud-Mane. You are too late. The boy-king's sly helper, Whisper-Tail, had him killed on the beach, hoping to please you. Now the boy-king and his big sister fight over the city.",
-      "plain": "Your old rival was killed before you got here. The boy-king and his sister are fighting. Their father owes you a debt.",
+      "text": "You sail in chasing your old rival, Proud-Mane. You are too late. The kit-leader's sly helper, Whisper-Tail, had him killed on the beach, hoping to please you. Now the kit-leader and his big sister fight over the big den.",
+      "plain": "Your old rival was killed before you got here. The kit-leader and his sister are fighting. Their father owes you a debt.",
       "choices": [
         {
           "id": "claim-debt",
@@ -211,7 +207,7 @@
           },
           "historical": true,
           "after": "Whisper-Tail pays, slowly. He does not smile. The market cats grumble about greedy strangers.",
-          "plain": "Stay in the palace and ask the city to pay what the father owed."
+          "plain": "Stay in the palace and ask the big den to pay what the father owed."
         },
         {
           "id": "forgive-debt",
@@ -244,7 +240,7 @@
         },
         {
           "id": "back-boy",
-          "label": "Join the boy-king's side",
+          "label": "Join the kit-leader's side",
           "effects": {
             "meters": {
               "food": 5,
@@ -261,7 +257,7 @@
             }
           },
           "after": "Whisper-Tail smiles a thin smile. Far away, the big sister hears the news.",
-          "plain": "Tell the boy-king's helpers you are on their side."
+          "plain": "Tell the kit-leader's helpers you are on their side."
         }
       ]
     },
@@ -270,8 +266,8 @@
       "turn": 3,
       "speaker": "envoy",
       "speakerCompanion": "reedcarrier",
-      "text": "At night, a quiet cat named Reed-Carrier comes to your door with a big rolled-up sleeping sack. Out climbs Sun-Sister, the boy-king's big sister! The guards never saw her. 'My brother's helpers threw me out,' she says. 'Help me, and I will help you.'",
-      "plain": "The boy-king's sister was smuggled in to see you. She wants your help to get her place back. Will you trust her?",
+      "text": "At night, a quiet cat named Reed-Carrier comes to your door with a big rolled-up sleeping sack. Out climbs Sun-Sister, the kit-leader's big sister! The guards never saw her. 'My brother's helpers threw me out,' she says. 'Help me, and I will help you.'",
+      "plain": "The kit-leader's sister was smuggled in to see you. She wants your help to get her place back. Will you trust her?",
       "choices": [
         {
           "id": "befriend",
@@ -290,7 +286,7 @@
             }
           },
           "historical": true,
-          "after": "Sun-Sister laughs. She is clever, and she can talk to every cat in the city in its own words.",
+          "after": "Sun-Sister laughs. She is clever, and she can talk to every cat in the big den in its own words.",
           "plain": "Listen to her and become her friend."
         },
         {
@@ -343,8 +339,8 @@
       "id": "b3-crown",
       "turn": 5,
       "speaker": "scout",
-      "text": "The boy-king finds his sister in your rooms. He throws his crown on the floor and yells, 'Betrayed!' Angry crowds bang on the palace gates. Outside, Whisper-Tail quietly sends for Hard-Claw's huge army.",
-      "plain": "The boy-king is furious and the city crowd is angry. A big army is on its way. How do you calm things down?",
+      "text": "The kit-leader finds his sister in your rooms. He throws his crown on the floor and yells, 'Betrayed!' Angry crowds bang on the palace gates. Outside, Whisper-Tail quietly sends for Hard-Claw's huge war-band.",
+      "plain": "The kit-leader is furious and the big den crowd is angry. A big war-band is on its way. How do you calm things down?",
       "choices": [
         {
           "id": "read-will",
@@ -376,12 +372,12 @@
             }
           },
           "historical": true,
-          "after": "You pull the will from your scroll bag. The crowd listens. But a big army has started to march.",
-          "plain": "Read out loud the old rule: brother and sister must share the city."
+          "after": "You pull the will from your scroll bag. The crowd listens. But a big war-band has started to march.",
+          "plain": "Read out loud the old rule: brother and sister must share the big den."
         },
         {
           "id": "lock-boy",
-          "label": "Keep the boy-king in your rooms",
+          "label": "Keep the kit-leader in your rooms",
           "effects": {
             "meters": {
               "strength": 5,
@@ -405,12 +401,12 @@
               }
             }
           },
-          "after": "The boy-king sulks in your rooms. The crowd outside gets louder.",
-          "plain": "Hold the boy-king so his helpers cannot use him."
+          "after": "The kit-leader sulks in your rooms. The crowd outside gets louder.",
+          "plain": "Hold the kit-leader so his helpers cannot use him."
         },
         {
           "id": "send-reed",
-          "label": "Send Reed-Carrier to talk to the army",
+          "label": "Send Reed-Carrier to talk to the war-band",
           "effects": {
             "meters": {
               "honor": 5
@@ -445,8 +441,8 @@
       "turn": 7,
       "speaker": "deputy",
       "speakerCompanion": "wavefin",
-      "text": "Hard-Claw's army fills the streets. It is five times bigger than your band. His rafts gather in the harbor to cut you off from the sea. Wave-Fin says, 'If they close the harbor, no help can reach us.'",
-      "plain": "A much bigger army surrounds you, and enemy boats could block the sea. You need the harbor open so friends can come.",
+      "text": "Hard-Claw's war-band fills the streets. It is five times bigger than your band. His rafts gather in the harbor to cut you off from the sea. Wave-Fin says, 'If they close the harbor, no help can reach us.'",
+      "plain": "A much bigger war-band surrounds you, and enemy boats could block the sea. You need the harbor open so friends can come.",
       "choices": [
         {
           "id": "burn-rafts",
@@ -517,7 +513,7 @@
       "id": "b5-salt",
       "turn": 8,
       "speaker": "healer",
-      "text": "Your water tastes of salt! The kits are thirsty. Grey-Tutor has taken over Hard-Claw's army, and he poured seawater into your water pipes. Your cats want to run for the ships.",
+      "text": "Your water tastes of salt! The kits are thirsty. Grey-Tutor has taken over Hard-Claw's war-band, and he poured seawater into your water pipes. Your cats want to run for the boats.",
       "plain": "Someone made your water salty. Everyone is thirsty and scared. What do you do about the water?",
       "choices": [
         {
@@ -579,8 +575,8 @@
           "flag": "shared_water"
         }
       ],
-      "text": "The old palace servant you shared water with tugs your fur. 'Whisper-Tail sends secret notes to the army outside,' she says. 'I saw him.' She hands you a scrap of bark.",
-      "plain": "A servant you helped tells you a secret. One of the boy-king's helpers is a spy.",
+      "text": "The old palace servant you shared water with tugs your fur. 'Whisper-Tail sends secret notes to the war-band outside,' she says. 'I saw him.' She hands you a scrap of bark.",
+      "plain": "A servant you helped tells you a secret. One of the kit-leader's helpers is a spy.",
       "choices": [
         {
           "id": "send-whisper",
@@ -607,7 +603,7 @@
               "honor": -5
             }
           },
-          "after": "The army outside believes the wrong news and waits in the wrong place.",
+          "after": "The war-band outside believes the wrong news and waits in the wrong place.",
           "plain": "Let him keep spying, but give him wrong news to pass on."
         }
       ]
@@ -617,8 +613,8 @@
       "turn": 9,
       "speaker": "deputy",
       "speakerCompanion": "wavefin",
-      "text": "Wave-Fin catches Whisper-Tail passing a note to the army outside. 'How long has he been doing this?' he growls. 'They know our plans!'",
-      "plain": "One of the boy-king's helpers was caught spying. The enemy knows some of your plans.",
+      "text": "Wave-Fin catches Whisper-Tail passing a note to the war-band outside. 'How long has he been doing this?' he growls. 'They know our plans!'",
+      "plain": "One of the kit-leader's helpers was caught spying. The enemy knows some of your plans.",
       "choices": [
         {
           "id": "send-whisper-late",
@@ -633,7 +629,7 @@
             }
           },
           "historical": true,
-          "after": "He is gone, but the army already knows where your walls are weak.",
+          "after": "He is gone, but the war-band already knows where your walls are weak.",
           "plain": "Throw the spy out now."
         },
         {
@@ -729,8 +725,8 @@
           "value": 70
         }
       ],
-      "text": "Market cats say: 'Give back our boy-king, and the fighting stops.' The boy-king cries that he wants to stay. Sun-Sister whispers, 'Do not trust his tears. Let me ask him three questions, in front of the market cats.'",
-      "plain": "The city wants the boy-king back. His sister thinks he is tricking you, and wants to show everyone.",
+      "text": "Market cats say: 'Give back our kit-leader, and the fighting stops.' The kit-leader cries that he wants to stay. Sun-Sister whispers, 'Do not trust his tears. Let me ask him three questions, in front of the market cats.'",
+      "plain": "The big den wants the kit-leader back. His sister thinks he is tricking you, and wants to show everyone.",
       "choices": [
         {
           "id": "sister-talks",
@@ -756,7 +752,7 @@
         },
         {
           "id": "free-boy-s",
-          "label": "Let the boy-king go",
+          "label": "Let the kit-leader go",
           "effects": {
             "meters": {
               "honor": 5
@@ -783,11 +779,11 @@
           },
           "historical": true,
           "after": "He hugs you goodbye. Sun-Sister shakes her head.",
-          "plain": "Send the boy-king out to his people."
+          "plain": "Send the kit-leader out to his cats."
         },
         {
           "id": "safe-trade-s",
-          "label": "Free him only after their army steps back",
+          "label": "Free him only after their war-band steps back",
           "effects": {
             "meters": {
               "food": -5,
@@ -801,8 +797,8 @@
               "safe_trade"
             ]
           },
-          "after": "The army steps back from the walls. Then the boy-king walks out. He cannot attack right away.",
-          "plain": "Make the army move back from your walls first."
+          "after": "The war-band steps back from the walls. Then the kit-leader walks out. He cannot attack right away.",
+          "plain": "Make the war-band move back from your walls first."
         }
       ]
     },
@@ -812,12 +808,12 @@
       "speaker": "envoy",
       "speakerFaction": "harbor",
       "speakerLeader": "harbor",
-      "text": "Market cats come with a deal: 'Give us back our boy-king, and the fighting stops.' The boy-king cries and says he wants to stay with you. Some of your cats whisper, 'Those tears look fake.'",
-      "plain": "The city wants the boy-king back and promises peace. He says he wants to stay. Some of your cats think he is tricking you.",
+      "text": "Market cats come with a deal: 'Give us back our kit-leader, and the fighting stops.' The kit-leader cries. He says he wants to stay with you. Some of your cats whisper, 'Those tears look fake.'",
+      "plain": "The big den wants the kit-leader back and promises peace. He says he wants to stay. Some of your cats think he is tricking you.",
       "choices": [
         {
           "id": "free-boy",
-          "label": "Let the boy-king go",
+          "label": "Let the kit-leader go",
           "effects": {
             "meters": {
               "honor": 5
@@ -841,11 +837,11 @@
           },
           "historical": true,
           "after": "He hugs you goodbye and walks out the gate.",
-          "plain": "Send the boy-king out to his people."
+          "plain": "Send the kit-leader out to his cats."
         },
         {
           "id": "safe-trade",
-          "label": "Free him only after their army steps back",
+          "label": "Free him only after their war-band steps back",
           "effects": {
             "meters": {
               "food": -5,
@@ -859,8 +855,8 @@
               "safe_trade"
             ]
           },
-          "after": "The army steps back from the walls. Then the boy-king walks out. He cannot attack right away.",
-          "plain": "Make the army move back from your walls first."
+          "after": "The war-band steps back from the walls. Then the kit-leader walks out. He cannot attack right away.",
+          "plain": "Make the war-band move back from your walls first."
         },
         {
           "id": "trade-sister",
@@ -881,7 +877,7 @@
             ]
           },
           "after": "The market cats take Sun-Sister away. She looks back at you once, and her eyes are cold.",
-          "plain": "Give the city the big sister, and keep the boy-king."
+          "plain": "Give the big den the big sister, and keep the kit-leader."
         }
       ]
     },
@@ -889,8 +885,8 @@
       "id": "b8-river",
       "turn": 13,
       "speaker": "scout",
-      "text": "Your friends from the Far Hills have crossed the dry sands at last! The boy-king's army waits for them by the great river. You can march out to join your friends, or try something else.",
-      "plain": "Help has come from far away. The enemy army waits by a river. Will you join your friends, make an offer, or stay inside?",
+      "text": "Your friends from the Far Hills have crossed the dry sands at last! The kit-leader's war-band waits for them by the great river. You can march out to join your friends, or try something else.",
+      "plain": "Help has come from far away. The enemy war-band waits by a river. Will you join your friends, make an offer, or stay inside?",
       "choices": [
         {
           "id": "join-friends",
@@ -909,12 +905,12 @@
             ]
           },
           "historical": true,
-          "after": "You cross where nobody is watching. The river camp runs. The boy-king's boat tips over, and he is lost.",
+          "after": "You cross where nobody is watching. The river camp runs. The kit-leader's boat tips over, and he is lost.",
           "plain": "March out and cross the river where nobody is watching."
         },
         {
           "id": "offer-share",
-          "label": "Offer the boy-king a share of the city",
+          "label": "Offer the kit-leader half the big den",
           "effects": {
             "meters": {
               "honor": 10,
@@ -929,7 +925,7 @@
               "offered_share"
             ]
           },
-          "after": "The boy-king's camp goes quiet. Then his flag comes down. He will talk.",
+          "after": "The kit-leader's camp goes quiet. Then his flag comes down. He will talk.",
           "plain": "Send word: stop fighting, and he can rule with his sister."
         },
         {
@@ -957,8 +953,8 @@
       "weight": 3,
       "once": true,
       "speaker": "scout",
-      "text": "Little-Star, the boy-king's younger sister, slipped out of the palace with her teacher, Grey-Tutor. The army outside now calls her their queen. They fight harder for her.",
-      "plain": "The youngest sister ran away to the enemy army. Now they have a new leader and fight harder.",
+      "text": "Little-Star is the kit-leader's little sister. She slipped out of the palace with her teacher, Grey-Tutor. Now the war-band outside calls her their leader. They fight harder for her.",
+      "plain": "The youngest sister ran away to the enemy war-band. Now they have a new leader and fight harder.",
       "choices": [
         {
           "id": "guard-more",
@@ -985,7 +981,7 @@
               "harbor": 5
             }
           },
-          "after": "Little-Star does not come back. But the city hears that you were kind.",
+          "after": "Little-Star does not come back. But the big den hears that you were kind.",
           "plain": "Promise Little-Star she will not be hurt if she returns."
         }
       ]
@@ -1084,7 +1080,7 @@
         }
       ],
       "text": "Sun-Sister says, 'My family never learned the old river words. I did. Let me talk to the market cats at the gate, and maybe they will listen.'",
-      "plain": "Sun-Sister speaks the language of the ordinary city cats. She wants to talk to them for you.",
+      "plain": "Sun-Sister speaks the language of the ordinary cats of the big den. She wants to talk to them for you.",
       "choices": [
         {
           "id": "let-talk",
@@ -1133,7 +1129,7 @@
         }
       ],
       "text": "Sun-Sister now stands with the market cats. 'You gave me away like a basket of fish,' she calls. The market will not sell you food anymore.",
-      "plain": "Sun-Sister has turned against you. The city will not help you now.",
+      "plain": "Sun-Sister has turned against you. The big den will not help you now.",
       "choices": [
         {
           "id": "say-sorry",
@@ -1179,7 +1175,7 @@
           "value": 30
         }
       ],
-      "text": "An old cat from your band takes you aside. 'The city says Stone-Den cats break their word. Soon nobody will help us, not even our friends.'",
+      "text": "An old cat from your band takes you aside. 'The big den says Stone-Den cats break their word. Soon nobody will help us, not even our friends.'",
       "plain": "Nobody trusts your word anymore. Fix it soon, or you could lose.",
       "choices": [
         {
@@ -1255,7 +1251,7 @@
       "title": "Thirsty Walls",
       "collapseMeter": "food",
       "bonus": -100,
-      "text": "The water and food ran out. Your band slipped away to the ships one by one, and the palace was empty."
+      "text": "The water and food ran out. Your band slipped away to the boats one by one, and the palace was empty."
     },
     {
       "id": "collapse-unity",
@@ -1276,11 +1272,11 @@
       "title": "Nobody Believes You",
       "collapseMeter": "honor",
       "bonus": -100,
-      "text": "No cat in the city trusted your word anymore. Even your friends stopped coming. You sailed home with nothing."
+      "text": "No cat in the big den trusted your word anymore. Even your friends stopped coming. You sailed home with nothing."
     },
     {
       "id": "shared-city",
-      "title": "Two Rulers, One City",
+      "title": "Two Rulers, One Big Den",
       "bonus": 40,
       "conditions": [
         {
@@ -1309,11 +1305,11 @@
           ]
         }
       ],
-      "text": "Unlike in real history, the boy-king came to talk and kept his word. Brother and sister share the Sunlit City, and the market cats are calm. You sail home with your band, and the city is still standing."
+      "text": "Unlike in real history, the kit-leader came to talk and kept his word. Brother and sister share the Sunlit City, and the market cats are calm. You sail home with your band, and the big den is still standing."
     },
     {
       "id": "sunlit-queen",
-      "title": "The Sunlit Queen",
+      "title": "The Sunlit Leader",
       "bonus": 20,
       "conditions": [
         {
@@ -1330,14 +1326,14 @@
     },
     {
       "id": "talks-alone",
-      "title": "Peace Without a Queen",
+      "title": "Peace Without a Leader",
       "bonus": 15,
       "conditions": [
         {
           "flag": "offered_share"
         }
       ],
-      "text": "The boy-king agrees to stop fighting. The city is quiet, but the big sister is gone, and nobody is sure how long the peace will last."
+      "text": "The kit-leader agrees to stop fighting. The big den is quiet, but the big sister is gone, and nobody is sure how long the peace will last."
     },
     {
       "id": "won-alone",
@@ -1348,7 +1344,7 @@
           "flag": "won_river"
         }
       ],
-      "text": "You won the river battle, but Sun-Sister is not by your side. The city has no ruler it loves, and you must leave soldiers to keep order."
+      "text": "You won the river battle, but Sun-Sister is not by your side. The big den has no ruler it loves, and you must leave warriors to keep order."
     },
     {
       "id": "out-of-palace",

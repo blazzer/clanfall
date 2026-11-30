@@ -1,8 +1,8 @@
 {
   "episodeId": "high-crossing",
-  "judgedAt": "2026-11-29",
-  "episodeHash": "a335f67f1c49a508",
-  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass, passages only",
+  "judgedAt": "2026-11-30",
+  "judge": "agent (Grok Bot), re-read after the stay-in-character proofread (glossary word swaps, e.g. boy-king -> kit-leader, army -> war-band; diff reviewed line by line), passages only",
+  "episodeHash": "d39acc80e055ab7e",
   "checked": 24,
   "items": []
 }

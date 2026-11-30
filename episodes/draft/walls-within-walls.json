@@ -44,10 +44,10 @@
   ],
   "intro": {
     "trueStoryFrom": "about 2,080 years ago",
-    "tagline": "Trapped in a walled den while a huge army waits outside. Help may come, or it may not.",
+    "tagline": "Trapped in a walled den while a huge war-band waits outside. Help may come, or it may not.",
     "premise": "Stone-Den has been taking the clans' land, one by one. Now, for the first time, the clans have joined together and chosen you to lead them. You just beat Stone-Den at your home hill! But Quick-Paw, their leader, is a great wall-digger. He will try to trap you on a hill inside a ring of walls.",
     "goal": "Keep the clans together, and get them out of the ring of walls alive.",
-    "map": "Your home hill is in the south; the hill-den stands on a high hill between two small rivers in the middle of the land; Proud-Oak's lands lie to the east, and the Far Clans live in every direction beyond.",
+    "map": "Your home hill is in the south. The hill-den stands on a high hill between two small rivers, in the middle of the land. Proud-Oak's lands lie to the east. The Far Clans live in every direction beyond.",
     "you": "Leader of the Hill-Fire Clan, chosen to lead all the clans. Young, proud and clever.",
     "yourClan": {
       "blurb": "Hill-Fire Clan: brave hill cats, leading a gathering of many clans.",
@@ -328,7 +328,7 @@
             }
           },
           "after": "Farm cats cry as their fields burn. Proud-Oak sulks. But Stone-Den will be hungry soon.",
-          "plain": "Do not fight. Burn the fields so Stone-Den's army finds nothing to eat."
+          "plain": "Do not fight. Burn the fields so Stone-Den's war-band finds nothing to eat."
         },
         {
           "id": "oak-alone",

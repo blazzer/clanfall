@@ -1,8 +1,8 @@
 {
   "episodeId": "trapped-palace",
-  "judgedAt": "2026-11-29",
-  "episodeHash": "64b3a9a264ba10d2",
-  "judge": "agent (Grok Bot), re-read after the intro/reveal consistency pass",
+  "judgedAt": "2026-11-30",
+  "judge": "agent (Grok Bot), re-read after the stay-in-character proofread and the map-sentence split (word swaps and sentence splits only; diff reviewed line by line)",
+  "episodeHash": "34319464d0d12489",
   "ratings": {
     "violence": 2,
     "fear": 1,

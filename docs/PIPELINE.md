@@ -75,6 +75,25 @@ These two checks were added after play-tests. They are deterministic. On a **dra
 
 The test for the what-if guard is in `tests/pipeline-guards.test.ts`. It runs two full validations and is given 20 seconds so it is not flaky.
 
+## Blind-run check
+
+Stan asked whether clicking blindly should rarely win. `npm run blind-stats -- [runs]` measures this for every episode with three policies: random clicking; always tapping the first choice **in the file**; and always tapping the **top button as the game shows it**. For each it reports survival and how often the run reaches the **best** ending (the winning ending with the highest bonus) versus a lesser winning ending.
+
+- **Finding (30 Nov):** random play reached the best ending at most 14% of the time. File order, though, was a big leak. Episode files tend to list the historical choice first, so always tapping the top button survived 100% of runs on caesar-4-ides, marsh-withdrawal and trapped-palace. It also reached the best ending 76% of the time on cut-off-den and 57% on walls-within-walls.
+- **Fix (game, not content):** `engine/choice-order.ts` shows each card's choices in an order that depends only on the run's seed and the card id. The order is stable within a run, including rewind and the Explain panel, and differs between runs. It does not use the engine's PRNG, so no outcome or balance number changes. With the fix, always tapping the top button behaves like random play.
+- **Guard:** `blind.bestEnding` is a **warning** when random play or top-button play reaches the best ending more than 15% of the time (`BLIND_BEST_MAX` in `pipeline/blind-stats.ts`, 400 runs). It is not a balance window, and the random-survival window `[0.20, 0.60]` is unchanged. The only episode over the cap today is marsh-withdrawal (approved), at about 16%. It is flagged for Stan, not rebalanced.
+- **Tests:** `tests/blind-run.test.ts`.
+
+## Stay-in-character proofread (glossary)
+
+Added after Stan spotted "boy-king" in the Cleopatra draft: in the cat world a young ruler is a **kit-leader**. The check is deterministic.
+
+- **Glossary:** `pipeline/glossary.json` maps real-world words to the cat-world words our episodes already use: `boy-king` → `kit-leader`, `king` → `clan-leader`, `queen` → `leader`, `army` → `war-band`, `soldiers` → `warriors`, `city` → `big den`, `ships` → `boats`, `senate` → `council`, `people` → `cats`, `money` → `trade-shells`, `gods` → `sky-spirits`, and so on. It also lists date markers (`BC`, `AD`) and modern objects (`gun`, `car`, `phone`). Each entry says whether the word can be swapped automatically (`fix: true`) or needs a person to pick the wording (`fix: false`, for example `empire`, `man`/`woman`, `gods`). `allow` keeps proper names (`Sunlit City`). Kill and die wording stays with the existing safety and death-wording rules. The glossary only records the preferred words for those.
+- **Guard:** `pipeline/guards/voice.ts` scans every player-facing string. That covers the title, intro (premise, goal, map, cast blurbs, glossary meanings), factions and leaders, companions, cards, choices, plain text, endings and attack text. It skips `reveal`, `review`, `computed`, `intro.trueStoryFrom` and identifiers, because the reveal is real history on purpose. Matching is whole-word, and hyphenated words count as one word, so `boy-king` is never also a `king` and `shell-money` is never `money`.
+- **Severity:** `voice.realWord` is a **warning on drafts** and an **error on approved episodes**. A person can excuse one word in one episode by adding an entry with `"kind": "voice"` to `pipeline/content-exceptions.json`. The entry needs `episodeId`, `term`, an optional `path`, `decidedBy` (a person, since bot names are refused), `date` and `reason`. Stan's council decision (the honest Three-Fifths sentence) lives in the reveal, so this check never sees it, and it stays a recorded content exception.
+- **Auto-fix:** `npm run proofread -- <id|path|--all> [--fix]`. Without `--fix` it lists the issues. With `--fix` it applies the `fix: true` swaps whole-word and case-preserving (`Boy-King` → `Kit-Leader`; titles get title case, for example `One City` → `One Big Den`). It prints a before/after diff for each string. Afterwards, re-read the diff for grammar (for example "ordinary big den cats"), re-run `npm run validate` (a swap can push a label over 8 words or nudge reading grade), and re-judge the draft, because the judge hash changes.
+- **Tests:** `tests/voice.test.ts` (matching, case, allow-list, severity, exceptions). It also checks that every shipped episode, coming-soon card, facet and vocabulary entry is clean.
+
 ## The human approval gate
 
 Approval is a separate command, `pipeline/approve.ts`:
