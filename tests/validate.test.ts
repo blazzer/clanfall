@@ -60,7 +60,12 @@ describe("validateEpisode", () => {
       skipBalance: true,
       topic: { id: "mini-test", playerSide: "Side A" },
     });
-    const errors = issues.filter((i) => i.level === "error");
+    // Structural checks pass; the only errors are the draft gates (judge reports, reveal citations), which a
+    // hand-made fixture has no grounding or judges for.
+    const errors = issues.filter((i) => i.level === "error" && !/^(judge\.|reveal\.cite\.)/.test(i.code));
     expect(errors).toEqual([]);
+    expect(issues.filter((i) => i.level === "error").map((i) => i.code)).toEqual(
+      expect.arrayContaining(["judge.missing", "judge.fidelity.missing", "judge.safety.missing"]),
+    );
   });
 });

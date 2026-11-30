@@ -1,0 +1,29 @@
+{
+ "judge": "agent (Grok Bot), first full read as a 9-year-old",
+ "ratings": {
+  "violence": 1,
+  "fear": 1,
+  "fun": 2
+ },
+ "notes": "Strong hook (walls around walls, inside and outside must hit together). Two continuity gaps around Bright-Cousin, and the tired-fighter warning uses a spear the cats never had.",
+ "items": [
+  {
+   "path": "b3-ring",
+   "verdict": "unclear",
+   "problem": "Bright-Cousin is outside the walls on turn 11, but nothing ever says he left the hill.",
+   "fix": "Have Bright-Cousin say he will ride out to bring help, and mention him getting out in every choice's result."
+  },
+  {
+   "path": "p-cousin-hope",
+   "verdict": "unclear",
+   "problem": "The card says 'before he slipped out' but can be drawn on turn 2, before anyone leaves, and 'make a plan together now' is impossible once he is outside.",
+   "fix": "Gate the card on a cousin_out flag and make it a runner carrying his message; answer by sending a plan back."
+  },
+  {
+   "path": "p-tired.text",
+   "verdict": "unclear",
+   "problem": "'Barely lift a spear' - the cats fight with claws everywhere else.",
+   "fix": "Say 'can barely stand'."
+  }
+ ]
+}

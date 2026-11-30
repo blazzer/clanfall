@@ -11,7 +11,7 @@ import {
 } from "../engine";
 import type { Episode, MeterKey } from "../schema/episode";
 import { EpisodeSchema } from "../schema/episode";
-import { keyToAction } from "./input";
+import { isChoiceArmed, keyToAction } from "./input";
 import { meterLabel, speakerLabel } from "./labels";
 import {
   clearSave,
@@ -19,21 +19,39 @@ import {
   getCurrentPlayer,
   listPlayers,
   loadBest,
+  loadBestFor,
+  loadCollection,
+  loadCollectionFor,
   loadLastPlayed,
   loadSave,
   loadSession,
   normalizePlayerName,
   loadPrefs,
   saveBest,
+  foundEndingIdsOf,
+  inferredStars,
+  unlockHistoryCards,
   saveLastPlayed,
   savePrefs,
   saveSession,
   setCurrentPlayer,
   writeSave,
+  loadAttempts,
+  recordAttempt,
+  peekForceHints,
+  setForceHints,
 } from "./storage";
 import { verdictFor } from "./verdict";
-import { renderRosterStrip, companionStatus, renderFates } from "./roster";
+import { renderRosterStrip, companionStatus, renderFates, companionToll } from "./roster";
 import { explainCard, storySoFar } from "./explain";
+import { aboutHtml } from "./about";
+import { recordFromRun, recordsCompareHtml, recordsExportPayload, recordsShell } from "./records";
+import { endingsAlbumHtml } from "./endings-album";
+import { cardsForEpisode, cardById, historyCardBodyHtml, historyGalleryHtml } from "./history-cards";
+import { historyNameProfile, historyNameTerms, revealHistoryHtml } from "./reveal-layout";
+import { hintLevel, hintMarkup, meterAlarms, type HintLevel } from "./hints";
+import { collapseReviewHtml, suggestRecovery } from "./collapse-review";
+import { endingRecoveryHtml } from "./ending-actions";
 import { installMusicToggle, setMusic, type Mood } from "./music";
 import { attackScene } from "./attack";
 import { attackHtml, runAttack } from "./attack-screen";
@@ -42,9 +60,10 @@ import {
   EMPTY_ART,
   collapseUrls,
   companionUrl,
-  denUrl,
   endingUrl,
+  resolveEndingUrl,
   keyArtUrl,
+  playSceneUrl,
   leaderUrl,
   loadArt,
   playerLookUrl,
@@ -53,10 +72,14 @@ import {
   type Status,
 } from "./art";
 import { buildProfile } from "./profiles";
-import { EPISODE_SLOTS, layoutPicker, tagline, winEndingId } from "./episodes";
+import { EPISODE_SLOTS, layoutPicker, tagline, winEndingId, type PickerProgress } from "./episodes";
 import { WorldVocabSchema } from "../schema/vocabulary";
 import { makeMatcher, vocabProfile, vocabTerms } from "./vocab";
 import { applyVocab } from "./vocab-dom";
+import { VOCAB_SCOPE } from "./vocab-scope";
+import { replayToTurn } from "./replay";
+import { playStatusHtml } from "./last-chance";
+import { continueTurnLabel, playTurnLabel } from "./turn-label";
 import { RULES } from "./rules";
 import { UpcomingListSchema, type Upcoming } from "../schema/upcoming";
 import { FacetsSchema } from "../schema/facets";
@@ -66,7 +89,7 @@ import { drawCreature } from "./sprites/draw";
 import { drawDen } from "./sprites/den";
 import { drawPixelText } from "./sprites/font";
 import type { Role } from "./sprites/masks";
-import type { Choice, Effects } from "../schema/episode";
+import type { Choice } from "../schema/episode";
 
 type Screen =
   | { name: "who" }
@@ -84,7 +107,9 @@ type Screen =
   | { name: "leave"; episode: Episode; state: GameState }
   | { name: "ending"; episode: Episode; state: GameState }
   | { name: "reveal"; episode: Episode; state: GameState }
-  | { name: "delete-confirm"; target: string; heldMs: number };
+  | { name: "delete-confirm"; target: string; heldMs: number }
+  | { name: "about" }
+  | { name: "records" };
 
 const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
 const HOLD_MS = 1200;
@@ -94,9 +119,28 @@ const episodeModules = import.meta.glob("../episodes/approved/*.json", {
   import: "default",
 }) as Record<string, unknown>;
 
-const episodes: Episode[] = Object.values(episodeModules)
-  .map((raw) => EpisodeSchema.parse(raw))
-  .filter((ep) => ep.review.status === "approved")
+/**
+ * Draft episodes (episodes/draft/, review.status "draft") are play-test only: they load in the dev server when
+ * the URL has `?draft-episodes`, and are never bundled into a production build (the glob is behind DEV, which
+ * Vite replaces with `false` and tree-shakes). They stay drafts until Stan approves them.
+ */
+const draftModules: Record<string, unknown> = import.meta.env.DEV
+  ? (import.meta.glob("../episodes/draft/*.json", { eager: true, import: "default" }) as Record<string, unknown>)
+  : {};
+const showDrafts =
+  import.meta.env.DEV && new URLSearchParams(globalThis.location?.search ?? "").has("draft-episodes");
+
+const episodes: Episode[] = [
+  ...Object.values(episodeModules)
+    .map((raw) => EpisodeSchema.parse(raw))
+    .filter((ep) => ep.review.status === "approved"),
+  ...(showDrafts
+    ? Object.values(draftModules).flatMap((raw) => {
+        const r = EpisodeSchema.safeParse(raw);
+        return r.success ? [r.data] : [];
+      })
+    : []),
+]
   .sort((a, b) => {
     if (a.tutorial && !b.tutorial) return -1;
     if (!a.tutorial && b.tutorial) return 1;
@@ -150,6 +194,8 @@ function initialScreen(): Screen {
 let screen: Screen = initialScreen();
 let deleteHoldTimer: number | null = null;
 let endingRecorded = false;
+let prevPlayMeters: Record<MeterKey, number> | null = null;
+let prevPlayEpisode: string | null = null;
 
 function persistScreen(): void {
   const player = getCurrentPlayer();
@@ -174,29 +220,144 @@ function affectedMeters(ep: Episode, state: GameState): Set<MeterKey> {
   return keys;
 }
 
+
+function prefersReducedMotion(): boolean {
+  return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+}
+
 function renderMeters(ep: Episode, state: GameState): string {
   const pips = affectedMeters(ep, state);
   const order: MeterKey[] = ["food", "unity", "strength", "honor"];
+  const alarm = new Map(meterAlarms(state.meters).map((a) => [a.key, a.level]));
+  const sameRun = prevPlayEpisode === ep.id && prevPlayMeters;
+  const reduced = prefersReducedMotion();
   return `<div class="meters">${order
     .map((k) => {
       const v = state.meters[k];
-      return `<div class="meter" data-meter="${k}">
+      const from = !reduced && sameRun ? prevPlayMeters![k] : v;
+      const level = alarm.get(k);
+      const cls = level ? ` meter-${level}` : "";
+      return `<div class="meter${cls}" data-meter="${k}" data-to="${v}">
         <div class="label">${meterLabel(k)}</div>
         <div class="bar">
-          <div class="fill" style="width:${v}%"></div>
-          <div class="pip ${pips.has(k) ? "on" : ""}" style="left:calc(${v}% - 3px)"></div>
+          <div class="fill" style="width:${from}%"></div>
+          <div class="pip ${pips.has(k) ? "on" : ""}" style="left:calc(${from}% - 3px)"></div>
         </div>
       </div>`;
     })
     .join("")}</div>`;
 }
 
+function animateMeters(ep: Episode, state: GameState): void {
+  const sameRun = prevPlayEpisode === ep.id && prevPlayMeters;
+  const changed =
+    sameRun &&
+    (["food", "unity", "strength", "honor"] as MeterKey[]).some((k) => prevPlayMeters![k] !== state.meters[k]);
+  if (changed && !prefersReducedMotion()) {
+    requestAnimationFrame(() => {
+      app.querySelectorAll<HTMLElement>(".meter[data-to]").forEach((el) => {
+        const v = el.dataset.to;
+        const fill = el.querySelector<HTMLElement>(".fill");
+        const pip = el.querySelector<HTMLElement>(".pip");
+        if (fill && v !== undefined) fill.style.width = `${v}%`;
+        if (pip && v !== undefined) pip.style.left = `calc(${v}% - 3px)`;
+      });
+    });
+    playSfx("tick");
+  }
+  prevPlayMeters = { ...state.meters };
+  prevPlayEpisode = ep.id;
+}
+
+
+function episodeSummaries() {
+  return episodes.map((ep) => ({
+    id: ep.id,
+    title: ep.title,
+    tutorial: ep.tutorial,
+    endingCount: ep.endings.length,
+  }));
+}
+
+function revealCollectionHtml(ep: Episode): string {
+  const fresh = unlockHistoryCards(cardsForEpisode(ep).map((c) => c.id));
+  if (fresh.length) {
+    const n = fresh.length;
+    return `<p class="card-unlock">You collected ${n} history card${n === 1 ? "" : "s"}. Find them in Records whenever you like.</p>`;
+  }
+  return `<p class="card-unlock">These history cards are in your collection. Find them in Records whenever you like.</p>`;
+}
+
+function downloadRecords(): void {
+  const players = listPlayers();
+  const payload = recordsExportPayload(
+    players,
+    episodeSummaries(),
+    loadBestFor,
+    (name) => loadCollectionFor(name).historyCardIds,
+    new Date().toISOString(),
+  );
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "clanfall-records.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function bindRecordsScreen(): void {
+  const player = getCurrentPlayer();
+  if (!player) {
+    setScreen({ name: "who" });
+    return;
+  }
+  const compare = recordsCompareHtml(player, listPlayers(), episodeSummaries(), loadBestFor);
+  const album = endingsAlbumHtml(episodes, (id) => foundEndingIdsOf(loadBest(id)), {
+    artFor: (id, endingId, collapseMeter) => {
+      const ep = episodes.find((e) => e.id === id);
+      if (!ep) return null;
+      const ending = ep.endings.find((e) => e.id === endingId) ?? { id: endingId, collapseMeter };
+      return resolveEndingUrl(artOf(ep), ending, ep.endings);
+    },
+    reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
+  });
+  const gallery = historyGalleryHtml(episodes, loadCollection().historyCardIds);
+  app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
+      ${switchPlayerBar()}
+      ${recordsShell(player, compare, album, gallery)}
+      <div class="actions">
+        <button data-back="1">Back to episodes</button>
+      </div>
+    </div>`;
+  app.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () => setScreen({ name: "picker" });
+  const sw = app.querySelector<HTMLButtonElement>("[data-switch]");
+  if (sw) {
+    sw.onclick = () => {
+      setCurrentPlayer(null);
+      setScreen({ name: "who" });
+    };
+  }
+  const exp = app.querySelector<HTMLButtonElement>("[data-export-records]");
+  if (exp) exp.onclick = () => downloadRecords();
+  app.querySelectorAll<HTMLButtonElement>("[data-history-card]").forEach((btn) => {
+    btn.onclick = () => {
+      const card = cardById(episodes, btn.dataset.historyCard ?? "");
+      if (!card) return;
+      showModal(card.title, historyCardBodyHtml(card), false);
+    };
+  });
+}
+
 function switchPlayerBar(): string {
   const name = getCurrentPlayer() ?? "?";
   return `<div class="player-bar">Playing as <strong>${name}</strong>
+    <button class="secondary small" data-records="1">Records</button>
+    <button class="secondary small" data-about="1">About</button>
     <button class="secondary small" data-switch="1">Switch player</button>
   </div>`;
 }
+
 
 function beginEpisode(ep: Episode): void {
   clearSave(ep.id);
@@ -204,14 +365,67 @@ function beginEpisode(ep: Episode): void {
   setScreen({ name: "briefing", episode: ep });
 }
 
+let forceHintsThisRun = false;
+let runHintLevel: HintLevel = "full";
+
+function currentHintLevel(episodeId: string): HintLevel {
+  try {
+    return hintLevel(loadPrefs().hints, loadAttempts(episodeId), forceHintsThisRun);
+  } catch {
+    return "full";
+  }
+}
+
+function bindSettings(root: HTMLElement): void {
+  const prefs = loadPrefs();
+  const locked = [...root.querySelectorAll<HTMLInputElement>("[data-diff]")].some((el) => el.disabled);
+  root.querySelectorAll<HTMLInputElement>("[data-diff]").forEach((el) => {
+    // Tutorial radios are disabled and must stay on Easy; prefs.difficulty may be Normal.
+    el.checked = locked ? el.value === "easy" : el.value === prefs.difficulty;
+    if (locked) return;
+    el.onchange = () => {
+      if (el.checked) savePrefs({ ...loadPrefs(), difficulty: el.value === "easy" ? "easy" : "normal" });
+    };
+  });
+  const hints = root.querySelector<HTMLSelectElement>("[data-hints]");
+  if (hints) {
+    hints.value = prefs.hints;
+    hints.onchange = () => {
+      const v = hints.value;
+      savePrefs({ ...loadPrefs(), hints: v === "on" || v === "off" ? v : "auto" });
+    };
+  }
+}
+
+function settingsBar(opts?: { lockEasy?: boolean }): string {
+  const lock = opts?.lockEasy
+    ? `<p class="setting-note">The tutorial always plays in Easy mode.</p>`
+    : "";
+  return `<div class="play-settings">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="diff" data-diff value="easy"${opts?.lockEasy ? " checked disabled" : ""}> Easy — rewind and a last chance if a meter almost runs out</label>
+        <label><input type="radio" name="diff" data-diff value="normal"${opts?.lockEasy ? " disabled" : ""}> Normal — no mid-game rewind</label>
+      </fieldset>
+      <label class="hints-pref">Hints
+        <select data-hints>
+          <option value="auto">Auto — more on your first try</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      ${lock}
+    </div>`;
+}
+
 function startPlay(ep: Episode): void {
   const seed = (Date.now() ^ 0x9e3779b9) >>> 0;
   const prefs = loadPrefs();
+  forceHintsThisRun = peekForceHints() === ep.id;
+  setForceHints(null);
+  runHintLevel = currentHintLevel(ep.id);
   const difficulty =
     ep.tutorial || prefs.difficulty === "easy" ? "easy" : "normal";
-  if (ep.tutorial && prefs.hints !== true) {
-    savePrefs({ ...prefs, hints: true, difficulty: "easy" });
-  }
   const state = newGame(ep, seed, { difficulty });
   writeSave(ep.id, state);
   endingRecorded = false;
@@ -223,26 +437,14 @@ const factionName = (ep: Episode, id: string): string =>
 const companionName = (ep: Episode, id: string): string =>
   ep.companions?.find((c) => c.id === id)?.name ?? id;
 
-function hintIcons(fx: Effects, ep: Episode): string {
-  const prefs = (() => {
-    try {
-      return loadPrefs();
-    } catch {
-      return { difficulty: "normal" as const, hints: true };
-    }
-  })();
-  if (!prefs.hints) return "";
-  const bits: string[] = [];
-  for (const k of Object.keys(fx.meters ?? {})) bits.push(`◆${meterLabel(k as MeterKey)}`);
-  for (const k of Object.keys(fx.relations ?? {}).sort()) bits.push(`◇${factionName(ep, k)}`);
-  for (const k of Object.keys(fx.trust ?? {}).sort()) bits.push(`♥${companionName(ep, k)}`);
-  if ((fx.kill ?? []).length) bits.push("✕");
-  if (!bits.length) return "";
-  return `<span class="hints">${bits.join(" ")}</span>`;
-}
-
-function choiceLabel(ch: Choice, i: number, ep: Episode): string {
-  return `<kbd>${i + 1}</kbd> ${ch.label} ${hintIcons(ch.effects, ep)}`;
+function choiceLabel(
+  ch: Choice,
+  i: number,
+  ep: Episode,
+  level: HintLevel,
+  difficulty: "easy" | "normal" = "normal",
+): string {
+  return `<kbd>${i + 1}</kbd> ${ch.label} ${hintMarkup(ch.effects, ep, level, { difficulty })}`;
 }
 
 function afterChoice(ep: Episode, next: GameState): void {
@@ -262,18 +464,8 @@ function afterChoice(ep: Episode, next: GameState): void {
 function recordEnding(ep: Episode, state: GameState): void {
   if (endingRecorded) return;
   endingRecorded = true;
-  const r = result(ep, state);
-  const collapsed = Boolean(
-    r.ending.collapseMeter || r.ending.collapse || state.turn < ep.turns,
-  );
-  const reachedLast = state.turn >= ep.turns && !r.ending.collapseMeter && !r.ending.collapse;
-  const history = ep.computed?.historyScore ?? 0;
-  saveBest(ep.id, {
-    bestScore: r.score,
-    beatHistory: reachedLast && r.score > history,
-    lastEndingId: r.ending.id,
-    collapsed: collapsed && !reachedLast,
-  });
+  saveBest(ep.id, recordFromRun(ep, state));
+  recordAttempt(ep.id);
 }
 
 function pickChoice(ep: Episode, state: GameState, i: number): void {
@@ -394,11 +586,13 @@ function moodFor(sc: Screen): { id: string; mood: Mood } {
   return { id: ep.id, mood: "calm" };
 }
 
-/** Underline vocabulary in the story text of the current screen. Scope = elements that hold in-world prose. */
-const VOCAB_SCOPE = ".vscope, .card-panel .text, .card-panel .choices button, .card-panel .lesson";
+/** Underline vocabulary in the story text of the current screen. Choice cards stay plain. */
 function linkVocabulary(root: ParentNode = app, scope = VOCAB_SCOPE): void {
   if (!("episode" in screen)) return;
   applyVocab(root, scope, makeMatcher(vocabTerms(screen.episode, worldVocab)));
+  if (screen.name === "reveal") {
+    applyVocab(root, ".reveal-lede, .reveal-history, .reveal-timeline, .reveal-map", makeMatcher(historyNameTerms(screen.episode)));
+  }
 }
 
 function render(): void {
@@ -407,6 +601,10 @@ function render(): void {
 }
 
 function renderScreen(): void {
+  if (screen.name !== "play") {
+    prevPlayMeters = null;
+    prevPlayEpisode = null;
+  }
   const m = moodFor(screen);
   setMusic(m.id, m.mood);
   if (screen.name === "who") {
@@ -498,7 +696,7 @@ function renderScreen(): void {
     const { slots, cursor } = screen;
     app.innerHTML = `${narrow()}<div class="screen desktop-only">
       <h1>Enter your name</h1>
-      <p class="hint">3 to 6 characters. Leave the last slots blank for a shorter name.</p>
+      <p class="hint">3 to 6 characters. Leave the last slots blank for a shorter name. You can type on the keyboard, or use the arrows.</p>
       <div class="name-slots">
         ${slots
           .map(
@@ -565,36 +763,53 @@ function renderScreen(): void {
       <p>Lead a clan through a crisis. Then see if you beat history.</p>
       ${filterBar()}
       ${(() => {
-        const { pinned, rest } = layoutPicker(episodes, loadLastPlayed());
-        const tile = (ep: Episode, isPinned: boolean) => {
+        const progress: PickerProgress = {
+          lastPlayedId: loadLastPlayed(),
+          inProgress: episodes.filter((e) => {
+            const s = loadSave(e.id);
+            return Boolean(s && !s.over);
+          }).map((e) => e.id),
+          started: episodes.filter((e) => loadBest(e.id) || loadSave(e.id)).map((e) => e.id),
+        };
+        const { playNext, rest } = layoutPicker(episodes, progress);
+        const tile = (ep: Episode) => {
           const best = loadBest(ep.id);
           const saved = loadSave(ep.id);
           const badge = best?.beatHistory ? " · Beat history" : "";
-          const score = best && !best.collapsed ? `Best ${best.bestScore}` : best?.collapsed ? "Collapsed run" : "Not played";
+          const foundN = foundEndingIdsOf(best).length;
+          const endingsNote = foundN ? ` · Endings ${foundN} of ${ep.endings.length}` : "";
+          const score = inferredStars(best)
+            ? `Best ${best!.bestScore}`
+            : best
+              ? "Still finding a way through"
+              : "Not played";
           const cont = saved?.over
             ? `<div class="continue">Finished · see your ending</div>`
             : saved
-              ? `<div class="continue">Continue (turn ${saved.turn} of ${ep.turns})</div>`
+              ? `<div class="continue">${continueTurnLabel(saved, ep.turns)}</div>`
               : "";
           const win = winEndingId(ep);
           const bg = win ? endingUrl(artOf(ep), win) : null;
           const style = bg
             ? ` style="background-image:linear-gradient(rgba(11,16,34,.45),rgba(11,16,34,.88)),url(${bg})"`
             : "";
-          const tut = ep.tutorial ? `<span class="tut-badge">Tutorial${isPinned && !best ? " · start here" : ""}</span>` : "";
+          const isNext = playNext?.id === ep.id;
+          const tut = ep.tutorial
+            ? `<span class="tut-badge">Tutorial${isNext && !best && !saved ? " · start here" : ""}</span>`
+            : "";
+          const nextBadge = isNext && !ep.tutorial ? `<span class="next-badge">Play next</span>` : isNext && ep.tutorial && (best || saved) ? `<span class="next-badge">Play next</span>` : "";
           const rules = ep.tutorial ? `<button class="secondary rules-btn" data-rules="1">Explain rules</button>` : "";
-          return `<div class="ep-row${ep.tutorial ? " tutorial" : ""}"><button class="tile ep-tile" data-ep="${ep.id}"${style}>${tut}<strong>${ep.title}</strong><div class="tagline">${tagline(ep)}</div><div class="ep-meta">${score}${badge}</div>${cont}</button>${rules}</div>`;
+          return `<div class="ep-row${ep.tutorial ? " tutorial" : ""}${isNext ? " play-next" : ""}"><button class="tile ep-tile" data-ep="${ep.id}"${style}>${nextBadge}${tut}<strong>${ep.title}</strong><div class="tagline">${tagline(ep)}</div><div class="ep-meta">${score}${badge}${endingsNote}</div>${cont}</button>${rules}</div>`;
         };
-        const built = rest.filter((ep) => matches(facets, ep.id, pickerFilter)).map((ep) => tile(ep, false));
+        const built = rest.filter((ep) => matches(facets, ep.id, pickerFilter)).map((ep) => tile(ep));
         const soon = shownSoon()
-          .slice(0, Math.max(0, EPISODE_SLOTS - 1 - rest.length))
+          .slice(0, Math.max(0, EPISODE_SLOTS - rest.length))
           .map(
             (u) =>
               `<div class="tile ep-tile soon" aria-disabled="true"><span class="soon-badge">Coming soon</span><strong>${u.title}</strong><div class="tagline">${u.tagline}</div>${facetTags(u.id)}</div>`,
           );
         const cells = [...built, ...soon];
-        return `${pinned ? `<div class="ep-pinned">${tile(pinned, true)}</div>` : ""}
-      <h2 class="soon-h">More episodes (${cells.length})</h2>
+        return `<h2 class="soon-h">Episodes (${built.length})</h2>
       <div class="ep-grid">${cells.join("") || `<p class="hint">No stories match these filters.</p>`}</div>`;
       })()}
     </div>`;
@@ -669,18 +884,20 @@ function renderScreen(): void {
         <p class="vscope">${ep.intro?.premise ?? ""}</p>
         ${ep.intro?.goal ? `<p class="mission vscope"><strong>Your mission:</strong> ${ep.intro.goal}</p>` : ""}
       </div>
+      ${settingsBar({ lockEasy: Boolean(ep.tutorial) })}
       <div class="actions">
         ${
           saved?.over
             ? `<button data-resume="1">See your ending</button>`
             : saved
-              ? `<button data-resume="1">Continue (turn ${saved.turn} of ${ep.turns})</button>`
+              ? `<button data-resume="1">${continueTurnLabel(saved, ep.turns)}</button>`
               : ""
         }
         <button data-begin="1">${saved?.over ? "Play again" : saved ? "Begin new" : "Begin"}</button>
         <button class="secondary" data-back="1">Back</button>
       </div>
     </div>`;
+    bindSettings(app);
     const kt = app.querySelector<HTMLCanvasElement>("#keyart-title");
     if (kt) drawPixelText(kt, ep.title, "#e8e3c8", 3);
     const resume = app.querySelector<HTMLButtonElement>("[data-resume]");
@@ -692,6 +909,7 @@ function renderScreen(): void {
           setScreen({ name: "ending", episode: ep, state });
         } else if (state) {
           endingRecorded = false;
+          runHintLevel = currentHintLevel(ep.id);
           setScreen({ name: "play", episode: ep, state });
         }
       };
@@ -747,11 +965,13 @@ function renderScreen(): void {
       <div class="cast-row">${cast}</div>
       <h2>Other clans</h2>
       <div class="cast-row">${rivals}</div>
+      ${settingsBar({ lockEasy: Boolean(ep.tutorial) })}
       <div class="actions">
         <button data-begin="1">Begin</button>
         <button class="secondary" data-back="1">Back</button>
       </div>
     </div>`;
+    bindSettings(app);
     app.querySelector<HTMLButtonElement>("[data-begin]")!.onclick = () => {
       startPlay(ep);
     };
@@ -861,12 +1081,14 @@ function renderScreen(): void {
     const after = state.lastAfter
       ? `<div class="after-line">${state.lastAfter}</div>`
       : "";
-    app.innerHTML = `${narrow()}<div class="screen desktop-only">
+    app.innerHTML = `${narrow()}<div class="screen desktop-only play-screen">
       ${switchPlayerBar()}
       <canvas id="play-title" height="24"></canvas>
       <div class="play-top">
-        <p class="turn-meta">Turn ${state.turn}/${ep.turns}${
-          state.difficulty === "easy" ? " · Easy" : ""
+        <p class="turn-meta">${playTurnLabel(state, ep.turns)}${
+          ep.tutorial || state.difficulty === "easy"
+            ? ` <span class="diff-badge">Easy</span>`
+            : ""
         }</p>
         <div class="play-actions">
           ${
@@ -888,6 +1110,7 @@ function renderScreen(): void {
         <div class="card-panel">
           ${banners}
           ${after}
+          ${playStatusHtml(ep, state)}
           ${card.lesson ? `<div class="lesson">${card.lesson}</div>` : ""}
           <div class="speaker">${
             card.speakerCompanion
@@ -901,12 +1124,16 @@ function renderScreen(): void {
           <div class="choices">
             ${card.choices
               .map((ch, i) => {
+                const level = currentHintLevel(ep.id);
                 const why =
-                  ch.why && (ep.tutorial || loadPrefs().hints)
+                  ch.why && (ep.tutorial || level === "full")
                     ? `<div class="why">${ch.why}</div>`
                     : "";
-                const mark = ch.obvious ? `<span class="obvious">obvious</span> ` : "";
-                return `<button data-choice="${i}">${mark}${choiceLabel(ch, i, ep)}${why}</button>`;
+                const mark =
+                  ch.obvious && (ep.tutorial || level === "full")
+                    ? `<span class="obvious">obvious</span> `
+                    : "";
+                return `<button data-choice="${i}">${mark}${choiceLabel(ch, i, ep, level, state.difficulty)}${why}</button>`;
               })
               .join("")}
           </div>
@@ -917,7 +1144,7 @@ function renderScreen(): void {
     const playTitle = app.querySelector<HTMLCanvasElement>("#play-title");
     if (playTitle) drawPixelText(playTitle, ep.title, "#e8e3c8", 2);
     const denBg = app.querySelector<HTMLCanvasElement>("#den-bg");
-    const dUrl = denUrl(artOf(ep));
+    const dUrl = playSceneUrl(artOf(ep), card.speaker);
     if (denBg && dUrl) {
       const img = document.createElement("img");
       img.id = "den-bg";
@@ -954,12 +1181,17 @@ function renderScreen(): void {
         state.factionSpecies[faction] ?? state.playerSpecies;
       drawCreature(sprite, species, card.speaker as Role, faction, 5);
     }
+    animateMeters(ep, state);
 
+    const choicesRenderedAt = performance.now();
     app.querySelectorAll<HTMLButtonElement>("[data-choice]").forEach((btn) => {
-      btn.onclick = () => pickChoice(ep, state, Number(btn.dataset.choice));
+      btn.onclick = () => {
+        if (!isChoiceArmed(performance.now(), choicesRenderedAt)) return;
+        pickChoice(ep, state, Number(btn.dataset.choice));
+      };
     });
     app.querySelector<HTMLButtonElement>("[data-explain]")!.onclick = () =>
-      showModal("Explain", explainCard(ep, card, ep.tutorial === true || loadPrefs().hints));
+      showModal("Explain", explainCard(ep, card, ep.tutorial === true ? "full" : currentHintLevel(ep.id)));
     app.querySelector<HTMLButtonElement>("[data-story]")!.onclick = () =>
       showModal("The story so far", storySoFar(ep, state));
     const rewindBtn = app.querySelector<HTMLButtonElement>("[data-rewind]");
@@ -998,29 +1230,53 @@ function renderScreen(): void {
           <h1 class="verdict-title">${v.headline}</h1>
           ${v.stars ? `<div class="stars" aria-label="${v.stars} of 3 stars">${"★".repeat(v.stars)}<span class="dim">${"★".repeat(3 - v.stars)}</span></div>` : ""}
         </div>
-        ${v.tier === "lose" ? "" : `<div class="confetti" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>`}
+        ${v.tier === "lose" || (v.tier === "win" && v.headline !== "Congratulations, you've made it!") ? "" : `<div class="confetti" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>`}
       </div>
       <p class="verdict-why">${v.why}</p>
       ${(() => {
         // An ending without its own picture borrows one from a sibling of the same kind (e.g. another leader-falls ending).
-        const u =
-          endingUrl(artOf(ep), r.ending.id, r.ending.collapseMeter) ??
-          (r.ending.leaderFalls
-            ? (ep.endings
-                .filter((x) => x.leaderFalls && x.id !== r.ending.id)
-                .map((x) => endingUrl(artOf(ep), x.id))
-                .find(Boolean) ?? null)
-            : null);
+        const u = resolveEndingUrl(artOf(ep), r.ending, ep.endings);
         return u ? `<img class="ending-art" src="${u}" alt="">` : "";
       })()}
       <h2 class="ending-name">${r.ending.title}</h2>
       <p class="vscope">${r.ending.text}</p>
+      ${(() => {
+        const toll = companionToll(ep, state);
+        return toll ? `<p class="ending-toll">${toll}</p>` : "";
+      })()}
       <div class="score-card">
         ${bar("Your score", v.score, v.tier)}
         ${v.tier === "lose" || ep.tutorial ? "" : bar("History", history, "history")}
       </div>
-      ${renderFates(ep, state, Boolean(r.ending.leaderFalls))}
+      ${renderFates(ep, state, Boolean(r.ending.leaderFalls), { collapsed: Boolean(r.ending.collapseMeter || r.ending.collapse) })}
+      ${
+        r.ending.collapseMeter
+          ? collapseReviewHtml(ep, state, r.ending.collapseMeter, { hintsWereOn: runHintLevel !== "off" })
+          : r.ending.collapse
+            ? collapseReviewHtml(
+                ep,
+                state,
+                (["food", "unity", "strength", "honor"] as const).find((k) => state.meters[k] <= 0) ?? "food",
+                { hintsWereOn: runHintLevel !== "off" },
+              )
+            : ""
+      }
       <div class="actions">
+        ${(() => {
+          const collapsed = Boolean(r.ending.collapse || r.ending.collapseMeter);
+          const lost = Boolean(collapsed || r.ending.leaderFalls || v.tier === "lose");
+          const meter =
+            r.ending.collapseMeter ??
+            (["food", "unity", "strength", "honor"] as const).find((k) => state.meters[k] <= 0);
+          const rec = collapsed && meter ? suggestRecovery(ep, state, meter) : null;
+          return endingRecoveryHtml({
+            difficulty: state.difficulty,
+            collapsed,
+            lost,
+            dropTurn: rec?.turn,
+            lastTurn: state.rewindSnapshot?.turn,
+          });
+        })()}
         <button data-reveal="1">${ep.tutorial ? "What was going on" : "See what really happened"}</button>
         <button class="secondary" data-story="1">The story so far</button>
         <button class="secondary" data-again="1">Play again</button>
@@ -1028,6 +1284,36 @@ function renderScreen(): void {
       </div>
     </div>`;
     paintPortraits(ep);
+    const goToTurn = (turn: number, viaSnapshot: boolean) => {
+      endingRecorded = false;
+      const prev = viaSnapshot ? rewind(ep, state) : replayToTurn(ep, state, turn);
+      if (!prev.over) {
+        writeSave(ep.id, prev);
+        setScreen({ name: "play", episode: ep, state: prev });
+      }
+    };
+    const retryTurn = app.querySelector<HTMLButtonElement>("[data-retry-turn]");
+    if (retryTurn) {
+      retryTurn.onclick = () => goToTurn(state.rewindSnapshot?.turn ?? state.turn, true);
+    }
+    const retryDrop = app.querySelector<HTMLButtonElement>("[data-retry-drop]");
+    if (retryDrop) {
+      retryDrop.onclick = () => goToTurn(Number(retryDrop.dataset.retryDrop), false);
+    }
+    const retryHints = app.querySelector<HTMLButtonElement>("[data-retry-hints]");
+    if (retryHints) {
+      retryHints.onclick = () => {
+        setForceHints(ep.id);
+        beginEpisode(ep);
+      };
+    }
+    const tryEasy = app.querySelector<HTMLButtonElement>("[data-try-easy]");
+    if (tryEasy) {
+      tryEasy.onclick = () => {
+        savePrefs({ ...loadPrefs(), difficulty: "easy" });
+        beginEpisode(ep);
+      };
+    }
     app.querySelector<HTMLButtonElement>("[data-story]")!.onclick = () =>
       showModal("The story so far", storySoFar(ep, state));
     app.querySelector<HTMLButtonElement>("[data-again]")!.onclick = () => beginEpisode(ep);
@@ -1054,21 +1340,19 @@ function renderScreen(): void {
       ${switchPlayerBar()}
       <h1>${story ? "What was going on" : "Reveal"}</h1>
       <p>You ended at turn ${state.turn}.</p>
-      <p><strong>${rev.realEvent}</strong> — ${rev.when}, ${rev.where}</p>
       ${
         story
           ? ""
           : `<p>Your score ${r.score} vs history ${ep.computed?.historyScore?.toFixed(0) ?? "?"}</p>`
       }
-      <blockquote>${rev.whatHappened}</blockquote>
-      <p><em>${story ? "What you couldn't know at first:" : "They couldn't know:"}</em> ${rev.whatTheyCouldntKnow}</p>
+      ${revealHistoryHtml(ep)}
       <h3>${story ? "Who was who" : "Faction map"}</h3>
-      <ul>${Object.entries(rev.factionMap)
+      <ul class="reveal-map">${Object.entries(rev.factionMap)
         .map(([k, v]) => `<li>${factionName(ep, k)} → ${v}</li>`)
         .join("")}</ul>
       ${
         rev.companionMap
-          ? `<ul>${Object.entries(rev.companionMap)
+          ? `<ul class="reveal-map">${Object.entries(rev.companionMap)
               .map(([k, v]) => `<li>${companionName(ep, k)} → ${v}</li>`)
               .join("")}</ul>`
           : ""
@@ -1078,6 +1362,8 @@ function renderScreen(): void {
           ? ""
           : `<h3>Sources</h3><ul>${rev.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join("")}</ul>`
       }
+      ${revealCollectionHtml(ep)}
+      <p class="reveal-wonder">${story ? "If you were in this story, what would you have done?" : "If you had been there, what would you have done?"} Talk it over, then play again if you like.</p>
       <div class="actions">
         <button data-ending="1">Back to the ending</button>
         <button class="secondary" data-picker="1">Back to episodes</button>
@@ -1093,21 +1379,52 @@ function renderScreen(): void {
       setScreen({ name: "who" });
     };
   }
+
+  if (screen.name === "records") {
+    bindRecordsScreen();
+    return;
+  }
+
+  if (screen.name === "about") {
+    app.innerHTML = `${narrow()}<div class="screen desktop-only about-screen">
+      ${getCurrentPlayer() ? switchPlayerBar() : ""}
+      ${aboutHtml()}
+      <div class="actions">
+        <button data-back="1">Back</button>
+      </div>
+    </div>`;
+    app.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () => {
+      setScreen({ name: getCurrentPlayer() ? "picker" : "who" });
+    };
+    const sw = app.querySelector<HTMLButtonElement>("[data-switch]");
+    if (sw) {
+      sw.onclick = () => {
+        setCurrentPlayer(null);
+        setScreen({ name: "who" });
+      };
+    }
+    return;
+  }
 }
+
+
 
 window.addEventListener("keydown", (e) => {
   if (screen.name === "name-entry") {
     if (e.key === "ArrowLeft") {
+      e.preventDefault();
       screen = { ...screen, cursor: Math.max(0, screen.cursor - 1) };
       render();
       return;
     }
     if (e.key === "ArrowRight") {
+      e.preventDefault();
       screen = { ...screen, cursor: Math.min(5, screen.cursor + 1) };
       render();
       return;
     }
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
       const delta = e.key === "ArrowUp" ? 1 : -1;
       const idx = CHARSET.indexOf(screen.slots[screen.cursor]!);
       const next = CHARSET[(idx + delta + CHARSET.length) % CHARSET.length]!;
@@ -1126,6 +1443,7 @@ window.addEventListener("keydown", (e) => {
       return;
     }
     if (/^[a-zA-Z0-9]$/.test(e.key)) {
+      e.preventDefault();
       const slotsNext = [...screen.slots];
       slotsNext[screen.cursor] = e.key.toUpperCase();
       screen = {
@@ -1136,16 +1454,27 @@ window.addEventListener("keydown", (e) => {
       render();
       return;
     }
-    if (e.key === "Backspace" || e.key === " ") {
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      const slotsNext = [...screen.slots];
+      if (slotsNext[screen.cursor] !== " ") {
+        slotsNext[screen.cursor] = " ";
+        screen = { ...screen, slots: slotsNext };
+      } else if (screen.cursor > 0) {
+        const i = screen.cursor - 1;
+        slotsNext[i] = " ";
+        screen = { ...screen, slots: slotsNext, cursor: i };
+      }
+      render();
+      return;
+    }
+    if (e.key === " ") {
+      e.preventDefault();
       const slotsNext = [...screen.slots];
       slotsNext[screen.cursor] = " ";
-      screen = {
-        ...screen,
-        slots: slotsNext,
-        cursor:
-          e.key === "Backspace" ? Math.max(0, screen.cursor - 1) : screen.cursor,
-      };
+      screen = { ...screen, slots: slotsNext, cursor: Math.min(5, screen.cursor + 1) };
       render();
+      return;
     }
     return;
   }
@@ -1185,11 +1514,15 @@ window.addEventListener("keydown", (e) => {
 });
 
 installProfilePopups((key) => {
-  if (screen.name !== "play" && screen.name !== "briefing" && screen.name !== "fall" && screen.name !== "ending")
+  if (screen.name !== "play" && screen.name !== "briefing" && screen.name !== "fall" && screen.name !== "ending" && screen.name !== "reveal")
     return null;
   const ep = screen.episode;
   const state = "state" in screen ? screen.state : newGame(ep, 1);
-  const profile = /^(term|clan):/.test(key) ? vocabProfile(ep, state, key, worldVocab) : buildProfile(ep, state, key);
+  const profile = key.startsWith("history:")
+    ? historyNameProfile(ep, key)
+    : /^(term|clan):/.test(key)
+      ? vocabProfile(ep, state, key, worldVocab)
+      : buildProfile(ep, state, key);
   if (!profile) return null;
   const art = artOf(ep);
   const [kind, id] = key.split(":");
@@ -1203,6 +1536,24 @@ installProfilePopups((key) => {
           ? null
           : leaderUrl(art, id!);
   return { profile, image };
+});
+
+document.getElementById("app")!.addEventListener("click", (e) => {
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+  if (el.closest("[data-about]")) {
+    e.preventDefault();
+    setScreen({ name: "about" });
+    return;
+  }
+  if (el.closest("[data-records]")) {
+    e.preventDefault();
+    if (!getCurrentPlayer()) {
+      setScreen({ name: "who" });
+      return;
+    }
+    setScreen({ name: "records" });
+  }
 });
 
 installMusicToggle();

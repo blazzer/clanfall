@@ -1,0 +1,26 @@
+{
+  "episodeId": "costly-win",
+  "geography": "A narrow blue sea runs across the middle. On the left shore, steep grey mountains with a stone camp high up (Crag Clan). On the right shore, a rich seaside camp of reed huts with boats pulled up on the sand (Gulf-Shore). Up a long green valley behind it, a big camp of many small fires (Spring-Hollow). Far right, a small sunny island with a stone fort on its tip, and log rafts circling it.",
+  "timeOfDay": "late afternoon, warm gold light, long shadows",
+  "clanColours": {"player": "red", "spring": "green", "gulf": "yellow", "island": "orange", "rafts": "teal"},
+  "keyArt": "A wide view across a narrow sea at golden hour. On the left, three huge calm badgers stand beside a line of red-dabbed mountain cats on a rocky shore, looking across the water. On the right shore, a busy seaside camp with yellow banners. Far up a green valley, many small campfires glow. Leave the upper-left sky empty for a title.",
+  "den": "Inside a stone mountain den seen straight on like a stage. A small fire in the centre. A red paw banner on the back wall. A clay model of three badgers on a ledge. Through the den mouth, a slice of blue sea far below.",
+  "endings": {
+    "river-peace": "Calm evening. A shallow river with a line of flat stones across it; cats with green dabs on one bank and cats with red dabs on the other sit and wash, nobody crossing. Soft gold light, relief.",
+    "uneasy-ruler": "Dusk. A red-dabbed cat sits on a big rock above a seaside camp, while far up the valley many green campfires watch. Cool and watchful.",
+    "home-with-friends": "Morning in the mountains. A small line of red-dabbed cats and three badgers climb a path home, a broad grey cat at the front. Fresh, hopeful light.",
+    "costly-win": "Grey afternoon. A thin line of tired red-dabbed cats stands on a hill that they have won, many gaps in the line, banners drooping. Quiet, not violent.",
+    "long-way-home": "Evening at sea. A few small rafts with red banners sail toward far mountains. The sea is calm; the cats look back at the shore."
+  },
+  "companions": {
+    "softword": {"species": "cat", "look": "old slim cream-coloured cat with soft grey muzzle and kind half-closed eyes", "expression": "gentle, questioning"},
+    "irontooth": {"species": "cat", "look": "broad dark-brown cat with a notched ear and a red clay stripe on the shoulder", "expression": "steady, brave"},
+    "sunrock": {"species": "cat", "look": "sandy-orange cat with a sun-bleached coat and an orange clay dab on the brow", "expression": "proud, quick"}
+  },
+  "leaders": {
+    "spring": {"species": "cat", "look": "plain grey cat with a green clay dab, neat and upright", "expression": "honest, calm"},
+    "gulf": {"species": "cat", "look": "big fluffy white cat with yellow beads around the neck", "expression": "loud, worried"},
+    "island": {"species": "cat", "look": "old sandy tabby with an orange dab and a grey chin", "expression": "tired, hopeful"},
+    "rafts": {"species": "cat", "look": "sleek dark cat with salt-white whiskers and a teal dab", "expression": "cool, sure"}
+  }
+}

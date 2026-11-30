@@ -139,6 +139,51 @@ describe("engine", () => {
     expect(r.meters.food).toBe(0);
   });
 
+  it("easy mode grants one last-chance turn, then collapses on the next zero", () => {
+    const beat = (n: number) => ({
+      id: `lc${n}`,
+      turn: n,
+      speaker: "elder" as const,
+      text: "Winter bites.",
+      choices: [
+        { id: `spend${n}`, label: "Burn the stores", effects: { meters: { food: -80 } } },
+        { id: `save${n}`, label: "Ration", historical: true, effects: { meters: { food: -1 } } },
+      ],
+    });
+    const ep = {
+      ...collapseEpisode,
+      id: "last-chance-test",
+      turns: 6,
+      startMeters: { food: 5, unity: 50, strength: 50, honor: 50 },
+      beats: [1, 2, 3, 4, 5, 6].map(beat),
+      pool: [],
+    };
+    let easy = newGame(ep, 1, { difficulty: "easy" });
+    // Turns 1-3 are early grace: a zero holds at 1 and does not use last chance.
+    easy = choose(ep, easy, 0);
+    expect(isOver(easy)).toBe(false);
+    expect(easy.lastChanceUsed).toBeFalsy();
+    expect(easy.meters.food).toBe(1);
+    expect(easy.log.some((e) => e.kind === "warning" && e.text.startsWith("Too soon to fall"))).toBe(true);
+    easy = choose(ep, easy, 1);
+    easy = choose(ep, easy, 1);
+    expect(easy.turn).toBe(4);
+    easy = choose(ep, easy, 0);
+    expect(isOver(easy)).toBe(false);
+    expect(easy.lastChanceUsed).toBe(true);
+    expect(easy.meters.food).toBe(1);
+    expect(easy.log.some((e) => e.kind === "warning" && e.text.startsWith("Last chance"))).toBe(true);
+    easy = choose(ep, easy, 0);
+    expect(isOver(easy)).toBe(true);
+    expect(result(ep, easy).ending.collapseMeter).toBe("food");
+
+    let normal = newGame(ep, 1, { difficulty: "normal" });
+    normal = choose(ep, normal, 0);
+    expect(isOver(normal)).toBe(true);
+    expect(normal.lastChanceUsed).toBeFalsy();
+    expect(result(ep, normal).meters.food).toBe(0);
+  });
+
   it("kills companions and skips their cards; applies onDeath", () => {
     // Path: wait (b1), feed or whatever on pool, send moss (b2)
     let s = newGame(miniEpisode, 99, { playerSpecies: "cat" });
@@ -341,5 +386,51 @@ describe("engine", () => {
     expect(tutorial.beats[0]?.choices[0]?.obvious).toBe(true);
     expect(tutorial.reveal.mode).toBe("story");
     expect(tutorial.review.clues?.[0]?.cardId).toBe("t1");
+  });
+});
+
+describe("Easy early grace", () => {
+  const graceEpisode: Episode = {
+    ...miniEpisode,
+    id: "early-grace-engine",
+    turns: 6,
+    startMeters: { food: 5, unity: 50, strength: 50, honor: 50 },
+    beats: [1, 2, 3, 4, 5, 6].map((turn) => ({
+      id: `g${turn}`,
+      turn,
+      speaker: "elder" as const,
+      text: "The stores are thin.",
+      choices: [
+        { id: `burn${turn}`, label: "Burn the last of it", effects: { meters: { food: -25 } } },
+        { id: `save${turn}`, label: "Ration", historical: true, effects: { meters: { food: -1 } } },
+      ],
+    })),
+    pool: [],
+  };
+
+  it("holds a meter at 1 with Too soon to fall on Easy turns 1-3, and does not trigger on Normal", () => {
+    for (const burnOn of [1, 2, 3]) {
+      let easy = newGame(graceEpisode, 1, { difficulty: "easy" });
+      for (let t = 1; t < burnOn; t++) {
+        easy = choose(graceEpisode, easy, 1); // ration
+        expect(isOver(easy)).toBe(false);
+      }
+      expect(easy.turn).toBe(burnOn);
+      easy = choose(graceEpisode, easy, 0);
+      expect(isOver(easy), `Easy should not collapse on turn ${burnOn}`).toBe(false);
+      expect(easy.meters.food).toBe(1);
+      expect(easy.lastChanceUsed).toBeFalsy();
+      expect(easy.earlyGraceMeters).toEqual(["food"]);
+      expect(easy.log.some((e) => e.kind === "warning" && e.text.includes("Too soon to fall"))).toBe(
+        true,
+      );
+    }
+
+    let normal = newGame(graceEpisode, 1, { difficulty: "normal" });
+    normal = choose(graceEpisode, normal, 0);
+    expect(isOver(normal)).toBe(true);
+    expect(normal.earlyGraceMeters).toBeFalsy();
+    expect(result(graceEpisode, normal).ending.collapseMeter).toBe("food");
+    expect(normal.log.some((e) => e.text.includes("Too soon to fall"))).toBe(false);
   });
 });

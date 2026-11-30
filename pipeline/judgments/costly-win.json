@@ -1,0 +1,13 @@
+{
+  "episodeId": "costly-win",
+  "judgedAt": "2026-11-29",
+  "episodeHash": "ab576268c4ffab28",
+  "judge": "agent (Grok Bot), r5 read after play-test fixes",
+  "ratings": {
+    "violence": 1,
+    "fear": 1,
+    "fun": 3
+  },
+  "notes": "Play-test fixes read through: Plain-Fur is now 'their messenger... always tells the truth'; Sun-Rock's memorial reads 'He asked you for help, and you came.' The reveal is now short sentences with dates (281, 280, 279, 278, 275 BC) and only one battle name (Asculum, for the famous quote). Winning endings that did not happen are framed 'Unlike in real history'. Chasing after the river win costs less, so random play can no longer collapse on turn 3 before any warning. Kindness still pays later (Soft-Word's fish, healthy warriors, river truce).",
+  "items": []
+}

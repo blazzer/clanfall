@@ -2,6 +2,7 @@ import type { Episode, MeterKey } from "../schema/episode";
 import type { GameState } from "../engine";
 import { result } from "../engine";
 import { meterLabel } from "./labels";
+import { METER_DANGER } from "./hints";
 
 export type Tier = "lose" | "win" | "master";
 
@@ -52,16 +53,37 @@ export function verdictFor(ep: Episode, state: GameState): Verdict {
       stars: 3,
     };
   }
+  const shaky = winShakiness(state);
+  const why = shaky === "whisker"
+    ? "A meter almost ran out on the last turn, but you held on."
+    : ep.tutorial
+      ? "You got the clan through the whole story."
+      : `You got the clan through to the end. History scored ${history.toFixed(0)} and you scored ${r.score}, so there is still a better way to play it.`;
   return {
     tier: "win",
-    headline: "Congratulations, you've made it!",
-    why: ep.tutorial
-      ? "You got the clan through the whole story."
-      : `You got the clan through to the end. History scored ${history.toFixed(0)} and you scored ${r.score}, so there is still a better way to play it.`,
+    headline: winHeadlineFor(shaky),
+    why,
     badge: "★",
     score: r.score,
     history,
     beatHistory: ep.tutorial ? null : false,
     stars: 2,
   };
+}
+
+export type WinShakiness = "whisker" | "cost" | "barely" | null;
+
+/** How close a surviving run came to falling apart. Does not change star math. */
+export function winShakiness(state: GameState): WinShakiness {
+  if (state.lastChanceOnFinalTurn) return "whisker";
+  if (state.deadCompanions.length || state.turnedCompanions.length) return "cost";
+  if (Object.values(state.meters).some((v) => v <= METER_DANGER)) return "barely";
+  return null;
+}
+
+export function winHeadlineFor(shaky: WinShakiness): string {
+  if (shaky === "whisker") return "You held on by a whisker";
+  if (shaky === "cost") return "You survived, but at a cost";
+  if (shaky === "barely") return "You made it... just barely";
+  return "Congratulations, you've made it!";
 }

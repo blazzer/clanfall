@@ -226,7 +226,7 @@ export const miniEpisode: Episode = {
     },
   ],
   reveal: {
-    realEvent: "Test Event",
+    realEvent: "Sample Event",
     when: "1 AD",
     where: "Nowhere",
     factionMap: { player: "Side A", rival: "Side B" },

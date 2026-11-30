@@ -1,3 +1,13 @@
+# Status (local improvements, 2026-11-29)
+
+This file's milestone list (M7a–M15) is partly historical. In the tree now:
+
+- **Done in-tree already (before this pass):** player names, play-flow fixes, briefing/roster/betrayal, procedural portraits, art loader, tutorial + easy + rewind, attacks (Caesar), "Who was who", vocab, mobile CSS.
+- **Still open from the original plan:** art approval is a **human** gate (manifests remain `draft`; this pass does not approve them). M13 autopilot is not built. M15 GitHub Pages/CI is not built. Records/export/`npm run replay` is incomplete. Kid-judge not run. 21 episodes still upcoming.
+- **This improvements branch** (applied on an isolated copy): first-run directional hints that fade, Easy last-chance, low-meter warnings, richer collapse/retry, stable picker, About/credits, favicon, sound persistence + volume, contrast, mobile sticky meters, and the play-test double-click guard.
+
+The milestone prompts below are kept for reference; do not start them unprompted.
+
 # Next Cursor sessions (v0.4: names, playtest fixes, faces, art, tutorial, autopilot, publish)
 
 Order: **M7a, M7, M7b, M8, M9, M10, M11, M12, M13, M14, M15**. Source of truth: `SPEC.md` §12 (playtest fixes,

@@ -25,8 +25,9 @@
       "start": "1948-06-24",
       "end": "1949-05-12"
     },
-    "playerSide": null,
-    "suggestedSide": "Western Allies / West Berlin"
+    "playerSide": "Western Allies / West Berlin",
+    "suggestedSide": "Western Allies / West Berlin",
+    "playerSideNote": "Set from suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review."
   },
   {
     "id": "summer-cascade",
@@ -67,8 +68,9 @@
       "start": "1587-02-08",
       "end": "1588-09-30"
     },
-    "playerSide": null,
-    "suggestedSide": "England (Elizabeth I)"
+    "playerSide": "England (Elizabeth I)",
+    "suggestedSide": "England (Elizabeth I)",
+    "playerSideNote": "Set from suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review."
   },
   {
     "id": "long-peace",
@@ -157,15 +159,17 @@
     "articles": [
       "Pyrrhic War",
       "Pyrrhus of Epirus",
-      "Battle of Asculum"
+      "Battle of Asculum",
+      "Cineas"
     ],
     "notes": "Tier 1. Window ends 275 BC. Teaches 'pyrrhic victory'.",
     "window": {
       "start": "280 BC",
       "end": "275 BC"
     },
-    "playerSide": null,
-    "suggestedSide": "Epirus (Pyrrhus)"
+    "playerSide": "Epirus (Pyrrhus)",
+    "suggestedSide": "Epirus (Pyrrhus)",
+    "playerSideNote": "Set from suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review."
   },
   {
     "id": "river-crossing-1776",
@@ -245,8 +249,9 @@
       "start": "218 BC",
       "end": "203 BC"
     },
-    "playerSide": null,
-    "suggestedSide": "Carthage (Hannibal)"
+    "playerSide": "Carthage (Hannibal)",
+    "suggestedSide": "Carthage (Hannibal)",
+    "playerSideNote": "Set from suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review."
   },
   {
     "id": "may-1940",
@@ -309,9 +314,10 @@
       "start": "52 BC (after Avaricum)",
       "end": "52 BC (surrender at Alesia)"
     },
-    "playerSide": null,
+    "playerSide": "Gallic coalition (Vercingetorix)",
     "suggestedSide": "Gallic coalition (Vercingetorix) recommended; Caesar at Alesia is possible (operator decision)",
-    "notes": "Arc 1 of 3. Window starts after the Avaricum massacre and ends at the surrender. Filter: the expelled civilians left between the siege lines (omit entirely); captives handed out as slaves (omit); Vercingetorix's execution in 46 BC is outside the window. Excluded from window: Usipetes/Tencteri massacre (55), Uxellodunum hand-cutting (51), Catuvolcus's suicide (53)."
+    "notes": "Arc 1 of 3. Window starts after the Avaricum massacre and ends at the surrender. Filter: the expelled civilians left between the siege lines (omit entirely); captives handed out as slaves (omit); Vercingetorix's execution in 46 BC is outside the window. Excluded from window: Usipetes/Tencteri massacre (55), Uxellodunum hand-cutting (51), Catuvolcus's suicide (53).",
+    "playerSideNote": "Set from the recommended suggestedSide by the agent under Stan's delegation (2026-11-29). Not an override; Stan confirms at episode review."
   },
   {
     "id": "caesar-2-rubicon",
@@ -344,9 +350,10 @@
       "start": "48 BC (October, Caesar lands)",
       "end": "47 BC (Battle of the Nile)"
     },
-    "playerSide": null,
+    "playerSide": "Caesar (trapped with a small force in Alexandria)",
     "suggestedSide": "Cleopatra (exiled queen, civil war with her siblings) or Caesar (trapped with a small force)",
-    "notes": "Arc 3 of 3 (or 2 if you play the arc as Gaul → Alexandria → Ides). Filter: Pompey's head presented on arrival — the Reveal says only that Pompey had been killed before Caesar arrived. Cleopatra's suicide (30 BC) is outside the window. Ptolemy XIII drowned fleeing (not suicide). Romance: present as a political alliance; mentioning Caesarion is operator's call."
+    "notes": "Arc 3 of 3 (or 2 if you play the arc as Gaul → Alexandria → Ides). Filter: Pompey's head presented on arrival — the Reveal says only that Pompey had been killed before Caesar arrived. Cleopatra's suicide (30 BC) is outside the window. Ptolemy XIII drowned fleeing (not suicide). Romance: present as a political alliance; mentioning Caesarion is operator's call.",
+    "playerSideNote": "Set by the agent under Stan's delegation (2026-11-29), one of the two suggested sides; chosen to match the episode card ('your little band is stuck in a foreign palace') and the Caesar arc. Cleopatra is the central companion. Stan confirms at episode review."
   },
   {
     "id": "caesar-4-ides",

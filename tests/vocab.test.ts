@@ -67,19 +67,25 @@ describe("vocabulary", () => {
 });
 
 describe("picker layout", () => {
-  it("pins the tutorial when nothing was played", () => {
-    const { pinned, rest } = layoutPicker(eps, null);
-    expect(pinned?.tutorial).toBe(true);
-    expect(rest).toHaveLength(eps.length - 1);
-  });
-  it("pins the last played episode and moves the tutorial to the front of the rest", () => {
-    const { pinned, rest } = layoutPicker(eps, "caesar-4-ides");
-    expect(pinned?.id).toBe("caesar-4-ides");
+  const empty = { lastPlayedId: null as string | null, inProgress: [] as string[], started: [] as string[] };
+  it("keeps a stable order and recommends the tutorial when nothing was played", () => {
+    const { playNext, rest } = layoutPicker(eps, empty);
+    expect(playNext?.tutorial).toBe(true);
+    expect(rest).toHaveLength(eps.length);
     expect(rest[0]?.tutorial).toBe(true);
-    expect(rest.some((e) => e.id === "caesar-4-ides")).toBe(false);
+  });
+  it("does not move last-played out of the list", () => {
+    const { playNext, rest } = layoutPicker(eps, {
+      lastPlayedId: "caesar-4-ides",
+      inProgress: [],
+      started: ["caesar-4-ides"],
+    });
+    expect(rest.some((e) => e.id === "caesar-4-ides")).toBe(true);
+    expect(rest[0]?.tutorial).toBe(true);
+    expect(playNext?.id).not.toBe("caesar-4-ides");
   });
   it("ignores an unknown last-played id", () => {
-    expect(layoutPicker(eps, "nope").pinned?.tutorial).toBe(true);
+    expect(layoutPicker(eps, { ...empty, lastPlayedId: "nope" }).playNext?.tutorial).toBe(true);
   });
   it("fits playable plus upcoming into the fixed slots", () => {
     const up = UpcomingListSchema.parse(JSON.parse(readFileSync("episodes/upcoming.json", "utf8")));

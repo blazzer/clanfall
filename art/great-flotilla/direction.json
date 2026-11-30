@@ -1,0 +1,26 @@
+{
+  "episodeId": "great-flotilla",
+  "geography": "A green northern shore of low chalk cliffs and grassy hills, each hilltop with a stack of dry wood. A narrow grey-green sea lies in front. Far off across the water, flat marshy ports with reeds and little flat boats. Out at sea, a huge crescent of tall, slow rafts with big woven-grass sails.",
+  "timeOfDay": "bright windy summer day with racing clouds; night scenes lit by hill fires and lanterns; endings at stormy dusk or calm dawn",
+  "clanColours": {"player": "blue", "great": "gold", "marsh": "olive", "flat": "orange"},
+  "keyArt": "A small, quick raft with a blue woven sail races upwind across choppy waves. Behind it, a giant crescent of tall golden-sailed rafts fills the horizon. On the cliffs, hill fires blaze one after another. Leave the upper-left sky empty for a title.",
+  "den": "Inside a wooden harbor hut on stilts, seen straight on like a stage. Rope coils, oars and fish baskets against the back wall, a chart of the sea scratched on bark, a blue paw banner of woven grass on a beam. A round window shows waves and a hill fire.",
+  "endings": {
+    "sailors-chest": "Calm dawn on a harbor dock. A blue-dabbed cat hands small pouches of shells to a line of thin, smiling sailor cats with bandages; kits cheer. Warm and proud.",
+    "storm-wind": "Stormy dusk at sea. Far away, tall golden-sailed rafts are tossed by huge grey waves; in front, blue-sailed rafts sail safely home. No one shown hurt.",
+    "slow-retreat": "Grey afternoon. A long line of tall golden-sailed rafts sails away over the horizon while blue-sailed rafts watch from a distance. Quiet relief.",
+    "shore-held": "Evening at a river mouth. Blue-dabbed cats stand shoulder to shoulder on the bank; flat boats turn back on the water; a smoky glow over the hills. No wounds shown.",
+    "close-call": "Morning on a cliff. A blue-dabbed cat and an old grey cat look out to sea where a few golden sails are still visible. Uneasy."
+  },
+  "companions": {
+    "bold": {"species": "cat", "look": "wiry ginger tom with a gold earring, a wind-tangled mane of fur and a red scarf", "expression": "grinning, daring"},
+    "anchor": {"species": "cat", "look": "big calm silver-grey tom with a short tail, a rope coiled over one shoulder and a blue sash", "expression": "steady, caring"},
+    "watch": {"species": "cat", "look": "slim black cat with green eyes and a dark hood of woven grass", "expression": "quiet, watchful"}
+  },
+  "leaders": {
+    "great": {"species": "cat", "look": "large golden long-haired tom with a thick mane-like ruff and gold beads", "expression": "proud, stern"},
+    "marsh": {"species": "cat", "look": "lean olive-brown tom with long claws and a reed cloak", "expression": "patient, cunning"},
+    "flat": {"species": "cat", "look": "small quick orange-and-white cat with wet fur and a little paddle", "expression": "cheerful, brave"}
+  },
+  "notes": "Collapse endings use the shared collapse scenes (art/shared). Play-testers noticed every loss shows the same collapse-honor picture; see art/shared prompts note before the next art pass."
+}

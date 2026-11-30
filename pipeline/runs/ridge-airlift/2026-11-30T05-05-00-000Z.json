@@ -1,0 +1,184 @@
+{
+  "topic": "ridge-airlift",
+  "episodeId": "cut-off-den",
+  "startedAt": "2026-11-30T05:05:00.000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "topic-gate",
+      "result": "ok",
+      "note": "playerSide set by agent from suggestedSide (Western Allies / West Berlin) under Stan's delegation; confirm at review"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "ground",
+      "result": "ok",
+      "note": "Berlin Blockade (the 'Berlin airlift' title redirects to the same article); 126 unique passages; bibliography filter active"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief",
+      "result": "ok",
+      "model": "agent",
+      "note": "pipeline/briefs/ridge-airlift.json; all quotes verified verbatim"
+    },
+    {
+      "errors": [
+        "[schema] 4 decisions had only one option on the table"
+      ],
+      "warnings": [],
+      "step": "brief-gate",
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 1,
+      "result": "ok",
+      "model": "agent",
+      "note": "added the cited alternatives (stacking, stopping the candy drops, more coal, steady routine)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief-gate",
+      "result": "ok"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "allegorize",
+      "result": "ok",
+      "model": "agent",
+      "note": "13 turns, 12 beats (4 conditional versions), 6 pool cards; mechanic: holding out by building a supply system, with an upkeep drain every beat"
+    },
+    {
+      "errors": [
+        "[balance.randomSurvival] 0.905 (no squeeze)",
+        "[balance.best] +1.2%, best = history"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 0,
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 1,
+      "result": "ok",
+      "model": "agent",
+      "note": "per-beat upkeep (food -12, strength -6) -> far too harsh (random 0.18, history 0) -> tuned to food -4, strength -6; the Bear-Hill kits card moved from the pool to a fixed turn-8 beat so the kind choice is always offered"
+    },
+    {
+      "errors": [
+        "[leak.realName] 'Force', 'Uncle'",
+        "[reveal.cite.*] x13",
+        "[choice.dominated] x3",
+        "[term.unexplained] council",
+        "[reveal.source.ungrounded] Berlin_airlift redirect"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 1,
+      "result": "fail"
+    },
+    {
+      "errors": [
+        "policy-score: helping Bear-Hill's kits led to food collapse 98%",
+        "letting carriers keep their own ways: food collapse 50% several turns later",
+        "giving back the shell-money turned Brick-Paw on turn 1 with no second chance"
+      ],
+      "warnings": [],
+      "step": "play-test-rules",
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 2,
+      "result": "ok",
+      "model": "agent",
+      "note": "help-kits now costs 5 food and returns 15 two turns later; free-carriers and Sea-Cliff paths get their own delayed payoffs; Brick-Paw needs two let-downs to turn; hunger and tired-carrier warning cards are stronger"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "round": 2,
+      "result": "ok",
+      "note": "random 0.585, history 1.0 (255), best +11.5% (kind to Bear-Hill's kits + record day)"
+    },
+    {
+      "errors": [
+        "kid: 1 unclear (b4-quiet continuity)",
+        "fidelity: 2 overstated (crashes; airport by hand)"
+      ],
+      "warnings": [],
+      "step": "judges",
+      "round": 0,
+      "result": "fail",
+      "note": "pipeline/runs/ridge-airlift/agent-r1/"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 100,
+      "result": "ok",
+      "model": "agent",
+      "note": "fixed; 'Before he was lost' tripped death.foretold and was reworded"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "round": 1,
+      "result": "ok",
+      "note": "pipeline/runs/ridge-airlift/agent-r2/ (hash 77cc43f1efecad1b)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "human-gate",
+      "result": "stop",
+      "note": "Draft at episodes/draft/cut-off-den.json; approve with npm run approve -- cut-off-den --reviewer stan"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T05:55:00.000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 1,
+        "fear": 1,
+        "fun": 3
+      },
+      "hash": "77cc43f1efecad1b"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "77cc43f1efecad1b"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "77cc43f1efecad1b"
+    }
+  }
+}

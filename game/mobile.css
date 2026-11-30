@@ -8,7 +8,7 @@
 
 @media (max-width: 700px) {
   body { font-size: 16px; }
-  .screen { padding: .6rem .7rem 4rem; }
+  .screen { padding: .6rem .7rem calc(7rem + env(safe-area-inset-bottom, 0px)); }
   h1 { font-size: 24px; }
   h2 { font-size: 18px; }
   canvas#title-font, canvas#play-title, .keyart canvas { max-width: 100%; height: auto; }
@@ -23,11 +23,24 @@
   .filters > div { display: flex; flex-wrap: wrap; align-items: center; }
   .filters .f-h { width: 100%; margin-bottom: .2rem; }
 
-  /* Play screen */
+  /* Play screen: meters stay visible while the player scrolls to the choices. */
   .play-top { flex-wrap: wrap; gap: .4rem; }
   .play-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-bottom: .5rem; }
-  .meter { padding: .25rem .4rem; }
+  .play-screen .meters {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .3rem;
+    margin: 0 -0.7rem 0.5rem;
+    padding: 0.35rem 0.7rem 0.45rem;
+    background: var(--night);
+    border-bottom: 2px solid var(--stone);
+  }
+  .play-screen .meter { padding: .2rem .25rem; }
+  .play-screen .meter .label { font-size: 10px; }
+  .play-screen .meter .bar { height: 16px; }
+  .play-screen .meter .pip { height: 22px; }
   .roster-strip { flex-direction: column; align-items: stretch; gap: .5rem; }
   .roster-companions { flex-wrap: nowrap; overflow-x: auto; gap: .5rem; padding-bottom: .2rem; }
   .roster-slot { min-width: 64px; flex: none; }
@@ -65,7 +78,13 @@
 }
 
 @media (max-width: 700px) {
-  /* Not fixed on phones: it sits at the top of the page and scrolls away with it. */
-  #music-toggle { position: absolute; top: 8px; bottom: auto; right: 8px; min-height: 32px; font-size: 12px; }
-  .player-bar { padding-right: 96px; }
+  /* Dock stays in the bottom corner; extra screen padding keeps last lines clear. */
+  #sound-dock { position: fixed; top: auto; bottom: 8px; right: 8px; left: auto; }
+  #music-toggle { min-height: 32px; font-size: 12px; }
+  #sound-volume { width: 72px; }
+  #sound-volume-readout { font-size: 11px; }
+  .player-bar { padding-right: 0; }
+  .album-grid { grid-template-columns: 1fr; }
+  .history-tile, .ending-tile { flex-wrap: nowrap; }
+  .records-table { min-width: 0; }
 }

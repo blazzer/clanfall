@@ -1,0 +1,44 @@
+{
+  "episodeId": "walls-within-walls",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "long-frost",
+  "generated": "2026-11-29T22:44:14",
+  "complete": false,
+  "assets": {
+    "keyArt": "../long-frost/key-art.png",
+    "den": "../long-frost/den.png",
+    "portraits": {
+      "cousin": {
+        "alive": "../long-frost/portrait-wren.png",
+        "fallen": "../long-frost/portrait-wren.fallen.png",
+        "turned": "../long-frost/portrait-wren.turned.png"
+      },
+      "oak": {
+        "alive": "../long-frost/portrait-soot.png",
+        "fallen": "../long-frost/portrait-soot.fallen.png",
+        "turned": "../long-frost/portrait-soot.turned.png"
+      },
+      "farhorn": {
+        "alive": "../long-frost/portrait-lark.png",
+        "fallen": "../long-frost/portrait-lark.fallen.png",
+        "turned": "../long-frost/portrait-lark.turned.png"
+      }
+    },
+    "leaders": {
+      "stone": "../long-frost/leader-marsh.png",
+      "river": "../long-frost/leader-marsh.png",
+      "helpers": "../long-frost/leader-marsh.png"
+    },
+    "endings": {
+      "broke-out": "../long-frost/ending-fair-winter.png",
+      "fair-terms": "../long-frost/ending-uneasy-frost.png",
+      "leaders-gift": "../long-frost/ending-held-line.png",
+      "slipped-out": "../long-frost/ending-deputy-banished.png",
+      "hill-falls": "../long-frost/ending-clan-divided.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses long-frost images. Regenerate from art/walls-within-walls/direction.json."
+  }
+}

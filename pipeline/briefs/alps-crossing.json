@@ -1,0 +1,352 @@
+{
+ "topic": "alps-crossing",
+ "when": "218 BC",
+ "where": "From Iberia across the Rhône and the Alps into the Po Valley",
+ "playerSide": "Carthage (Hannibal)",
+ "actors": [
+  {
+   "id": "a1",
+   "name": "Hannibal",
+   "role": "Carthaginian commander",
+   "goal": "take the war to Italy over the Alps",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#2",
+    "quote": "Hannibal led his Carthaginian army over the Alps and into Italy"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "reached Italy with fewer than half his army",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#86",
+     "quote": "arriving in Italy with fewer than 35,000"
+    }
+   }
+  },
+  {
+   "id": "a2",
+   "name": "Hanno",
+   "role": "officer who led the flank crossing",
+   "goal": "cross upriver and surprise the Cavares",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#47",
+    "quote": "It was here that Hanno decided to cross"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived; his attack worked",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#52",
+     "quote": "charged down on the rear and flanks of the Cavares"
+    }
+   }
+  },
+  {
+   "id": "a3",
+   "name": "Magilus",
+   "role": "Gallic chief from the Po Valley",
+   "goal": "bring Hannibal to Italy as an ally",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#60",
+    "quote": "Hannibal introduced his army to Magilus and other Gallic chiefs"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#60",
+     "quote": "The troops' enthusiasm was said to have been uplifted"
+    }
+   }
+  },
+  {
+   "id": "a4",
+   "name": "Brancus",
+   "role": "elder claimant in a chiefdom at the Insula",
+   "goal": "win his civil war",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#64",
+    "quote": "Hannibal chose the cause of the elder of the two combatants, Brancus."
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "won with Hannibal's help",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#64",
+     "quote": "he formed an alliance with Brancus"
+    }
+   }
+  },
+  {
+   "id": "a5",
+   "name": "The Centrones",
+   "role": "mountain tribe",
+   "goal": "rob the column in a narrow pass",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#76",
+    "quote": "they encountered the Centrones, who brought gifts and cattle"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "their ambush failed",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#79",
+     "quote": "By morning, the Centrones were no longer in the area."
+    }
+   }
+  },
+  {
+   "id": "a6",
+   "name": "Publius Scipio",
+   "role": "Roman consul",
+   "goal": "stop Hannibal",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#58",
+    "quote": "the consul decided to return to Italy and await the arrival of Hannibal"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "missed Hannibal at the Rhône",
+    "cite": {
+     "passage": "hannibal-s-crossing-of-the-alps#58",
+     "quote": "await the arrival of Hannibal as he descended from the Alps"
+    }
+   }
+  }
+ ],
+ "companions": [
+  {
+   "actorId": "a2",
+   "relationToLeader": "trusted officer",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Quick and quiet; builds rafts overnight.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#47",
+    "quote": "lashing the logs together with reliable ropes"
+   }
+  },
+  {
+   "actorId": "a3",
+   "relationToLeader": "Gallic ally and guide",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "A persuasive chief who speaks for the far side.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#60",
+    "quote": "Magilus spoke of the support that the recently conquered Padane Gauls"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "date": "218 BC",
+   "event": "Hannibal crosses the Rhône; Hanno's flank attack routs the Cavares.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#52",
+    "quote": "Hanno's corps revealed themselves"
+   }
+  },
+  {
+   "date": "218 BC",
+   "event": "At the Insula he backs Brancus and gets supplies and protection.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#64",
+    "quote": "he received supplies that were required"
+   }
+  },
+  {
+   "date": "218 BC",
+   "event": "He tricks the Allobroges with camp-fires and takes the pass at night.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#70",
+    "quote": "he ordered that as many camp-fires be lit as possible"
+   }
+  },
+  {
+   "date": "218 BC",
+   "event": "The Centrones bring gifts, then ambush; the rearguard holds.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#78",
+    "quote": "Hannibal's heavily armed rearguard held back from entering the pass"
+   }
+  },
+  {
+   "date": "end of October 218 BC",
+   "event": "Snow and losses sap morale; Hannibal points toward Italy.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#80",
+    "quote": "It was the end of October and snowy weather"
+   }
+  },
+  {
+   "date": "218 BC",
+   "event": "A landslide blocks the descent; the army fixes the path.",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#84",
+    "quote": "Both the sick and the healthy were put to this task."
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d1",
+   "decider": "a1",
+   "situation": "The Cavares wait on the far bank of the Rhône.",
+   "optionsOnTheTable": [
+    {
+     "option": "Send Hanno upriver to cross and attack from behind",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#47",
+      "quote": "Hanno was ordered up the bank and guided by native Gauls"
+     }
+    },
+    {
+     "option": "Cross straight at them",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#45",
+      "quote": "awaiting Hannibal's army to cross"
+     }
+    }
+   ],
+   "chosen": "Flank crossing, then main crossing",
+   "why": "leave little to chance",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#55",
+    "quote": "as little as possible was left to chance"
+   }
+  },
+  {
+   "id": "d2",
+   "decider": "a1",
+   "situation": "Two brothers fight for the chiefdom on his road.",
+   "optionsOnTheTable": [
+    {
+     "option": "Back the elder brother, Brancus",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#64",
+      "quote": "Hannibal chose the cause of the elder"
+     }
+    },
+    {
+     "option": "Back the younger",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#64",
+      "quote": "the younger and less popularly supported one"
+     }
+    }
+   ],
+   "chosen": "Back Brancus",
+   "why": "supplies and safe passage",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#64",
+    "quote": "he received Brancus' diplomatic protection"
+   }
+  },
+  {
+   "id": "d3",
+   "decider": "a1",
+   "situation": "The Allobroges hold the pass by day.",
+   "optionsOnTheTable": [
+    {
+     "option": "Trick them with camp-fires and take the pass at night",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#70",
+      "quote": "left their fortified position at night"
+     }
+    },
+    {
+     "option": "Attack the fortified pass",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#70",
+      "quote": "the passes had been fortified by the Allobroges"
+     }
+    }
+   ],
+   "chosen": "Night trick",
+   "why": "they left at night",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#71",
+    "quote": "seized control of the pass"
+   }
+  },
+  {
+   "id": "d4",
+   "decider": "a1",
+   "situation": "The Centrones offer gifts and guides.",
+   "optionsOnTheTable": [
+    {
+     "option": "Accept but march ready for a trick",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#78",
+      "quote": "having anticipated deceit by the Centrones"
+     }
+    },
+    {
+     "option": "Trust them fully",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#76",
+      "quote": "the Centrones guided his army for two days"
+     }
+    }
+   ],
+   "chosen": "Accept, suspicious",
+   "why": "he suspected deceit",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#76",
+    "quote": "Hannibal was concerned and suspicious of the Centrones"
+   }
+  },
+  {
+   "id": "d5",
+   "decider": "a1",
+   "situation": "A landslide blocks the way down.",
+   "optionsOnTheTable": [
+    {
+     "option": "Detour through deep snow",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#83",
+      "quote": "Hannibal attempted to detour"
+     }
+    },
+    {
+     "option": "Fix the path",
+     "cite": {
+      "passage": "hannibal-s-crossing-of-the-alps#84",
+      "quote": "Hannibal ordered his men to set about fixing the mule path"
+     }
+    }
+   ],
+   "chosen": "Fix the path after the detour failed",
+   "why": "the detour was impossible",
+   "cite": {
+    "passage": "hannibal-s-crossing-of-the-alps#83",
+    "quote": "this route was impossible for an army to traverse"
+   }
+  }
+ ],
+ "outcome": "Hannibal crossed the Alps and reached Italy with fewer than half of the men he started with, then rested his army near the plains.",
+ "plausibleCounterfactuals": [
+  "SPECULATION: making real friends of the tribes on the way could have saved many lives.",
+  "SPECULATION: striking at once, without rest, would have thrown away the surprise."
+ ],
+ "sideOptions": [
+  {
+   "actor": "a1",
+   "why": "recommended: suggested side; a bold march kids can follow",
+   "concerns": "his later war is outside this episode",
+   "policyStatus": "allowed"
+  },
+  {
+   "actor": "a6",
+   "why": "",
+   "concerns": "defender",
+   "policyStatus": "allowed"
+  }
+ ],
+ "contentFlags": [],
+ "filters": [
+  "Cannae and the later war are left out; the episode ends when the army reaches Italy.",
+  "Deaths in the snow are told as 'many cats did not make it'.",
+  "Siege of Saguntum and the sale of its people are omitted."
+ ]
+}

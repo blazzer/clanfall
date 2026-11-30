@@ -1,0 +1,5 @@
+{"judge": "agent (Grok Bot), passages only", "checked": 24,
+ "items": [
+  {"path": "reveal.whatHappened[5]", "verdict": "overstated", "problem": "'A day of crashes': berlin-blockade#50 has one crash, one burst tyre and one ground loop.", "fix": "Say 'a day of accidents'."},
+  {"path": "reveal.whatHappened[8]", "verdict": "overstated", "problem": "'Built a new airport by hand': #65 says the first runway was mostly built by hand; heavy machines were flown in for the second (#66).", "fix": "Say the first runway was built mostly by hand."}
+ ]}

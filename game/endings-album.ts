@@ -1,0 +1,111 @@
+import type { Ending } from "../schema/episode";
+
+export type AlbumItem = {
+  id: string;
+  found: boolean;
+  title: string | null;
+  tease: string;
+};
+
+/** One-line tease that does not name the ending, the meters, or what happens. */
+export function endingTease(ending: Ending): string {
+  if (ending.collapseMeter || ending.collapse) {
+    return "A harder way the story can end, if something the clan needs runs out.";
+  }
+  if (ending.leaderFalls) return "A harder way the story can end, if things go very wrong.";
+  if (ending.bonus >= 20) return "A hopeful way the story can close.";
+  if (ending.bonus <= 0) return "A tougher way the story can close.";
+  return "Another way the story can close.";
+}
+
+export function isReachableEnding(ending: Ending, reachCounts?: Record<string, number>): boolean {
+  if (!reachCounts) return true;
+  return (reachCounts[ending.id] ?? 0) > 0;
+}
+
+/** First unfound ending the simulator has actually reached. */
+export function nextEndingToTry(
+  endings: Ending[],
+  foundIds: readonly string[],
+  reachCounts?: Record<string, number>,
+): Ending | null {
+  const have = new Set(foundIds);
+  return endings.find((ending) => !have.has(ending.id) && isReachableEnding(ending, reachCounts)) ?? null;
+}
+
+export function nextEndingHint(ending: Ending): string {
+  const rest = endingTease(ending).replace(/^A /, "there is still a ");
+  return `A gentle next try: ${rest} Play again when you like.`;
+}
+
+export function albumFor(
+  endings: Ending[],
+  foundIds: readonly string[],
+): { found: number; total: number; items: AlbumItem[] } {
+  const have = new Set(foundIds);
+  const items = endings.map((ending) => {
+    const found = have.has(ending.id);
+    return {
+      id: ending.id,
+      found,
+      title: found ? ending.title : null,
+      tease: endingTease(ending),
+    };
+  });
+  return { found: items.filter((i) => i.found).length, total: items.length, items };
+}
+
+function esc(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export type AlbumEpisode = {
+  id: string;
+  title: string;
+  endings: Ending[];
+};
+
+export type AlbumArtFn = (episodeId: string, endingId: string, collapseMeter?: string) => string | null;
+export type AlbumReachFn = (episodeId: string) => Record<string, number> | undefined;
+
+export function endingsAlbumHtml(
+  episodes: AlbumEpisode[],
+  foundFor: (episodeId: string) => string[],
+  opts?: { artFor?: AlbumArtFn; reachFor?: AlbumReachFn },
+): string {
+  const blocks = episodes
+    .map((ep) => {
+      const album = albumFor(ep.endings, foundFor(ep.id));
+      const next = nextEndingToTry(ep.endings, foundFor(ep.id), opts?.reachFor?.(ep.id));
+      const hint = next ? `<p class="records-note next-ending">${esc(nextEndingHint(next))}</p>` : "";
+      const tiles = album.items
+        .map((item) => {
+          const ending = ep.endings.find((e) => e.id === item.id);
+          if (item.found) {
+            const art = ending ? opts?.artFor?.(ep.id, ending.id, ending.collapseMeter) : null;
+            const mark = art
+              ? `<img class="ending-thumb" src="${esc(art)}" alt="">`
+              : `<div class="ending-mark" aria-hidden="true">◉</div>`;
+            return `<li class="ending-tile found">${mark}<div class="tile-copy"><strong>${esc(item.title ?? "")}</strong><p>${esc(item.tease)}</p></div></li>`;
+          }
+          return `<li class="ending-tile unfound"><div class="silhouette" aria-hidden="true"></div><div class="tile-copy"><strong>Not found yet</strong><p>${esc(item.tease)}</p></div></li>`;
+        })
+        .join("");
+      return `<div class="album-episode">
+        <h3>${esc(ep.title)}</h3>
+        <p class="album-count">Endings found: ${album.found} of ${album.total}</p>
+        ${hint}
+        <ul class="album-grid">${tiles}</ul>
+      </div>`;
+    })
+    .join("");
+  return `<section class="records-section" id="records-endings">
+    <h2>Endings collection</h2>
+    <p class="records-note">Grey shapes are still waiting. Play again to find another way the story can close. Titles stay hidden until you have reached them.</p>
+    ${blocks}
+  </section>`;
+}

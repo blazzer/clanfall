@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { EpisodeSchema, type Episode } from "../schema/episode";
 import { choose, currentCard, newGame } from "../engine";
 import { explainCard, iconLines, storyItems } from "../game/explain";
-import { relationMood, renderFates } from "../game/roster";
+import { relationChangeLine, relationMood, renderFates } from "../game/roster";
 import { themeFor } from "../game/music-theme";
 import { clarityIssues } from "../pipeline/validate";
 
@@ -53,7 +53,7 @@ describe("player feedback fixes", () => {
   it("explain panel shows the plain line", () => {
     const ep = load("caesar-4-ides");
     const card = ep.beats[0]!;
-    expect(explainCard(ep, card, true)).toContain(card.plain!);
+    expect(explainCard(ep, card, "full")).toContain(card.plain!);
   });
 
   it("the story so far lists choices and falls in order", () => {
@@ -82,7 +82,17 @@ describe("player feedback fixes", () => {
     const ep = load("caesar-4-ides");
     const s = newGame(ep, 1);
     expect(renderFates(ep, s, true)).toContain("you fell");
-    expect(renderFates(ep, s, false)).toContain("you survived");
+    expect(renderFates(ep, s, true)).toContain("How it ended");
+    expect(renderFates(ep, s, false)).toContain("you made it through");
+    const lost = renderFates(ep, s, false, { collapsed: true });
+    expect(lost).toContain("the clan fell");
+    expect(lost).not.toContain("you survived");
+    expect(lost).toContain("How it ended");
+    expect(lost).toContain('data-status="lost"');
+    expect(lost).not.toMatch(/✓\s*the clan fell/);
+    expect(lost).toMatch(/•\s*the clan fell/);
+    expect(relationChangeLine("High Circle", 10, -50)).toBe("High Circle now distrusts you.");
+    expect(relationChangeLine("River Crowd", 0, 20)).toBe("River Crowd trusts you more now.");
   });
 
   it("music theme is stable per episode and differs between episodes", () => {

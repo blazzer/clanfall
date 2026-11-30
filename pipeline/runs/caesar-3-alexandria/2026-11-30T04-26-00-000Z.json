@@ -1,0 +1,168 @@
+{
+  "topic": "caesar-3-alexandria",
+  "episodeId": "trapped-palace",
+  "startedAt": "2026-11-30T04:26:00.000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "topic-gate",
+      "result": "ok",
+      "note": "playerSide set by agent under Stan's delegation (Caesar); confirm at review"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "ground",
+      "result": "cached",
+      "note": "4 articles, 176 passages, 0 withheld"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief",
+      "result": "ok",
+      "model": "agent",
+      "note": "pipeline/briefs/caesar-3-alexandria.json; all quotes verified verbatim"
+    },
+    {
+      "errors": [],
+      "warnings": [
+        "[brief.noFallen] No companion died in the window"
+      ],
+      "step": "brief-gate",
+      "result": "ok"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "allegorize",
+      "result": "ok",
+      "model": "agent",
+      "note": "13 turns, 9 beats (2 conditional versions), 8 pool cards"
+    },
+    {
+      "errors": [
+        "[leak.realName] false positives (Harbor, Middle, Late, High, Order) -> leak guard fixed: source words also used in lower case are not names; source-only names match case-sensitively",
+        "[reveal.cite.name] Caesar / Egyptian not in cited passages",
+        "[reveal.cite.number] 20,000 and 800 not in cited passages",
+        "[term.unexplained] crown, king, queen",
+        "[choice.dominated] x3",
+        "[side.mismatch]",
+        "[balance.randomSurvival] 0.88",
+        "[balance.best] +6.3%"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 0,
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 1,
+      "result": "ok",
+      "model": "agent"
+    },
+    {
+      "errors": [
+        "[balance.randomSurvival] 0.645-0.735",
+        "silent doom found with scripts/policy-score.ts: 'Take the lighthouse island' led to strength collapse 92% of runs"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 1,
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 2,
+      "result": "ok",
+      "model": "agent",
+      "note": "siege tax on turn 5 for every choice; harsher reckless options; take-light rebalanced; late drains softened"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "round": 2,
+      "result": "ok"
+    },
+    {
+      "errors": [
+        "kid: 3 unclear + 1 unfair (servant payoff was a pool card that might never appear)",
+        "fidelity: 1 unsupported (Caesar 'chased' Pompey not in cited passage)",
+        "safety: 1 warn (boy-king lost in river)"
+      ],
+      "warnings": [],
+      "step": "judges",
+      "round": 0,
+      "result": "fail",
+      "note": "pipeline/runs/caesar-3-alexandria/agent-r1/"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 100,
+      "result": "ok",
+      "model": "agent",
+      "note": "servant payoff moved to a fixed turn-9 beat; names introduced; citation added"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "round": 100,
+      "result": "ok"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "round": 1,
+      "result": "ok",
+      "note": "pipeline/runs/caesar-3-alexandria/agent-r2/; re-recorded after an ending id rename for the art direction (hash 37932e8dd6a29cf4)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "human-gate",
+      "result": "stop",
+      "note": "Draft at episodes/draft/trapped-palace.json; play via ?draft-episodes; approve with npm run approve -- trapped-palace --reviewer stan"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T04:50:00.000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 1,
+        "fear": 1,
+        "fun": 3
+      },
+      "hash": "37932e8dd6a29cf4"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "37932e8dd6a29cf4"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "37932e8dd6a29cf4"
+    }
+  }
+}

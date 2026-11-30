@@ -1,0 +1,128 @@
+{
+  "topic": "pyrrhus",
+  "when": "281–275 BC",
+  "where": "Southern Italy (Magna Graecia) and Sicily",
+  "playerSide": "Epirus (Pyrrhus)",
+  "actors": [
+    { "id": "a1", "name": "Pyrrhus of Epirus", "role": "king, commander of the allied army", "goal": "lead the war for Tarentum and win power over southern Italy and Sicily",
+      "cite": { "passage": "pyrrhic-war#1", "quote": "his aims in the war became oriented towards establishing hegemony" },
+      "fate": { "inWindow": false, "outcome": "outside window", "cite": { "passage": "pyrrhic-war#4", "quote": "Pyrrhus withdrew to Epirus in the winter of 275/74" } } },
+    { "id": "a2", "name": "Roman Republic (Senate and consuls)", "role": "rival power expanding south", "goal": "keep its hold on southern Italy",
+      "cite": { "passage": "pyrrhic-war#2", "quote": "the Romans had expanded for some decades into southern Italy" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhic-war#5", "quote": "Roman prestige on the pan-Mediterranean stage was greatly enhanced" } } },
+    { "id": "a3", "name": "Tarentum and the Italian allies (Samnites, Lucanians, Bruttians)", "role": "the city that called Pyrrhus", "goal": "stop Roman expansion",
+      "cite": { "passage": "pyrrhic-war#2", "quote": "the Tarentines sought foreign support in the form of Pyrrhus of Epirus" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhic-war#4", "quote": "leaving a small garrison at Tarentum" } } },
+    { "id": "a4", "name": "Carthage", "role": "sea power holding western Sicily", "goal": "hold Sicily",
+      "cite": { "passage": "pyrrhic-war#30", "quote": "Carthage's essentially unchallenged navy" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhic-war#30", "quote": "unable to make any progress" } } },
+    { "id": "a5", "name": "Greek cities of Sicily (Syracuse)", "role": "asked Pyrrhus to fight Carthage", "goal": "be freed from the Carthaginian siege",
+      "cite": { "passage": "pyrrhic-war#28", "quote": "Pyrrhus received an invitation from Syracuse to take command of its war against Carthage" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhus-of-epirus#38", "quote": "willing to make common cause with the Carthaginians" } } },
+    { "id": "a6", "name": "Cineas", "role": "adviser and chief diplomat", "goal": "restraint and a negotiated peace",
+      "cite": { "passage": "cineas#2", "quote": "a highly trusted advisor for Pyrrhus and his chief diplomat" },
+      "fate": { "inWindow": true, "outcome": "died of illness", "cause": "not recorded; he disappears from the records and historians think he probably died early in the Sicilian campaign, about 277 BC", "cite": { "passage": "cineas#10", "quote": "Afterward, Cineas disappeared from historical records." } } },
+    { "id": "a7", "name": "Milo", "role": "general", "goal": "hold Tarentum",
+      "cite": { "passage": "pyrrhic-war#41", "quote": "under the command of his son Helenus and the general Milo" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhic-war#41", "quote": "the general Milo" } } },
+    { "id": "a8", "name": "Sosistratos", "role": "Syracusan leader who invited Pyrrhus", "goal": "free Syracuse, then keep Sicily free of a permanent king",
+      "cite": { "passage": "pyrrhic-war#31", "quote": "The Syracusan leaders who invited Pyrrhus to the island, Sosistratos and Theonon" },
+      "fate": { "inWindow": true, "outcome": "survived", "cause": "went into exile", "cite": { "passage": "pyrrhic-war#31", "quote": "the former went into exile" } } },
+    { "id": "a9", "name": "Appius Claudius Caecus", "role": "old, blind former censor in Rome", "goal": "no peace while Pyrrhus is in Italy",
+      "cite": { "passage": "cineas#8", "quote": "who was old and blind and had been confined to his house" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "cineas#8", "quote": "had himself carried to the senate house in a litter" } } },
+    { "id": "a10", "name": "Gaius Fabricius Luscinus", "role": "Roman envoy and consul", "goal": "bring Roman prisoners home without giving in",
+      "cite": { "passage": "pyrrhic-war#20", "quote": "Impressed by one of the consulars, Gaius Fabricius Luscinus" },
+      "fate": { "inWindow": true, "outcome": "survived", "cite": { "passage": "pyrrhic-war#33", "quote": "Gaius Fabricius Luscinus, who was again consul in 278 BC" } } }
+  ],
+  "companions": [
+    { "actorId": "a6", "relationToLeader": "adviser and envoy", "diedInWindow": true, "turnedInWindow": false,
+      "personality": "Wise and gentle; urged the king to be content with what he had and to talk before fighting.",
+      "cite": { "passage": "cineas#3", "quote": "urged him to be satisfied with the possessions he already had" },
+      "couldHaveTurned": { "plausible": false, "because": "no documented grievance", "cite": { "passage": "cineas#1", "quote": "Pyrrhus held him in high regard" } } },
+    { "actorId": "a7", "relationToLeader": "general (deputy)", "diedInWindow": false, "turnedInWindow": false,
+      "personality": "A steady soldier trusted to hold the city when the king left.",
+      "cite": { "passage": "pyrrhic-war#41", "quote": "the general Milo" },
+      "couldHaveTurned": { "plausible": false, "because": "no documented grievance", "cite": { "passage": "pyrrhic-war#41", "quote": "the general Milo" } } },
+    { "actorId": "a8", "relationToLeader": "ally who invited him to Sicily", "diedInWindow": false, "turnedInWindow": true,
+      "personality": "A proud island leader who wanted a liberator, not a new master.",
+      "cite": { "passage": "pyrrhic-war#31", "quote": "alleged to have conspired against Pyrrhus' attempts to make his hegemony" },
+      "couldHaveTurned": { "plausible": true, "because": "Pyrrhus took land, money and men from the Sicilians by force", "cite": { "passage": "pyrrhus-of-epirus#37", "quote": "he had to resort to compulsory contributions and force to keep them in line" } } }
+  ],
+  "timeline": [
+    { "date": "282 BC", "event": "Tarentum attacks a Roman fleet in its harbour.", "cite": { "passage": "pyrrhic-war#9", "quote": "a Tarentine attack led by the politician Philocharis on a small Roman fleet" } },
+    { "date": "281 BC", "event": "Tarentum invites Pyrrhus.", "cite": { "passage": "pyrrhic-war#11", "quote": "the pro-Roman faction was outvoted, an invitation was extended" } },
+    { "date": "280 BC", "event": "Pyrrhus wins at Heraclea but loses many of his best men.", "cite": { "passage": "pyrrhic-war#18", "quote": "Pyrrhus had lost many of his best men" } },
+    { "date": "280 BC", "event": "Pyrrhus marches toward Rome, then turns back.", "cite": { "passage": "pyrrhus-of-epirus#31", "quote": "He then boldly marched on Rome itself, but found its defences too formidable." } },
+    { "date": "280/79 BC (winter)", "event": "Cineas offers peace in Rome; the Senate refuses after Appius Claudius speaks.", "cite": { "passage": "cineas#8", "quote": "The senate voted unanimously to send away Cineas that very day" } },
+    { "date": "279 BC", "event": "Pyrrhus wins at Asculum at heavy cost: 'Another such victory and we are lost!'", "cite": { "passage": "pyrrhic-war#25", "quote": "\"Another such victory and we are lost!\"" } },
+    { "date": "278 BC", "event": "Pyrrhus chooses Sicily over Macedon and frees Syracuse from siege.", "cite": { "passage": "pyrrhic-war#29", "quote": "His arrival forced the Carthaginians to abandon the siege" } },
+    { "date": "277–276 BC", "event": "He fails to take Lilybaeum, which is supplied from the sea.", "cite": { "passage": "pyrrhic-war#30", "quote": "the city was constantly resupplied by Carthage's essentially unchallenged navy" } },
+    { "date": "276 BC", "event": "He forces Sicilians to pay for a fleet; they turn against him; he leaves; his fleet is mauled crossing back.", "cite": { "passage": "pyrrhus-of-epirus#39", "quote": "with 98 warships sunk or disabled out of 110" } },
+    { "date": "275 BC", "event": "Night march fails at Beneventum; elephants panic; he goes home.", "cite": { "passage": "pyrrhus-of-epirus#41", "quote": "a second wave frightened the elephants" } }
+  ],
+  "decisions": [
+    { "id": "d1", "decider": "a1", "situation": "Tarentum asks for help against Rome. Cineas asks what he will do after winning everything.",
+      "optionsOnTheTable": [
+        { "option": "Go to war in Italy", "cite": { "passage": "cineas#6", "quote": "Pyrrhus did not listen to Cineas." } },
+        { "option": "Be satisfied with what he already had", "cite": { "passage": "cineas#3", "quote": "urged him to be satisfied with the possessions he already had" } },
+        { "option": "Send Cineas ahead with a small force first", "cite": { "passage": "cineas#6", "quote": "Pyrrhus sent Cineas to that city in advance with some troops" } } ],
+      "chosen": "Go to war in Italy", "why": "fondness for war and leadership", "couldntKnow": "how fast Rome could replace its losses",
+      "cite": { "passage": "cineas#5", "quote": "the king's fondness for war and fondness for leadership prevailed" } },
+    { "id": "d2", "decider": "a1", "situation": "At Heraclea the Romans cross the river to attack.",
+      "optionsOnTheTable": [
+        { "option": "Offer to mediate between Tarentum and Rome", "cite": { "passage": "pyrrhic-war#15", "quote": "proposed that he serve to mediate between Tarentum and Rome" } },
+        { "option": "Fight with phalanx and elephants", "cite": { "passage": "pyrrhic-war#16", "quote": "thrown back by Pyrrhus' war elephants" } },
+        { "option": "Chase the beaten army hard", "cite": { "passage": "pyrrhic-war#18", "quote": "cautioned against too eager a pursuit" } } ],
+      "chosen": "Fight (the mediation offer was declined), then not chase too far", "why": "to win a quick settlement",
+      "cite": { "passage": "pyrrhic-war#18", "quote": "His conduct reflected the political objective to secure a rapid settlement." } },
+    { "id": "d3", "decider": "a1", "situation": "Winter talks: Roman envoys ask for prisoners.",
+      "optionsOnTheTable": [
+        { "option": "Free the prisoners and send Cineas with peace terms and gifts", "cite": { "passage": "pyrrhic-war#20", "quote": "he had all the prisoners released and escorted to Rome by his envoy, Cineas" } },
+        { "option": "Demand that Rome give up its southern conquests", "cite": { "passage": "pyrrhic-war#20", "quote": "give up all of its conquests in Samnium, Lucania, and Brutium" } } ],
+      "chosen": "Free the prisoners and offer terms (refused by the Senate)", "why": "to win goodwill",
+      "couldntKnow": "that one old, blind senator would turn the Senate against peace",
+      "cite": { "passage": "cineas#8", "quote": "He said that Pyrrhus was not to be trusted" } },
+    { "id": "d4", "decider": "a1", "situation": "Asculum: the Romans hold rough ground.",
+      "optionsOnTheTable": [
+        { "option": "Fight on rough terrain", "cite": { "passage": "pyrrhic-war#24", "quote": "Pyrrhus attacked the Romans on the first day over rough terrain" } },
+        { "option": "Get them onto flat ground for elephants and cavalry", "cite": { "passage": "pyrrhic-war#24", "quote": "Pyrrhus secured flat terrain which allowed his elephantry and cavalry to defeat the Romans" } } ],
+      "chosen": "Flat ground; won but lost irreplaceable men and officers", "why": "his strengths were elephants and cavalry",
+      "cite": { "passage": "battle-of-asculum#21", "quote": "he lost a great part of the forces he had brought" } },
+    { "id": "d5", "decider": "a1", "situation": "Two offers at once: Sicily asks for help against Carthage; Macedon offers its throne.",
+      "optionsOnTheTable": [
+        { "option": "Go to Sicily", "cite": { "passage": "pyrrhus-of-epirus#34", "quote": "Pyrrhus decided that Sicily offered him a greater opportunity" } },
+        { "option": "Take the Macedonian throne", "cite": { "passage": "pyrrhus-of-epirus#34", "quote": "asked Pyrrhus to ascend the throne of Macedon" } } ],
+      "chosen": "Sicily, leaving his Italian allies", "why": "a way out of stalemate in Italy",
+      "couldntKnow": "that Rome would take his allies' towns while he was gone",
+      "cite": { "passage": "battle-of-asculum#23", "quote": "His allies in southern Italy were aggrieved because he abandoned them." } },
+    { "id": "d6", "decider": "a1", "situation": "Lilybaeum, supplied from the sea, holds out. Carthage offers money and ships for peace.",
+      "optionsOnTheTable": [
+        { "option": "Accept Carthage's offer", "cite": { "passage": "pyrrhus-of-epirus#36", "quote": "inclined to come to terms with Pyrrhus, supply him money" } },
+        { "option": "Refuse, besiege, then force the Sicilians to pay for a fleet", "cite": { "passage": "pyrrhus-of-epirus#37", "quote": "requested manpower and money from the Sicilians in order to construct a powerful fleet" } } ],
+      "chosen": "Refuse and squeeze the Sicilians; they turned against him", "why": "the Sicilian Greeks opposed peace while Carthage held Lilybaeum",
+      "cite": { "passage": "pyrrhus-of-epirus#38", "quote": "These actions were deeply unpopular" } },
+    { "id": "d7", "decider": "a1", "situation": "Back in Italy, at Beneventum, he must strike before the second Roman army arrives.",
+      "optionsOnTheTable": [
+        { "option": "Night march to the high ground behind the Roman camp", "cite": { "passage": "pyrrhic-war#38", "quote": "Pyrrhus had a detachment of his men occupy high ground behind the Roman camp" } },
+        { "option": "End the campaign and go home", "cite": { "passage": "pyrrhus-of-epirus#42", "quote": "Pyrrhus decided to end his campaign in Italy and return to Epirus" } } ],
+      "chosen": "Night march; lost in the woods; elephants panicked; then went home", "why": "to beat one army before the other came",
+      "cite": { "passage": "pyrrhus-of-epirus#40", "quote": "the dense vegetation of the area caused problems for his men" } }
+  ],
+  "outcome": "Pyrrhus won battles but not the war; he went home in 275 BC with the core of his army, and his gains in Italy were lost.",
+  "plausibleCounterfactuals": [
+    "SPECULATION: had he taken peace after Heraclea, he might have kept the southern Greek cities free.",
+    "SPECULATION: had he accepted Carthage's offer of money and ships, he might have kept his Sicilian allies."
+  ],
+  "sideOptions": [
+    { "actor": "a1", "why": "the namesake of 'Pyrrhic victory'; every win costs him", "concerns": "none", "policyStatus": "allowed" },
+    { "actor": "a2", "why": "Rome loses battles but wins by replacing its losses", "concerns": "less personal", "policyStatus": "allowed" }
+  ],
+  "contentFlags": [],
+  "filters": [
+    "Pyrrhus's death in 272 BC is outside the window: never mention it or how it happened.",
+    "No casualty detail beyond plain numbers in the Reveal; elephants trampling becomes 'the badgers panicked and ran back through your own lines'.",
+    "Theonon's execution is not mentioned anywhere; Sosistratos 'went into exile'.",
+    "The Locri temple plunder is omitted (disputed, and adds nothing for kids)."
+  ]
+}

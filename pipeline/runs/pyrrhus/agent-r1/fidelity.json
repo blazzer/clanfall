@@ -1,0 +1,7 @@
+{ "judge": "agent (Grok Bot), passages only", "checked": 47,
+  "items": [
+    { "path": "reveal.whatHappened[4]", "verdict": "overclaim", "problem": "States as fact that Appius Claudius's speech made the Senate refuse. pyrrhic-war#21 calls this 'the tradition' and 'the story' and says 'More plausibly, the Senate weighed the terms but judged them unacceptable'.", "fix": "Cineas offered Rome peace. The story says an old, blind senator, Appius Claudius, spoke against it, and the Senate refused.", "passages": ["pyrrhic-war#21", "cineas#8"] },
+    { "path": "reveal.whatTheyCouldntKnow[0]", "verdict": "overclaim", "problem": "'one old senator would talk the Senate out of peace' repeats the doubtful tradition as fact.", "fix": "...or that the Roman Senate would refuse his peace offer.", "passages": ["pyrrhic-war#21"] },
+    { "path": "reveal.beatNotes.b3-talks[1]", "verdict": "overclaim", "problem": "Same tradition stated as cause.", "fix": "The Senate refused; the story says old Appius Claudius spoke against peace.", "passages": ["pyrrhic-war#21"] },
+    { "path": "reveal.beatNotes.b2-river[2]", "verdict": "overclaim", "problem": "'He won the battle with his elephants': pyrrhic-war#16 says details are 'not very trustworthy' and the elephants threw back the cavalry; the phalanx and flanking did the rest.", "fix": "He won, helped by his elephants, but warned against chasing the Romans too far.", "passages": ["pyrrhic-war#16", "pyrrhic-war#18"] }
+  ] }

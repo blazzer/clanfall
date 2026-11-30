@@ -1,0 +1,10 @@
+{
+ "judge": "agent (Grok Bot), re-read after numbers-only tuning (start strength 60->55, river-peace bonus 40->30); no text changed",
+ "ratings": {
+  "violence": 1,
+  "fear": 1,
+  "fun": 3
+ },
+ "notes": "Kind choices now come back: sending Soft-Word ahead brings fish three turns later; settling the badger quarrel brings healthy, happy warriors two turns later; enough trust in Soft-Word opens the river truce even without the pool card; helping Gulf-Shore fish brings food and help home. A new elders card warns when the clan is close to splitting and offers a feast. Peace at the River is now the best path, which fits the lesson of the episode.",
+ "items": []
+}

@@ -1,0 +1,26 @@
+{
+  "episodeId": "cut-off-den",
+  "geography": "A wide snowy valley ringed by tall grey mountains. In the middle of the valley, a big den of stone huts and wooden roofs with smoke rising from chimneys and two flat landing meadows beside it. Three narrow paths zig-zag down the mountain cliffs into the den. All around the valley, dark pine woods and grey bear-shaped hills.",
+  "timeOfDay": "cold grey winter afternoon, low clouds, turning to a pink spring dawn in the endings",
+  "clanColours": {"player": "blue", "bear": "grey", "den": "brown", "sea": "white"},
+  "keyArt": "A long line of blue-dabbed cats carrying baskets on their backs walks down a narrow zig-zag mountain path toward a snowy den in a valley. Below, small kits at the den's edge look up and wave. A tiny leaf parachute with a sweet drifts down. Leave the upper-left sky empty for a title.",
+  "den": "Inside a warm stone hut, seen straight on like a stage. Baskets of firewood and flour stacked against the back wall, a small fire in a clay pit, a blue paw banner of woven grass on a beam. A window shows snowy mountains.",
+  "endings": {
+    "friends-over-fence": "Spring morning on an open road into the den. Grey-dabbed and brown-dabbed cats share baskets of food beside a lifted log gate. Kits from both sides play together. Warm and hopeful.",
+    "roads-open": "Pink dawn. A log gate across a valley road is lifted; a line of carts pulled by cats rolls into the den while brown-dabbed cats cheer from rooftops.",
+    "talked-it-out": "Afternoon. A big grey cat and a blue-dabbed cat sit facing each other on a rock in a meadow, talking calmly, with a few cats watching. Calm.",
+    "still-waiting": "Snowy evening. A line of blue-dabbed cats with baskets still climbs the mountain path; the den below glows with warm windows. Patient, quiet.",
+    "den-gave-in": "Grey morning. Grey-dabbed cats stand at the den's gate; brown-dabbed cats walk past with their heads low. No fighting shown.",
+    "road-war": "Dusk on a valley road. Overturned carts and scattered baskets; cats of two colours stand far apart, glaring, ears flat. No wounds shown. Sad."
+  },
+  "companions": {
+    "whip": {"species": "cat", "look": "lean old grey tom with a stiff straight tail, a notched ear and a tidy blue sash", "expression": "strict, focused"},
+    "wiggle": {"species": "cat", "look": "young sandy-orange tom with a long fluffy tail mid-wiggle and a small basket on his back", "expression": "cheerful, kind"},
+    "brick": {"species": "cat", "look": "stocky dusty-brown tom with strong shoulders, dirt on his paws and a brown clay stripe", "expression": "tired, proud"}
+  },
+  "leaders": {
+    "bear": {"species": "cat", "look": "huge heavy-set dark grey tom with a thick neck ruff and a square jaw", "expression": "patient, stern"},
+    "den": {"species": "cat", "look": "stocky dusty-brown tom with strong shoulders and a brown clay stripe", "expression": "stubborn"},
+    "sea": {"species": "cat", "look": "neat grey-and-white cat with a white dab and salt in its whiskers", "expression": "calm, loyal"}
+  }
+}

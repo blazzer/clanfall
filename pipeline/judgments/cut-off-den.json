@@ -1,0 +1,13 @@
+{
+  "episodeId": "cut-off-den",
+  "judgedAt": "2026-11-29",
+  "episodeHash": "8738250402d5a8b1",
+  "judge": "agent (Grok Bot), r3 read after the new guardrails",
+  "ratings": {
+    "violence": 1,
+    "fear": 1,
+    "fun": 3
+  },
+  "notes": "Re-read after the new play-test guardrails. 'Roads Open, Hearts Too' now starts with 'Unlike in real history', since the real blockade ended without friendship. A new elder card warns when your word (CODE) is low and offers a public sorry; pushing down the road costs a little less CODE, so pushing twice no longer ends the game on turn 4 before any warning. Waiting on the foggy ledges costs a little less strength. Start food and unity are a little lower to keep random play in range. No other text changed.",
+  "items": []
+}

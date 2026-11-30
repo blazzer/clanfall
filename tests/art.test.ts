@@ -4,8 +4,10 @@ import {
   companionUrl,
   denUrl,
   endingUrl,
+  resolveEndingUrl,
   keyArtUrl,
   leaderUrl,
+  playSceneUrl,
   playerLookUrl,
   roleUrl,
   usableManifest,
@@ -49,6 +51,11 @@ describe("art manifests", () => {
     expect(endingUrl(art, "good")).toBe("./art/e1/ending-good.png");
     expect(endingUrl(art, "missing", "food")).toBe("./art/shared/c-food.png");
     expect(endingUrl(art, "missing")).toBeNull();
+    expect(resolveEndingUrl(art, { id: "good" })).toBe("./art/e1/ending-good.png");
+    expect(resolveEndingUrl(art, { id: "walk-home", leaderFalls: true }, [
+      { id: "walk-home", leaderFalls: true },
+      { id: "good", leaderFalls: true },
+    ])).toBe("./art/e1/ending-good.png");
     expect(companionUrl(art, "wren", "fallen")).toBe("./art/e1/w.f.png");
     expect(companionUrl(art, "wren", "turned")).toBe("./art/e1/w.png"); // falls back to alive
     expect(companionUrl(art, "nobody")).toBeNull();
@@ -57,6 +64,9 @@ describe("art manifests", () => {
     expect(roleUrl(art, "healer")).toBeNull();
     expect(playerLookUrl(art, "ABC:e1")).toBe(playerLookUrl(art, "ABC:e1"));
     expect(playerLookUrl(art, "ABC:e1")).toMatch(/shared\/[ab]\.png$/);
+    expect(playSceneUrl(art, "deputy")).toBe("./art/e1/den.png");
+    expect(playSceneUrl(art, "scout")).toBe("./art/e1/key-art.png");
+    expect(playSceneUrl(art, "envoy")).toBe("./art/e1/key-art.png");
   });
 
   it("runs with zero art", () => {
@@ -66,5 +76,6 @@ describe("art manifests", () => {
     expect(roleUrl(EMPTY_ART, "scout")).toBeNull();
     expect(playerLookUrl(EMPTY_ART, "s")).toBeNull();
     expect(endingUrl(EMPTY_ART, "x", "food")).toBeNull();
+    expect(playSceneUrl(EMPTY_ART, "scout")).toBeNull();
   });
 });

@@ -1,0 +1,93 @@
+{
+  "topic": "alps-crossing",
+  "episodeId": "high-crossing",
+  "startedAt": "2026-11-30T05-25-00-000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "topic-gate",
+      "result": "ok",
+      "note": "playerSide set by agent from suggestedSide (Carthage / Hannibal) under Stan's delegation; confirm at review"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "ground",
+      "result": "ok",
+      "note": "Hannibal's crossing of the Alps article; passages in pipeline/grounding/alps-crossing"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief",
+      "result": "ok",
+      "note": "pipeline/briefs/alps-crossing.json; brief-gate 0 errors, 1 warning (no companion died in window); later war and Saguntum filtered"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "allegorize",
+      "result": "ok",
+      "note": "mechanic: friends on the road (fair treatment of clans makes later steps easier); mountain upkeep food -4/strength -3 per beat turns 5-12; 3 companions with reachable deaths; warning cards for every meter"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "result": "ok",
+      "note": "0 errors, 3 warnings (unreached endings collapse-unity, collapse-honor, made-it)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "simulate",
+      "result": "ok",
+      "note": "random 0.505, history 1.0 (202), best +35%; no early collapse without warning; better-than-history endings framed as what-ifs"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "result": "ok",
+      "note": "kid/fidelity/safety 0 items; fixes after read-through: trade tools instead of eating cart animals; last card no longer says Stone-Den doesn't know"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "art",
+      "result": "ok",
+      "note": "direction.json + 16 prompts; placeholder manifest borrows long-frost winter art"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T06-05-00-000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 1,
+        "fear": 2,
+        "fun": 3
+      },
+      "hash": "4366c82418a7a021"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "4366c82418a7a021"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "4366c82418a7a021"
+    }
+  }
+}

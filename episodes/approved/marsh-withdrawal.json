@@ -484,7 +484,8 @@
           "effects": {
             "meters": {
               "honor": 5,
-              "food": -5
+              "food": -5,
+              "unity": 5
             },
             "relations": {
               "island": 10
@@ -778,24 +779,24 @@
     "notes": "Discouraged-side trial (Soviet). Mirror of island-standoff; distinct Moscow beats."
   },
   "computed": {
-    "historyScore": 158,
+    "historyScore": 163,
     "stats": {
-      "randomSurvivalRate": 0.47,
+      "randomSurvivalRate": 0.485,
       "historySurvivalRate": 1,
-      "historyScore": 158,
-      "bestScore": 193.5,
-      "bestBeatsHistoryBy": 0.22468354430379747,
+      "historyScore": 163,
+      "bestScore": 195.85,
+      "bestBeatsHistoryBy": 0.20153374233128832,
       "bestDiffersFromHistory": true,
       "medianLength": 10,
       "endingReachCounts": {
         "collapse-food": 43,
-        "collapse-unity": 75,
+        "collapse-unity": 66,
         "collapse-strength": 0,
-        "collapse-honor": 0,
+        "collapse-honor": 1,
         "landslide": 6,
         "quiet-pullback": 6,
-        "open-deal": 31,
-        "cold-hold": 254
+        "open-deal": 33,
+        "cold-hold": 260
       },
       "companionDeathReachable": {
         "mire-tongue": true,
@@ -812,6 +813,10 @@
       "companionTurnReachable": {
         "mire-tongue": false,
         "deep-fin": false
+      },
+      "historicalTurnRates": {
+        "mire-tongue": 0,
+        "deep-fin": 0
       }
     },
     "validatorVersion": "0.1.0"

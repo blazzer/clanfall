@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyToAction } from "../game/input";
+import { CHOICE_ARM_MS, isChoiceArmed, keyToAction } from "../game/input";
 
 describe("keyToAction", () => {
   it("digits choose only on play, within choice count", () => {
@@ -28,5 +28,14 @@ describe("keyToAction", () => {
     expect(keyToAction({ name: "leave-dialog" }, "3")).toEqual({
       type: "abandon",
     });
+  });
+});
+
+describe("choice click arming", () => {
+  it("ignores clicks for 350ms after the cards render", () => {
+    const renderedAt = 1000;
+    expect(isChoiceArmed(renderedAt, renderedAt)).toBe(false);
+    expect(isChoiceArmed(renderedAt + CHOICE_ARM_MS - 1, renderedAt)).toBe(false);
+    expect(isChoiceArmed(renderedAt + CHOICE_ARM_MS, renderedAt)).toBe(true);
   });
 });

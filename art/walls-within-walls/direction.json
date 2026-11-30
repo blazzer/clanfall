@@ -1,0 +1,25 @@
+{
+  "episodeId": "walls-within-walls",
+  "geography": "Rolling green and gold farmland in late summer. In the middle, a high flat-topped hill between two little rivers, with a wooden fence-camp on top. All around the foot of the hill runs a long ring of earth banks and deep ditches, and a second ring further out facing away. Oak woods to the right, far hills on the horizon.",
+  "timeOfDay": "late summer, golden afternoon turning to smoky dusk",
+  "clanColours": {"player": "red", "stone": "grey", "river": "green", "helpers": "orange"},
+  "keyArt": "A high hill-top camp seen from below, ringed by two long earth banks with ditches. On the hill, many red-dabbed cats look out over the fence. Far away on the plain, the smoke of many orange-bannered campfires rises. A young proud red-dabbed tom stands on the fence top, looking toward the smoke. Leave the upper-left sky empty for a title.",
+  "den": "Inside a big round wooden hall on the hill-top, seen straight on like a stage. A low fire pit in the middle back, grain sacks stacked against the wall, a red paw banner of woven grass hanging from a beam. Through the open door, the evening sky.",
+  "endings": {
+    "broke-out": "Dawn on the open plain. A long line of cats with red, green and orange dabs walks away from a quiet hill with a gap in its earth bank. Tired but free; hopeful.",
+    "fair-terms": "Afternoon. Cats of many colours walk home along farm paths in different directions; grey-dabbed cats watch from an earth bank. Calm, bittersweet.",
+    "leaders-gift": "Evening. A young red-dabbed tom sits calmly on the grass in front of a row of grey-dabbed cats, his head high. Behind him, the hill camp is quiet. Sad but proud.",
+    "slipped-out": "Night in a dark oak wood. A lone red-dabbed cat looks back at the faraway hill with its fires. Lonely.",
+    "hill-falls": "Grey morning. The hill camp stands quiet with its banner lowered; grey-dabbed cats sit along the earth banks. No fighting shown."
+  },
+  "companions": {
+    "cousin": {"species": "cat", "look": "lean ginger tom with a red clay stripe on his shoulder and bright amber eyes", "expression": "brave, eager"},
+    "oak": {"species": "cat", "look": "big heavy-coated green-dabbed tom with a thick neck ruff and an oak-leaf marker", "expression": "proud, touchy"},
+    "farhorn": {"species": "cat", "look": "rangy grey-and-white traveller cat with an orange dab and a curved horn-shaped marker of bone", "expression": "quick, talkative"}
+  },
+  "leaders": {
+    "stone": {"species": "cat", "look": "sleek steel-grey tom with a short tidy coat and calm cold eyes", "expression": "patient, clever"},
+    "river": {"species": "cat", "look": "big green-dabbed tom with a thick ruff, an oak-leaf marker", "expression": "proud"},
+    "helpers": {"species": "cat", "look": "rangy grey-and-white cat with an orange dab and a bone horn marker", "expression": "friendly, quick"}
+  }
+}

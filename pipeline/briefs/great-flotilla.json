@@ -1,0 +1,387 @@
+{
+ "topic": "great-flotilla",
+ "when": "1587 to 1588",
+ "where": "The English Channel, from Plymouth to Calais and Gravelines",
+ "playerSide": "England (Elizabeth I)",
+ "actors": [
+  {
+   "id": "a1",
+   "name": "Elizabeth I",
+   "role": "Queen of England",
+   "goal": "stop the invasion",
+   "cite": {
+    "passage": "spanish-armada#55",
+    "quote": "Elizabeth went to Tilbury on 18 August to review her forces"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "England was not invaded",
+    "cite": {
+     "passage": "spanish-armada#70",
+     "quote": "the Spanish Armada had failed to invade England"
+    }
+   }
+  },
+  {
+   "id": "a2",
+   "name": "Francis Drake",
+   "role": "privateer and vice admiral",
+   "goal": "strike Spain first, and win prizes",
+   "cite": {
+    "passage": "spanish-armada#20",
+    "quote": "A raid on Cádiz, led by privateer Francis Drake in April 1587"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived",
+    "cite": {
+     "passage": "spanish-armada#43",
+     "quote": "Drake, who was a substantial shipowner, offered one of his own ships"
+    }
+   }
+  },
+  {
+   "id": "a3",
+   "name": "Lord Howard of Effingham",
+   "role": "commander of the English fleet",
+   "goal": "keep the fleets from joining Parma",
+   "cite": {
+    "passage": "spanish-armada#59",
+    "quote": "Howard called a halt to the pursuit"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "helped his sick sailors from his own purse",
+    "cite": {
+     "passage": "spanish-armada#72",
+     "quote": "Howard set an example by doing what he could out of his own purse"
+    }
+   }
+  },
+  {
+   "id": "a4",
+   "name": "Francis Walsingham",
+   "role": "spymaster",
+   "goal": "warn early, prepare fireships",
+   "cite": {
+    "passage": "spanish-armada#20",
+    "quote": "Elizabeth's security chief and spymaster, Sir Francis Walsingham"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "survived",
+    "cite": {
+     "passage": "spanish-armada#43",
+     "quote": "Walsingham had already sent orders to Dover"
+    }
+   }
+  },
+  {
+   "id": "a5",
+   "name": "Duke of Medina Sidonia",
+   "role": "commander of the armada",
+   "goal": "join Parma's army",
+   "cite": {
+    "passage": "spanish-armada#22",
+    "quote": "He was replaced by the Duke of Medina Sidonia."
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "led the survivors home",
+    "cite": {
+     "passage": "spanish-armada#3",
+     "quote": "the Spanish ships returned home via Scotland and Ireland"
+    }
+   }
+  },
+  {
+   "id": "a6",
+   "name": "Duke of Parma",
+   "role": "commander of the invasion army in Flanders",
+   "goal": "cross to England in barges",
+   "cite": {
+    "passage": "spanish-armada#38",
+    "quote": "Parma's army, reduced by disease to 16,000"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "never crossed",
+    "cite": {
+     "passage": "spanish-armada#41",
+     "quote": "the Army of Flanders escaped the trap"
+    }
+   }
+  },
+  {
+   "id": "a7",
+   "name": "Justinus van Nassau (Dutch fleet)",
+   "role": "Dutch admiral",
+   "goal": "keep Parma's barges in port",
+   "cite": {
+    "passage": "spanish-armada#39",
+    "quote": "Dunkirk was blockaded by a Dutch fleet of 30 flyboats"
+   },
+   "fate": {
+    "inWindow": true,
+    "outcome": "kept the blockade",
+    "cite": {
+     "passage": "spanish-armada#41",
+     "quote": "The Dutch enjoyed an unchallenged naval advantage in these waters"
+    }
+   }
+  }
+ ],
+ "companions": [
+  {
+   "actorId": "a2",
+   "relationToLeader": "daring captain",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Bold, lucky, loves a prize.",
+   "cite": {
+    "passage": "spanish-armada#34",
+    "quote": "which he snuffed out to slip away from the Spanish ships"
+   },
+   "couldHaveTurned": {
+    "plausible": true,
+    "because": "he left the line at night to take a rich prize",
+    "cite": {
+     "passage": "spanish-armada#34",
+     "quote": "causing the rest of his fleet to become scattered and disarrayed by dawn"
+    }
+   }
+  },
+  {
+   "actorId": "a3",
+   "relationToLeader": "fleet commander",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Careful, loyal, cares for his sailors.",
+   "cite": {
+    "passage": "spanish-armada#72",
+    "quote": "Howard set an example by doing what he could out of his own purse"
+   }
+  },
+  {
+   "actorId": "a4",
+   "relationToLeader": "spymaster",
+   "diedInWindow": false,
+   "turnedInWindow": false,
+   "personality": "Watchful and well prepared.",
+   "cite": {
+    "passage": "spanish-armada#43",
+    "quote": "Walsingham had already sent orders to Dover"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "date": "April 1587",
+   "event": "Drake raids Cádiz and sets the armada back a year.",
+   "cite": {
+    "passage": "spanish-armada#20",
+    "quote": "setting preparations back by a year"
+   }
+  },
+  {
+   "date": "February 1588",
+   "event": "Santa Cruz dies; Medina Sidonia, with no naval experience, takes command.",
+   "cite": {
+    "passage": "spanish-armada#22",
+    "quote": "Medina Sidonia had no naval experience"
+   }
+  },
+  {
+   "date": "29 July 1588",
+   "event": "The armada is sighted; beacons carry the news.",
+   "cite": {
+    "passage": "spanish-armada#29",
+    "quote": "a system of beacons that had been constructed along the south coast"
+   }
+  },
+  {
+   "date": "31 July 1588",
+   "event": "The English gain the weather gage and fight from a distance.",
+   "cite": {
+    "passage": "spanish-armada#31",
+    "quote": "thus gaining the weather gage, a significant advantage"
+   }
+  },
+  {
+   "date": "7 August 1588",
+   "event": "The armada anchors off Calais; Parma's army is not ready and the Dutch block it.",
+   "cite": {
+    "passage": "spanish-armada#39",
+    "quote": "word came too late that Parma's army had yet to be equipped"
+   }
+  },
+  {
+   "date": "7-8 August 1588",
+   "event": "Fireships break the crescent; the Spanish cut their anchors.",
+   "cite": {
+    "passage": "spanish-armada#44",
+    "quote": "the rest of the fleet cut their anchor cables and scattered"
+   }
+  },
+  {
+   "date": "8 August 1588",
+   "event": "Battle of Gravelines; the English run out of shot.",
+   "cite": {
+    "passage": "spanish-armada#50",
+    "quote": "the English ships began to run out of ammunition"
+   }
+  },
+  {
+   "date": "18 August 1588",
+   "event": "Elizabeth speaks at Tilbury.",
+   "cite": {
+    "passage": "spanish-armada#55",
+    "quote": "She gave them her royal address"
+   }
+  },
+  {
+   "date": "autumn 1588",
+   "event": "Storms wreck many armada ships; English sailors are sent home without pay and many die of disease.",
+   "cite": {
+    "passage": "spanish-armada#71",
+    "quote": "sending them home without pay"
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d1",
+   "decider": "a1",
+   "situation": "Spain is preparing an invasion.",
+   "optionsOnTheTable": [
+    {
+     "option": "Raid the Spanish harbours first",
+     "cite": {
+      "passage": "spanish-armada#20",
+      "quote": "captured or destroyed about 30 ships"
+     }
+    },
+    {
+     "option": "Keep negotiating",
+     "cite": {
+      "passage": "spanish-armada#26",
+      "quote": "On 6 July, negotiations were abandoned"
+     }
+    }
+   ],
+   "chosen": "Raid, then talk",
+   "why": "delay the armada",
+   "cite": {
+    "passage": "spanish-armada#20",
+    "quote": "setting preparations back by a year"
+   }
+  },
+  {
+   "id": "d2",
+   "decider": "a3",
+   "situation": "The armada sails up the Channel in a crescent.",
+   "optionsOnTheTable": [
+    {
+     "option": "Keep the weather gage and fight from a distance",
+     "cite": {
+      "passage": "spanish-armada#32",
+      "quote": "the English kept beyond grappling range"
+     }
+    },
+    {
+     "option": "Close in to fight at close range",
+     "cite": {
+      "passage": "spanish-armada#34",
+      "quote": "Howard formed his ships into a line of battle to attack at close range"
+     }
+    }
+   ],
+   "chosen": "Distance",
+   "why": "Spanish strength was boarding",
+   "cite": {
+    "passage": "spanish-armada#32",
+    "quote": "Given the Spanish advantage in close-quarter fighting"
+   }
+  },
+  {
+   "id": "d3",
+   "decider": "a3",
+   "situation": "The armada anchors off Calais waiting for Parma.",
+   "optionsOnTheTable": [
+    {
+     "option": "Send fireships",
+     "cite": {
+      "passage": "spanish-armada#43",
+      "quote": "sacrificed eight of their own warships"
+     }
+    },
+    {
+     "option": "Wait for proper fireships",
+     "cite": {
+      "passage": "spanish-armada#43",
+      "quote": "they could not wait for proper fireships"
+     }
+    }
+   ],
+   "chosen": "Fireships at once",
+   "why": "wind and currents were right",
+   "cite": {
+    "passage": "spanish-armada#43",
+    "quote": "The wind and currents were favourable"
+   }
+  },
+  {
+   "id": "d4",
+   "decider": "a1",
+   "situation": "The danger has passed; sailors are sick and unpaid.",
+   "optionsOnTheTable": [
+    {
+     "option": "Discharge them without pay",
+     "cite": {
+      "passage": "spanish-armada#71",
+      "quote": "sending them home without pay"
+     }
+    },
+    {
+     "option": "Help them",
+     "cite": {
+      "passage": "spanish-armada#72",
+      "quote": "the Chatham Chest was set up"
+     }
+    }
+   ],
+   "chosen": "Discharged without pay",
+   "why": "costs were huge",
+   "couldntKnow": "",
+   "cite": {
+    "passage": "spanish-armada#71",
+    "quote": "the costs of this defensive effort were mounting"
+   }
+  }
+ ],
+ "outcome": "The armada never joined Parma's army; scattered by fireships and beaten at Gravelines, it sailed home around Scotland and Ireland, where storms wrecked many ships.",
+ "plausibleCounterfactuals": [
+  "SPECULATION: paying and caring for the sailors could have saved thousands of lives.",
+  "SPECULATION: if Parma's barges had got out, England would have had to fight on land."
+ ],
+ "sideOptions": [
+  {
+   "actor": "a1",
+   "why": "recommended: a small country facing a huge invasion",
+   "concerns": "the sailors' treatment afterwards",
+   "policyStatus": "allowed"
+  },
+  {
+   "actor": "a5",
+   "why": "",
+   "concerns": "invader",
+   "policyStatus": "allowed"
+  }
+ ],
+ "contentFlags": [],
+ "filters": [
+  "The killing of shipwrecked Spaniards in Ireland is omitted entirely.",
+  "Disease is mentioned only as 'sick sailors'.",
+  "Religious conflict is described only as 'the two clans had quarrelled for years'."
+ ]
+}

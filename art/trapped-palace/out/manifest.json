@@ -1,0 +1,44 @@
+{
+  "episodeId": "trapped-palace",
+  "source": "placeholder-reuse",
+  "placeholderFrom": "caesar-4-ides",
+  "generated": "2026-11-29T22:35:08",
+  "complete": false,
+  "assets": {
+    "keyArt": "../caesar-4-ides/key-art.png",
+    "den": "../caesar-4-ides/den.png",
+    "portraits": {
+      "sunsister": {
+        "alive": "../caesar-4-ides/portrait-briar.png",
+        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
+        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+      },
+      "wavefin": {
+        "alive": "../caesar-4-ides/portrait-storm.png",
+        "fallen": "../caesar-4-ides/portrait-storm.fallen.png",
+        "turned": "../caesar-4-ides/portrait-storm.turned.png"
+      },
+      "reedcarrier": {
+        "alive": "../caesar-4-ides/portrait-briar.png",
+        "fallen": "../caesar-4-ides/portrait-briar.fallen.png",
+        "turned": "../caesar-4-ides/portrait-briar.turned.png"
+      }
+    },
+    "leaders": {
+      "river": "../caesar-4-ides/leader-senate.png",
+      "harbor": "../caesar-4-ides/leader-crowd.png",
+      "hills": "../caesar-4-ides/leader-crowd.png"
+    },
+    "endings": {
+      "shared-city": "../caesar-4-ides/ending-shared-rule.png",
+      "sunlit-queen": "../caesar-4-ides/ending-quiet-dawn.png",
+      "talks-alone": "../caesar-4-ides/ending-uneasy.png",
+      "won-alone": "../caesar-4-ides/ending-crowned-ruin.png",
+      "out-of-palace": "../caesar-4-ides/ending-uneasy.png"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "notes": "Placeholder: reuses caesar-4-ides images. Regenerate from art/trapped-palace/direction.json."
+  }
+}

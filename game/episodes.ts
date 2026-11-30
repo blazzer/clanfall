@@ -22,12 +22,37 @@ export function sortForList(eps: Episode[]): Episode[] {
 /** The list has a fixed size: one pinned row plus this many cards in the scrolling grid. */
 export const EPISODE_SLOTS = 25;
 
+export type PickerProgress = {
+  lastPlayedId: string | null;
+  /** Episode ids with a mid-run save that is not finished. */
+  inProgress: string[];
+  /** Episode ids with any recorded finish or collapse. */
+  started: string[];
+};
+
 /**
- * Picker layout. Pinned = the episode the player played last, else the tutorial, else the first episode.
- * The rest of the playable episodes follow in list order (so the tutorial is first once it is no longer pinned).
+ * Next episode to play, without moving tiles: an in-progress save (prefer last played),
+ * else the first unplayed episode in stable list order.
  */
-export function layoutPicker(eps: Episode[], lastPlayedId: string | null): { pinned: Episode | null; rest: Episode[] } {
+export function recommendNext(eps: Episode[], progress: PickerProgress): Episode | null {
   const sorted = sortForList(eps);
-  const pinned = sorted.find((e) => e.id === lastPlayedId) ?? sorted.find((e) => e.tutorial) ?? sorted[0] ?? null;
-  return { pinned, rest: sorted.filter((e) => e !== pinned) };
+  const lastInProgress = sorted.find(
+    (e) => e.id === progress.lastPlayedId && progress.inProgress.includes(e.id),
+  );
+  if (lastInProgress) return lastInProgress;
+  const anyInProgress = sorted.find((e) => progress.inProgress.includes(e.id));
+  if (anyInProgress) return anyInProgress;
+  return sorted.find((e) => !progress.started.includes(e.id)) ?? null;
+}
+
+/**
+ * Picker layout. Order is stable: tutorial first, then the rest in list order.
+ * A "Play next" badge is applied by the caller to `playNext`.
+ */
+export function layoutPicker(
+  eps: Episode[],
+  progress: PickerProgress,
+): { playNext: Episode | null; rest: Episode[] } {
+  const rest = sortForList(eps);
+  return { playNext: recommendNext(rest, progress), rest };
 }

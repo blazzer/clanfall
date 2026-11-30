@@ -13,7 +13,11 @@
     "lint": "eslint .",
     "validate": "tsx pipeline/validate.ts",
     "ground": "tsx pipeline/ground.ts",
-    "random-stats": "tsx pipeline/random-stats.ts"
+    "random-stats": "tsx pipeline/random-stats.ts",
+    "episode": "tsx pipeline/autopilot.ts",
+    "judge": "tsx pipeline/judges.ts record",
+    "ledger:stats": "tsx pipeline/ledger.ts",
+    "approve": "tsx pipeline/approve.ts"
   },
   "dependencies": {
     "zod": "^3.24.2"

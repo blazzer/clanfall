@@ -1,0 +1,132 @@
+{
+  "topic": "great-flotilla",
+  "episodeId": "great-flotilla",
+  "startedAt": "2026-11-30T05:00:00.000Z",
+  "provider": "agent (agent-as-LLM, by hand following pipeline/prompts)",
+  "judgeProvider": "agent (separate read per judge)",
+  "maxUsd": 0,
+  "spentUsd": 0,
+  "steps": [
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "topic-gate",
+      "result": "ok",
+      "note": "playerSide set by agent from suggestedSide (England / Elizabeth I) under Stan's delegation; confirm at review"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "ground",
+      "result": "ok",
+      "note": "Spanish Armada article, 104 passages, bibliography filter active"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "brief",
+      "result": "ok",
+      "model": "agent",
+      "note": "pipeline/briefs/great-flotilla.json; quotes verified; gate warning only (noFallen)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "allegorize",
+      "result": "ok",
+      "model": "agent",
+      "note": "facing invaders: see them in time (signal fires), fight from a distance, keep the flotilla and the second army apart; paying the sailors is the better what-if"
+    },
+    {
+      "errors": [
+        "random 0.935",
+        "goal too long",
+        "FK x2",
+        "reveal.cite x10",
+        "leak 'Channel','Chest'",
+        "dominated x3",
+        "deaths bold/anchor unreachable"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 0,
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 1,
+      "result": "ok",
+      "model": "agent",
+      "note": "upkeep while at sea (turn 5+: food -14, strength -4); deaths on charge-in-close and attack-at-anchor; kind choices (talks, stay in line, help Flat-Water) get delayed payoffs; food warning card"
+    },
+    {
+      "errors": [
+        "[balance.earlyCollapse] build/beacons -> food collapse on turn 3-4 with no warning (new guard)"
+      ],
+      "warnings": [],
+      "step": "validate",
+      "round": 1,
+      "result": "fail"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "repair",
+      "round": 2,
+      "result": "ok",
+      "model": "agent",
+      "note": "no upkeep before the flotilla arrives; build costs less; hunger warning at food 35"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "validate",
+      "round": 2,
+      "result": "ok",
+      "note": "random 0.595, history 1.0 (141), best +93% (help Flat-Water, wait, pay the sailors)"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "judges",
+      "round": 0,
+      "result": "ok",
+      "note": "read after what-if framing on two endings and trimming reveal names; no items"
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "step": "human-gate",
+      "result": "stop",
+      "note": "Draft at episodes/draft/great-flotilla.json; approve with npm run approve -- great-flotilla --reviewer stan"
+    }
+  ],
+  "humanGates": {
+    "episode": "pending",
+    "art": "not-run",
+    "side": "operator-set"
+  },
+  "outcome": "needs-human-review",
+  "finishedAt": "2026-11-30T05:25:00.000Z",
+  "judges": {
+    "kid": {
+      "items": 0,
+      "ratings": {
+        "violence": 2,
+        "fear": 1,
+        "fun": 3
+      },
+      "hash": "b7c05c0ab49e6339"
+    },
+    "fidelity": {
+      "items": 0,
+      "hash": "b7c05c0ab49e6339"
+    },
+    "safety": {
+      "items": 0,
+      "hash": "b7c05c0ab49e6339"
+    }
+  }
+}

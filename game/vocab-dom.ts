@@ -1,8 +1,11 @@
 import type { Segment } from "./vocab";
+import { VOCAB_SKIP } from "./vocab-scope";
+
+export { VOCAB_SCOPE, VOCAB_SKIP } from "./vocab-scope";
 
 /** Wrap matches inside the given scopes with underlined, clickable spans. Skips anything already interactive. */
 export function applyVocab(root: ParentNode, scopeSelector: string, match: (t: string, seen?: Set<string>) => Segment[]): void {
-  const SKIP = ".vocab, [data-profile], canvas, kbd, .glossary strong, .speaker, .rel-bar";
+  const SKIP = VOCAB_SKIP;
   root.querySelectorAll<HTMLElement>(scopeSelector).forEach((scope) => {
     const seen = new Set<string>();
     const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);

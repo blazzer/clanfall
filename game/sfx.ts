@@ -1,7 +1,7 @@
-import { soundOn } from "./music";
+import { soundOn, soundVolume } from "./music";
 
 /** Tiny procedural sound effects. Silent unless the sound toggle is on. */
-export type Sfx = "alarm" | "charge" | "clash" | "fall" | "retreat";
+export type Sfx = "alarm" | "charge" | "clash" | "fall" | "retreat" | "tick";
 
 let ctx: AudioContext | null = null;
 
@@ -54,17 +54,20 @@ export function playSfx(kind: Sfx): void {
   const c = ac();
   if (!c) return;
   const t = c.currentTime;
+  const v = soundVolume();
   if (kind === "alarm") {
-    tone(c, "square", 330, 320, t, 0.28, 0.08);
-    tone(c, "square", 247, 240, t + 0.32, 0.4, 0.08);
+    tone(c, "square", 330, 320, t, 0.28, 0.08 * v);
+    tone(c, "square", 247, 240, t + 0.32, 0.4, 0.08 * v);
   } else if (kind === "charge") {
-    noise(c, t, 1.4, 0.12, 300, 2400);
+    noise(c, t, 1.4, 0.12 * v, 300, 2400);
   } else if (kind === "clash") {
-    noise(c, t, 0.35, 0.3, 1800, 300);
-    tone(c, "sine", 140, 45, t, 0.4, 0.35);
+    noise(c, t, 0.35, 0.3 * v, 1800, 300);
+    tone(c, "sine", 140, 45, t, 0.4, 0.35 * v);
   } else if (kind === "fall") {
-    tone(c, "triangle", 520, 90, t, 0.5, 0.2);
+    tone(c, "triangle", 520, 90, t, 0.5, 0.2 * v);
+  } else if (kind === "tick") {
+    tone(c, "sine", 440, 520, t, 0.09, 0.06 * v);
   } else {
-    tone(c, "triangle", 320, 200, t, 0.7, 0.08);
+    tone(c, "triangle", 320, 200, t, 0.7, 0.08 * v);
   }
 }
