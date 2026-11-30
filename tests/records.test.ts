@@ -17,13 +17,10 @@ describe("endings album", () => {
   it("counts found endings and hides titles until found", () => {
     const album = albumFor(endings, ["quiet-peace"]);
     expect(album.found).toBe(1);
-    expect(album.total).toBe(3);
+    expect(album.total).toBe(2); // collapse endings are not counted or shown in the album
     expect(album.items[0]).toMatchObject({ id: "quiet-peace", found: true, title: "A Quiet Peace" });
-    expect(album.items[1]).toMatchObject({ id: "collapse-food", found: false, title: null });
-    expect(album.items[1]?.tease).toContain("something the clan needs runs out");
-    expect(album.items[1]?.tease).not.toContain("stores");
-    expect(album.items[1]?.tease).not.toContain("Stores Failed");
-    expect(album.items[1]?.tease).not.toContain("hungry");
+    expect(album.items[1]).toMatchObject({ id: "leader-falls", found: false, title: null });
+    expect(album.items.some((i) => i.id.startsWith("collapse-"))).toBe(false);
   });
 
   it("uses spoiler-free teases by ending type", () => {
@@ -34,10 +31,10 @@ describe("endings album", () => {
 
   it("hints the next unfound reachable ending without spoiling its title", () => {
     const next = nextEndingToTry(endings, ["quiet-peace"], { "quiet-peace": 10, "collapse-food": 4, "leader-falls": 2 });
-    expect(next?.id).toBe("collapse-food");
+    expect(next?.id).toBe("leader-falls");
     expect(nextEndingHint(next!)).toContain("gentle next try");
-    expect(nextEndingHint(next!)).not.toContain("Stores Failed");
-    expect(nextEndingToTry(endings, ["quiet-peace"], { "quiet-peace": 10, "collapse-food": 0, "leader-falls": 0 })).toBeNull();
+    expect(nextEndingHint(next!)).not.toContain("The Leader Falls");
+    expect(nextEndingToTry(endings, ["quiet-peace"], { "quiet-peace": 10, "collapse-food": 4, "leader-falls": 0 })).toBeNull();
   });
 });
 

@@ -7,6 +7,19 @@ export type AlbumItem = {
   tease: string;
 };
 
+/**
+ * Collapse endings (a meter ran out) are real endings but are not counted or collected: they don't add to
+ * "Endings found x of y", the album, the picker count or the finale tally.
+ */
+export function isCollapseEnding(e: { id: string; collapse?: boolean; collapseMeter?: string }): boolean {
+  return Boolean(e.collapse || e.collapseMeter || e.id.startsWith("collapse-"));
+}
+
+/** Endings that count toward the album and totals. */
+export function countedEndings(endings: Ending[]): Ending[] {
+  return endings.filter((e) => !isCollapseEnding(e));
+}
+
 /** One-line tease that does not name the ending, the meters, or what happens. */
 export function endingTease(ending: Ending): string {
   if (ending.collapseMeter || ending.collapse) {
@@ -30,7 +43,7 @@ export function nextEndingToTry(
   reachCounts?: Record<string, number>,
 ): Ending | null {
   const have = new Set(foundIds);
-  return endings.find((ending) => !have.has(ending.id) && isReachableEnding(ending, reachCounts)) ?? null;
+  return countedEndings(endings).find((ending) => !have.has(ending.id) && isReachableEnding(ending, reachCounts)) ?? null;
 }
 
 export function nextEndingHint(ending: Ending): string {
@@ -43,7 +56,7 @@ export function albumFor(
   foundIds: readonly string[],
 ): { found: number; total: number; items: AlbumItem[] } {
   const have = new Set(foundIds);
-  const items = endings.map((ending) => {
+  const items = countedEndings(endings).map((ending) => {
     const found = have.has(ending.id);
     return {
       id: ending.id,
