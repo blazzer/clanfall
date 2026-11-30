@@ -1042,8 +1042,8 @@
   },
   "review": {
     "status": "approved",
-    "reviewer": "operator-trial",
-    "date": "2026-11-28",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30",
     "notes": "Generated via M5 pipeline (agent-as-LLM). Filter: no wound counts; no later suicides."
   },
   "computed": {

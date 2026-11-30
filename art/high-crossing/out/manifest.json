@@ -1,47 +1,176 @@
 {
   "episodeId": "high-crossing",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "long-frost (winter scenes, portraits) + island-standoff/marsh-withdrawal leaders",
-  "generated": "2026-11-29T23:25:42",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T03:02:17",
+  "complete": true,
   "assets": {
-    "keyArt": "../long-frost/key-art.png",
-    "den": "../long-frost/den.png",
+    "endings": {
+      "friends-below": "ending-friends-below.png",
+      "lowland-welcome": "ending-lowland-welcome.png",
+      "over-the-top": "ending-over-the-top.png",
+      "too-soon": "ending-too-soon.png",
+      "made-it": "ending-made-it.png"
+    },
     "portraits": {
       "flank": {
-        "alive": "../long-frost/portrait-lark.png",
-        "fallen": "../long-frost/portrait-lark.fallen.png",
-        "turned": "../long-frost/portrait-lark.turned.png"
+        "alive": "portrait-flank.png",
+        "fallen": "portrait-flank.fallen.png",
+        "turned": "portrait-flank.turned.png"
       },
       "guide": {
-        "alive": "../long-frost/portrait-wren.png",
-        "fallen": "../long-frost/portrait-wren.fallen.png",
-        "turned": "../long-frost/portrait-wren.turned.png"
+        "alive": "portrait-guide.png",
+        "fallen": "portrait-guide.fallen.png",
+        "turned": "portrait-guide.turned.png"
       },
       "tusk": {
-        "alive": "../long-frost/portrait-soot.png",
-        "fallen": "../long-frost/portrait-soot.fallen.png",
-        "turned": "../long-frost/portrait-soot.turned.png"
+        "alive": "portrait-tusk.png",
+        "fallen": "portrait-tusk.fallen.png",
+        "turned": "portrait-tusk.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "stone": "../island-standoff/leader-rival.png",
-      "riverbank": "../marsh-withdrawal/leader-rival.png",
-      "tworiver": "../long-frost/leader-marsh.png",
-      "highrock": "../island-standoff/leader-island.png",
-      "cliffcats": "../marsh-withdrawal/leader-island.png",
-      "lowland": "../long-frost/leader-marsh.png"
-    },
-    "endings": {
-      "friends-below": "../long-frost/ending-fair-winter.png",
-      "lowland-welcome": "../marsh-withdrawal/ending-open-deal.png",
-      "over-the-top": "../long-frost/ending-held-line.png",
-      "too-soon": "../long-frost/ending-uneasy-frost.png",
-      "made-it": "../island-standoff/ending-quiet-peace.png"
+      "stone": "leader-stone.png",
+      "riverbank": "leader-riverbank.png",
+      "tworiver": "leader-tworiver.png",
+      "highrock": "leader-highrock.png",
+      "cliffcats": "leader-cliffcats.png",
+      "lowland": "leader-lowland.png"
     }
   },
+  "inputs": {
+    "key-art.png": "23db2354b1518646",
+    "den.png": "179f70a398abd519",
+    "ending-friends-below.png": "b68f9c830cb6044f",
+    "ending-lowland-welcome.png": "df8632dee6f9a841",
+    "ending-over-the-top.png": "9dcb3bfc27b3f7f5",
+    "ending-too-soon.png": "e54d42ab11083a63",
+    "ending-made-it.png": "33f3e6c8f1e4db44",
+    "portrait-flank.png": "8e6218bb36c3fe14",
+    "portrait-guide.png": "a7a19489fc754fab",
+    "portrait-tusk.png": "b33cc67076e0fc95",
+    "leader-stone.png": "967d52b41fddb08a",
+    "leader-riverbank.png": "ee9b09f874e644ba",
+    "leader-tworiver.png": "a255e9428234e5a3",
+    "leader-highrock.png": "fd02ae735251b579",
+    "leader-cliffcats.png": "18a3dce38dd96864",
+    "leader-lowland.png": "f5039c3684c1f793"
+  },
+  "prompts": {
+    "key-art": "27738db83a7724b6",
+    "den": "718cc5137ffc5636",
+    "ending-friends-below": "737b76df5105d9f1",
+    "ending-lowland-welcome": "f031982d1a1bcadc",
+    "ending-over-the-top": "a2c057171d52a360",
+    "ending-too-soon": "bc7f420d5cdf2581",
+    "ending-made-it": "58181e6d3285ca72",
+    "portrait-flank": "1e1a2ff929a87678",
+    "portrait-guide": "2f798e7dc3aa2c4a",
+    "portrait-tusk": "9ae131b937943c33",
+    "leader-stone": "2ebb4b61ce8bef18",
+    "leader-riverbank": "4c9d01fa74498fac",
+    "leader-tworiver": "170854f66a63dfb5",
+    "leader-highrock": "8b77ad70bd366616",
+    "leader-cliffcats": "dee8a31924ccc3f7",
+    "leader-lowland": "8d5a39a30e6fac6f"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 22.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "warn",
+      "msg": "title zone (upper-left): brightness 164, busyness 0.07"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 15.2 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.13x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-friends-below",
+      "level": "ok",
+      "msg": "style drift 18.9 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-lowland-welcome",
+      "level": "ok",
+      "msg": "style drift 18.7 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-over-the-top",
+      "level": "ok",
+      "msg": "style drift 24.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-too-soon",
+      "level": "ok",
+      "msg": "style drift 14.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-made-it",
+      "level": "ok",
+      "msg": "style drift 17.8 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-flank:flank",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-guide:guide",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-tusk:tusk",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-stone:stone",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-riverbank:riverbank",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-tworiver:tworiver",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-highrock:highrock",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-cliffcats:cliffcats",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-lowland:lowland",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses long-frost winter art. Regenerate from art/high-crossing/direction.json (16 prompts)."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

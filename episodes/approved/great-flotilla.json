@@ -1491,8 +1491,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/great-flotilla.json). Player side: England (suggested side). Distinct mechanic: facing invaders means keeping two enemies apart and fighting from a distance. Warning fires decide whether you see them in time; burning rafts or helping Flat-Water keep the second army from joining; the history path ends with the sailors unpaid, and paying them is the better what-if."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/great-flotilla.json). Player side: England (suggested side). Distinct mechanic: facing invaders means keeping two enemies apart and fighting from a distance. Warning fires decide whether you see them in time; burning rafts or helping Flat-Water keep the second army from joining; the history path ends with the sailors unpaid, and paying them is the better what-if.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 138.275,

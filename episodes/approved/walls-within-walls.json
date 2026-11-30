@@ -1480,8 +1480,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-1-alesia.json). Player side: Gallic coalition (recommended side; Stan asked for 'Caesar in Gaul', which this is, seen from the Gauls). Distinct mechanic: inside and outside must strike together. Preparation choices (fill ditches, signal fire, mark traps, plan with your cousin) unlock a version of turn 11 where the weak spot can really break; kindness to Proud-Oak returns as hidden grain on turn 7."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/caesar-1-alesia.json). Player side: Gallic coalition (recommended side; Stan asked for 'Caesar in Gaul', which this is, seen from the Gauls). Distinct mechanic: inside and outside must strike together. Preparation choices (fill ditches, signal fire, mark traps, plan with your cousin) unlock a version of turn 11 where the weak spot can really break; kindness to Proud-Oak returns as hidden grain on turn 7.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 143.39,

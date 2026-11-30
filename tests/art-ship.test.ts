@@ -18,7 +18,7 @@ describe("production art shipping", () => {
 
   it("finds processed art manifests", () => {
     expect(all.map((x) => x.id).sort()).toEqual(
-      expect.arrayContaining(["caesar-4-ides", "costly-win", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace"]),
+      expect.arrayContaining(["caesar-4-ides", "costly-win", "council-splits", "cut-off-den", "great-flotilla", "high-crossing", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace", "walls-within-walls"]),
     );
   });
 
@@ -29,15 +29,17 @@ describe("production art shipping", () => {
       .map((x) => x.id)
       .sort();
     expect(shipped).toEqual(approved);
-    expect(shipped).toEqual(["caesar-4-ides", "costly-win", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace"]);
+    expect(shipped).toEqual(["caesar-4-ides", "costly-win", "council-splits", "cut-off-den", "great-flotilla", "high-crossing", "island-standoff", "long-frost", "marsh-withdrawal", "shared", "trapped-palace", "walls-within-walls"]);
   });
 
   it("does not ship draft placeholder art", () => {
-    const drafts = all.filter((x) => (x.raw as { review?: { status?: string } }).review?.status === "draft").map((x) => x.id);
-    expect(drafts.length).toBeGreaterThan(0);
-    for (const id of drafts) {
-      const raw = all.find((x) => x.id === id)!.raw;
-      expect(usableManifest(raw, false), id).toBeNull();
+    const ok = { episodeId: "x", complete: true, assets: {}, review: { status: "approved" } };
+    expect(usableManifest(ok, false)).not.toBeNull();
+    for (const raw of [{ ...ok, review: { status: "draft" } }, { ...ok, review: undefined }]) {
+      expect(usableManifest(raw, false)).toBeNull();
+    }
+    for (const x of all.filter((y) => (y.raw as { review?: { status?: string } }).review?.status === "draft")) {
+      expect(usableManifest(x.raw, false), x.id).toBeNull();
     }
   });
 });

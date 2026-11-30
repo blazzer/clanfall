@@ -150,9 +150,8 @@ describe("topic gate + brief gate", () => {
     expect(codes(briefGateIssues({ ...b, contentFlags: [...b.contentFlags, "slavery: another flag"] }, side, ex))).toContain("brief.contentFlags");
     expect(exceptionsFor(raw, "pyrrhus")).toEqual([]);
     expect(exceptionsFor([{ ...raw[0], decidedBy: "agent" }], "great-compromise")).toEqual([]);
-    const ep = JSON.parse(readFileSync("episodes/draft/council-splits.json", "utf8"));
+    const ep = JSON.parse(readFileSync("episodes/approved/council-splits.json", "utf8"));
     expect(ep.reveal.whatHappened).toContain(ex[0].sentence);
-    expect(ep.review.status).toBe("draft");
   });
 });
 

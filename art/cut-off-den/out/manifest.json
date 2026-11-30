@@ -1,45 +1,160 @@
 {
   "episodeId": "cut-off-den",
-  "source": "placeholder-reuse",
-  "placeholderFrom": "long-frost",
-  "generated": "2026-11-29T22:58:09",
-  "complete": false,
+  "palette": 1,
+  "source": "manual",
+  "generated": "2026-11-30T16:20:02",
+  "complete": true,
   "assets": {
-    "keyArt": "../long-frost/key-art.png",
-    "den": "../long-frost/den.png",
+    "endings": {
+      "road-war": "ending-road-war.png",
+      "den-gave-in": "ending-den-gave-in.png",
+      "friends-over-fence": "ending-friends-over-fence.png",
+      "roads-open": "ending-roads-open.png",
+      "talked-it-out": "ending-talked-it-out.png",
+      "still-waiting": "ending-still-waiting.png"
+    },
     "portraits": {
       "whip": {
-        "alive": "../long-frost/portrait-wren.png",
-        "fallen": "../long-frost/portrait-wren.fallen.png",
-        "turned": "../long-frost/portrait-wren.turned.png"
+        "alive": "portrait-whip.png",
+        "fallen": "portrait-whip.fallen.png",
+        "turned": "portrait-whip.turned.png"
       },
       "wiggle": {
-        "alive": "../long-frost/portrait-lark.png",
-        "fallen": "../long-frost/portrait-lark.fallen.png",
-        "turned": "../long-frost/portrait-lark.turned.png"
+        "alive": "portrait-wiggle.png",
+        "fallen": "portrait-wiggle.fallen.png",
+        "turned": "portrait-wiggle.turned.png"
       },
       "brick": {
-        "alive": "../long-frost/portrait-soot.png",
-        "fallen": "../long-frost/portrait-soot.fallen.png",
-        "turned": "../long-frost/portrait-soot.turned.png"
+        "alive": "portrait-brick.png",
+        "fallen": "portrait-brick.fallen.png",
+        "turned": "portrait-brick.turned.png"
       }
     },
+    "keyArt": "key-art.png",
+    "den": "den.png",
     "leaders": {
-      "bear": "../long-frost/leader-marsh.png",
-      "den": "../long-frost/leader-marsh.png",
-      "sea": "../long-frost/leader-marsh.png"
-    },
-    "endings": {
-      "road-war": "../long-frost/ending-raid-feud.png",
-      "den-gave-in": "../long-frost/ending-deputy-banished.png",
-      "friends-over-fence": "../long-frost/ending-fair-winter.png",
-      "roads-open": "../long-frost/ending-held-line.png",
-      "talked-it-out": "../long-frost/ending-uneasy-frost.png",
-      "still-waiting": "../long-frost/ending-clan-divided.png"
+      "bear": "leader-bear.png",
+      "den": "leader-den.png",
+      "sea": "leader-sea.png"
     }
   },
+  "inputs": {
+    "key-art.png": "a909ace3ae33ee6b",
+    "den.png": "8ffcaf15f18c4245",
+    "ending-road-war.png": "bef344ca51ba89e7",
+    "ending-den-gave-in.png": "4015719870d3d067",
+    "ending-friends-over-fence.png": "8ade5ae54b20beaf",
+    "ending-roads-open.png": "0b2f17911a442098",
+    "ending-talked-it-out.png": "6cd1fd628ed2b4c2",
+    "ending-still-waiting.png": "d3f711ddc76f1dae",
+    "portrait-whip.png": "48103d373b4560d8",
+    "portrait-wiggle.png": "139dfee04d5dd73c",
+    "portrait-brick.png": "be00a8dcb5b3764f",
+    "leader-bear.png": "e813d224cd487d29",
+    "leader-den.png": "061bd4093cbfbb86",
+    "leader-sea.png": "c2b93613986541ee"
+  },
+  "prompts": {
+    "key-art": "622aad5c0b8e1f4f",
+    "den": "a610e1bf51a7e364",
+    "ending-road-war": "4f632e7371f80113",
+    "ending-den-gave-in": "e4e637a02f6948ef",
+    "ending-friends-over-fence": "ff53541188cbd7e2",
+    "ending-roads-open": "5a3cd70e6cd8efa4",
+    "ending-talked-it-out": "f8d5b30d85fe5abc",
+    "ending-still-waiting": "19615909712b2281",
+    "portrait-whip": "715833f73a1adefe",
+    "portrait-wiggle": "cbef8c1cb84499a0",
+    "portrait-brick": "2265c343893c60bb",
+    "leader-bear": "15432d4a7807d6fb",
+    "leader-den": "30c4137ab4073503",
+    "leader-sea": "077d5603dfd12355"
+  },
+  "checks": [
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "style drift 15.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "key-art",
+      "level": "ok",
+      "msg": "title zone (upper-left): brightness 26, busyness 0.07"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "style drift 13.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "den",
+      "level": "ok",
+      "msg": "lower third busyness is 0.42x the image average (must be <= 1.0)"
+    },
+    {
+      "asset": "ending-road-war",
+      "level": "ok",
+      "msg": "style drift 16.0 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-den-gave-in",
+      "level": "ok",
+      "msg": "style drift 21.4 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-friends-over-fence",
+      "level": "ok",
+      "msg": "style drift 20.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-roads-open",
+      "level": "ok",
+      "msg": "style drift 19.1 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-talked-it-out",
+      "level": "ok",
+      "msg": "style drift 13.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "ending-still-waiting",
+      "level": "ok",
+      "msg": "style drift 16.6 (mean distance of the raw image from the palette; warn > 28, fail > 60)"
+    },
+    {
+      "asset": "portrait-whip:whip",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-wiggle:wiggle",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "portrait-brick:brick",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-bear:bear",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-den:den",
+      "level": "ok",
+      "msg": "framing ok"
+    },
+    {
+      "asset": "leader-sea:sea",
+      "level": "ok",
+      "msg": "framing ok"
+    }
+  ],
   "review": {
-    "status": "draft",
-    "notes": "Placeholder: reuses long-frost images. Regenerate from art/cut-off-den/direction.json."
+    "status": "approved",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   }
 }

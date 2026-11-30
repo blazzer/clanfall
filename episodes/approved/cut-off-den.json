@@ -1539,8 +1539,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/ridge-airlift.json). Player side: Western Allies / West Berlin (suggested side). Distinct mechanic: holding out by building a supply system. Organizing early (Whip-Tail's line, the one-try rule, the third meadow) pays back every later turn; using force on the road warns, then can start a war; kindness to the kits and even to Bear-Hill's villages pays back later."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/ridge-airlift.json). Player side: Western Allies / West Berlin (suggested side). Distinct mechanic: holding out by building a supply system. Organizing early (Whip-Tail's line, the one-try rule, the third meadow) pays back every later turn; using force on the road warns, then can start a war; kindness to the kits and even to Bear-Hill's villages pays back later.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 208.975,

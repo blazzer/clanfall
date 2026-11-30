@@ -1,103 +1,40 @@
 {
-  "time": "2026-11-28T19:08:54",
+  "time": "2026-11-30T16:56:20",
   "runs": [
     {
-      "asset": "key-art",
+      "asset": "ending-betrayed",
       "status": "ok",
       "tries": 1,
       "model": "gemini-nano-banana-2.1",
-      "promptHash": "42870ff94147e53f",
-      "ms": 14741,
+      "promptHash": "b356507f267695bb",
+      "ms": 10838,
       "error": null
     },
     {
-      "asset": "den",
+      "asset": "ending-warned",
       "status": "ok",
       "tries": 1,
       "model": "gemini-nano-banana-2.1",
-      "promptHash": "349de8f76d7f30de",
-      "ms": 15597,
+      "promptHash": "f1813db481afa331",
+      "ms": 18237,
       "error": null
     },
     {
-      "asset": "ending-leader-falls",
+      "asset": "ending-attacked-senate",
       "status": "ok",
       "tries": 1,
       "model": "gemini-nano-banana-2.1",
-      "promptHash": "23664a56a6ee4886",
-      "ms": 27830,
+      "promptHash": "61333c5d37f2c258",
+      "ms": 14619,
       "error": null
     },
     {
-      "asset": "ending-quiet-dawn",
+      "asset": "ending-attacked-crowd",
       "status": "ok",
       "tries": 1,
       "model": "gemini-nano-banana-2.1",
-      "promptHash": "03826dac62eacc5e",
-      "ms": 29308,
-      "error": null
-    },
-    {
-      "asset": "ending-crowned-ruin",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "365d72bf0e2fc203",
-      "ms": 24186,
-      "error": null
-    },
-    {
-      "asset": "ending-shared-rule",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "e88eebe23645238c",
-      "ms": 17278,
-      "error": null
-    },
-    {
-      "asset": "ending-uneasy",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "7a7fe97041cf6c37",
-      "ms": 31615,
-      "error": null
-    },
-    {
-      "asset": "portrait-briar",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "50dc9635199121c6",
-      "ms": 24031,
-      "error": null
-    },
-    {
-      "asset": "portrait-storm",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "482f0cae3512ddfc",
-      "ms": 26635,
-      "error": null
-    },
-    {
-      "asset": "leader-senate",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "aeee02c170440590",
-      "ms": 16462,
-      "error": null
-    },
-    {
-      "asset": "leader-crowd",
-      "status": "ok",
-      "tries": 1,
-      "model": "gemini-nano-banana-2.1",
-      "promptHash": "2aed7f0e3599c260",
-      "ms": 15830,
+      "promptHash": "11c44400f01272db",
+      "ms": 31287,
       "error": null
     }
   ]

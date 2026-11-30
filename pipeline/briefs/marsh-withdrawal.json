@@ -1,0 +1,178 @@
+{
+  "topic": "marsh-withdrawal",
+  "when": "October 1962",
+  "where": "Cuba / Soviet Union / Atlantic",
+  "actors": [
+    {
+      "id": "a1",
+      "name": "Nikita Khrushchev",
+      "role": "Soviet Premier",
+      "goal": "Protect Cuba and improve Soviet strategic position without war",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "Soviet Premier Nikita Khrushchev"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "lived through the crisis",
+        "cite": {
+          "file": "cuban-missile-crisis.txt",
+          "quote": "Khrushchev agreed to remove the missiles"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "John F. Kennedy",
+      "role": "US President",
+      "goal": "Remove missiles from Cuba without invasion if possible",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "President Kennedy"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "lived through the crisis",
+        "cite": {
+          "file": "cuban-missile-crisis.txt",
+          "quote": "naval quarantine"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Fidel Castro",
+      "role": "Cuban leader",
+      "goal": "Deter a US invasion",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "Fidel Castro"
+      },
+      "fate": {
+        "inWindow": true,
+        "outcome": "survived",
+        "cause": "lived through the crisis",
+        "cite": {
+          "file": "cuban-missile-crisis.txt",
+          "quote": "missiles in Cuba"
+        }
+      }
+    }
+  ],
+  "companions": [
+    {
+      "actorId": "a-gromyko",
+      "relationToLeader": "deputy",
+      "diedInWindow": false
+    },
+    {
+      "actorId": "a-anderson-opposite",
+      "relationToLeader": "friend",
+      "diedInWindow": true
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1962-10",
+      "event": "Soviet missiles deployed in Cuba",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "Soviet nuclear missiles"
+      }
+    },
+    {
+      "date": "1962-10-22",
+      "event": "US announces quarantine",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "naval quarantine"
+      }
+    },
+    {
+      "date": "1962-10-26/27",
+      "event": "Two letters; U-2 shot down",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "Rudolf Anderson"
+      }
+    },
+    {
+      "date": "1962-10-28",
+      "event": "Khrushchev agrees to remove missiles",
+      "cite": {
+        "file": "cuban-missile-crisis.txt",
+        "quote": "remove the missiles"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "decider": "a1",
+      "situation": "Whether to place nuclear missiles in Cuba to deter invasion and offset US missiles in Turkey.",
+      "optionsOnTheTable": [
+        { "option": "Place the missiles secretly", "cite": { "file": "cuban-missile-crisis.txt", "quote": "secretly deployed" } },
+        { "option": "Refuse the deployment", "cite": { "file": "cuban-missile-crisis.txt", "quote": "protect Cuba" } }
+      ],
+      "chosen": "Place the missiles secretly",
+      "why": "Deter invasion and balance US missiles near Soviet borders",
+      "couldntKnow": "How quickly US reconnaissance would find them",
+      "cite": { "file": "cuban-missile-crisis.txt", "quote": "spy planes found" }
+    },
+    {
+      "id": "d2",
+      "decider": "a1",
+      "situation": "US announces a naval quarantine around Cuba.",
+      "optionsOnTheTable": [
+        { "option": "Turn some ships around / respect the line", "cite": { "file": "cuban-missile-crisis.txt", "quote": "ships" } },
+        { "option": "Run the quarantine", "cite": { "file": "cuban-missile-crisis.txt", "quote": "quarantine" } }
+      ],
+      "chosen": "Turn some ships around / respect the line",
+      "why": "Avoid an immediate clash at sea",
+      "couldntKnow": "How close local commanders were to firing",
+      "cite": { "file": "cuban-missile-crisis.txt", "quote": "quarantine" }
+    },
+    {
+      "id": "d3",
+      "decider": "a1",
+      "situation": "Two messages: a softer deal and a harder public demand including Turkey.",
+      "optionsOnTheTable": [
+        { "option": "Send both the soft and hard messages", "cite": { "file": "cuban-missile-crisis.txt", "quote": "two letters" } },
+        { "option": "Stick to one clear offer", "cite": { "file": "cuban-missile-crisis.txt", "quote": "softer" } }
+      ],
+      "chosen": "Send both the soft and hard messages",
+      "why": "Pressure and bargaining at once",
+      "couldntKnow": "Kennedy would answer only the softer letter publicly",
+      "cite": { "file": "cuban-missile-crisis.txt", "quote": "answered the first letter" }
+    },
+    {
+      "id": "d4",
+      "decider": "a1",
+      "situation": "Whether to withdraw the missiles for a no-invasion pledge (and secret Turkey deal).",
+      "optionsOnTheTable": [
+        { "option": "Withdraw the missiles", "cite": { "file": "cuban-missile-crisis.txt", "quote": "remove the missiles" } },
+        { "option": "Keep them and risk war", "cite": { "file": "cuban-missile-crisis.txt", "quote": "invasion" } }
+      ],
+      "chosen": "Withdraw the missiles",
+      "why": "Avoid nuclear war; gain no-invasion pledge and Turkey removal in secret",
+      "couldntKnow": "How his climb-down would be judged at home",
+      "cite": { "file": "cuban-missile-crisis.txt", "quote": "promised not to invade Cuba" }
+    }
+  ],
+  "outcome": "Khrushchev withdrew the missiles. The US pledged not to invade Cuba and later removed missiles from Turkey in secret.",
+  "plausibleCounterfactuals": [
+    "Might have triggered war if ships had forced the quarantine",
+    "Might have kept missiles longer if Kennedy had rejected any Turkey deal"
+  ],
+  "contentFlags": [],
+  "sideOptions": [
+    {
+      "actor": "a1",
+      "why": "Central climb-down decision; strong mirror of US episode",
+      "concerns": "Discouraged Soviet player side — needs override",
+      "policyStatus": "discouraged"
+    }
+  ]
+}

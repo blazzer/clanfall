@@ -1334,8 +1334,10 @@
     }
   },
   "review": {
-    "status": "draft",
-    "notes": "Agent-as-LLM draft (pipeline/briefs/great-compromise.json). Council-and-rivals crisis; replaces the WWII may-1940 topic for this slot at the parent's request. Player side: Connecticut (Roger Sherman), set from suggestedSide under Stan's delegation; confirm. Distinct mechanic: count the votes. Support from each bloc is tracked as relations; every choice that pleases one bloc costs the other, and only building support on both sides (plus keeping River-Mouth in the room) beats history's one-vote win. The Three-Fifths Compromise is not in the allegory; the reveal names it plainly in one sentence. Please review that choice."
+    "status": "approved",
+    "notes": "Agent-as-LLM draft (pipeline/briefs/great-compromise.json). Council-and-rivals crisis; replaces the WWII may-1940 topic for this slot at the parent's request. Player side: Connecticut (Roger Sherman), set from suggestedSide under Stan's delegation; confirm. Distinct mechanic: count the votes. Support from each bloc is tracked as relations; every choice that pleases one bloc costs the other, and only building support on both sides (plus keeping River-Mouth in the room) beats history's one-vote win. The Three-Fifths Compromise is not in the allegory; the reveal names it plainly in one sentence. Please review that choice.",
+    "reviewer": "Stan Ostashewski",
+    "date": "2026-11-30"
   },
   "computed": {
     "historyScore": 171.975,
