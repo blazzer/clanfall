@@ -14,7 +14,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const sides = JSON.parse(readFileSync("pipeline/sides-policy.json", "utf8")) as SidesPolicy;
-const costly = () => EpisodeSchema.parse(JSON.parse(readFileSync("episodes/draft/costly-win.json", "utf8"))) as Episode;
+// costly-win is approved now; these guards are written against its draft-stage shape, so reset the review block.
+const costly = () => {
+  const raw = JSON.parse(readFileSync("episodes/approved/costly-win.json", "utf8"));
+  raw.review = { status: "draft", notes: raw.review?.notes };
+  return EpisodeSchema.parse(raw) as Episode;
+};
 const pyrrhus = loadGrounding("pyrrhus") as GroundingFile;
 const codes = (xs: { code: string; level: string }[]) => xs.filter((i) => i.level === "error").map((i) => i.code);
 

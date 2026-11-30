@@ -7,8 +7,9 @@ import { FakeProvider } from "../pipeline/llm";
 import { ledgerStats, readLedgers } from "../pipeline/ledger";
 
 const brief = readFileSync("pipeline/briefs/pyrrhus.json", "utf8");
-const episodeRaw = JSON.parse(readFileSync("episodes/draft/costly-win.json", "utf8"));
+const episodeRaw = JSON.parse(readFileSync("episodes/approved/costly-win.json", "utf8"));
 delete episodeRaw.computed;
+episodeRaw.review = { status: "draft", notes: episodeRaw.review?.notes }; // fixture: the writer's output is a draft
 const episode = JSON.stringify(episodeRaw);
 const kid = JSON.stringify({ judge: "fake", ratings: { violence: 1, fear: 1, fun: 2 }, items: [] });
 const fid = JSON.stringify({ judge: "fake", checked: 40, items: [] });
@@ -40,8 +41,8 @@ describe("autopilot", () => {
     const draft = JSON.parse(readFileSync(r.episodePath!, "utf8"));
     expect(draft.review.status).toBe("draft");
     expect(draft.computed.stats).toBeTruthy();
-    expect(existsSync(join(paths.judgments!, "costly-win.fidelity.json"))).toBe(true);
-    expect(existsSync(join(paths.review!, "costly-win.html"))).toBe(true);
+    expect(existsSync(join(paths.judgments!, `${draft.id}.fidelity.json`))).toBe(true);
+    expect(existsSync(join(paths.review!, `${draft.id}.html`))).toBe(true);
     const ledger = JSON.parse(readFileSync(r.ledgerPath, "utf8"));
     expect(ledger.steps.map((s: { step: string }) => s.step)).toEqual(
       expect.arrayContaining(["topic-gate", "ground", "brief", "brief-gate", "allegorize", "validate", "judge-kid", "judge-fidelity", "judge-safety", "judges", "human-gate"]),
