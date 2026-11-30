@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EpisodeSchema } from "../schema/episode";
 import {
@@ -14,7 +14,7 @@ import {
 } from "../game/admin";
 
 const load = (dir: string) =>
-  readdirSync(`episodes/${dir}`)
+  (existsSync(`episodes/${dir}`) ? readdirSync(`episodes/${dir}`) : [])
     .filter((f) => f.endsWith(".json"))
     .map((f) => EpisodeSchema.parse(JSON.parse(readFileSync(`episodes/${dir}/${f}`, "utf8"))));
 // No drafts may exist at any moment; make one by un-approving a copy so the draft path stays covered.
