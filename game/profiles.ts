@@ -5,7 +5,7 @@ import { companionStatus, relationMood, trustMood } from "./roster";
 /** What a profile popup shows. `key` is what elements carry in data-profile. */
 export type Profile = {
   key: string;
-  kind: "you" | "companion" | "leader";
+  kind: "you" | "companion" | "leader" | "term" | "clan";
   name: string;
   subtitle: string;
   lines: string[];

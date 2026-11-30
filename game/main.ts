@@ -19,11 +19,13 @@ import {
   getCurrentPlayer,
   listPlayers,
   loadBest,
+  loadLastPlayed,
   loadSave,
   loadSession,
   normalizePlayerName,
   loadPrefs,
   saveBest,
+  saveLastPlayed,
   savePrefs,
   saveSession,
   setCurrentPlayer,
@@ -47,7 +49,10 @@ import {
   type Status,
 } from "./art";
 import { buildProfile } from "./profiles";
-import { sortForList, tagline, winEndingId } from "./episodes";
+import { EPISODE_SLOTS, layoutPicker, tagline, winEndingId } from "./episodes";
+import { WorldVocabSchema } from "../schema/vocabulary";
+import { makeMatcher, vocabProfile, vocabTerms } from "./vocab";
+import { applyVocab } from "./vocab-dom";
 import { RULES } from "./rules";
 import { UpcomingListSchema, type Upcoming } from "../schema/upcoming";
 import { FacetsSchema } from "../schema/facets";
@@ -103,6 +108,8 @@ const facets = Object.values(facetModules).reduce<ReturnType<typeof FacetsSchema
   (acc, m) => ({ ...acc, ...FacetsSchema.parse((m as { default: unknown }).default) }),
   {},
 );
+const vocabModules = import.meta.glob("../episodes/vocabulary.json", { eager: true });
+const worldVocab = Object.values(vocabModules).flatMap((m) => WorldVocabSchema.parse((m as { default: unknown }).default));
 let pickerFilter: Filter = { ...NO_FILTER };
 const playableIds = new Set(episodes.map((e) => e.id));
 const comingSoon = upcoming.filter((u) => !playableIds.has(u.id));
@@ -290,10 +297,11 @@ function showRules(): void {
   showModal(
     "How to play",
     `<ol class="rules">${RULES.map((r) => `<li><strong>${r.title}.</strong> ${r.text}</li>`).join("")}</ol>`,
+    false,
   );
 }
 
-function showModal(title: string, body: string): void {
+function showModal(title: string, body: string, link = true): void {
   const el = document.createElement("div");
   el.className = "modal-back";
   el.innerHTML = `<div class="modal" role="dialog" aria-label="${title}">
@@ -316,6 +324,7 @@ function showModal(title: string, body: string): void {
   el.querySelector<HTMLButtonElement>("[data-close]")!.onclick = close;
   window.addEventListener("keydown", onKey, true);
   document.body.appendChild(el);
+  if (link) linkVocabulary(el, ".modal-body");
 }
 function artOf(ep: Episode): Art {
   return arts.get(ep.id) ?? EMPTY_ART;
@@ -378,7 +387,19 @@ function moodFor(sc: Screen): { id: string; mood: Mood } {
   return { id: ep.id, mood: "calm" };
 }
 
+/** Underline vocabulary in the story text of the current screen. Scope = elements that hold in-world prose. */
+const VOCAB_SCOPE = ".vscope, .card-panel .text, .card-panel .choices button, .card-panel .lesson";
+function linkVocabulary(root: ParentNode = app, scope = VOCAB_SCOPE): void {
+  if (!("episode" in screen)) return;
+  applyVocab(root, scope, makeMatcher(vocabTerms(screen.episode, worldVocab)));
+}
+
 function render(): void {
+  renderScreen();
+  linkVocabulary();
+}
+
+function renderScreen(): void {
   const m = moodFor(screen);
   setMusic(m.id, m.mood);
   if (screen.name === "who") {
@@ -524,6 +545,8 @@ function render(): void {
     return;
   }
 
+  if (screen.name === "play" && getCurrentPlayer()) saveLastPlayed(screen.episode.id);
+
   if (screen.name === "picker") {
     if (!getCurrentPlayer()) {
       setScreen({ name: "who" });
@@ -534,42 +557,39 @@ function render(): void {
       <canvas id="title-font" height="24"></canvas>
       <p>Lead a clan through a crisis. Then see if you beat history.</p>
       ${filterBar()}
-      <div class="ep-list">
-        ${sortForList(episodes)
-          .filter((ep) => ep.tutorial || matches(facets, ep.id, pickerFilter))
-          .map((ep) => {
-            const best = loadBest(ep.id);
-            const saved = loadSave(ep.id);
-            const badge = best?.beatHistory ? " · Beat history" : "";
-            const score = best && !best.collapsed ? `Best ${best.bestScore}` : best?.collapsed ? "Collapsed run" : "Not played";
-            const cont = saved?.over
-              ? `<div class="continue">Finished · see your ending</div>`
-              : saved
-                ? `<div class="continue">Continue (turn ${saved.turn} of ${ep.turns})</div>`
-                : "";
-            const win = winEndingId(ep);
-            const bg = win ? endingUrl(artOf(ep), win) : null;
-            const style = bg
-              ? ` style="background-image:linear-gradient(rgba(11,16,34,.45),rgba(11,16,34,.88)),url(${bg})"`
+      ${(() => {
+        const { pinned, rest } = layoutPicker(episodes, loadLastPlayed());
+        const tile = (ep: Episode, isPinned: boolean) => {
+          const best = loadBest(ep.id);
+          const saved = loadSave(ep.id);
+          const badge = best?.beatHistory ? " · Beat history" : "";
+          const score = best && !best.collapsed ? `Best ${best.bestScore}` : best?.collapsed ? "Collapsed run" : "Not played";
+          const cont = saved?.over
+            ? `<div class="continue">Finished · see your ending</div>`
+            : saved
+              ? `<div class="continue">Continue (turn ${saved.turn} of ${ep.turns})</div>`
               : "";
-            const tut = ep.tutorial ? `<span class="tut-badge">Tutorial · start here</span>` : "";
-            const rules = ep.tutorial
-              ? `<button class="secondary rules-btn" data-rules="1">Explain rules</button>`
-              : "";
-            return `<div class="ep-row${ep.tutorial ? " tutorial" : ""}"><button class="tile ep-tile" data-ep="${ep.id}"${style}>${tut}<strong>${ep.title}</strong><div class="tagline">${tagline(ep)}</div><div class="ep-meta">${score}${badge}</div>${cont}</button>${rules}</div>`;
-          })
-          .join("")}
-      </div>
-      ${
-        shownSoon().length
-          ? `<h2 class="soon-h">Coming soon (${shownSoon().length})</h2><div class="soon-grid">${shownSoon()
-              .map(
-                (u) =>
-                  `<div class="tile ep-tile soon" aria-disabled="true"><span class="soon-badge">Coming soon</span><strong>${u.title}</strong><div class="tagline">${u.tagline}</div>${facetTags(u.id)}</div>`,
-              )
-              .join("")}</div>`
-          : ""
-      }
+          const win = winEndingId(ep);
+          const bg = win ? endingUrl(artOf(ep), win) : null;
+          const style = bg
+            ? ` style="background-image:linear-gradient(rgba(11,16,34,.45),rgba(11,16,34,.88)),url(${bg})"`
+            : "";
+          const tut = ep.tutorial ? `<span class="tut-badge">Tutorial${isPinned && !best ? " · start here" : ""}</span>` : "";
+          const rules = ep.tutorial ? `<button class="secondary rules-btn" data-rules="1">Explain rules</button>` : "";
+          return `<div class="ep-row${ep.tutorial ? " tutorial" : ""}"><button class="tile ep-tile" data-ep="${ep.id}"${style}>${tut}<strong>${ep.title}</strong><div class="tagline">${tagline(ep)}</div><div class="ep-meta">${score}${badge}</div>${cont}</button>${rules}</div>`;
+        };
+        const built = rest.filter((ep) => matches(facets, ep.id, pickerFilter)).map((ep) => tile(ep, false));
+        const soon = shownSoon()
+          .slice(0, Math.max(0, EPISODE_SLOTS - 1 - rest.length))
+          .map(
+            (u) =>
+              `<div class="tile ep-tile soon" aria-disabled="true"><span class="soon-badge">Coming soon</span><strong>${u.title}</strong><div class="tagline">${u.tagline}</div>${facetTags(u.id)}</div>`,
+          );
+        const cells = [...built, ...soon];
+        return `${pinned ? `<div class="ep-pinned">${tile(pinned, true)}</div>` : ""}
+      <h2 class="soon-h">More episodes (${cells.length})</h2>
+      <div class="ep-grid">${cells.join("") || `<p class="hint">No stories match these filters.</p>`}</div>`;
+      })()}
     </div>`;
     const title = app.querySelector<HTMLCanvasElement>("#title-font");
     if (title) drawPixelText(title, "CLANFALL", "#e8e3c8", 4);
@@ -702,9 +722,9 @@ function render(): void {
       ${switchPlayerBar()}
       <h1>${ep.title}</h1>
       ${intro ? `<p class="true-from">A true story from ${intro.trueStoryFrom}</p>
-      <p>${intro.premise}</p>
-      <p><strong>Goal:</strong> ${intro.goal}</p>
-      <p>${intro.yourClan.blurb}</p>
+      <p class="vscope">${intro.premise}</p>
+      <p class="vscope"><strong>Goal:</strong> ${intro.goal}</p>
+      <p class="vscope">${intro.yourClan.blurb}</p>
       ${
         intro.glossary?.length
           ? `<h2>Words in this story</h2><ul class="glossary">${intro.glossary.map((g) => `<li><strong>${g.term}:</strong> ${g.meaning}</li>`).join("")}</ul>`
@@ -748,7 +768,7 @@ function render(): void {
     app.innerHTML = `${narrow()}<div class="screen desktop-only fall-screen">
       <div class="roster-portrait large" data-profile="companion:${ev.companionId}" data-pelt="${ev.companionId}" data-status="${ev.kind === "fallen" ? "fallen" : "turned"}"></div>
       <h1>${title}</h1>
-      <p>${ev.line}</p>
+      <p class="vscope">${ev.line}</p>
       <div class="actions">
         <button data-continue="1">Continue</button>
       </div>
@@ -948,7 +968,7 @@ function render(): void {
       })()}
       <h1>${r.ending.title}</h1>
       <p class="turn-meta">Turn ${state.turn} of ${ep.turns}${collapsed ? " — the clan collapsed" : ""}</p>
-      <p>${r.ending.text}</p>
+      <p class="vscope">${r.ending.text}</p>
       <p>Score <strong>${r.score}</strong>${
         collapsed
           ? " (collapse — not compared to history)"
@@ -1126,7 +1146,7 @@ installProfilePopups((key) => {
     return null;
   const ep = screen.episode;
   const state = "state" in screen ? screen.state : newGame(ep, 1);
-  const profile = buildProfile(ep, state, key);
+  const profile = /^(term|clan):/.test(key) ? vocabProfile(ep, state, key, worldVocab) : buildProfile(ep, state, key);
   if (!profile) return null;
   const art = artOf(ep);
   const [kind, id] = key.split(":");
@@ -1136,7 +1156,9 @@ installProfilePopups((key) => {
       ? playerLookUrl(art, `${getCurrentPlayer() ?? ""}:${ep.id}`)
       : kind === "companion"
         ? companionUrl(art, id!, status)
-        : leaderUrl(art, id!);
+        : kind === "term"
+          ? null
+          : leaderUrl(art, id!);
   return { profile, image };
 });
 
