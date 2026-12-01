@@ -1,4 +1,6 @@
 import type { GameState } from "../engine";
+import { parseBadges, type BadgeState } from "./achievements";
+import { parseStore, type ArtStore } from "./pixel-art";
 import { buildBackup, mergeBackup, type Backup, type MergeReport } from "./backup";
 
 const PREFIX = "clanfall:v2:";
@@ -422,6 +424,56 @@ export function importPlayerBackup(backup: Backup, target: string): MergeReport 
   if (!player) return null;
   try {
     return mergeBackup(localStorage, player, backup, touchPlayer);
+  } catch {
+    return null;
+  }
+}
+
+/** Every ending id on record for an episode, collapses included (foundEndingIdsOf hides those). */
+export function rawEndingIdsOf(rec: EpisodeRecord | null): string[] {
+  if (!rec) return [];
+  return [...new Set([...(rec.foundEndingIds ?? []), ...(rec.lastEndingId ? [rec.lastEndingId] : [])])];
+}
+
+export function loadBadges(): BadgeState {
+  try {
+    const raw = localStorage.getItem(playerKey("badges"));
+    return parseBadges(raw ? JSON.parse(raw) : {});
+  } catch {
+    return parseBadges({});
+  }
+}
+
+export function saveBadges(state: BadgeState): void {
+  try {
+    localStorage.setItem(playerKey("badges"), JSON.stringify(state));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function loadArtStore(): ArtStore {
+  try {
+    const raw = localStorage.getItem(playerKey("art"));
+    return parseStore(raw ? JSON.parse(raw) : {});
+  } catch {
+    return parseStore({});
+  }
+}
+
+export function saveArtStore(store: ArtStore): boolean {
+  try {
+    localStorage.setItem(playerKey("art"), JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The store as it is stored right now, for cheap change detection by the renderer's cache. */
+export function artStoreRaw(): string | null {
+  try {
+    return localStorage.getItem(playerKey("art"));
   } catch {
     return null;
   }
