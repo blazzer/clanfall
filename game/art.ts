@@ -91,13 +91,26 @@ export function resolveEndingUrl(a: Art, ending: EndingArtRef, siblings: EndingA
   }
   return null;
 }
+/**
+ * Player-made pictures (the art studio) replace generated portraits. The game installs a lookup that answers for the
+ * current profile: (story id, character key) to an image URL, or null to keep the generated art.
+ */
+let override: ((episodeId: string, charKey: string) => string | null) | null = null;
+export function setArtOverride(fn: typeof override): void {
+  override = fn;
+}
+const custom = (a: Art, charKey: string): string | null => {
+  const id = a.episode?.episodeId;
+  return override && id ? override(id, charKey) : null;
+};
+
 /** Companion portrait. A missing variant falls back to `alive` (CSS tints fallen/turned). */
 export function companionUrl(a: Art, id: string, status: Status = "alive"): string | null {
   const p = a.episode?.assets.portraits?.[id];
-  return ep(a, p?.[status] ?? p?.alive);
+  return custom(a, `companion:${id}`) ?? ep(a, p?.[status] ?? p?.alive);
 }
 export function leaderUrl(a: Art, factionId: string): string | null {
-  return ep(a, a.episode?.assets.leaders?.[factionId]);
+  return custom(a, `leader:${factionId}`) ?? ep(a, a.episode?.assets.leaders?.[factionId]);
 }
 /** Every shared collapse scene, for use as a quiet page background. */
 export function collapseUrls(a: Art): string[] {
@@ -109,6 +122,8 @@ export function roleUrl(a: Art, role: string, _species: Species = "cat"): string
 }
 /** The player's own leader look: a stable pick from the six shared looks. */
 export function playerLookUrl(a: Art, seed: string): string | null {
+  const mine = custom(a, "you");
+  if (mine) return mine;
   const looks = a.shared?.assets.leaderLooks;
   if (!looks) return null;
   const keys = Object.keys(looks).sort();

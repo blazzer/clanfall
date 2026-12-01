@@ -8,6 +8,7 @@
  */
 
 import { mergeBadges, parseBadges } from "./achievements";
+import { mergeStores, parseStore } from "./pixel-art";
 
 export const BACKUP_APP = "clanfall";
 export const BACKUP_FORMAT = 1;
@@ -36,7 +37,7 @@ export type MergeReport = { added: number; improved: number; kept: number; skipp
 const PREFIX = "clanfall:v2:";
 
 /** Only these per-player keys are ever read from a file. Anything else is ignored. */
-const ALLOWED = /^(best:[a-z0-9-]{1,60}|save:[a-z0-9-]{1,60}|attempts:[a-z0-9-]{1,60}|collection|prefs|last|badges)$/;
+const ALLOWED = /^(best:[a-z0-9-]{1,60}|save:[a-z0-9-]{1,60}|attempts:[a-z0-9-]{1,60}|collection|prefs|last|badges|art)$/;
 
 const playerPrefix = (player: string) => `${PREFIX}p:${player}:`;
 
@@ -143,6 +144,8 @@ export function mergeBackup(kv: KV, target: string, backup: Backup, addPlayer: (
     else if (suffix === "collection") {
       const ids = [...new Set([...strs(isObj(parsedEx) ? parsedEx.historyCardIds : []), ...strs(isObj(parsedIn) ? parsedIn.historyCardIds : [])])].sort();
       merged = { ...(isObj(parsedEx) ? parsedEx : {}), historyCardIds: ids };
+    } else if (suffix === "art") {
+      merged = mergeStores(parseStore(parsedEx), parseStore(parsedIn));
     } else if (suffix === "badges") {
       merged = mergeBadges(parseBadges(parsedEx), parseBadges(parsedIn));
     } else if (suffix.startsWith("attempts:")) merged = Math.max(num(parsedEx), num(parsedIn));

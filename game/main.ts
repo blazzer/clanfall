@@ -46,6 +46,9 @@ import {
   loadBadges,
   saveBadges,
   rawEndingIdsOf,
+  loadArtStore,
+  saveArtStore,
+  artStoreRaw,
 } from "./storage";
 import { verdictFor } from "./verdict";
 import { backupFileName, parseBackup, reportText } from "./backup";
@@ -78,6 +81,7 @@ import {
   EMPTY_ART,
   collapseUrls,
   companionUrl,
+  setArtOverride,
   endingUrl,
   resolveEndingUrl,
   keyArtUrl,
@@ -102,6 +106,8 @@ import { badgesHtml, newBadgesHtml } from "./badges-view";
 import wavesData from "../episodes/waves.json";
 import { outcomeHtml, outcomeOf } from "./outcome";
 import { askPin } from "./pin-dialog";
+import { mountStudio, pictureDataUrl, type StudioStory } from "./studio";
+import { pictureFor, type ArtStore } from "./pixel-art";
 import { checkPin, clearPin, getPin, setPin } from "./pin";
 import { continueTurnLabel, playTurnLabel } from "./turn-label";
 import { RULES } from "./rules";
@@ -134,6 +140,7 @@ type Screen =
   | { name: "delete-confirm"; target: string; heldMs: number }
   | { name: "about" }
   | { name: "records" }
+  | { name: "studio" }
   | { name: "admin"; filter: AdminFilter }
   | { name: "admin-episode"; id: string };
 
@@ -482,6 +489,7 @@ function switchPlayerBar(): string {
   return `<div class="player-bar">Playing as <strong>${name}</strong>
     <button class="secondary small" data-home="1">Home</button>
     <button class="secondary small" data-records="1">Records</button>
+    <button class="secondary small" data-studio="1">Art studio</button>
     <button class="secondary small" data-about="1">About</button>
     <button class="secondary small" data-pin="1">${getPin(localStorage, name) ? "Change PIN" : "Set PIN"}</button>
     <button class="secondary small" data-switch="1">Switch player</button>
@@ -849,6 +857,61 @@ function endingDetailHtml(ep: Episode, endingId: string): string {
   return `${u ? `<img class="ending-art" src="${u}" alt="">` : ""}
     <h2 class="ending-name">${ending.title}</h2>
     <p class="vscope">${ending.text}</p>`;
+}
+
+/** Yes/no question in a modal. Resolves true only when the explicit "yes" button is pressed; Cancel, Escape or clicking outside is no. */
+function confirmModal(title: string, body: string, yes: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const el = document.createElement("div");
+    el.className = "modal-back";
+    el.innerHTML = `<div class="modal" role="alertdialog" aria-label="${title}">
+      <h2>${title}</h2><p>${body}</p>
+      <div class="actions"><button class="secondary" data-no="1">Cancel</button><button class="danger" data-yes="1">${yes}</button></div></div>`;
+    const done = (v: boolean) => {
+      window.removeEventListener("keydown", onKey, true);
+      el.remove();
+      resolve(v);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        done(false);
+      }
+    };
+    el.onclick = (e) => {
+      if (e.target === el) done(false);
+    };
+    el.querySelector<HTMLButtonElement>("[data-no]")!.onclick = () => done(false);
+    el.querySelector<HTMLButtonElement>("[data-yes]")!.onclick = () => done(true);
+    window.addEventListener("keydown", onKey, true);
+    document.body.appendChild(el);
+    el.querySelector<HTMLButtonElement>("[data-no]")!.focus();
+  });
+}
+
+/** Player pictures (art studio) take over a character's portrait for the current profile. Cached until the stored art changes. */
+let artCache: { player: string; raw: string | null; store: ArtStore } | null = null;
+setArtOverride((epId, key) => {
+  const player = getCurrentPlayer();
+  if (!player) return null;
+  const raw = artStoreRaw();
+  if (!artCache || artCache.player !== player || artCache.raw !== raw) artCache = { player, raw, store: loadArtStore() };
+  const pic = pictureFor(artCache.store, epId, key);
+  return pic ? pictureDataUrl(pic) : null;
+});
+
+function studioStories(): StudioStory[] {
+  return episodes
+    .filter((e) => e.review.status === "approved")
+    .map((ep) => ({
+      id: ep.id,
+      title: ep.title,
+      characters: [
+        { key: "you", label: "You" },
+        ...(ep.companions ?? []).map((c) => ({ key: `companion:${c.id}`, label: c.name })),
+        ...ep.factions.filter((f) => f.leader).map((f) => ({ key: `leader:${f.id}`, label: `${f.leader!.name} (${f.name})` })),
+      ],
+    }));
 }
 
 function showModal(title: string, body: string, link = true): void {
@@ -1772,6 +1835,23 @@ function renderScreen(): void {
     };
   }
 
+  if (screen.name === "studio") {
+    if (!getCurrentPlayer()) {
+      setScreen({ name: "who" });
+      return;
+    }
+    app.innerHTML = `${bgLayer()}${narrow()}<div id="studio-root"></div>`;
+    mountStudio({
+      root: app.querySelector<HTMLElement>("#studio-root")!,
+      stories: studioStories(),
+      load: loadArtStore,
+      save: saveArtStore,
+      close: () => setScreen({ name: "picker" }),
+      confirm: confirmModal,
+    });
+    return;
+  }
+
   if (screen.name === "records") {
     bindRecordsScreen();
     return;
@@ -1946,6 +2026,11 @@ function openEndingFromTile(el: Element): boolean {
 }
 // Document-level so tiles inside a modal (the per-episode "All endings" list) work too.
 document.addEventListener("click", (e) => {
+  if (e.target instanceof Element && e.target.closest("[data-studio]")) {
+    e.preventDefault();
+    setScreen({ name: "studio" });
+    return;
+  }
   if (e.target instanceof Element && e.target.closest("[data-pin]")) {
     e.preventDefault();
     void managePin();
