@@ -1,4 +1,5 @@
 import type { GameState } from "../engine";
+import { buildBackup, mergeBackup, type Backup, type MergeReport } from "./backup";
 
 const PREFIX = "clanfall:v2:";
 const PLAYERS_KEY = PREFIX + "players";
@@ -407,4 +408,21 @@ export function foundEndingIdsOf(rec: EpisodeRecord | null): string[] {
   if (rec.lastEndingId) ids.add(rec.lastEndingId);
   // Collapse endings are not collected (see endings-album.ts), including ones saved by earlier builds.
   return [...ids].filter((id) => !id.startsWith("collapse-")).sort();
+}
+
+/** A restorable file of one profile's saved progress (see game/backup.ts). */
+export function exportPlayerBackup(name: string): Backup | null {
+  const player = normalizePlayerName(name);
+  return player ? buildBackup(localStorage, player) : null;
+}
+
+/** Merges a backup into `target` (created if new). Progress can only go up. Switches nothing. */
+export function importPlayerBackup(backup: Backup, target: string): MergeReport | null {
+  const player = normalizePlayerName(target);
+  if (!player) return null;
+  try {
+    return mergeBackup(localStorage, player, backup, touchPlayer);
+  } catch {
+    return null;
+  }
 }
