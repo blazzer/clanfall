@@ -100,7 +100,12 @@ export function generosityKind(fx: Effects): "friends" | "later" | null {
  * A generosity trade-off (Prey down now, but Unity, trust, or a delayed payoff up) is one line
  * so a kind choice does not look like a purely bad drain.
  */
-export function consequencePreview(fx: Effects, _ep: Episode): string {
+export function consequencePreview(fx: Effects, ep: Episode): string {
+  return consequencePreviewList(fx, ep).join(", ");
+}
+
+/** The same hint as separate parts, so each can be drawn as its own framed chip. */
+export function consequencePreviewList(fx: Effects, _ep: Episode): string[] {
   const social = socialScores(fx);
   const foodDelta = fx.meters?.food ?? 0;
   const payoff = delayedHasPayoff(fx);
@@ -143,7 +148,7 @@ export function consequencePreview(fx: Effects, _ep: Episode): string {
   if (payoff && !generous && !picked.some((line) => /pay off later/.test(line))) {
     picked.push("This may pay off later");
   }
-  return picked.join(", ");
+  return picked;
 }
 
 /** Changes at or under this size can be marked even in Normal with hints off. */
@@ -169,6 +174,10 @@ function includeDelta(delta: number, opts: IconHintOpts): { show: boolean; arrow
 
 /** Icon marks. Optionally add ▲/▼ so a quiet drain is not invisible. */
 export function consequenceIcons(fx: Effects, ep: Episode, opts: IconHintOpts = {}): string {
+  return consequenceIconList(fx, ep, opts).join(" ");
+}
+
+export function consequenceIconList(fx: Effects, ep: Episode, opts: IconHintOpts = {}): string[] {
   const bits: string[] = [];
   for (const k of METER_ORDER) {
     const d = fx.meters?.[k];
@@ -192,7 +201,12 @@ export function consequenceIcons(fx: Effects, ep: Episode, opts: IconHintOpts = 
     bits.push(`♥${name}${withArrow ? arrow(d) : ""}`);
   }
   if ((fx.kill ?? []).length) bits.push("✕");
-  return bits.join(" ");
+  return bits;
+}
+
+/** Each hint part is its own framed chip (alternating shades) so they read as separate things, not one smear. */
+export function chipsHtml(parts: string[]): string {
+  return parts.map((t) => `<span class="hint-chip">${t}</span>`).join("");
 }
 
 export function hintMarkup(
@@ -203,18 +217,17 @@ export function hintMarkup(
 ): string {
   const easy = opts?.difficulty === "easy";
   if (level === "full") {
-    const preview = consequencePreview(fx, ep);
-    return preview ? `<span class="hints hint-full">${preview}</span>` : "";
+    const parts = consequencePreviewList(fx, ep);
+    return parts.length ? `<span class="hints hint-full">${chipsHtml(parts)}</span>` : "";
   }
   if (level === "icons" || easy) {
-    const icons = consequenceIcons(fx, ep, { arrows: true });
-    return icons ? `<span class="hints">${icons}</span>` : "";
+    const parts = consequenceIconList(fx, ep, { arrows: true });
+    return parts.length ? `<span class="hints">${chipsHtml(parts)}</span>` : "";
   }
-  const small = consequenceIcons(fx, ep, { smallArrows: true });
-  return small ? `<span class="hints hint-small">${small}</span>` : "";
+  const small = consequenceIconList(fx, ep, { smallArrows: true });
+  return small.length ? `<span class="hints hint-small">${chipsHtml(small)}</span>` : "";
 }
 
-/** A max authored meter hit is 25, so at 20 or below one hard choice can collapse the clan. */
 export const METER_DANGER = 20;
 /** Urgent pulse when a meter is a whisker from zero. */
 export const METER_CRITICAL = 2;

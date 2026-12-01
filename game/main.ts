@@ -91,6 +91,7 @@ import { applyVocab } from "./vocab-dom";
 import { VOCAB_SCOPE } from "./vocab-scope";
 import { replayToTurn } from "./replay";
 import { playStatusHtml } from "./last-chance";
+import { outcomeHtml, outcomeOf } from "./outcome";
 import { continueTurnLabel, playTurnLabel } from "./turn-label";
 import { RULES } from "./rules";
 import { UpcomingListSchema, type Upcoming } from "../schema/upcoming";
@@ -537,8 +538,14 @@ function recordEnding(ep: Episode, state: GameState): void {
   recordAttempt(ep.id);
 }
 
+/** The turn just played, so the next screen can say what the choice did (also on phones, where the meters scroll away). */
+let lastOutcome: { episodeId: string; turn: number; html: string } | null = null;
+
 function pickChoice(ep: Episode, state: GameState, i: number): void {
-  afterChoice(ep, choose(ep, state, i));
+  const next = choose(ep, state, i);
+  const chosen = state.currentCardId ? currentCard(ep, state)?.choices[i] : undefined;
+  lastOutcome = chosen ? { episodeId: ep.id, turn: next.turn, html: outcomeHtml(outcomeOf(ep, state, next, chosen)) } : null;
+  afterChoice(ep, next);
 }
 
 function narrow(): string {
@@ -1285,9 +1292,12 @@ function renderScreen(): void {
     const card = currentCard(ep, state)!;
     const delayed = state.lastDelayedMessages ?? [];
     const banners = delayed.map((t) => `<div class="banner">Remember when… ${t}</div>`).join("");
-    const after = state.lastAfter
-      ? `<div class="after-line">${state.lastAfter}</div>`
-      : "";
+    const after =
+      lastOutcome && lastOutcome.episodeId === ep.id && lastOutcome.turn === state.turn
+        ? lastOutcome.html
+        : state.lastAfter
+          ? `<div class="after-line">${state.lastAfter}</div>`
+          : "";
     app.innerHTML = `${narrow()}<div class="screen desktop-only play-screen">
       ${switchPlayerBar()}
       <canvas id="play-title" height="24"></canvas>
