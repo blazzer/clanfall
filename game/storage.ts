@@ -1,4 +1,5 @@
 import type { GameState } from "../engine";
+import { parseBadges, type BadgeState } from "./achievements";
 import { buildBackup, mergeBackup, type Backup, type MergeReport } from "./backup";
 
 const PREFIX = "clanfall:v2:";
@@ -424,5 +425,28 @@ export function importPlayerBackup(backup: Backup, target: string): MergeReport 
     return mergeBackup(localStorage, player, backup, touchPlayer);
   } catch {
     return null;
+  }
+}
+
+/** Every ending id on record for an episode, collapses included (foundEndingIdsOf hides those). */
+export function rawEndingIdsOf(rec: EpisodeRecord | null): string[] {
+  if (!rec) return [];
+  return [...new Set([...(rec.foundEndingIds ?? []), ...(rec.lastEndingId ? [rec.lastEndingId] : [])])];
+}
+
+export function loadBadges(): BadgeState {
+  try {
+    const raw = localStorage.getItem(playerKey("badges"));
+    return parseBadges(raw ? JSON.parse(raw) : {});
+  } catch {
+    return parseBadges({});
+  }
+}
+
+export function saveBadges(state: BadgeState): void {
+  try {
+    localStorage.setItem(playerKey("badges"), JSON.stringify(state));
+  } catch {
+    /* ignore */
   }
 }

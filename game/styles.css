@@ -1054,3 +1054,15 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
 .pin-pad button { min-height: 48px; font-size: 20px; }
 .pin-modal .actions { justify-content: center; }
 .hold-btn { touch-action: none; user-select: none; }
+
+/* Badges */
+.badge-count { font-size: 0.6em; opacity: 0.8; margin-left: 0.5rem; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-bottom: 0.8rem; }
+.badge { display: flex; gap: 0.6rem; align-items: center; padding: 0.5rem 0.7rem; border: 2px solid var(--stone, #4a5270); border-radius: 6px; background: #0b1022; }
+.badge.locked { opacity: 0.55; filter: grayscale(0.7); }
+.badge.earned { border-color: #c9a35a; background: rgba(201, 163, 90, 0.12); }
+.badge-icon { font-size: 28px; width: 2rem; text-align: center; color: #e8c872; }
+.badge-how { font-size: 0.8rem; opacity: 0.85; }
+.badge-when { font-size: 0.75rem; color: #9bd5a8; }
+.new-badges { margin: 0.6rem 0; display: grid; gap: 0.3rem; }
+.new-badge { border: 2px solid #c9a35a; background: rgba(201, 163, 90, 0.16); border-radius: 6px; padding: 0.4rem 0.7rem; }

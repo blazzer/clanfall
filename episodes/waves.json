@@ -1,0 +1,22 @@
+{
+  "_note": "Episodes ship in waves. Badges are earned per wave and kept forever: adding Wave 2 never takes Wave 1 badges away. Every approved episode must be listed in exactly one wave (tests/achievements.test.ts enforces it).",
+  "waves": [
+    {
+      "n": 1,
+      "name": "Wave 1",
+      "episodes": [
+        "caesar-4-ides",
+        "costly-win",
+        "council-splits",
+        "cut-off-den",
+        "great-flotilla",
+        "high-crossing",
+        "island-standoff",
+        "long-frost",
+        "marsh-withdrawal",
+        "trapped-palace",
+        "walls-within-walls"
+      ]
+    }
+  ]
+}
