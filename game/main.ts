@@ -17,6 +17,8 @@ import { meterLabel, speakerLabel } from "./labels";
 import {
   clearSave,
   deletePlayer,
+  exportPlayerBackup,
+  importPlayerBackup,
   getCurrentPlayer,
   listPlayers,
   loadBest,
@@ -43,6 +45,7 @@ import {
   setForceHints,
 } from "./storage";
 import { verdictFor } from "./verdict";
+import { backupFileName, parseBackup, reportText } from "./backup";
 import {
   adminEpisodeHtml,
   adminListHtml,
@@ -91,6 +94,8 @@ import { applyVocab } from "./vocab-dom";
 import { VOCAB_SCOPE } from "./vocab-scope";
 import { replayToTurn } from "./replay";
 import { playStatusHtml } from "./last-chance";
+import { askPin } from "./pin-dialog";
+import { checkPin, clearPin, getPin, setPin } from "./pin";
 import { continueTurnLabel, playTurnLabel } from "./turn-label";
 import { RULES } from "./rules";
 import { UpcomingListSchema, type Upcoming } from "../schema/upcoming";
@@ -364,6 +369,37 @@ function revealCollectionHtml(ep: Episode): string {
   return `<p class="card-unlock">These history cards are in your collection. Find them in Records whenever you like.</p>`;
 }
 
+/** Saves one profile's progress as a file the player keeps (restorable, unlike the read-only records copy). */
+function downloadBackup(name: string): void {
+  const backup = exportPlayerBackup(name);
+  if (!backup) return;
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = backupFileName(backup);
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/** Opens a file picker, validates the chosen backup, and merges it into `target` (or the file's own profile). */
+function restoreBackupFlow(target: string | null, done: (msg: string, ok: boolean, player: string | null) => void): void {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    const parsed = parseBackup(await file.text(), normalizePlayerName);
+    if (!parsed.ok) return done(parsed.error, false, null);
+    const into = target ?? parsed.backup.player;
+    const report = importPlayerBackup(parsed.backup, into);
+    if (!report) return done("Could not restore that file here.", false, null);
+    done(`Restored into ${into}: ${reportText(report)}.`, true, into);
+  };
+  input.click();
+}
+
 function downloadRecords(): void {
   const players = listPlayers();
   const payload = recordsExportPayload(
@@ -394,6 +430,15 @@ function bindRecordsScreen(): void {
   app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
       ${switchPlayerBar()}
       ${recordsShell(player, compare, album, gallery)}
+      <section class="records-section backup-box" id="records-backup">
+        <h2>Back up ${player}</h2>
+        <p>Save your progress as a file. If this profile is ever deleted or overwritten, restore it from the file. Restoring only adds or improves progress, it never lowers it.</p>
+        <div class="actions">
+          <button data-backup-download="1">Download my backup</button>
+          <button class="secondary" data-backup-restore="1">Restore from a file</button>
+        </div>
+        <p class="backup-msg" aria-live="polite"></p>
+      </section>
       <div class="actions">
         <button data-back="1">Back to episodes</button>
       </div>
@@ -408,6 +453,13 @@ function bindRecordsScreen(): void {
   }
   const exp = app.querySelector<HTMLButtonElement>("[data-export-records]");
   if (exp) exp.onclick = () => downloadRecords();
+  app.querySelector<HTMLButtonElement>("[data-backup-download]")!.onclick = () => downloadBackup(player);
+  app.querySelector<HTMLButtonElement>("[data-backup-restore]")!.onclick = () =>
+    restoreBackupFlow(player, (msg, ok) => {
+      if (ok) setScreen({ name: "records" });
+      const el = app.querySelector<HTMLElement>(".backup-msg");
+      if (el) el.textContent = msg;
+    });
   app.querySelectorAll<HTMLButtonElement>("[data-history-card]").forEach((btn) => {
     btn.onclick = () => {
       const card = cardById(episodes, btn.dataset.historyCard ?? "");
@@ -423,10 +475,70 @@ function switchPlayerBar(): string {
     <button class="secondary small" data-home="1">Home</button>
     <button class="secondary small" data-records="1">Records</button>
     <button class="secondary small" data-about="1">About</button>
+    <button class="secondary small" data-pin="1">${getPin(localStorage, name) ? "Change PIN" : "Set PIN"}</button>
     <button class="secondary small" data-switch="1">Switch player</button>
   </div>`;
 }
 
+
+/** Asks for the profile's PIN. True when there is none or the right one was entered. */
+async function verifyPin(name: string): Promise<boolean> {
+  if (!getPin(localStorage, name)) return true;
+  const r = await askPin({
+    title: `PIN for ${name}`,
+    check: (p) => (checkPin(localStorage, name, p) ? null : "Wrong PIN."),
+  });
+  return typeof r === "string" && r !== "skip";
+}
+
+/** Two entries must match. Returns the new PIN or null when cancelled. */
+async function chooseNewPin(name: string, skip: boolean): Promise<string | "skip" | null> {
+  const first = await askPin({ title: `New PIN for ${name}`, hint: "4 digits. Only you should know it.", skip });
+  if (first === null || first === "skip") return first;
+  const again = await askPin({
+    title: "Type it again",
+    check: (p) => (p === first ? null : "Those did not match. Try again."),
+  });
+  return again === null || again === "skip" ? null : again;
+}
+
+/** Opening a profile: ask for its PIN, or offer to set one (skippable, asked again next time). */
+async function enterProfile(name: string): Promise<void> {
+  if (getPin(localStorage, name)) {
+    if (!(await verifyPin(name))) return;
+  } else {
+    const fresh = await chooseNewPin(name, true);
+    if (fresh === null) return;
+    if (fresh !== "skip") setPin(localStorage, name, fresh);
+  }
+  setCurrentPlayer(name);
+  setScreen({ name: "picker" });
+}
+
+/** The PIN button in the top bar: set, change (needs the current one) or remove. */
+async function managePin(): Promise<void> {
+  const name = getCurrentPlayer();
+  if (!name) return;
+  if (getPin(localStorage, name)) {
+    if (!(await verifyPin(name))) return;
+    const r = await askPin({
+      title: "Change or remove PIN",
+      hint: "Enter a new PIN to change it, or press Remove to go without one.",
+      skip: true,
+      skipLabel: "Remove PIN",
+    });
+    if (r === "skip") {
+      clearPin(localStorage, name);
+    } else if (r !== null) {
+      const again = await askPin({ title: "Type it again", check: (p) => (p === r ? null : "Those did not match.") });
+      if (again !== null && again !== "skip") setPin(localStorage, name, again);
+    }
+  } else {
+    const fresh = await chooseNewPin(name, false);
+    if (fresh !== null && fresh !== "skip") setPin(localStorage, name, fresh);
+  }
+  render();
+}
 
 function beginEpisode(ep: Episode): void {
   clearSave(ep.id);
@@ -823,6 +935,7 @@ function renderScreen(): void {
           .join("")}
         <button class="tile" data-new="1"><strong>New player</strong></button>
       </div>
+      <p class="hint"><button class="secondary small" data-restore-file="1">Restore a profile from a backup file</button> <span class="backup-msg" aria-live="polite"></span></p>
       ${
         players.length
           ? `<p class="hint">Hold Delete to remove a profile.</p>
@@ -830,7 +943,7 @@ function renderScreen(): void {
                ${players
                  .map(
                    (n) =>
-                     `<button class="secondary small" data-del="${n}">Delete ${n}</button>`,
+                     `<button class="secondary small" data-backup-of="${n}">Back up ${n}</button> <button class="secondary small" data-del="${n}">Delete ${n}</button>`,
                  )
                  .join("")}
              </div>`
@@ -840,57 +953,74 @@ function renderScreen(): void {
     const title = app.querySelector<HTMLCanvasElement>("#title-font");
     if (title) drawPixelText(title, "CLANFALL", "#e8e3c8", 4);
     app.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((btn) => {
-      btn.onclick = () => {
-        setCurrentPlayer(btn.dataset.pick!);
-        setScreen({ name: "picker" });
-      };
+      btn.onclick = () => void enterProfile(btn.dataset.pick!);
     });
     app.querySelector<HTMLButtonElement>("[data-new]")!.onclick = () => {
       setScreen({ name: "name-entry", slots: ["A", "A", "A", " ", " ", " "], cursor: 0 });
     };
+    app.querySelectorAll<HTMLButtonElement>("[data-backup-of]").forEach((b) => {
+      b.onclick = async () => {
+        if (await verifyPin(b.dataset.backupOf!)) downloadBackup(b.dataset.backupOf!);
+      };
+    });
+    app.querySelector<HTMLButtonElement>("[data-restore-file]")!.onclick = () =>
+      restoreBackupFlow(null, (msg, ok, player) => {
+        if (ok && player) {
+          setCurrentPlayer(player);
+          setScreen({ name: "picker" });
+          return;
+        }
+        const el = app.querySelector<HTMLElement>(".backup-msg");
+        if (el) el.textContent = msg;
+      });
     app.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
       const target = btn.dataset.del!;
-      btn.onpointerdown = () => {
-        setScreen({ name: "delete-confirm", target, heldMs: 0 });
-        const started = performance.now();
-        if (deleteHoldTimer !== null) window.clearInterval(deleteHoldTimer);
-        deleteHoldTimer = window.setInterval(() => {
-          if (screen.name !== "delete-confirm") {
-            if (deleteHoldTimer !== null) window.clearInterval(deleteHoldTimer);
-            return;
-          }
-          const held = performance.now() - started;
-          screen = { ...screen, heldMs: held };
-          if (held >= HOLD_MS) {
-            if (deleteHoldTimer !== null) window.clearInterval(deleteHoldTimer);
-            deleteHoldTimer = null;
-            deletePlayer(target);
-            setScreen({ name: "who" });
-            return;
-          }
-          render();
-        }, 50);
+      btn.onclick = async () => {
+        if (await verifyPin(target)) setScreen({ name: "delete-confirm", target, heldMs: 0 });
       };
     });
     return;
   }
 
   if (screen.name === "delete-confirm") {
-    const pct = Math.min(100, (screen.heldMs / HOLD_MS) * 100);
+    const target = screen.target;
     app.innerHTML = `${narrow()}<div class="screen desktop-only">
-      <h1>Delete ${screen.target}?</h1>
-      <p>Keep holding to confirm. Release to cancel.</p>
-      <div class="hold-bar"><div class="hold-fill" style="width:${pct}%"></div></div>
-      <button class="secondary" data-cancel="1">Cancel</button>
+      <h1>Delete ${target}?</h1>
+      <p>This erases ${target}'s progress on this device. Back it up first if you might want it back.</p>
+      <div class="hold-bar"><div class="hold-fill" style="width:0%"></div></div>
+      <div class="actions">
+        <button class="hold-btn" data-hold="1">Hold to delete</button>
+        <button class="secondary" data-cancel="1">Cancel</button>
+      </div>
     </div>`;
-    const cancel = () => {
+    const fill = app.querySelector<HTMLElement>(".hold-fill")!;
+    const stop = () => {
       if (deleteHoldTimer !== null) window.clearInterval(deleteHoldTimer);
       deleteHoldTimer = null;
-      window.onpointerup = null;
+      fill.style.width = "0%";
+    };
+    const hold = app.querySelector<HTMLButtonElement>("[data-hold]")!;
+    hold.onpointerdown = (e) => {
+      e.preventDefault();
+      stop();
+      const started = performance.now();
+      deleteHoldTimer = window.setInterval(() => {
+        const held = performance.now() - started;
+        fill.style.width = `${Math.min(100, (held / HOLD_MS) * 100)}%`;
+        if (held >= HOLD_MS) {
+          stop();
+          deletePlayer(target);
+          setScreen({ name: "who" });
+        }
+      }, 40);
+    };
+    hold.onpointerup = stop;
+    hold.onpointerleave = stop;
+    hold.onpointercancel = stop;
+    app.querySelector<HTMLButtonElement>("[data-cancel]")!.onclick = () => {
+      stop();
       setScreen({ name: "who" });
     };
-    window.onpointerup = cancel;
-    app.querySelector<HTMLButtonElement>("[data-cancel]")!.onclick = cancel;
     return;
   }
 
@@ -943,8 +1073,7 @@ function renderScreen(): void {
       if (screen.name !== "name-entry") return;
       const name = normalizePlayerName(screen.slots.join("").replace(/ /g, ""));
       if (!name) return;
-      setCurrentPlayer(name);
-      setScreen({ name: "picker" });
+      void enterProfile(name);
     };
     app.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () => {
       setScreen({ name: "who" });
@@ -1658,10 +1787,7 @@ window.addEventListener("keydown", (e) => {
     }
     if (e.key === "Enter") {
       const name = normalizePlayerName(screen.slots.join("").replace(/ /g, ""));
-      if (name) {
-        setCurrentPlayer(name);
-        setScreen({ name: "picker" });
-      }
+      if (name) void enterProfile(name);
       return;
     }
     if (/^[a-zA-Z0-9]$/.test(e.key)) {
@@ -1774,6 +1900,11 @@ function openEndingFromTile(el: Element): boolean {
 }
 // Document-level so tiles inside a modal (the per-episode "All endings" list) work too.
 document.addEventListener("click", (e) => {
+  if (e.target instanceof Element && e.target.closest("[data-pin]")) {
+    e.preventDefault();
+    void managePin();
+    return;
+  }
   if (e.target instanceof Element && openEndingFromTile(e.target)) e.preventDefault();
 });
 document.addEventListener("keydown", (e) => {
