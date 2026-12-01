@@ -17,6 +17,8 @@ import { meterLabel, speakerLabel } from "./labels";
 import {
   clearSave,
   deletePlayer,
+  exportPlayerBackup,
+  importPlayerBackup,
   getCurrentPlayer,
   listPlayers,
   loadBest,
@@ -43,6 +45,7 @@ import {
   setForceHints,
 } from "./storage";
 import { verdictFor } from "./verdict";
+import { backupFileName, parseBackup, reportText } from "./backup";
 import {
   adminEpisodeHtml,
   adminListHtml,
@@ -364,6 +367,37 @@ function revealCollectionHtml(ep: Episode): string {
   return `<p class="card-unlock">These history cards are in your collection. Find them in Records whenever you like.</p>`;
 }
 
+/** Saves one profile's progress as a file the player keeps (restorable, unlike the read-only records copy). */
+function downloadBackup(name: string): void {
+  const backup = exportPlayerBackup(name);
+  if (!backup) return;
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = backupFileName(backup);
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/** Opens a file picker, validates the chosen backup, and merges it into `target` (or the file's own profile). */
+function restoreBackupFlow(target: string | null, done: (msg: string, ok: boolean, player: string | null) => void): void {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    const parsed = parseBackup(await file.text(), normalizePlayerName);
+    if (!parsed.ok) return done(parsed.error, false, null);
+    const into = target ?? parsed.backup.player;
+    const report = importPlayerBackup(parsed.backup, into);
+    if (!report) return done("Could not restore that file here.", false, null);
+    done(`Restored into ${into}: ${reportText(report)}.`, true, into);
+  };
+  input.click();
+}
+
 function downloadRecords(): void {
   const players = listPlayers();
   const payload = recordsExportPayload(
@@ -394,6 +428,15 @@ function bindRecordsScreen(): void {
   app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
       ${switchPlayerBar()}
       ${recordsShell(player, compare, album, gallery)}
+      <section class="records-section backup-box" id="records-backup">
+        <h2>Back up ${player}</h2>
+        <p>Save your progress as a file. If this profile is ever deleted or overwritten, restore it from the file. Restoring only adds or improves progress, it never lowers it.</p>
+        <div class="actions">
+          <button data-backup-download="1">Download my backup</button>
+          <button class="secondary" data-backup-restore="1">Restore from a file</button>
+        </div>
+        <p class="backup-msg" aria-live="polite"></p>
+      </section>
       <div class="actions">
         <button data-back="1">Back to episodes</button>
       </div>
@@ -408,6 +451,13 @@ function bindRecordsScreen(): void {
   }
   const exp = app.querySelector<HTMLButtonElement>("[data-export-records]");
   if (exp) exp.onclick = () => downloadRecords();
+  app.querySelector<HTMLButtonElement>("[data-backup-download]")!.onclick = () => downloadBackup(player);
+  app.querySelector<HTMLButtonElement>("[data-backup-restore]")!.onclick = () =>
+    restoreBackupFlow(player, (msg, ok) => {
+      if (ok) setScreen({ name: "records" });
+      const el = app.querySelector<HTMLElement>(".backup-msg");
+      if (el) el.textContent = msg;
+    });
   app.querySelectorAll<HTMLButtonElement>("[data-history-card]").forEach((btn) => {
     btn.onclick = () => {
       const card = cardById(episodes, btn.dataset.historyCard ?? "");
@@ -823,6 +873,7 @@ function renderScreen(): void {
           .join("")}
         <button class="tile" data-new="1"><strong>New player</strong></button>
       </div>
+      <p class="hint"><button class="secondary small" data-restore-file="1">Restore a profile from a backup file</button> <span class="backup-msg" aria-live="polite"></span></p>
       ${
         players.length
           ? `<p class="hint">Hold Delete to remove a profile.</p>
@@ -830,7 +881,7 @@ function renderScreen(): void {
                ${players
                  .map(
                    (n) =>
-                     `<button class="secondary small" data-del="${n}">Delete ${n}</button>`,
+                     `<button class="secondary small" data-backup-of="${n}">Back up ${n}</button> <button class="secondary small" data-del="${n}">Delete ${n}</button>`,
                  )
                  .join("")}
              </div>`
@@ -848,6 +899,19 @@ function renderScreen(): void {
     app.querySelector<HTMLButtonElement>("[data-new]")!.onclick = () => {
       setScreen({ name: "name-entry", slots: ["A", "A", "A", " ", " ", " "], cursor: 0 });
     };
+    app.querySelectorAll<HTMLButtonElement>("[data-backup-of]").forEach((b) => {
+      b.onclick = () => downloadBackup(b.dataset.backupOf!);
+    });
+    app.querySelector<HTMLButtonElement>("[data-restore-file]")!.onclick = () =>
+      restoreBackupFlow(null, (msg, ok, player) => {
+        if (ok && player) {
+          setCurrentPlayer(player);
+          setScreen({ name: "picker" });
+          return;
+        }
+        const el = app.querySelector<HTMLElement>(".backup-msg");
+        if (el) el.textContent = msg;
+      });
     app.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
       const target = btn.dataset.del!;
       btn.onpointerdown = () => {

@@ -1043,3 +1043,6 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
 .modal .ending-art { width: 100%; max-height: 50vh; object-fit: contain; }
 .ep-pinned { margin-bottom: .75rem; }
 .ep-pinned .ep-row { width: 100%; }
+
+.backup-box { border: 1px solid #556; border-radius: 6px; padding: .6rem .9rem; margin-top: 1rem; }
+.backup-msg { font-size: .85rem; color: #ffd36a; min-height: 1.2em; }
