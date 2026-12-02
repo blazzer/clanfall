@@ -1098,3 +1098,75 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
 .danger { border-color: #b8584a; }
 .roster-portrait.has-art { image-rendering: pixelated; }
 .studio { position: relative; z-index: 1; background: rgba(11, 16, 34, 0.95); border: 2px solid var(--stone, #4a5270); margin-top: 1rem; }
+.studio-start { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 0.8rem 0; }
+.studio-builtins { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; margin-bottom: 0.8rem; }
+
+/* Home showcase */
+.showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0 1rem; }
+.showcase-card { display: flex; flex-direction: column; justify-content: flex-start; color: #e8e4d0; font: inherit; position: relative; z-index: 1; text-align: left; padding: 0.6rem 0.7rem; background: #0b1022; border: 2px solid #4a5270; border-radius: 6px; cursor: pointer; }
+.showcase-card:hover { border-color: #c9a35a; }
+.showcase-head { display: flex; justify-content: space-between; align-items: baseline; }
+.showcase-head span { color: #e8c872; font-size: 0.9rem; }
+.showcase-bar { height: 8px; background: #1b2240; border-radius: 4px; margin: 0.4rem 0 0.5rem; overflow: hidden; }
+.showcase-bar div { height: 100%; background: #c9a35a; }
+.showcase-recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
+.showcase-recent li { display: flex; gap: 0.4rem; align-items: center; }
+.showcase-recent li.none { opacity: 0.6; }
+.showcase-recent .badge-icon { font-size: 16px; width: 1.2rem; }
+.showcase-recent small { display: block; opacity: 0.7; font-size: 0.72rem; }
+
+/* Imported pictures (GIF data URLs) are drawn smooth. Pixel pictures (PNG data URLs) and the built-in art stay crisp. */
+img[src^="data:image/gif"],
+[style*="data:image/gif"] { image-rendering: auto !important; }
+
+.studio-import { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: flex-start; }
+.import-opts { display: flex; flex-direction: column; gap: .6rem; min-width: 260px; max-width: 360px; }
+.import-opts label { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.import-opts label.check { justify-content: flex-start; }
+.import-preview { width: 320px; height: 320px; border: 3px solid var(--stone); cursor: grab; touch-action: none;
+  background: repeating-conic-gradient(#2a3150 0% 25%, #232a45 0% 50%) 0 0 / 20px 20px; }
+.import-preview img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.studio-list { overflow-y: auto; max-height: 80vh; }
+
+.studio-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.studio-ok { background: #2563eb; color: #fff; border: 3px solid #93c5fd; font-size: 1.6rem; font-weight: 700; padding: .5rem 2.5rem; min-width: 8rem; cursor: pointer; }
+.studio-ok:hover, .studio-ok:focus-visible { background: #1d4ed8; outline: 3px solid #fff; }
+.story-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .5rem; }
+.story-badge { border: 2px solid var(--gold, #f4d03f); padding: .1rem .5rem; font-size: .9rem; }
+.badge-stories { font-size: .85rem; opacity: .85; margin-top: .15rem; }
+.album-episode h4 { margin: 1rem 0 .25rem; }
+
+.records-controls { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0 .75rem; }
+.records-controls label { display: flex; gap: .5rem; align-items: center; }
+.rec-row { cursor: pointer; }
+.rec-row:hover, .rec-row:focus-visible { background: rgba(255,255,255,.06); outline: none; }
+.rec-ep { display: flex; align-items: center; gap: .75rem; }
+.rec-cover { width: 96px; height: 54px; object-fit: cover; border: 2px solid var(--stone); flex: none; background: #141c33; }
+.rec-title { flex: 1; text-align: left; }
+.endings-art { background: transparent; border: 2px solid var(--gold, #f4d03f); padding: .2rem; line-height: 0; cursor: pointer; flex: none; }
+.endings-art svg { image-rendering: pixelated; transition: transform .15s; }
+.endings-art:hover svg, .endings-art:focus-visible svg { transform: scale(1.12) rotate(-4deg); }
+
+.records-table tr.rec-row.has-cover { background-size: cover; background-position: center; }
+.records-table tr.rec-row.has-cover > th, .records-table tr.rec-row.has-cover > td { background: transparent; }
+.records-table tr.rec-row { height: 92px; }
+.records-table tr.rec-row:hover, .records-table tr.rec-row:focus-visible { filter: brightness(1.2); background-color: transparent; }
+.rec-title { font-size: 1.15rem; text-shadow: 0 1px 3px #000; }
+.records-table tr.rec-row.has-cover td { text-shadow: 0 1px 3px #000; }
+
+.story-pic { float: right; width: 160px; height: 90px; object-fit: cover; border: 2px solid var(--stone); margin: 0 0 .5rem 1rem; image-rendering: pixelated; }
+.records-table td[data-story-open]:hover { background: rgba(255,255,255,.08); }
+
+/* Name entry: ENTER is the rightmost choice, set well apart from the arcade buttons. */
+.screen .actions:has(.name-enter) { display: flex; align-items: center; gap: .5rem; }
+.name-gap { flex: 1; min-width: 3rem; }
+.name-enter { min-width: 9rem; padding-left: 2rem; padding-right: 2rem; }
+/* Best runs: your column is warm, other players' columns are cool, so it is clear whose data a click opens. */
+.records-table th.is-you, .records-table td.is-you, .records-table tr.rec-row.has-cover > td.is-you { background: rgba(244, 208, 63, 0.12); }
+.records-table th.is-other, .records-table td.is-other, .records-table tr.rec-row.has-cover > td.is-other { background: rgba(96, 165, 250, 0.18); }
+.records-table td.is-other { border-left: 1px dashed rgba(147, 197, 253, 0.45); cursor: pointer; }
+.records-table td.is-you { cursor: pointer; }
+
+.records-empty { font-size: 1.15rem; margin: 1rem 0; }
+.link-btn { background: none; border: none; color: #93c5fd; text-decoration: underline; font: inherit; cursor: pointer; padding: 0 .25rem; }
+.link-btn:hover, .link-btn:focus-visible { color: #fff; }

@@ -31,7 +31,7 @@ export const ManifestSchema = z.object({
 export type Manifest = z.infer<typeof ManifestSchema>;
 export type Status = "alive" | "fallen" | "turned";
 
-export type Art = { episode: Manifest | null; shared: Manifest | null; base: string };
+export type Art = { episode: Manifest | null; shared: Manifest | null; base: string; episodeId?: string };
 
 /** Approved manifests always load. Drafts load only in dev so Stan can see art before approving. */
 export function usableManifest(raw: unknown, allowDraft: boolean): Manifest | null {
@@ -100,9 +100,20 @@ export function setArtOverride(fn: typeof override): void {
   override = fn;
 }
 const custom = (a: Art, charKey: string): string | null => {
-  const id = a.episode?.episodeId;
+  const id = a.episodeId ?? a.episode?.episodeId;
   return override && id ? override(id, charKey) : null;
 };
+
+/** Runs a lookup with player pictures switched off, to get the built-in (generated) art of a character. */
+export function withoutOverride<T>(fn: () => T): T {
+  const saved = override;
+  override = null;
+  try {
+    return fn();
+  } finally {
+    override = saved;
+  }
+}
 
 /** Companion portrait. A missing variant falls back to `alive` (CSS tints fallen/turned). */
 export function companionUrl(a: Art, id: string, status: Status = "alive"): string | null {
@@ -153,7 +164,7 @@ export function loadArt(episodeId: string): Promise<Art> {
       Boolean(env?.DEV) ||
       new URLSearchParams((globalThis as { location?: { search: string } }).location?.search ?? "").has("draft-art");
     p = Promise.all([fetchManifest(base, episodeId, dev), fetchManifest(base, "shared", dev)]).then(
-      ([episode, shared]) => ({ episode, shared, base }),
+      ([episode, shared]) => ({ episode, shared, base, episodeId }),
     );
     cache.set(episodeId, p);
   }

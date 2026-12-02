@@ -44,11 +44,16 @@ import {
   peekForceHints,
   setForceHints,
   loadBadges,
+  loadBadgesFor,
   saveBadges,
   rawEndingIdsOf,
   loadArtStore,
   saveArtStore,
   artStoreRaw,
+  loadImageStore,
+  saveImageStore,
+  imageStoreRaw,
+  noteNewEnding,
 } from "./storage";
 import { verdictFor } from "./verdict";
 import { backupFileName, parseBackup, reportText } from "./backup";
@@ -64,9 +69,9 @@ import {
 import { renderRosterStrip, companionStatus, renderFates, companionToll } from "./roster";
 import { explainCard, storySoFar } from "./explain";
 import { aboutHtml } from "./about";
-import { recordFromRun, recordsCompareHtml, recordsExportPayload, recordsShell } from "./records";
+import { DEFAULT_RECORDS_VIEW, recordFromRun, recordsCompareHtml, recordsExportPayload, recordsShell, type RecordsSort, type RecordsView } from "./records";
 import { countedEndings, endingsAlbumHtml } from "./endings-album";
-import { cardsForEpisode, cardById, historyCardBodyHtml, historyGalleryHtml } from "./history-cards";
+import { cardsForEpisode, cardById, historyCardBodyHtml } from "./history-cards";
 import { meterChanges } from "./meter-delta";
 import { buildQuiz, gradeQuiz, type Quiz } from "./who-quiz";
 import { historyNameProfile, historyNameTerms, revealHistoryHtml } from "./reveal-layout";
@@ -82,6 +87,7 @@ import {
   collapseUrls,
   companionUrl,
   setArtOverride,
+  withoutOverride,
   endingUrl,
   resolveEndingUrl,
   keyArtUrl,
@@ -101,12 +107,14 @@ import { applyVocab } from "./vocab-dom";
 import { VOCAB_SCOPE } from "./vocab-scope";
 import { replayToTurn } from "./replay";
 import { playStatusHtml } from "./last-chance";
-import { evaluateBadges, type Wave } from "./achievements";
+import { allBadges, badgesInStory, evaluateBadges, type BadgeState, type Wave } from "./achievements";
 import { badgesHtml, newBadgesHtml } from "./badges-view";
+import { showcaseHtml, showcaseRows } from "./showcase";
 import wavesData from "../episodes/waves.json";
 import { outcomeHtml, outcomeOf } from "./outcome";
 import { askPin } from "./pin-dialog";
-import { mountStudio, pictureDataUrl, type StudioStory } from "./studio";
+import { mountStudio, pictureDataUrl, type BuiltinArt, type StudioStory } from "./studio";
+import { imageFor, type ImageStore } from "./image-art";
 import { pictureFor, type ArtStore } from "./pixel-art";
 import { checkPin, clearPin, getPin, setPin } from "./pin";
 import { continueTurnLabel, playTurnLabel } from "./turn-label";
@@ -432,19 +440,40 @@ function downloadRecords(): void {
   URL.revokeObjectURL(url);
 }
 
+let recordsAnchor: string | null = null;
+/** The Best runs filter and sort, kept while the page is open. */
+let recordsView: RecordsView = { ...DEFAULT_RECORDS_VIEW };
+
+/** The picture on an episode's row in Best runs: the same art as its tile on the home screen. */
+function episodeCoverUrl(id: string): string | null {
+  const ep = episodes.find((e) => e.id === id);
+  if (!ep) return null;
+  const art = artOf(ep);
+  const win = winEndingId(ep);
+  return (win ? endingUrl(art, win) : null) ?? keyArtUrl(art);
+}
+
+/** One story's endings (with the ones that do not count), history cards and badges. */
+function openStoryDetail(id: string, player: string | null = null): void {
+  const ep = episodes.find((e) => e.id === id);
+  if (!ep) return;
+  const me = getCurrentPlayer();
+  const mine = !player || player === me;
+  const cover = episodeCoverUrl(id);
+  const pic = cover ? `<img class="story-pic" src="${cover}" alt="" width="160" height="90">` : "";
+  showModal(`${ep.title} · ${mine ? "you" : player}`, `${pic}${albumHtmlFor([ep], true, mine ? null : player)}`, false);
+}
+
 function bindRecordsScreen(): void {
   const player = getCurrentPlayer();
   if (!player) {
     setScreen({ name: "who" });
     return;
   }
-  const compare = recordsCompareHtml(player, listPlayers(), episodeSummaries(), loadBestFor);
-  const album = albumHtmlFor(episodes);
-  const gallery = historyGalleryHtml(episodes, loadCollection().historyCardIds);
+  const compare = recordsCompareHtml(player, listPlayers(), episodeSummaries(), loadBestFor, { view: recordsView, coverFor: episodeCoverUrl, tutorialId: episodes.find((e) => e.tutorial)?.id });
   app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only records-screen">
       ${switchPlayerBar()}
-      ${recordsShell(player, compare, album, gallery)}
-      ${badgesHtml(WAVES, (refreshBadges(), loadBadges()))}
+      ${recordsShell(player, badgesHtml(WAVES, (refreshBadges(), loadBadges())), compare)}
       <section class="records-section backup-box" id="records-backup">
         <h2>Back up ${player}</h2>
         <p>Save your progress as a file. If this profile is ever deleted or overwritten, restore it from the file. Restoring only adds or improves progress, it never lowers it.</p>
@@ -459,6 +488,50 @@ function bindRecordsScreen(): void {
       </div>
     </div>`;
   app.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () => setScreen({ name: "picker" });
+  if (recordsAnchor) {
+    document.getElementById(recordsAnchor)?.scrollIntoView();
+    recordsAnchor = null;
+  }
+  const rerender = () => {
+    const y = window.scrollY;
+    bindRecordsScreen();
+    window.scrollTo(0, y);
+  };
+  const playBtn = app.querySelector<HTMLButtonElement>("[data-play-tutorial]");
+  if (playBtn) {
+    playBtn.onclick = () => {
+      const ep = episodes.find((e) => e.id === playBtn.dataset.playTutorial);
+      if (ep) beginEpisode(ep);
+    };
+  }
+  const playedBox = app.querySelector<HTMLInputElement>("#rec-played");
+  if (playedBox) {
+    playedBox.onchange = () => {
+      recordsView = { ...recordsView, playedOnly: playedBox.checked };
+      rerender();
+    };
+  }
+  const sortSel = app.querySelector<HTMLSelectElement>("#rec-sort");
+  if (sortSel) {
+    sortSel.onchange = () => {
+      recordsView = { ...recordsView, sort: sortSel.value as RecordsSort };
+      rerender();
+    };
+  }
+  app.querySelectorAll<HTMLElement>("tr[data-story-open]").forEach((row) => {
+    row.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openStoryDetail(row.dataset.storyOpen!);
+      }
+    };
+  });
+  app.querySelectorAll<HTMLElement>("[data-story-open]").forEach((el) => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      openStoryDetail(el.dataset.storyOpen!, el.dataset.storyPlayer ?? null);
+    };
+  });
   const sw = app.querySelector<HTMLButtonElement>("[data-switch]");
   if (sw) {
     sw.onclick = () => {
@@ -475,13 +548,6 @@ function bindRecordsScreen(): void {
       const el = app.querySelector<HTMLElement>(".backup-msg");
       if (el) el.textContent = msg;
     });
-  app.querySelectorAll<HTMLButtonElement>("[data-history-card]").forEach((btn) => {
-    btn.onclick = () => {
-      const card = cardById(episodes, btn.dataset.historyCard ?? "");
-      if (!card) return;
-      showModal(card.title, historyCardBodyHtml(card), false);
-    };
-  });
 }
 
 function switchPlayerBar(): string {
@@ -668,6 +734,7 @@ let newBadgeIds: string[] = [];
 /** Re-checks badges against saved progress (and the finished run, if any), saves them, returns the new ones. */
 function refreshBadges(run?: { ep: Episode; state: GameState }): string[] {
   if (!getCurrentPlayer()) return [];
+  const prev = loadBadges();
   const approved = episodes.filter((e) => e.review.status === "approved");
   const { state, fresh } = evaluateBadges({
     waves: WAVES,
@@ -675,18 +742,22 @@ function refreshBadges(run?: { ep: Episode; state: GameState }): string[] {
       const rec = loadBest(ep.id);
       return { ep, found: foundEndingIdsOf(rec), foundRaw: rawEndingIdsOf(rec) };
     }),
-    prev: loadBadges(),
+    prev,
     run,
     now: new Date().toISOString(),
   });
-  if (fresh.length || run) saveBadges(state);
+  if (fresh.length || run || JSON.stringify(state) !== JSON.stringify(prev)) saveBadges(state);
   return fresh;
 }
 
 function recordEnding(ep: Episode, state: GameState): void {
   if (endingRecorded) return;
   endingRecorded = true;
+  const before = foundEndingIdsOf(loadBest(ep.id));
   saveBest(ep.id, recordFromRun(ep, state));
+  if (state.endingId && !before.includes(state.endingId) && foundEndingIdsOf(loadBest(ep.id)).includes(state.endingId)) {
+    noteNewEnding(ep.id, state.endingId);
+  }
   recordAttempt(ep.id);
   newBadgeIds = refreshBadges({ ep, state });
 }
@@ -837,8 +908,12 @@ function showRules(): void {
 }
 
 /** The endings collection (found ones named and pictured, the rest as spoiler-free teasers) for some episodes. */
-function albumHtmlFor(eps: Episode[]): string {
-  return endingsAlbumHtml(eps, (id) => foundEndingIdsOf(loadBest(id)), {
+function albumHtmlFor(eps: Episode[], compact = false, player: string | null = null): string {
+  const who = player ?? getCurrentPlayer() ?? "";
+  const mine = !player || player === getCurrentPlayer();
+  const bestOf = (id: string) => (mine ? loadBest(id) : loadBestFor(who, id));
+  return endingsAlbumHtml(eps, (id) => foundEndingIdsOf(bestOf(id)), {
+    compact,
     artFor: (id, endingId, collapseMeter) => {
       const ep = episodes.find((e) => e.id === id);
       if (!ep) return null;
@@ -846,7 +921,33 @@ function albumHtmlFor(eps: Episode[]): string {
       return resolveEndingUrl(artOf(ep), ending, ep.endings);
     },
     reachFor: (id) => episodes.find((e) => e.id === id)?.computed?.stats.endingReachCounts,
+    rawFoundFor: (id) => rawEndingIdsOf(bestOf(id)),
+    cardsFor: (id) => {
+      const have = new Set((mine ? loadCollection() : loadCollectionFor(who)).historyCardIds);
+      const ep = episodes.find((e) => e.id === id);
+      return ep ? cardsForEpisode(ep).filter((c) => have.has(c.id)).map((c) => ({ id: c.id, title: c.title, kicker: c.kicker })) : [];
+    },
+    badgesFor: (id) => {
+      const defs = allBadges(WAVES);
+      return badgesInStory(badgesOf(who, mine), id).map((b) => ({ icon: defs.find((d) => d.id === b)?.icon ?? "", name: defs.find((d) => d.id === b)?.name ?? b }));
+    },
   });
+}
+
+/** A profile's badges, with the ones its saved records imply (a sibling's are only read, never saved). */
+function badgesOf(player: string, mine: boolean): BadgeState {
+  if (mine) return loadBadges();
+  return evaluateBadges({
+    waves: WAVES,
+    progress: episodes
+      .filter((e) => e.review.status === "approved")
+      .map((ep) => {
+        const rec = loadBestFor(player, ep.id);
+        return { ep, found: foundEndingIdsOf(rec), foundRaw: rawEndingIdsOf(rec) };
+      }),
+    prev: loadBadgesFor(player),
+    now: new Date().toISOString(),
+  }).state;
 }
 
 /** A found ending opened from the collection: its full picture and text, as on the ending screen. */
@@ -890,15 +991,41 @@ function confirmModal(title: string, body: string, yes: string): Promise<boolean
 }
 
 /** Player pictures (art studio) take over a character's portrait for the current profile. Cached until the stored art changes. */
-let artCache: { player: string; raw: string | null; store: ArtStore } | null = null;
+let artCache: { player: string; raw: string | null; imgRaw: string | null; store: ArtStore; images: ImageStore } | null = null;
 setArtOverride((epId, key) => {
   const player = getCurrentPlayer();
   if (!player) return null;
   const raw = artStoreRaw();
-  if (!artCache || artCache.player !== player || artCache.raw !== raw) artCache = { player, raw, store: loadArtStore() };
+  const imgRaw = imageStoreRaw();
+  if (!artCache || artCache.player !== player || artCache.raw !== raw || artCache.imgRaw !== imgRaw)
+    artCache = { player, raw, imgRaw, store: loadArtStore(), images: loadImageStore() };
+  // An imported picture (a GIF data URL, drawn smooth) wins over a pixel picture if a backup ever left both on one character.
+  const img = imageFor(artCache.images, epId, key);
+  if (img) return img.url;
   const pic = pictureFor(artCache.store, epId, key);
   return pic ? pictureDataUrl(pic) : null;
 });
+
+/** The generated (built-in) art of one story's characters, for starting a picture from. */
+async function studioBuiltins(storyId: string): Promise<BuiltinArt[]> {
+  const ep = episodes.find((e) => e.id === storyId);
+  if (!ep) return [];
+  const art = arts.get(ep.id) ?? (await loadArt(ep.id));
+  const out: BuiltinArt[] = [];
+  withoutOverride(() => {
+    const you = playerLookUrl(art, `${getCurrentPlayer() ?? ""}:${ep.id}`);
+    if (you) out.push({ key: "you", label: "You", url: you });
+    for (const c of ep.companions ?? []) {
+      const u = companionUrl(art, c.id, "alive");
+      if (u) out.push({ key: `companion:${c.id}`, label: c.name, url: u });
+    }
+    for (const f of ep.factions) {
+      const u = f.leader ? leaderUrl(art, f.id) : null;
+      if (u && f.leader) out.push({ key: `leader:${f.id}`, label: `${f.leader.name} (${f.name})`, url: u });
+    }
+  });
+  return out;
+}
 
 function studioStories(): StudioStory[] {
   return episodes
@@ -940,7 +1067,7 @@ function showModal(title: string, body: string, link = true): void {
   if (link) linkVocabulary(el, ".modal-body");
 }
 function artOf(ep: Episode): Art {
-  return arts.get(ep.id) ?? EMPTY_ART;
+  return arts.get(ep.id) ?? { ...EMPTY_ART, episodeId: ep.id };
 }
 
 function setArt(el: HTMLElement, url: string | null): void {
@@ -1145,8 +1272,9 @@ function renderScreen(): void {
       <div class="actions">
         <button data-up="1">▲</button>
         <button data-down="1">▼</button>
-        <button data-ok="1">Enter</button>
         <button class="secondary" data-back="1">Back</button>
+        <span class="name-gap" aria-hidden="true"></span>
+        <button class="name-enter" data-ok="1">Enter</button>
       </div>
     </div>`;
     slots.forEach((ch, i) => {
@@ -1195,6 +1323,19 @@ function renderScreen(): void {
       ${switchPlayerBar()}
       <canvas id="title-font" height="24"></canvas>
       <p>Lead a clan through a crisis. Then see if you beat history.</p>
+      ${(() => {
+        refreshBadges();
+        const approved = episodes.filter((e) => e.review.status === "approved");
+        return showcaseHtml(
+          showcaseRows({
+            episodes: approved,
+            waves: WAVES,
+            badges: loadBadges(),
+            collection: loadCollection(),
+            foundEndings: Object.fromEntries(approved.map((e) => [e.id, foundEndingIdsOf(loadBest(e.id))])),
+          }),
+        );
+      })()}
       ${filterBar()}
       ${(() => {
         const progress: PickerProgress = {
@@ -1765,7 +1906,7 @@ function renderScreen(): void {
       showModal("The story so far", storySoFar(ep, state));
     // Open for every outcome, happy or not: lost runs count as found endings too.
     app.querySelector<HTMLButtonElement>("[data-all-endings]")!.onclick = () =>
-      showModal(`Endings: ${ep.title}`, albumHtmlFor([ep]), false);
+      showModal(`Endings: ${ep.title}`, albumHtmlFor([ep], true), false);
     app.querySelector<HTMLButtonElement>("[data-again]")!.onclick = () => beginEpisode(ep);
     const revealBtn = app.querySelector<HTMLButtonElement>("[data-reveal]");
     if (revealBtn) {
@@ -1846,6 +1987,12 @@ function renderScreen(): void {
       stories: studioStories(),
       load: loadArtStore,
       save: saveArtStore,
+      loadImages: loadImageStore,
+      saveImages: saveImageStore,
+      builtins: studioBuiltins,
+      changed: () => {
+        artCache = null;
+      },
       close: () => setScreen({ name: "picker" }),
       confirm: confirmModal,
     });
@@ -2036,7 +2183,16 @@ document.addEventListener("click", (e) => {
     void managePin();
     return;
   }
-  if (e.target instanceof Element && openEndingFromTile(e.target)) e.preventDefault();
+  if (e.target instanceof Element && openEndingFromTile(e.target)) {
+    e.preventDefault();
+    return;
+  }
+  // Document-level so history cards inside a modal (the per-story endings list) open too.
+  const hc = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-history-card]") : null;
+  if (hc) {
+    const card = cardById(episodes, hc.dataset.historyCard ?? "");
+    if (card) showModal(card.title, historyCardBodyHtml(card), false);
+  }
 });
 document.addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && e.target instanceof Element && e.target.matches("[data-ending-open]")) {
@@ -2064,6 +2220,9 @@ document.getElementById("app")!.addEventListener("click", (e) => {
       setScreen({ name: "who" });
       return;
     }
+    // A Home card opens Records at its own section (endings and history cards live on each episode's row).
+    const anchor = el.closest<HTMLElement>("[data-records]")?.dataset.records ?? "";
+    recordsAnchor = anchor.startsWith("records-") ? anchor : null;
     setScreen({ name: "records" });
   }
 });

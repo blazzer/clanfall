@@ -8,12 +8,15 @@
  */
 
 import { mergeBadges, parseBadges } from "./achievements";
+import { mergeImages, parseImages } from "./image-art";
 import { mergeStores, parseStore } from "./pixel-art";
 
 export const BACKUP_APP = "clanfall";
 export const BACKUP_FORMAT = 1;
-const MAX_FILE_CHARS = 1_000_000;
+/** Imported pictures (`artimg`) are the only big values: up to 8 images of about 100,000 characters each. */
+const MAX_FILE_CHARS = 2_000_000;
 const MAX_VALUE_CHARS = 100_000;
+const MAX_IMAGES_VALUE_CHARS = 1_600_000;
 
 /** The slice of localStorage the backup needs. */
 export type KV = {
@@ -37,7 +40,7 @@ export type MergeReport = { added: number; improved: number; kept: number; skipp
 const PREFIX = "clanfall:v2:";
 
 /** Only these per-player keys are ever read from a file. Anything else is ignored. */
-const ALLOWED = /^(best:[a-z0-9-]{1,60}|save:[a-z0-9-]{1,60}|attempts:[a-z0-9-]{1,60}|collection|prefs|last|badges|art)$/;
+const ALLOWED = /^(best:[a-z0-9-]{1,60}|save:[a-z0-9-]{1,60}|attempts:[a-z0-9-]{1,60}|collection|prefs|last|badges|art|artimg)$/;
 
 const playerPrefix = (player: string) => `${PREFIX}p:${player}:`;
 
@@ -77,7 +80,7 @@ export function parseBackup(text: string, normalizeName: (raw: string) => string
   const data: Record<string, string> = {};
   let dropped = 0;
   for (const [suffix, value] of Object.entries(raw.data)) {
-    if (ALLOWED.test(suffix) && typeof value === "string" && value.length <= MAX_VALUE_CHARS) data[suffix] = value;
+    if (ALLOWED.test(suffix) && typeof value === "string" && value.length <= (suffix === "artimg" ? MAX_IMAGES_VALUE_CHARS : MAX_VALUE_CHARS)) data[suffix] = value;
     else dropped++;
   }
   const exportedAt = typeof raw.exportedAt === "string" ? raw.exportedAt : "";
@@ -110,6 +113,8 @@ export function mergeBest(a: unknown, b: unknown): Record<string, unknown> | nul
   if (stars >= 0) out.bestStars = stars;
   const found = [...new Set([...strs(ra.foundEndingIds), ...strs(rb.foundEndingIds)])].sort();
   if (found.length) out.foundEndingIds = found;
+  const played = [ra.lastPlayed, rb.lastPlayed].filter((x): x is string => typeof x === "string").sort();
+  if (played.length) out.lastPlayed = played[played.length - 1];
   return out;
 }
 
@@ -143,9 +148,12 @@ export function mergeBackup(kv: KV, target: string, backup: Backup, addPlayer: (
     if (suffix.startsWith("best:")) merged = mergeBest(parsedEx, parsedIn);
     else if (suffix === "collection") {
       const ids = [...new Set([...strs(isObj(parsedEx) ? parsedEx.historyCardIds : []), ...strs(isObj(parsedIn) ? parsedIn.historyCardIds : [])])].sort();
-      merged = { ...(isObj(parsedEx) ? parsedEx : {}), historyCardIds: ids };
+      const order = (k: string) => [...new Set([...strs(isObj(parsedEx) ? parsedEx[k] : []), ...strs(isObj(parsedIn) ? parsedIn[k] : [])])].slice(-60);
+      merged = { ...(isObj(parsedEx) ? parsedEx : {}), historyCardIds: ids, recent: order("recent").filter((id) => ids.includes(id)), recentEndings: order("recentEndings") };
     } else if (suffix === "art") {
       merged = mergeStores(parseStore(parsedEx), parseStore(parsedIn));
+    } else if (suffix === "artimg") {
+      merged = mergeImages(parseImages(parsedEx), parseImages(parsedIn));
     } else if (suffix === "badges") {
       merged = mergeBadges(parseBadges(parsedEx), parseBadges(parsedIn));
     } else if (suffix.startsWith("attempts:")) merged = Math.max(num(parsedEx), num(parsedIn));

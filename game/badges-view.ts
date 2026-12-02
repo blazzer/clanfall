@@ -1,4 +1,4 @@
-import { allBadges, badgeCount, type BadgeState, type Wave } from "./achievements";
+import { allBadges, badgeCount, isPerStory, storyCount, type BadgeState, type Wave } from "./achievements";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -10,9 +10,11 @@ export function badgesHtml(waves: Wave[], state: BadgeState): string {
   const defs = allBadges(waves);
   const tile = (d: (typeof defs)[number]) => {
     const when = state.earned[d.id];
+    const c = isPerStory(d.id) ? storyCount(state, d.id) : null;
+    const stories = c ? `<div class="badge-stories" data-badge-stories="${d.id}">${c.have} of ${c.total} ${c.total === 1 ? "story" : "stories"}</div>` : "";
     return `<div class="badge ${when ? "earned" : "locked"}" data-badge="${d.id}">
       <div class="badge-icon" aria-hidden="true">${d.icon}</div>
-      <div><strong>${esc(d.name)}</strong><div class="badge-how">${esc(d.how)}</div>${when ? `<div class="badge-when">Earned ${day(when)}</div>` : ""}</div>
+      <div><strong>${esc(d.name)}</strong><div class="badge-how">${esc(d.how)}</div>${stories}${when ? `<div class="badge-when">Earned ${day(when)}</div>` : ""}</div>
     </div>`;
   };
   const groups = [
