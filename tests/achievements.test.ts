@@ -153,16 +153,19 @@ describe("evaluateBadges", () => {
 describe("badge storage", () => {
   it("parses defensively", () => {
     expect(parseBadges(null)).toEqual(EMPTY_BADGES);
-    expect(parseBadges({ earned: { "Bad Id!": "x", ok: "2026-01-01" }, collapsedMeters: ["food", "nope"] })).toEqual({ earned: { ok: "2026-01-01" }, collapsedMeters: ["food"] });
+    expect(parseBadges({ earned: { "Bad Id!": "x", ok: "2026-01-01" }, collapsedMeters: ["food", "nope"] })).toEqual({ earned: { ok: "2026-01-01" }, collapsedMeters: ["food"], perStory: {} });
   });
   it("merging keeps the union and the earliest date", () => {
-    const m = mergeBadges({ earned: { a: "2026-02-01" }, collapsedMeters: ["food"] }, { earned: { a: "2026-01-01", b: "2026-03-01" }, collapsedMeters: ["unity"] });
-    expect(m).toEqual({ earned: { a: "2026-01-01", b: "2026-03-01" }, collapsedMeters: ["food", "unity"] });
+    const m = mergeBadges(
+      { earned: { a: "2026-02-01" }, collapsedMeters: ["food"], perStory: { "kept-a-friend": ["x"] } },
+      { earned: { a: "2026-01-01", b: "2026-03-01" }, collapsedMeters: ["unity"], perStory: { "kept-a-friend": ["y", "x"] } },
+    );
+    expect(m).toEqual({ earned: { a: "2026-01-01", b: "2026-03-01" }, collapsedMeters: ["food", "unity"], perStory: { "kept-a-friend": ["x", "y"] } });
   });
   it("restoring a backup merges badges into the live profile", () => {
     const store: Record<string, string> = { "clanfall:v2:p:ANNA:badges": JSON.stringify({ earned: { a: "2026-02-01" }, collapsedMeters: [] }) };
     const kv: KV = { get length() { return Object.keys(store).length; }, key: (i) => Object.keys(store)[i] ?? null, getItem: (k) => store[k] ?? null, setItem: (k, v) => void (store[k] = v) };
     mergeBackup(kv, "ANNA", { app: "clanfall", format: 1, exportedAt: "", player: "ANNA", data: { badges: JSON.stringify({ earned: { b: "2026-03-01" }, collapsedMeters: ["honor"] }) } }, () => {});
-    expect(JSON.parse(store["clanfall:v2:p:ANNA:badges"]!)).toEqual({ earned: { a: "2026-02-01", b: "2026-03-01" }, collapsedMeters: ["honor"] });
+    expect(JSON.parse(store["clanfall:v2:p:ANNA:badges"]!)).toEqual({ earned: { a: "2026-02-01", b: "2026-03-01" }, collapsedMeters: ["honor"], perStory: {} });
   });
 });

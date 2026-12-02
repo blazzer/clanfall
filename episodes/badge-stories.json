@@ -1,0 +1,65 @@
+{
+  "leader-falls": [
+    "caesar-4-ides"
+  ],
+  "kept-a-friend": [
+    "caesar-4-ides",
+    "costly-win",
+    "long-frost"
+  ],
+  "friends-with-everyone": [
+    "caesar-4-ides",
+    "council-splits",
+    "cut-off-den",
+    "marsh-withdrawal",
+    "trapped-palace"
+  ],
+  "matched-history": [
+    "caesar-4-ides",
+    "costly-win",
+    "council-splits",
+    "cut-off-den",
+    "great-flotilla",
+    "high-crossing",
+    "island-standoff",
+    "long-frost",
+    "marsh-withdrawal",
+    "trapped-palace",
+    "walls-within-walls"
+  ],
+  "historyEndings": {
+    "caesar-4-ides": [
+      "betrayed"
+    ],
+    "costly-win": [
+      "costly-win"
+    ],
+    "council-splits": [
+      "narrow-yes"
+    ],
+    "cut-off-den": [
+      "roads-open"
+    ],
+    "great-flotilla": [
+      "storm-wind"
+    ],
+    "high-crossing": [
+      "over-the-top"
+    ],
+    "island-standoff": [
+      "quiet-peace"
+    ],
+    "long-frost": [
+      "fair-winter"
+    ],
+    "marsh-withdrawal": [
+      "cold-hold"
+    ],
+    "trapped-palace": [
+      "sunlit-queen"
+    ],
+    "walls-within-walls": [
+      "leaders-gift"
+    ]
+  }
+}

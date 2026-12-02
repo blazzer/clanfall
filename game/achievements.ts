@@ -2,6 +2,7 @@ import type { GameState } from "../engine";
 import type { Condition, Episode, MeterKey } from "../schema/episode";
 import { countedEndings } from "./endings-album";
 import { goodEnding } from "./verdict";
+import badgeStoriesData from "../episodes/badge-stories.json";
 
 /**
  * Badges. Earned badges are kept forever (they are stored, not recomputed), so shipping a new wave of episodes never
@@ -18,9 +19,25 @@ export const GOOD_RELATION = 15;
 /** "Friends with everyone" needs at least this many other factions, so it is never trivial. */
 export const MIN_OTHER_FACTIONS = 2;
 
+/**
+ * Stories that can award each per-story badge (derived by simulation, episodes/badge-stories.json), and the ending that
+ * matches history in each story.
+ */
+export const BADGE_STORIES = badgeStoriesData as {
+  "leader-falls": string[];
+  "kept-a-friend": string[];
+  "friends-with-everyone": string[];
+  "matched-history": string[];
+  historyEndings: Record<string, string[]>;
+};
+export const PER_STORY_BADGES = ["leader-falls", "kept-a-friend", "friends-with-everyone", "matched-history"] as const;
+export type PerStoryBadge = (typeof PER_STORY_BADGES)[number];
+export const isPerStory = (id: string): id is PerStoryBadge => (PER_STORY_BADGES as readonly string[]).includes(id);
+
 export const GLOBAL_BADGES: BadgeDef[] = [
   { id: "every-way-to-fall", name: "Every Way to Fall", how: "Run out of Prey, Unity, Borders and Code, one in each of four runs.", icon: "☠", wave: null },
-  { id: "leader-falls", name: "A Leader Falls", how: "Have your leader fall at the end of a story.", icon: "✕", wave: null },
+  { id: "leader-falls", name: "A Leader Falls", how: "Have your leader fall, whatever the cause, in a story where that can happen.", icon: "✕", wave: null },
+  { id: "matched-history", name: "Matched History", how: "Finish a story with the same kind of ending history had.", icon: "⌛", wave: null },
   { id: "kept-a-friend", name: "Kept a Friend", how: "Finish a story with a friend who was heading for a betrayal still loyal and by your side.", icon: "♥", wave: null },
   { id: "friends-with-everyone", name: "Friends with Everyone", how: "Finish a story with every other clan warm toward you (a story with at least two other clans).", icon: "⚑", wave: null },
 ];
@@ -43,9 +60,27 @@ export type BadgeState = {
   earned: Record<string, string>;
   /** Which meters have ended a run, across all stories. */
   collapsedMeters: MeterKey[];
+  /** For the per-story badges: the stories (episode ids) where each was achieved. */
+  perStory: Record<string, string[]>;
 };
 
-export const EMPTY_BADGES: BadgeState = { earned: {}, collapsedMeters: [] };
+export const EMPTY_BADGES: BadgeState = { earned: {}, collapsedMeters: [], perStory: {} };
+
+/** Stories that can award this badge. */
+export const storiesFor = (id: PerStoryBadge): string[] => BADGE_STORIES[id];
+
+/** "n of m stories" for a per-story badge: only stories where it can be earned count. */
+export function storyCount(state: BadgeState, id: PerStoryBadge): { have: number; total: number } {
+  const can = new Set(storiesFor(id));
+  const have = (state.perStory[id] ?? []).filter((e) => can.has(e)).length;
+  // A badge earned before stories were recorded counts as at least one.
+  return { have: Math.max(have, state.earned[id] ? 1 : 0), total: can.size };
+}
+
+/** Per-story badges achieved in one story (for its endings collection). */
+export function badgesInStory(state: BadgeState, epId: string): PerStoryBadge[] {
+  return PER_STORY_BADGES.filter((id) => (state.perStory[id] ?? []).includes(epId));
+}
 
 const METERS: MeterKey[] = ["food", "unity", "strength", "honor"];
 
@@ -61,13 +96,25 @@ export function parseBadges(raw: unknown): BadgeState {
   const collapsedMeters = Array.isArray(o.collapsedMeters)
     ? METERS.filter((m) => (o.collapsedMeters as unknown[]).includes(m))
     : [];
-  return { earned, collapsedMeters };
+  const perStory: Record<string, string[]> = {};
+  if (typeof o.perStory === "object" && o.perStory !== null) {
+    for (const id of PER_STORY_BADGES) {
+      const v = (o.perStory as Record<string, unknown>)[id];
+      if (Array.isArray(v)) perStory[id] = [...new Set(v.filter((x): x is string => typeof x === "string" && /^[a-z0-9-]{1,60}$/.test(x)))].sort();
+    }
+  }
+  return { earned, collapsedMeters, perStory };
 }
 
 export function mergeBadges(a: BadgeState, b: BadgeState): BadgeState {
   const earned = { ...b.earned };
   for (const [k, v] of Object.entries(a.earned)) earned[k] = earned[k] && earned[k]! < v ? earned[k]! : v;
-  return { earned, collapsedMeters: METERS.filter((m) => a.collapsedMeters.includes(m) || b.collapsedMeters.includes(m)) };
+  const perStory: Record<string, string[]> = {};
+  for (const id of PER_STORY_BADGES) {
+    const u = [...new Set([...(a.perStory[id] ?? []), ...(b.perStory[id] ?? [])])].sort();
+    if (u.length) perStory[id] = u;
+  }
+  return { earned, collapsedMeters: METERS.filter((m) => a.collapsedMeters.includes(m) || b.collapsedMeters.includes(m)), perStory };
 }
 
 /** Flag requirements inside a companion's turn condition: the "road to betrayal" the player has taken. */
@@ -127,6 +174,12 @@ export function evaluateBadges(i: EvalInput): { state: BadgeState; fresh: string
     if (!earned[id]) earned[id] = i.now;
   };
   const byId = new Map(i.progress.map((p) => [p.ep.id, p]));
+  const perStory: Record<string, Set<string>> = {};
+  for (const id of PER_STORY_BADGES) perStory[id] = new Set(i.prev.perStory[id] ?? []);
+  const inStory = (id: PerStoryBadge, epId: string) => {
+    perStory[id]!.add(epId);
+    award(id);
+  };
 
   // Derived from saved records (so existing profiles get these retroactively).
   for (const p of i.progress) {
@@ -138,15 +191,19 @@ export function evaluateBadges(i: EvalInput): { state: BadgeState; fresh: string
   if (run) {
     const m = collapseMeterOf(run.ep, run.state);
     if (m) meters.add(m);
-    if (keptFriends(run.ep, run.state).length) award("kept-a-friend");
-    if (friendsWithEveryone(run.ep, run.state)) award("friends-with-everyone");
+    if (keptFriends(run.ep, run.state).length) inStory("kept-a-friend", run.ep.id);
+    if (friendsWithEveryone(run.ep, run.state)) inStory("friends-with-everyone", run.ep.id);
     const end = run.ep.endings.find((e) => e.id === run.state.endingId);
-    if (end?.leaderFalls) award("leader-falls");
+    // A fall counts whatever the cause (a betrayal, an attack), as long as it was not a meter running out.
+    if (end?.leaderFalls && !end.collapseMeter) inStory("leader-falls", run.ep.id);
+    if (end && BADGE_STORIES.historyEndings[run.ep.id]?.includes(end.id)) inStory("matched-history", run.ep.id);
   }
   if (METERS.every((m) => meters.has(m))) award("every-way-to-fall");
 
+  // From saved records (so existing profiles get these retroactively).
   for (const p of i.progress) {
-    if (p.ep.endings.some((e) => e.leaderFalls && !e.collapseMeter && p.found.includes(e.id))) award("leader-falls");
+    if (p.ep.endings.some((e) => e.leaderFalls && !e.collapseMeter && p.found.includes(e.id))) inStory("leader-falls", p.ep.id);
+    if ((BADGE_STORIES.historyEndings[p.ep.id] ?? []).some((id) => p.found.includes(id))) inStory("matched-history", p.ep.id);
   }
 
   for (const w of i.waves) {
@@ -160,7 +217,9 @@ export function evaluateBadges(i: EvalInput): { state: BadgeState; fresh: string
   }
 
   const fresh = Object.keys(earned).filter((id) => !i.prev.earned[id]);
-  return { state: { earned, collapsedMeters: METERS.filter((m) => meters.has(m)) }, fresh };
+  const per: Record<string, string[]> = {};
+  for (const id of PER_STORY_BADGES) if (perStory[id]!.size) per[id] = [...perStory[id]!].sort();
+  return { state: { earned, collapsedMeters: METERS.filter((m) => meters.has(m)), perStory: per }, fresh };
 }
 
 export function badgeCount(waves: Wave[], state: BadgeState): { have: number; total: number } {

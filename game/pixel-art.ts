@@ -7,7 +7,9 @@
  * Pure logic only (no DOM). The editor is game/studio.ts.
  */
 
-export const SIZE = 32;
+/** New pictures are SIZE x SIZE. Pictures made earlier at 32x32 stay valid and open at their own size. */
+export const SIZE = 48;
+export const SIZES: readonly number[] = [32, 48];
 export const MAX_PICTURES = 24;
 export const MAX_NAME = 20;
 
@@ -15,11 +17,17 @@ export const MAX_NAME = 20;
 export const PALETTE: readonly string[] = [
   "#1b1b2f", "#5b3a29", "#8b5a2b", "#c68642", "#e8c99b", "#ffffff", "#9aa0a6", "#4a4e57",
   "#d64545", "#f28c28", "#f4d03f", "#3fa34d", "#1e6b3a", "#3b82c4", "#8e5bd1",
+  // 15-31: added with the 48x48 grid (fur shades, pinks, teals), so the first 15 keep their meaning for older pictures.
+  "#2a2f4a", "#6b4a35", "#a97142", "#d9a066", "#f3e3c3", "#c9ced3", "#2f3138", "#f2a7a7",
+  "#a02c2c", "#f7b955", "#f9e79f", "#7fcf7a", "#2f8f6b", "#7fb6e6", "#2a4f8f", "#c7a3ee", "#5a3d7a",
 ];
-export const PALETTE_CHARS = "0123456789abcde";
+export const PALETTE_CHARS = "0123456789abcdefghijklmnopqrstuv";
 export const TRANSPARENT = ".";
 
-export type Picture = { id: string; name: string; rows: string[]; created: string };
+/** Where a picture started from: a built-in character of a story. Assigning it defaults to replacing that character. */
+export type PictureOrigin = { ep: string; key: string };
+
+export type Picture = { id: string; name: string; rows: string[]; created: string; from?: PictureOrigin };
 
 export type ArtStore = {
   pictures: Picture[];
@@ -29,11 +37,14 @@ export type ArtStore = {
 
 export const EMPTY_STORE: ArtStore = { pictures: [], assign: {} };
 
-const ROW = new RegExp(`^[.${PALETTE_CHARS}]{${SIZE}}$`);
+const CELL = new RegExp(`^[.${PALETTE_CHARS}]+$`);
 const ID = /^[a-z0-9]{6,12}$/;
 const KEY = /^([a-z0-9-]{1,60}|\*):(you|(companion|leader):[A-Za-z0-9_-]{1,40})$/;
 
-export const blankRows = (): string[] => Array.from({ length: SIZE }, () => TRANSPARENT.repeat(SIZE));
+export const blankRows = (size = SIZE): string[] => Array.from({ length: size }, () => TRANSPARENT.repeat(size));
+
+/** Grid side of a picture (its row count). */
+export const sizeOf = (rows: readonly string[]): number => rows.length;
 
 export function cleanName(raw: string): string {
   return raw.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
@@ -43,13 +54,19 @@ export function validPicture(raw: unknown): Picture | null {
   if (typeof raw !== "object" || raw === null) return null;
   const o = raw as Record<string, unknown>;
   if (typeof o.id !== "string" || !ID.test(o.id)) return null;
-  if (!Array.isArray(o.rows) || o.rows.length !== SIZE || !o.rows.every((r) => typeof r === "string" && ROW.test(r))) return null;
+  if (!Array.isArray(o.rows) || !SIZES.includes(o.rows.length) || !o.rows.every((r) => typeof r === "string" && r.length === (o.rows as string[]).length && CELL.test(r))) return null;
   const name = cleanName(typeof o.name === "string" ? o.name : "");
+  const f = o.from as Record<string, unknown> | undefined;
+  const from =
+    f && typeof f.ep === "string" && typeof f.key === "string" && f.ep !== "*" && validKey(`${f.ep}:${f.key}`)
+      ? { ep: f.ep, key: f.key }
+      : undefined;
   return {
     id: o.id,
     name: name || "Untitled",
     rows: o.rows as string[],
     created: typeof o.created === "string" ? o.created.slice(0, 40) : "",
+    ...(from ? { from } : {}),
   };
 }
 
@@ -138,20 +155,22 @@ export function mergeStores(live: ArtStore, incoming: ArtStore): ArtStore {
 }
 
 export function setPixel(rows: string[], x: number, y: number, ch: string): string[] {
-  if (x < 0 || y < 0 || x >= SIZE || y >= SIZE || rows[y]![x] === ch) return rows;
+  const n = rows.length;
+  if (x < 0 || y < 0 || x >= n || y >= n || rows[y]![x] === ch) return rows;
   return rows.map((r, j) => (j === y ? r.slice(0, x) + ch + r.slice(x + 1) : r));
 }
 
 /** Bucket fill (4-way). */
 export function floodFill(rows: string[], x: number, y: number, ch: string): string[] {
-  if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return rows;
+  const n = rows.length;
+  if (x < 0 || y < 0 || x >= n || y >= n) return rows;
   const target = rows[y]![x]!;
   if (target === ch) return rows;
   const g = rows.map((r) => r.split(""));
   const stack: [number, number][] = [[x, y]];
   while (stack.length) {
     const [cx, cy] = stack.pop()!;
-    if (cx < 0 || cy < 0 || cx >= SIZE || cy >= SIZE || g[cy]![cx] !== target) continue;
+    if (cx < 0 || cy < 0 || cx >= n || cy >= n || g[cy]![cx] !== target) continue;
     g[cy]![cx] = ch;
     stack.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
   }
@@ -172,4 +191,35 @@ export function describeKey(key: string, titleOf: (epId: string) => string, name
   const ep = key.slice(0, i);
   const ch = key.slice(i + 1);
   return ep === "*" ? "You, in every story" : `${nameOf(ep, ch)} in ${titleOf(ep)}`;
+}
+
+/**
+ * Turns RGBA pixels (already scaled to size x size) into picture rows: mostly transparent pixels stay transparent,
+ * every other pixel becomes the closest palette colour. This is how a built-in portrait becomes a starting point.
+ */
+export function quantizeRgba(data: ArrayLike<number>, size = SIZE): string[] {
+  const pal = PALETTE.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as const);
+  const rows: string[] = [];
+  for (let y = 0; y < size; y++) {
+    let row = "";
+    for (let x = 0; x < size; x++) {
+      const i = (y * size + x) * 4;
+      if ((data[i + 3] ?? 0) < 128) {
+        row += TRANSPARENT;
+        continue;
+      }
+      let best = 0;
+      let bd = Infinity;
+      pal.forEach((c, k) => {
+        const d = (c[0] - data[i]!) ** 2 + (c[1] - data[i + 1]!) ** 2 + (c[2] - data[i + 2]!) ** 2;
+        if (d < bd) {
+          bd = d;
+          best = k;
+        }
+      });
+      row += PALETTE_CHARS[best]!;
+    }
+    rows.push(row);
+  }
+  return rows;
 }

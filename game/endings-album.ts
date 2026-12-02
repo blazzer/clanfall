@@ -84,11 +84,19 @@ export type AlbumEpisode = {
 
 export type AlbumArtFn = (episodeId: string, endingId: string, collapseMeter?: string) => string | null;
 export type AlbumReachFn = (episodeId: string) => Record<string, number> | undefined;
+export type AlbumExtras = {
+  /** Every ending id on record for the story, collapses included. */
+  rawFoundFor?: (episodeId: string) => string[];
+  /** History cards collected from the story. */
+  cardsFor?: (episodeId: string) => { id: string; title: string; kicker: string }[];
+  /** Per-story badges achieved in the story. */
+  badgesFor?: (episodeId: string) => { icon: string; name: string }[];
+};
 
 export function endingsAlbumHtml(
   episodes: AlbumEpisode[],
   foundFor: (episodeId: string) => string[],
-  opts?: { artFor?: AlbumArtFn; reachFor?: AlbumReachFn },
+  opts?: { artFor?: AlbumArtFn; reachFor?: AlbumReachFn; /** One story in a popup that already has its title: no section heading. */ compact?: boolean } & AlbumExtras,
 ): string {
   const blocks = episodes
     .map((ep) => {
@@ -108,14 +116,40 @@ export function endingsAlbumHtml(
           return `<li class="ending-tile unfound"><div class="silhouette" aria-hidden="true"></div><div class="tile-copy"><strong>Not found yet</strong><p>${esc(item.tease)}</p></div></li>`;
         })
         .join("");
+      const badges = opts?.badgesFor?.(ep.id) ?? [];
+      const badgeRow = badges.length
+        ? `<p class="story-badges">${badges.map((b) => `<span class="story-badge" title="Badge earned in this story"><span aria-hidden="true">${esc(b.icon)}</span> ${esc(b.name)}</span>`).join("")}</p>`
+        : "";
+      const have = new Set(opts?.rawFoundFor?.(ep.id) ?? []);
+      const others = ep.endings.filter((e) => isCollapseEnding(e) && have.has(e.id));
+      const otherTiles = others
+        .map((e) => {
+          const art = opts?.artFor?.(ep.id, e.id, e.collapseMeter);
+          const mark = art ? `<img class="ending-thumb" src="${esc(art)}" alt="">` : `<div class="ending-mark" aria-hidden="true">◉</div>`;
+          return `<li class="ending-tile found" data-ending-open="${esc(ep.id)}|${esc(e.id)}" role="button" tabindex="0" title="Click to open this ending">${mark}<div class="tile-copy"><strong>${esc(e.title)}</strong></div></li>`;
+        })
+        .join("");
+      const otherBlock = others.length
+        ? `<h4>Other endings you have reached</h4><p class="records-note">These happen when the clan runs out of something. They are not counted above.</p><ul class="album-grid">${otherTiles}</ul>`
+        : "";
+      const cards = opts?.cardsFor?.(ep.id) ?? [];
+      const cardBlock = cards.length
+        ? `<h4>History cards from this story</h4><ul class="album-grid">${cards
+            .map((c) => `<li><button type="button" class="history-tile found" data-history-card="${esc(c.id)}"><span class="history-kicker">${esc(c.kicker)}</span><strong>${esc(c.title)}</strong></button></li>`)
+            .join("")}</ul>`
+        : "";
       return `<div class="album-episode">
-        <h3>${esc(ep.title)}</h3>
+        ${opts?.compact ? "" : `<h3>${esc(ep.title)}</h3>`}
         <p class="album-count">Endings found: ${album.found} of ${album.total}</p>
+        ${badgeRow}
         ${hint}
         <ul class="album-grid">${tiles}</ul>
+        ${otherBlock}
+        ${cardBlock}
       </div>`;
     })
     .join("");
+  if (opts?.compact) return `<section class="records-section story-detail">${blocks}</section>`;
   return `<section class="records-section" id="records-endings">
     <h2>Endings collection</h2>
     <p class="records-note">Grey shapes are still waiting. Play again to find another way the story can close. Titles stay hidden until you have reached them.</p>

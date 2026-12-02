@@ -1,5 +1,6 @@
 import type { GameState } from "../engine";
 import { parseBadges, type BadgeState } from "./achievements";
+import { parseImages, type ImageStore } from "./image-art";
 import { parseStore, type ArtStore } from "./pixel-art";
 import { buildBackup, mergeBackup, type Backup, type MergeReport } from "./backup";
 
@@ -16,11 +17,19 @@ export type EpisodeRecord = {
   bestStars?: 0 | 1 | 2 | 3;
   /** Ending ids this player has reached, including collapses. */
   foundEndingIds?: string[];
+  /** ISO time of the latest finished run (for sorting the Records page). Absent for older saves. */
+  lastPlayed?: string;
 };
 
 export type PlayerCollection = {
   historyCardIds: string[];
+  /** History cards in the order they were collected (oldest first). Absent for older saves. */
+  recent?: string[];
+  /** "<episodeId>|<endingId>" in the order endings were first reached (oldest first). */
+  recentEndings?: string[];
 };
+
+const RECENT_CAP = 60;
 
 export type HintsPref = "auto" | "on" | "off";
 
@@ -182,7 +191,8 @@ function hadFinishedRun(rec: EpisodeRecord | null): boolean {
   return rec.collapsed !== true;
 }
 
-export function saveBest(episodeId: string, record: EpisodeRecord): void {
+export function saveBest(episodeId: string, rawRecord: EpisodeRecord): void {
+  const record: EpisodeRecord = { ...rawRecord, lastPlayed: new Date().toISOString() };
   try {
     const prev = loadBest(episodeId);
     const foundEndingIds = mergeFoundEndings(prev, record);
@@ -202,6 +212,7 @@ export function saveBest(episodeId: string, record: EpisodeRecord): void {
           beatHistory: Boolean(finished && prev?.beatHistory),
           bestStars: finished ? (inferredStars(prev) ?? 0) : 0,
           foundEndingIds,
+          lastPlayed: record.lastPlayed,
         }),
       );
       return;
@@ -245,11 +256,14 @@ function readCollection(key: string): PlayerCollection {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return { historyCardIds: [] };
-    const parsed = JSON.parse(raw) as { historyCardIds?: unknown };
-    const ids = Array.isArray(parsed.historyCardIds)
-      ? parsed.historyCardIds.filter((id): id is string => typeof id === "string")
-      : [];
-    return { historyCardIds: [...new Set(ids)].sort() };
+    const parsed = JSON.parse(raw) as { historyCardIds?: unknown; recent?: unknown; recentEndings?: unknown };
+    const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((id): id is string => typeof id === "string") : []);
+    const ids = [...new Set(strs(parsed.historyCardIds))].sort();
+    return {
+      historyCardIds: ids,
+      recent: [...new Set(strs(parsed.recent))].filter((id) => ids.includes(id)).slice(-RECENT_CAP),
+      recentEndings: [...new Set(strs(parsed.recentEndings))].slice(-RECENT_CAP),
+    };
   } catch {
     return { historyCardIds: [] };
   }
@@ -277,11 +291,28 @@ export function unlockHistoryCards(ids: string[]): string[] {
     const have = new Set(prev.historyCardIds);
     const fresh = [...new Set(ids)].filter((id) => !have.has(id)).sort();
     if (!fresh.length) return [];
-    const next = { historyCardIds: [...prev.historyCardIds, ...fresh].sort() };
+    const next: PlayerCollection = {
+      ...prev,
+      historyCardIds: [...prev.historyCardIds, ...fresh].sort(),
+      recent: [...(prev.recent ?? []), ...fresh].slice(-RECENT_CAP),
+    };
     localStorage.setItem(playerKey("collection"), JSON.stringify(next));
     return fresh;
   } catch {
     return [];
+  }
+}
+
+/** Remember that an ending was reached for the first time (for the home screen's "latest endings"). */
+export function noteNewEnding(episodeId: string, endingId: string): void {
+  try {
+    const prev = loadCollection();
+    const tag = `${episodeId}|${endingId}`;
+    if ((prev.recentEndings ?? []).includes(tag)) return;
+    const next: PlayerCollection = { ...prev, recentEndings: [...(prev.recentEndings ?? []), tag].slice(-RECENT_CAP) };
+    localStorage.setItem(playerKey("collection"), JSON.stringify(next));
+  } catch {
+    /* ignore */
   }
 }
 
@@ -435,6 +466,17 @@ export function rawEndingIdsOf(rec: EpisodeRecord | null): string[] {
   return [...new Set([...(rec.foundEndingIds ?? []), ...(rec.lastEndingId ? [rec.lastEndingId] : [])])];
 }
 
+/** Another profile's stored badges (read only). */
+export function loadBadgesFor(player: string): BadgeState {
+  try {
+    const key = storageKeyFor(player, "badges");
+    const raw = key ? localStorage.getItem(key) : null;
+    return parseBadges(raw ? JSON.parse(raw) : {});
+  } catch {
+    return parseBadges({});
+  }
+}
+
 export function loadBadges(): BadgeState {
   try {
     const raw = localStorage.getItem(playerKey("badges"));
@@ -471,6 +513,32 @@ export function saveArtStore(store: ArtStore): boolean {
 }
 
 /** The store as it is stored right now, for cheap change detection by the renderer's cache. */
+export function loadImageStore(): ImageStore {
+  try {
+    const raw = localStorage.getItem(playerKey("artimg"));
+    return parseImages(raw ? JSON.parse(raw) : {});
+  } catch {
+    return parseImages({});
+  }
+}
+
+export function saveImageStore(store: ImageStore): boolean {
+  try {
+    localStorage.setItem(playerKey("artimg"), JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function imageStoreRaw(): string | null {
+  try {
+    return localStorage.getItem(playerKey("artimg"));
+  } catch {
+    return null;
+  }
+}
+
 export function artStoreRaw(): string | null {
   try {
     return localStorage.getItem(playerKey("art"));

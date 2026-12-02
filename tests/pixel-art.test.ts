@@ -24,7 +24,7 @@ const pic = (id: string, name = "Cat", rows = setPixel(blankRows(), 3, 3, "0")):
 const withPic = (...ids: string[]): ArtStore => ids.reduce((s, id) => savePicture(s, pic(id)).store, EMPTY_STORE);
 
 describe("pictures", () => {
-  it("accepts only 32x32 palette pictures with safe ids", () => {
+  it("accepts only 32x32 or 48x48 palette pictures with safe ids", () => {
     expect(validPicture(pic("abcdefgh"))).not.toBeNull();
     expect(validPicture({ ...pic("abcdefgh"), id: "BAD ID" })).toBeNull();
     expect(validPicture({ ...pic("abcdefgh"), rows: blankRows().slice(1) })).toBeNull();
@@ -39,8 +39,8 @@ describe("pictures", () => {
     expect(r[6]![5]).toBe("a");
     expect(setPixel(r, 99, 0, "a")).toBe(r);
     const filled = floodFill(blankRows(), 0, 0, "3");
-    expect(filled.every((row) => row === "3".repeat(32))).toBe(true);
-    const walled = floodFill(floodFill(blankRows(), 0, 0, "1").map((row, y) => (y === 10 ? "2".repeat(32) : row)), 0, 0, "4");
+    expect(filled.every((row) => row === "3".repeat(48))).toBe(true);
+    const walled = floodFill(floodFill(blankRows(), 0, 0, "1").map((row, y) => (y === 10 ? "2".repeat(48) : row)), 0, 0, "4");
     expect(walled[0]![0]).toBe("4");
     expect(walled[20]![0]).toBe("1");
   });
