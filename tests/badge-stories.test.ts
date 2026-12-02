@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeBadgeStories, loadApproved } from "../pipeline/badge-stories";
-import { BADGE_STORIES, EMPTY_BADGES, evaluateBadges, badgesInStory, storyCount, parseBadges, type Wave } from "../game/achievements";
+import { BADGE_STORIES, EMPTY_BADGES, storiesFor, evaluateBadges, badgesInStory, storyCount, parseBadges, type Wave } from "../game/achievements";
 import { badgesHtml } from "../game/badges-view";
 import { endingsAlbumHtml } from "../game/endings-album";
 import { choose, isOver, newGame, currentCard } from "../engine";
@@ -16,7 +16,9 @@ describe("episodes/badge-stories.json", () => {
   });
   it("only names real stories, and every story has a history ending that is not a collapse", () => {
     const ids = eps.map((e) => e.id);
-    for (const k of ["leader-falls", "kept-a-friend", "friends-with-everyone", "matched-history"] as const) for (const id of BADGE_STORIES[k]) expect(ids).toContain(id);
+    for (const k of ["leader-falls", "kept-a-friend", "friends-with-everyone", "matched-history"] as const) for (const id of storiesFor(k)) expect(ids).toContain(id);
+    expect(BADGE_STORIES).not.toHaveProperty("matched-history");
+    expect(storiesFor("matched-history")).toEqual(Object.keys(BADGE_STORIES.historyEndings).sort());
     for (const ep of eps) {
       const h = BADGE_STORIES.historyEndings[ep.id] ?? [];
       expect(h.length).toBeGreaterThan(0);
@@ -64,7 +66,7 @@ describe("per-story badges", () => {
     const st = parseBadges({ earned: { "matched-history": NOW }, perStory: { "matched-history": ["caesar-4-ides", "bad id!"] } });
     expect(st.perStory["matched-history"]).toEqual(["caesar-4-ides"]);
     const html = badgesHtml(waves, st);
-    expect(html).toContain(`1 of ${BADGE_STORIES["matched-history"].length} stories`);
+    expect(html).toContain(`1 of ${storiesFor("matched-history").length} stories`);
     expect(html).toMatch(/0 of 1 story/);
   });
 });

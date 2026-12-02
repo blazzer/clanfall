@@ -14,7 +14,6 @@ export type BadgeStories = {
   "leader-falls": string[];
   "kept-a-friend": string[];
   "friends-with-everyone": string[];
-  "matched-history": string[];
   /** Endings the history-following player reaches in at least HISTORY_SHARE of runs (collapses never count). */
   historyEndings: Record<string, string[]>;
 };
@@ -61,7 +60,7 @@ export function historyEndingsOf(ep: Episode): string[] {
 }
 
 export function computeBadgeStories(eps: Episode[]): BadgeStories {
-  const out: BadgeStories = { "leader-falls": [], "kept-a-friend": [], "friends-with-everyone": [], "matched-history": [], historyEndings: {} };
+  const out: BadgeStories = { "leader-falls": [], "kept-a-friend": [], "friends-with-everyone": [], historyEndings: {} };
   for (const ep of [...eps].sort((a, b) => a.id.localeCompare(b.id))) {
     if (ep.endings.some((e) => e.leaderFalls && !isCollapseEnding(e))) out["leader-falls"].push(ep.id);
     let kept = false;
@@ -76,7 +75,6 @@ export function computeBadgeStories(eps: Episode[]): BadgeStories {
     if (friends) out["friends-with-everyone"].push(ep.id);
     const h = historyEndingsOf(ep);
     out.historyEndings[ep.id] = h;
-    if (h.length) out["matched-history"].push(ep.id);
   }
   return out;
 }

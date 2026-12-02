@@ -27,7 +27,6 @@ export const BADGE_STORIES = badgeStoriesData as {
   "leader-falls": string[];
   "kept-a-friend": string[];
   "friends-with-everyone": string[];
-  "matched-history": string[];
   historyEndings: Record<string, string[]>;
 };
 export const PER_STORY_BADGES = ["leader-falls", "kept-a-friend", "friends-with-everyone", "matched-history"] as const;
@@ -67,7 +66,8 @@ export type BadgeState = {
 export const EMPTY_BADGES: BadgeState = { earned: {}, collapsedMeters: [], perStory: {} };
 
 /** Stories that can award this badge. */
-export const storiesFor = (id: PerStoryBadge): string[] => BADGE_STORIES[id];
+export const storiesFor = (id: PerStoryBadge): string[] =>
+  id === "matched-history" ? Object.keys(BADGE_STORIES.historyEndings).filter((e) => BADGE_STORIES.historyEndings[e]!.length > 0) : BADGE_STORIES[id];
 
 /** "n of m stories" for a per-story badge: only stories where it can be earned count. */
 export function storyCount(state: BadgeState, id: PerStoryBadge): { have: number; total: number } {
