@@ -115,8 +115,22 @@ Clanfall is meant to be COPPA-friendly as a static game:
 - No accounts, no analytics, no advertising, no tracking pixels, and no cookies set by the game.
 - No runtime network requests except the same-origin art manifests above. Those files stay on the same host as the game; nothing is sent off-device.
 - Player names, progress, records and sound settings stay in this browser’s `localStorage` on this device. The current session (which player is playing, and a hint override) uses `sessionStorage`. You can export a local Records file; it is not uploaded.
+- Moving hosts uses a same-device handoff only (see [Cutover to clanfall.cc](#cutover-to-clanfallcc)); nothing about players is uploaded.
 
 The same points are on the in-game About screen.
+
+## Cutover to clanfall.cc
+
+Play today is at `https://blazzer.github.io/clanfall/`. The canonical host will be `https://clanfall.cc/` (same GitHub Pages deploy + custom domain).
+
+Saves are per **origin**, so github.io and clanfall.cc do not share `localStorage`. A sibling Pages site, **[blazzer/clanfall-bridge](https://github.com/blazzer/clanfall-bridge)** at `https://blazzer.github.io/clanfall-bridge/`, stays on the old origin (no custom domain) so it can still read leftover profiles after GitHub starts redirecting `/clanfall/` to clanfall.cc.
+
+**Operator cutover (after this PR is merged and Pages has redeployed the game):**
+
+1. Confirm the bridge is live and has **no** CNAME / custom domain.
+2. In the `clanfall` repo Pages settings, set custom domain `clanfall.cc` (add `public/CNAME` with that name if you want it in-repo) and wait for DNS/HTTPS to go green. Apex DNS already points at GitHub Pages.
+3. Smoke-test: a browser that only has github.io saves → open clanfall.cc → bridge lists clans → **Continue** → profiles appear on clanfall.cc (merge never lowers newer progress). Who screen also has **Don't see your clan here?** for a manual leftover check.
+4. After cutover, `blazzer.github.io/clanfall/` may redirect to clanfall.cc; that is expected. Keep `clanfall-bridge` published.
 
 ## Licence and credits
 
