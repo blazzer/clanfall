@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backupFileName, buildBackup, mergeBackup, mergeBest, parseBackup, type KV } from "../game/backup";
+import { backupFileName, buildAllBackups, buildBackup, mergeBackup, mergeBest, parseBackup, readPlayerNames, type KV } from "../game/backup";
 import { normalizePlayerName } from "../game/storage";
 
 function memKV(init: Record<string, string> = {}): KV & { map: Map<string, string> } {
@@ -30,6 +30,18 @@ describe("backup export", () => {
     const b = buildBackup(kv, "ANNA", NOW);
     expect(Object.keys(b.data).sort()).toEqual(["best:caesar-4-ides", "prefs"]);
     expect(backupFileName(b)).toBe("clanfall-ANNA-2026-12-01.json");
+  });
+
+  it("lists registered players and builds one backup each", () => {
+    const kv = memKV({
+      "clanfall:v2:players": JSON.stringify(["ANNA", "BOB"]),
+      [P + "best:a"]: rec({ bestScore: 1 }),
+      "clanfall:v2:p:BOB:best:b": rec({ bestScore: 2 }),
+    });
+    expect(readPlayerNames(kv)).toEqual(["ANNA", "BOB"]);
+    const all = buildAllBackups(kv, NOW);
+    expect(all.map((b) => b.player)).toEqual(["ANNA", "BOB"]);
+    expect(all[0]!.data["best:a"]).toBeTruthy();
   });
 });
 

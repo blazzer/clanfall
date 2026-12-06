@@ -57,6 +57,24 @@ export function buildBackup(kv: KV, player: string, now = new Date()): Backup {
   return { app: BACKUP_APP, format: BACKUP_FORMAT, exportedAt: now.toISOString(), player, data };
 }
 
+/** Player names registered on this device (same key the game uses). */
+export function readPlayerNames(kv: KV): string[] {
+  try {
+    const raw = kv.getItem(PREFIX + "players");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((n): n is string => typeof n === "string");
+  } catch {
+    return [];
+  }
+}
+
+/** One backup per registered player that still has allowed keys (or an empty data bag). */
+export function buildAllBackups(kv: KV, now = new Date()): Backup[] {
+  return readPlayerNames(kv).map((name) => buildBackup(kv, name, now));
+}
+
 export function backupFileName(b: Backup): string {
   return `clanfall-${b.player}-${b.exportedAt.slice(0, 10)}.json`;
 }
