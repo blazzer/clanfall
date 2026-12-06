@@ -1056,6 +1056,17 @@ button.history-tile.found:focus-visible { outline: 2px solid var(--stone); outli
 .outcome-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem; }
 .outcome-label { font-size: 0.8rem; opacity: 0.8; margin-right: 0.3rem; }
 .backup-box { border: 1px solid #556; border-radius: 6px; padding: .6rem .9rem; margin-top: 1rem; }
+.migrate-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #c9a35a;
+  border-radius: 6px;
+  background: rgba(201, 163, 90, 0.14);
+  color: #e8ecff;
+}
+.migrate-check a {
+  color: #ffe08a;
+}
 .backup-msg { font-size: .85rem; color: #ffd36a; min-height: 1.2em; }
 
 /* PIN dialog */

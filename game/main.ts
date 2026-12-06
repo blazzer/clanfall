@@ -58,6 +58,19 @@ import {
 import { verdictFor } from "./verdict";
 import { backupFileName, parseBackup, reportText } from "./backup";
 import {
+  MSG_READY,
+  bridgeOriginAllowed,
+  bridgeHandoffUrl,
+  bridgeRedirectUrl,
+  importAlreadyHandled,
+  isCanonicalHost,
+  isFromBridge,
+  markImportHandled,
+  parseMigratePayload,
+  stripMigrateParams,
+  type MigrateImportResult,
+} from "./migrate";
+import {
   adminEpisodeHtml,
   adminListHtml,
   approveMessage,
@@ -237,6 +250,13 @@ let deleteHoldTimer: number | null = null;
 let endingRecorded = false;
 let prevPlayMeters: Record<MeterKey, number> | null = null;
 let prevPlayEpisode: string | null = null;
+/** Set after a successful github.io → clanfall.cc handoff (shown once on Who/picker). */
+let migrateNotice: string | null = null;
+
+function migrateBannerHtml(): string {
+  if (!migrateNotice) return "";
+  return `<p class="migrate-banner" role="status">${migrateNotice}</p>`;
+}
 
 function persistScreen(): void {
   const player = getCurrentPlayer();
@@ -1156,6 +1176,7 @@ function renderScreen(): void {
     app.innerHTML = `${bgLayer()}${narrow()}<div class="screen desktop-only">
       <canvas id="title-font" height="24"></canvas>
       <h1>Who is playing?</h1>
+      ${migrateBannerHtml()}
       <div class="tile-grid">
         ${players
           .map(
@@ -1166,6 +1187,11 @@ function renderScreen(): void {
         <button class="tile" data-new="1"><strong>New player</strong></button>
       </div>
       <p class="hint"><button class="secondary small" data-restore-file="1">Restore a profile from a backup file</button> <span class="backup-msg" aria-live="polite"></span></p>
+      ${
+        isCanonicalHost(location.hostname)
+          ? `<p class="hint migrate-check"><a href="${bridgeHandoffUrl(location.origin)}" data-bridge-check="1">Don't see your clan here?</a> Check the old site for leftovers (safe merge — never lowers progress).</p>`
+          : ""
+      }
       ${
         players.length
           ? `<p class="hint">Hold Delete to remove a profile.</p>
@@ -2227,10 +2253,96 @@ document.getElementById("app")!.addEventListener("click", (e) => {
   }
 });
 
+function bootMigrateThenRender(): void {
+  const params = new URLSearchParams(location.search);
+  if (params.has("new") && isCanonicalHost(location.hostname)) {
+    markImportHandled(localStorage, "skipped");
+    history.replaceState(null, "", stripMigrateParams(location.href));
+  }
+
+  const redirect = bridgeRedirectUrl({
+    hostname: location.hostname,
+    search: location.search,
+    playerCount: listPlayers().length,
+    importDone: importAlreadyHandled(localStorage),
+    returnOrigin: location.origin,
+  });
+  if (redirect) {
+    location.replace(redirect);
+    return;
+  }
+
+  const run = async () => {
+    // Always accept bridge payloads: mergeBackup only adds/improves, never lowers progress.
+    if (isFromBridge(location.search)) {
+      const imported = await receiveBridgeImport();
+      history.replaceState(null, "", stripMigrateParams(location.href));
+      if (imported && imported.players.length) {
+        markImportHandled(localStorage, "imported");
+        migrateNotice =
+          imported.players.length === 1
+            ? `Brought over ${imported.players[0]} (merged safely).`
+            : `Brought over ${imported.players.join(", ")} (merged safely).`;
+        screen = initialScreen();
+      } else if (imported && imported.players.length === 0) {
+        markImportHandled(localStorage, "imported");
+        migrateNotice = "No clans came across. You can start a new player here.";
+      } else {
+        migrateNotice =
+          "Could not bring progress automatically. Use “Restore a profile from a backup file” below, or try “Don't see your clan here?” again.";
+      }
+    }
+    render();
+  };
+
+  void run();
+  void Promise.all(episodes.map(async (e) => arts.set(e.id, await loadArt(e.id)))).then(() => {
+    if (screen.name !== "name-entry" && screen.name !== "delete-confirm" && screen.name !== "fall") render();
+  });
+}
+
+/** Receive Backup[] from the github.io bridge opener; register via importPlayerBackup. */
+function receiveBridgeImport(): Promise<MigrateImportResult | null> {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (value: MigrateImportResult | null) => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("message", onMsg);
+      resolve(value);
+    };
+    const onMsg = (ev: MessageEvent) => {
+      if (!bridgeOriginAllowed(ev.origin)) return;
+      const backups = parseMigratePayload(ev.data);
+      if (!backups) return;
+      const players: string[] = [];
+      const reports: MigrateImportResult["reports"] = {};
+      for (const b of backups) {
+        const name = normalizePlayerName(b.player);
+        if (!name) continue;
+        const report = importPlayerBackup(b, name);
+        if (report) {
+          players.push(name);
+          reports[name] = report;
+        }
+      }
+      finish({ players, reports });
+    };
+    window.addEventListener("message", onMsg);
+    try {
+      if (!window.opener) {
+        finish(null);
+        return;
+      }
+      window.opener.postMessage({ type: MSG_READY }, "https://blazzer.github.io");
+    } catch {
+      finish(null);
+      return;
+    }
+    window.setTimeout(() => finish(null), 12_000);
+  });
+}
+
 if (import.meta.env.DEV) installAdminToggle();
 installMusicToggle();
-render();
-void Promise.all(episodes.map(async (e) => arts.set(e.id, await loadArt(e.id)))).then(() => {
-  // Never re-render over the attack animation when late art arrives.
-  if (screen.name !== "name-entry" && screen.name !== "delete-confirm" && screen.name !== "fall") render();
-});
+bootMigrateThenRender();
