@@ -1,0 +1,23 @@
+"""Run pytest, then mypy --strict. Exit with the first non-zero status."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main() -> int:
+    steps = (
+        [sys.executable, "-m", "pytest"],
+        [sys.executable, "-m", "mypy", "--strict", "src"],
+    )
+    for command in steps:
+        completed = subprocess.run(command, cwd=ROOT)
+        if completed.returncode != 0:
+            return completed.returncode
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
