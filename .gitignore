@@ -16,3 +16,11 @@ art/*/inbox/
 
 # autopilot answer cache (rebuildable)
 pipeline/runs/*/cache/
+
+# optional Python backend (hand-coded exercise)
+server/.venv/
+server/.mypy_cache/
+server/.pytest_cache/
+server/**/__pycache__/
+server/*.egg-info/
+server/src/*.egg-info/
