@@ -1,0 +1,7 @@
+{
+  "id": "sample-den",
+  "factions": [
+    {"id": "player", "name": "Hilltop"},
+    {"id": "far-marsh", "name": "Far-Marsh"}
+  ]
+}
