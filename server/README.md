@@ -1,10 +1,10 @@
-# Clanfall server — CF2
+# Clanfall server — CF3
 
 Optional profile backend. The browser game stays a static site and does not call this process.
 
-CF1 is done: profile, factions, repository, and the JSON-lines store. This pass adds SQLite. The store class, schema, and tests are already written. `DRILLS.md` lists the four functions left for hand edits. Do not start Flask here.
+CF1 and CF2 store profiles in JSON lines or SQLite. CF3 adds JSON conversion and a Flask API: `GET`/`PUT`/`DELETE /profiles/<name>`, optional scrypt PIN, and the Flask test client.
 
-Python 3.15. The tests are the contract.
+Python 3.15. Flask is required. The tests are the contract.
 
 ```
 .venv\Scripts\python -m pytest
@@ -23,5 +23,6 @@ Python 3.15. The tests are the contract.
 | `sqltypes.py` | sqlite3 adapters for Faction, Trait, datetime |
 | `sql.py` | t-string `sql()` helper |
 | `sqlitestore.py` | `SqliteStore` |
-
-`tests/conftest.py` parametrizes the store by kind: `"text"` and `"sqlite"`. The tests in `test_store.py` are unchanged from CF1.
+| `jsoncodec.py` | `to_jsonable`, JSON encoder, decode helpers |
+| `pins.py` | scrypt PIN hash and in-memory PIN book |
+| `api.py` | Flask app factory, `/profiles/<name>` |

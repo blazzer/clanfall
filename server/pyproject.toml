@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Optional profile store for Clanfall. The static game runs without it."
 requires-python = ">=3.15"
 readme = "README.md"
-dependencies = ["tzdata>=2025.1"]
+dependencies = ["tzdata>=2025.1", "flask>=3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.18"]
