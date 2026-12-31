@@ -1,8 +1,8 @@
-# Clanfall server — CF3
+# Clanfall server — CF4
 
 Optional profile backend. The browser game stays a static site and does not call this process.
 
-CF1 and CF2 store profiles in JSON lines or SQLite. CF3 adds JSON conversion and a Flask API: `GET`/`PUT`/`DELETE /profiles/<name>`, optional scrypt PIN, and the Flask test client.
+CF1 and CF2 store profiles in JSON lines or SQLite. CF3 adds JSON conversion and a Flask API. CF4 adds PIN rate limits, request logging, JSON-lines export/import, and top scores.
 
 Python 3.15. Flask is required. The tests are the contract.
 
@@ -25,4 +25,8 @@ Python 3.15. Flask is required. The tests are the contract.
 | `sqlitestore.py` | `SqliteStore` |
 | `jsoncodec.py` | `to_jsonable`, JSON encoder, decode helpers |
 | `pins.py` | scrypt PIN hash and in-memory PIN book |
-| `api.py` | Flask app factory, `/profiles/<name>` |
+| `api.py` | Flask app factory |
+| `ratelimit.py` | sliding-window PIN limits |
+| `reqlog.py` | request logger, PIN filter, ms formatter, ContextVar |
+| `exportio.py` | export generator, import match/case, flatten |
+| `scores.py` | top scores |

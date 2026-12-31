@@ -3,19 +3,27 @@
 from __future__ import annotations
 
 import json
+import uuid
 from collections.abc import Mapping
 from typing import TypedDict
 
-from flask import Flask, Response, request
+from flask import Flask, Response, g, request
 from flask.typing import ResponseReturnValue
 
+from clanfall_server.exportio import apply_import, export_lines, parse_import_lines
 from clanfall_server.factions import Faction, Trait
 from clanfall_server.jsoncodec import ClanfallJSONEncoder, decode_flag, decode_strenum
+from clanfall_server.naming import normalize_name
 from clanfall_server.pins import MemoryPinBook, normalize_pin
 from clanfall_server.profile import Profile
+from clanfall_server.ratelimit import PinAttemptLimiter, SlidingWindow
 from clanfall_server.repository import ConflictError, ProfileStore
+from clanfall_server.reqlog import LOGGER, configure_logger, enter_request, exit_request
+from clanfall_server.scores import ScoreBook
 
 ALLOWED_PUT_KEYS = frozenset({"faction", "traits", "settings", "friend", "pin"})
+DEFAULT_PIN_LIMIT = 20
+DEFAULT_PIN_WINDOW = 60.0
 
 
 class PutBody(TypedDict):
@@ -27,11 +35,21 @@ class PutBody(TypedDict):
 
 
 def create_app(
-    store: ProfileStore, pins: MemoryPinBook | None = None
+    store: ProfileStore,
+    pins: MemoryPinBook | None = None,
+    limiter: PinAttemptLimiter | None = None,
+    scores: ScoreBook | None = None,
 ) -> Flask:
     """Build a Flask app that reads and writes ``store``."""
     app = Flask(__name__)
     pinbook = pins if pins is not None else MemoryPinBook()
+    attempts = limiter if limiter is not None else PinAttemptLimiter(
+        SlidingWindow(DEFAULT_PIN_LIMIT, DEFAULT_PIN_WINDOW),
+        SlidingWindow(DEFAULT_PIN_LIMIT, DEFAULT_PIN_WINDOW),
+    )
+    scorebook = scores if scores is not None else ScoreBook()
+    saves: dict[str, dict[str, object]] = {}
+    configure_logger()
 
     def error(status: int, message: str) -> tuple[Response, int]:
         return _json_response({"error": message}, status), status
@@ -45,16 +63,43 @@ def create_app(
             return error(400, str(exc))
         if offered is None:
             offered = request.headers.get("X-Pin")
-        if stored is not None and (
-            offered is None or not pinbook.matches(name, offered)
-        ):
-            return error(401, "pin required")
+        if stored is not None:
+            ip = request.remote_addr or "unknown"
+            try:
+                key = normalize_name(name)
+            except (TypeError, ValueError) as exc:
+                return error(400, str(exc))
+            if not attempts.allow(ip, key):
+                return error(429, "too many pin attempts")
+            if offered is None or not pinbook.matches(name, offered):
+                return error(401, "pin required")
         if offered is not None and create:
             try:
                 pinbook.set(name, normalize_pin(offered))
             except (TypeError, ValueError):
                 return error(401, "invalid pin")
         return None
+
+    @app.before_request
+    def open_request_log() -> None:
+        g.request_tokens = enter_request(uuid.uuid4().hex)
+
+    @app.after_request
+    def log_request(response: Response) -> Response:
+        LOGGER.info(
+            "%s %s -> %s pin=%s",
+            request.method,
+            request.path,
+            response.status_code,
+            request.headers.get("X-Pin", ""),
+        )
+        return response
+
+    @app.teardown_request
+    def close_request_log(exc: BaseException | None) -> None:
+        tokens = getattr(g, "request_tokens", None)
+        if tokens is not None:
+            exit_request(tokens)
 
     @app.get("/profiles/<name>")
     def get_profile(name: str) -> ResponseReturnValue:
@@ -118,6 +163,33 @@ def create_app(
         pinbook.clear(name)
         store.remove(name)
         return Response(status=204)
+
+    @app.get("/export")
+    def export_profiles() -> Response:
+        return Response(export_lines(store), mimetype="application/x-ndjson")
+
+    @app.post("/import")
+    def import_profiles() -> ResponseReturnValue:
+        raw = request.get_data(as_text=True)
+        records, errors = parse_import_lines(raw.splitlines())
+        imported, loaded_saves = apply_import(store, records)
+        saves.update(loaded_saves)
+        for name, data in loaded_saves.items():
+            score = data.get("score")
+            if isinstance(score, int):
+                scorebook.set(name, score)
+        return _json_response(
+            {"imported": imported, "errors": errors, "saves": saves}, 200
+        )
+
+    @app.get("/top")
+    def top_scores() -> ResponseReturnValue:
+        raw_n = request.args.get("n", "3")
+        try:
+            n = int(raw_n)
+        except ValueError:
+            return error(400, "invalid n")
+        return _json_response({"top": scorebook.top(n)}, 200)
 
     return app
 
